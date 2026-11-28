@@ -62,12 +62,19 @@ public final class RaceVisuals {
     openWhenReady = false;
     var profile = RaceClient.profile(game.player.getUUID());
     if (profile == null) return;
-    game.setScreen(profile.complete() ? new RaceScreen(profile, true) : firstChoice);
+    if (profile.complete()) {
+      game.setScreen(new RaceScreen(profile, true));
+    } else {
+      if (firstChoice == null) requestChoice(profile, false);
+      game.setScreen(firstChoice);
+    }
   }
 
-  static void openSubclassChoice(RaceClient.Profile profile, boolean fromInventory) {
+  static void openSubclassChoice(
+      RaceClient.Profile profile, boolean fromInventory, @Nullable Screen previousScreen) {
     offeredSubclass = true;
-    Minecraft.getInstance().setScreen(RaceScreen.chooseSubclass(profile, fromInventory));
+    Minecraft.getInstance()
+        .setScreen(RaceScreen.chooseSubclass(profile, fromInventory, previousScreen));
   }
 
   private static boolean changingWorld(@Nullable Screen screen) {
@@ -155,13 +162,14 @@ public final class RaceVisuals {
           && !offeredSubclass
           && profile.needsSubclass()
           && !profile.subclassDeferred()) {
-        openSubclassChoice(profile, false);
+        openSubclassChoice(profile, false, null);
       }
     }
   }
 
   @SubscribeEvent
   public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+    BeastmasterScreen.clear();
     openWhenReady = false;
     offeredSubclass = false;
     firstChoice = null;

@@ -42,6 +42,7 @@ MODRINTH_DOWNLOAD_HOSTS = frozenset(
 # Owner selected these exact experimental files; approval does not extend to updates.
 RELEASE_EXCEPTIONS = frozenset(
     {
+        ("67iT29W2", "cweMFXSb", "beta"),
         ("kkmrDlKT", "6e8GCrLb", "beta"),
         ("YL57xq9U", "KduFYu4t", "beta"),
         ("COlSi5iR", "avwWYPbG", "alpha"),

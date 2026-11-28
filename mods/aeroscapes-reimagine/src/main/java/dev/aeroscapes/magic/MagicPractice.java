@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /** Persistent magic credit projects truthful readiness/fraction into PMMO's global XP scale. */
 public final class MagicPractice {
@@ -94,8 +95,12 @@ public final class MagicPractice {
     long maximum = MagicPracticeProgress.xpForPoints(MagicTalents.pointCap());
     long earned = RaceTraits.practiceAward(player, "magic", amount);
     RefundPenalty.practice(player, "magic", earned);
-    state.putLong("credit", current + Math.clamp(earned, 0, Math.max(0, maximum - current)));
+    long gained = Math.clamp(earned, 0, maximum - current);
+    state.putLong("credit", current + gained);
     project(player, state);
+    if (gained > 0 && player.connection != null) {
+      PacketDistributor.sendToPlayer(player, new AbilityNetwork.PracticeGain(gained));
+    }
   }
 
   private static void project(ServerPlayer player, CompoundTag state) {

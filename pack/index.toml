@@ -69,8 +69,16 @@ file = "config/createdieselgenerators-server.toml"
 hash = "90eaa9829b6c88790773d3a456ea447e8857be68f4ab15d95598171d6ae3e35c"
 
 [[files]]
+file = "config/displaydelight-common.toml"
+hash = "15ea17729aece160c9c114af0a17db3d4104b8ffaf5a46dbd86e9e9001857d9a"
+
+[[files]]
 file = "config/easyanvils-server.toml"
 hash = "ce96bd0887fe77b5ec1b9fd86dabd5992ae19a85dfeea37cbaad2f5d64d84cfe"
+
+[[files]]
+file = "config/eclipticseasons-common.toml"
+hash = "7ed4b5b790e1b787e03feb0377a7a90a8b7f10551f10b0fa2a023f12e0e0a94e"
 
 [[files]]
 file = "config/eg_particle_interactions_config.json"
@@ -162,7 +170,7 @@ hash = "f23ac544bf770d7807569586b2e411e0af812051220f9ade6d5de8ff7327730b"
 
 [[files]]
 file = "config/legendarysurvivaloverhaul-common.toml"
-hash = "9320d7d9dd65816e276a7d5125339b6034948c4f361433f9de284394be2a4412"
+hash = "cf1247181be51019bc06d26760c8f15152edebbd8dfb38a6b146a7f4cbccbeda"
 
 [[files]]
 file = "config/legendarytooltips.toml"
@@ -4561,6 +4569,18 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_re
 hash = "0d0566e0c6b8d67b8b9ed0ee688f8c838b9ed32322aa385e3087af72f020464a"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/eclipticseasons/agro_climate/frost_free.json"
+hash = "cc94ed45d8519cdb5f78ab59c2ee5234699e3bb26c4a9153b418d73081942d2a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/eclipticseasons/crop/seasons/delight.json"
+hash = "4506fa96cbc6ce97da6eece11ed8cc885318776e02ca5e092e7f2829eb420dbe"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/eclipticseasons/crop/seasons/garden_flowers.json"
+hash = "354dd621682fe639f1bba6c4aa45fbd96338f329ce5a8755cd46114e46b2ca56"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/loot_modifiers/cursed_equipment.json"
 hash = "5c4d816512c643b3d9e8ebb7ee66539e111db01fd5de813820ad797bd1f7eb8e"
 
@@ -4575,6 +4595,18 @@ hash = "e50d69abb57291e94b60ad1ddf90276c79720f923cb697521f3c2ea3b6aac77c"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/loot_table/chests/starter_spell_scroll.json"
 hash = "05d72a6b0d1c76b898009168dff70f3254208e6e3ae24d65eebb7d351e1d2c4b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/brewing.json"
+hash = "7db3850da4dcd1f8ced25c637863508107099ac66ca413807b7c133d798b7385"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/household.json"
+hash = "54e221bc3ab7489639d21f795117d03a1a59a6af12d12e368ea62655c382e286"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/poisoner.json"
+hash = "dd9c591d539b4aaf353f04615fd06bea96fd420694fe739be5c98e134c1122fd"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/dwarf.json"
@@ -4653,6 +4685,22 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_re
 hash = "f577e7e52a9c4fb42c1a164cc748d4ae90bfedd02875c6cf9e36ac487b1605a6"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/brewing/category.json"
+hash = "d97e49f435208b8dbf89f09ba14ebe695d623e5ca335e638355d3de4b26d259e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/brewing/connections.json"
+hash = "ff752c018c3a062d1d4213add661ced8082f1af5e71dda57b49ff54459ca88a0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/brewing/definitions.json"
+hash = "d3341c9a42c21eccff20f0f23716eb957b74721d249b0c4a0e2d64a7c3e779e3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/brewing/skills.json"
+hash = "d78352861868dc3943aea9dbb099268be6fd74c2fe57182d9504b5ecdf3e90fe"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/building/category.json"
 hash = "25b62c7a68d90b11a528a26f5371c276281a847b3f13ae2293cf535f4d5163c1"
 
@@ -4682,7 +4730,7 @@ hash = "7a4ea216d3e257a6bfebf5df23c6e57f79c82f4fef0d88c46b6bc84312c924e8"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/combat/skills.json"
-hash = "7ddc6c05cb9ce988562b060a3f170955e18f110fb44137278d3653650d705c48"
+hash = "38dc9f086c0cd3725e23bed6e1e965010c72ed48f79cd083f5124717dcf4704b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/cooking/category.json"
@@ -4702,7 +4750,7 @@ hash = "3c3ec1d94c9589676fd0e9d73c5eaa1fd17165c3015c7159400f10b340f42951"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/enchanting/category.json"
-hash = "b6dc9ff4625c51d5576e89e64d9f8b7f50ad142d0cb83ab17eb526628a3d75d8"
+hash = "af9e1aea4ec37a803551477f747b3e668408fea6db67de699c9cd4db51bf0f7b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/enchanting/connections.json"
@@ -4710,11 +4758,11 @@ hash = "65143cff9934d5e0e0f7df3469792e4bf2c07c5768add355e212e6f7a2d032ef"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/enchanting/definitions.json"
-hash = "e21f98b81891a07629ef77ec76d11df0fe5cc986b4a7b5a4ed0aec2574f7cc14"
+hash = "f8c7eb8f6825a832b0ce407fd3eccc82c540b24b557678f0ed41f10ed4ebe9a2"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/enchanting/skills.json"
-hash = "e01797f0d2773c1fa34e9aa37786674b38660cafa4eb5ea8d2f8e2abb9ef69d8"
+hash = "6106a1dc76b5887e461c96cc06758567c64a2dbbb5958754f93c003bdcc11cde"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/farming/category.json"
@@ -4798,19 +4846,19 @@ hash = "ec71f011bb66f3fdd8304a109b7ac73a2100ae4c6a64a7ed3de020c179e29144"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/category.json"
-hash = "7fd693358871cd8af0ba133c1fd628c5697821c42c846782bf4e805ea81b3f54"
+hash = "a9fd93da09f9a85dc89608ef98cb6ba658109e97a0888b2a4c97d78eed0e21a9"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/connections.json"
-hash = "0d4a6ef572e333850cbdea7235db6055dbb7c3031d67ceab4a1ba83c787fb0e6"
+hash = "c5bc48bcdf7c61ae6815148e54f565214045a3ee7b6c874231968ab61a802b4c"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/definitions.json"
-hash = "f52991956eeeda3a85f7db2e584ecc01383c947e7fb91d7b84e5342c726c2fd3"
+hash = "9b51a7631ca50bf6e01471f84d85aa193892b0b9af07a68788bbb625f9f5c682"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/skills.json"
-hash = "9c4202d1a1dea8f6daefe0e6ca4eabb58aa0a8bcd610c0967a7ba60f49b36a85"
+hash = "2e17babaa273201678c376e867b506bf02f0b117919f3c3ae8ac4c1b0c7b13e7"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/shears_handling/category.json"
@@ -4862,11 +4910,15 @@ hash = "4f3216dd2149fdcbff33dcd005ae69b8db9916920289cfcdc816a7d0c08e06ec"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/config.json"
-hash = "debb741340c092b2f4056230d945e1c3792916e7e489c3648eb8253ec37e6ce3"
+hash = "6334420f03c10480e9e13b568a683bd85ca895ca60bcea26df454d322eedaf2f"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/forge_diamond_upgrade_template.json"
 hash = "61d332bd0482c8255b7f9dcc242f4d34822b0d4ee42a56528e24667186cf2bc0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/poison_dart.json"
+hash = "02fd5e34015de0193b20ba25d4337ebeec4de9fd62a7257537015431e51a04ad"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/steel_wool.json"
@@ -4875,6 +4927,30 @@ hash = "54099600758b7557a769230e42cfa629eb1c8cdbbf5c52be3866c7723c6e726e"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/construction_blocks.json"
 hash = "d7478937502fbe2155605f801465a970350d58790b5bc442df9253d8102a0524"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/earthen_path_foundations.json"
+hash = "a3b5ad1735d2a4a148aa1a03f42b89c364dd362e4f6430ec59a7c3c4d8bca85a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/garden_bird_perches.json"
+hash = "758c94d4cb85064c7c81cd459a5657984cfc442b0a29e48557ca088dc53c6194"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/seasonal_crops.json"
+hash = "1c2a440681226f8d29d6bf457887ba17888283767806502626d0cae7e238b485"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/entity_type/garden_birds.json"
+hash = "45ec6cc949a5f268e1461920e012c2cc5544eec657084943282a9e103c94413a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/item/poisoner_daggers.json"
+hash = "e9cc731a280f28a97a105299831567dc2b3b92e2ecee789857df92651025eb37"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/worldgen/biome/frost_free.json"
+hash = "3b81e416eb2ae5ef66477b71259b5af19242921ff5e39d8fbf20cb4f32496499"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/carryon/tags/block/block_blacklist.json"
@@ -4887,6 +4963,18 @@ hash = "cb88c36b0ea93961cfc1cc2fb10f74f70954e93a708ed3fa8e73ed977d6f96be"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/crittersandcompanions/recipe/grappling_hook.json"
 hash = "cb88c36b0ea93961cfc1cc2fb10f74f70954e93a708ed3fa8e73ed977d6f96be"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/displaydelight/recipe/food_plate.json"
+hash = "7359447929c5264d4fb2b2d4eebd9b560406f762e394a787a0e8129eb91467d8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/eclipticseasons/tags/block/crops/average_moist.json"
+hash = "7d91700f512bdefebfcc5ee1e88af23e2c94ab1820c1b975332e83969203db1f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/eclipticseasons/tags/block/crops/spring_summer_autumn.json"
+hash = "7d91700f512bdefebfcc5ee1e88af23e2c94ab1820c1b975332e83969203db1f"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/immersiveenchanting/enchantment_costs/aeroscapes_reimagine/cumbersome.json"
@@ -5350,7 +5438,7 @@ hash = "c7c28c4858b5d91131d8917fec8895f75c9479d92fda98c51e8f7ad81485f1f1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/skills.json"
-hash = "e4975a165d3fa2feabace641123b3e405f8d8c6d033e881939446f212440b887"
+hash = "5b9d1a15fd4a38a81398b6a66e709ee2acb48fca794e992efb10c6deebe2b93e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/toms_storage/recipe/adv_wireless_terminal.json"
@@ -5795,7 +5883,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "b03bfc9f3b008ac83e81a12471e2d71593bd7674f1e8693b60b113602c985b83"
+hash = "be49168f5bbf15376a93cae6d6a9257c4d00ab2ad4b27ec360440049a5a73b67"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -5849,7 +5937,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "df138dd18a1559d4f4d378db04f62501392d6dca03cb2d23c621adcdb550a646"
+hash = "69c8029cbf1c730b68b2084b52a8831176d15971cf34b8f2f01f6801cadb4467"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"
@@ -5894,6 +5982,16 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "5933052a046ada4564dc97cdc191f4950afbe19c5fc53b5f50b5bb222a9b9199"
+metafile = true
+
+[[files]]
+file = "mods/aspect-alchemy.pw.toml"
+hash = "40fddab6548c40cb9d2eafe3cc28451b06246cb38173569cd81e03479b617789"
+metafile = true
+
+[[files]]
+file = "mods/asphodel-api.pw.toml"
+hash = "177e243edd161256b3cd71a988c341a445466d1d47c5ca5a9b8712a23ea6d2a5"
 metafile = true
 
 [[files]]
@@ -6242,6 +6340,11 @@ hash = "918b830e77996a6c0d74ebd5b3847071a35a227e6d0c499a1bad1a429ca71efd"
 metafile = true
 
 [[files]]
+file = "mods/display-delight.pw.toml"
+hash = "a0d63c295d0d0bdd303f317a92171955917b2c59144bcfbe56dabab07ae0e35b"
+metafile = true
+
+[[files]]
 file = "mods/distanthorizons.pw.toml"
 hash = "2802ae635c7d39e56f8b38d9b4cd8f3e636315f4e0a2502ed4de71e6927d4c60"
 metafile = true
@@ -6274,6 +6377,11 @@ metafile = true
 [[files]]
 file = "mods/eating-animations.pw.toml"
 hash = "be50c78b4085f6c8feba0d2d53627a9d46e3291cea308fd120334d32ab260f7e"
+metafile = true
+
+[[files]]
+file = "mods/ecliptic-seasons.pw.toml"
+hash = "cbea665ba510042a4a8c4554bcd35871ab870aecd1bb4f791467d1f9a87e206a"
 metafile = true
 
 [[files]]
@@ -7072,6 +7180,11 @@ hash = "a97d5c64f9a3bc3701d0d69f41a14685909e26bce43afd4c06b67c148bc6b863"
 metafile = true
 
 [[files]]
+file = "mods/toil-and-trouble.pw.toml"
+hash = "f230437b765178092b986dd3e1241acae11a99f7cdb8cc541a3e6745915d2b2d"
+metafile = true
+
+[[files]]
 file = "mods/toms-storage.pw.toml"
 hash = "6af2d566831cbfd4aa0e516800843c5918aed4920f0ca661da05cd7b9de582be"
 metafile = true
@@ -7440,7 +7553,7 @@ hash = "cdea174265b490f6b7988f67257716a028927501e1663505af016a672a4fe885"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/artwork/README.md"
-hash = "7dda7ff93f63642d3afeca6b44fe453624a09d91a38990306f6e804cf13bf9ae"
+hash = "714122d4145eebc99398f15100547f0cf23a3e1ea4bdb2182c0cd33fd7a0f16f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/artwork/atlas.svg"
@@ -7987,6 +8100,10 @@ file = "resourcepacks/aeroscapes-reimagine-interface/assets/aeroscapes_reimagine
 hash = "0dce9cb1960be4474e54999e77df191f9ed74864a06915d4dd2f21cc59fc5eb3"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/aeroscapes_reimagine/textures/gui/season/season_wheel.png"
+hash = "996f132fc5dbfeedefd925ec899402a43d3a1ee91a4cfd72dc65c2f2d7eb9cb4"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/create_connected/textures/gui/sequencer.png"
 hash = "7ca41d173d6f2171bf373ea9b8b1113e2c666f4d0ca82f9a8c8a101ee539edec"
 
@@ -8005,6 +8122,14 @@ hash = "c25323bcce2095e860f8dc0a11ac208a5a28662b738d8d38a630ad6652dba4cb"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/createbigcannons/textures/misc/gas_mask_overlay.png"
 hash = "0766add210859bec191ba571388af780c9146a8d4d8c6543c095acd6f8105f58"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/displaydelight/lang/en_us.json"
+hash = "4cadee9da0f58910facf420f58e5d0d0db3d81d43d4e43adf1e2b93d1996d936"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/displaydelight/lang/ru_ru.json"
+hash = "23cc97dc8412b713a67aa324040fcd1a8b02d7454ccf3acd027a8b9b850bc503"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/emi/textures/gui/background.png"
@@ -8721,6 +8846,10 @@ hash = "f6372ab044ca1d93648fd704e2151745a05684a97b371b62a26c652acff945af"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/pack.mcmeta"
 hash = "5a92896116bc4795d47cefb4fab0ed3331d25a98491a5017f61a0e320f4c9b09"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/artwork/ecliptic-seasons.md"
+hash = "06f227496cadc4f64577983a5f818313810bed0ea262a700573837066d592e20"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/artwork/handheld_materials.svg"
@@ -11953,6 +12082,170 @@ hash = "0a1ae6ba95953cf64d36ed2378b008bff2f4f2b04ea6815f0f08c06784f0cf65"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/crittersandcompanions/models/item/grappling_hook.json"
 hash = "41fe878ec842417d2b908570a5e033bf9da68a9f12a2806705b26cafe244fdd1"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/broom.json"
+hash = "f73f95f6ffb305fa58c04ba904416f76e49f390bc78e54767ad6144db2bc8fd6"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/calendar.json"
+hash = "b1df35ecbb6fc376f02a83a0aaa66beaa71cf672a261ec746c46b7e04310eff3"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/broom.json"
+hash = "19adea150526b4ffc9459e04648d2a9dc2b9ec4815825c191885d2c49e6500a0"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/calendar.json"
+hash = "30fd9f8f587fc2bfafc9f77e6b46ed9bdd932a53de8a82f791f2cdf4022bc763"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/growth_detector.json"
+hash = "68587662d6962450e27ede92d7bb43bb5b902dfd2830beb76cc6055b7fc37d86"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/hyetometer.json"
+hash = "aadbbf9173c62142a9b68924f4509eb7629d056459719f3ec89b8a5a7813f715"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/hygrometer.json"
+hash = "1c1fc4a9a3f9af563ab24ec237ae3e2451fe9682cc1355a13ecf5388f53b6e3e"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/ice_wand.json"
+hash = "a52220399d33a1a236b16b6850c9c0da1f1c90ddbc3be11a8e20152bb588d45b"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/salt_wand.json"
+hash = "48594ef6d3d550639c3e62fe496bb22955ba1ccb3b839cf41818382139b14f5a"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/seasons_chronicle.json"
+hash = "fcae26065a6858d92cc0edc4e0a8b33ccad34c37d0362dac06ccf112b849b03f"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/equipment/held/thermometer.json"
+hash = "86f62198c7e1b555e470ecf5a04f1a875ec20ee266707478271c0520c2828155"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/growth_detector.json"
+hash = "a978f1c3e0511f3fbbcab39ea876bb8dce509a2baa493595c99141766775bddc"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer.json"
+hash = "aa9cb8c9897dbf4c4283416a71cdf1e02e537888a69178db284c875684c468d8"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer_stage_0.json"
+hash = "c62c0f8e65523b166554c7fcf1b79bb717f80a4f7954ebd22f00a2e4e347e6c5"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer_stage_1.json"
+hash = "c1966ce4cb6101c4b66e12b57734bed0cb07eeead99b9d5f3b424b7c005bd555"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer_stage_2.json"
+hash = "5aad8b81c5a8bd820e803eb015a3b4871c1520ed73a3222705f3fd3ef8dd2392"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer_stage_3.json"
+hash = "651758cc12f1c73bca4811807d8286543cccb9863cf6bc49eb29bf1bad29d736"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hyetometer_stage_4.json"
+hash = "292b32b1937b6dc62fa402a6761d1b419c88a5aeb1ba2e702e8ffa9af22ccb94"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer.json"
+hash = "dcd08ba1289eb147f2d7bd210df521bb4e7cccf1be84e612aea53a89c6bf02f0"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer_stage_0.json"
+hash = "63cfb48a72a7b6a4bb1beaf0d707e07c1af11705e27967e7c759f065ae5ccb20"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer_stage_1.json"
+hash = "694964e0bb1f68d501551bbc1c6972f45fd4c25f1288d0334f8da6e2364f3879"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer_stage_2.json"
+hash = "a1fab8bef32becc24f1bd526c1a2d54bcab1e45bd6569d99fc3ef9906e59d957"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer_stage_3.json"
+hash = "0b0fb4ea7c087c4cab1ebe53dc6ca168ac27290d97d1a9481ff8c11327c0e902"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/hygrometer_stage_4.json"
+hash = "291c7ad7f9955a5596adcf00b6c0e72fc7ada69bc6f479ba86654c947cbdbd8b"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/ice_wand.json"
+hash = "b573d16af2eea54ef621fa80867837a0841f7450a936e5943d3136322df777a3"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/salt_wand.json"
+hash = "1f0b6fe61cf850c28c34fe51a5dcc74f05572cef0c2ae415bc9b179e1ddd0b38"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/seasons_chronicle.json"
+hash = "97e545a5a27c7281d50c9e0aacd6d75502ff12d5826fe74d49c275dc4ae3489f"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer.json"
+hash = "2c71a9d5851f0e35d4aaee2fcf7d803ef806e07879b1d8fed5f0438ad522472f"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_0.json"
+hash = "2f9afdff3fe67a1638e2f5f6f8552d0503f53e3999647f30aff7b865c50f89ef"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_1.json"
+hash = "bf929fb129503fcfc586f56eff56aa9fa0e0b9c8c2679b412bda14c1c8a304ee"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_2.json"
+hash = "0eabeed1954dfbfdda44036a2303f54ac49c064e60e14a36f508973e1acf7a10"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_3.json"
+hash = "1131603226a6f4118d016e9657ed732a63daa179eac979f341821208299df132"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_4.json"
+hash = "b412b58529999bd8a9a1c80d863336f484627fe18057ded34c0519171164ecf6"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/thermometer_stage_5.json"
+hash = "68985ec94f98a12933047eb56eba721bc88d955bdfb2a61fecc812f89420ced2"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/season_tools.png"
+hash = "b11769f11743bd4e14089436eceeeeb66b0c1b23f39167c4b4af20eb47599cb8"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_0.png"
+hash = "84b2b1a95ad05fa73f4d01148cc6bedfae3f02795578f142bf1d02cb80f9d49d"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_1.png"
+hash = "041210076e0482ef3084dd9eaa5f8effa13c41544fd6ae2d9addccebdf8db146"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_2.png"
+hash = "0d251aab2b32d96df98678dbbcbc3915e7ef2dbc3245cd950d6c9643ae484b53"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_3.png"
+hash = "44551886fdc61310f27259aeadd31f0ee97380b625c0928e0a3759db4380892f"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_4.png"
+hash = "e29e4592f7f39600189a5cf03cca6a46af83e108b0050381aea7ee520f0a7d32"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/textures/item/equipment/thermometer_stage_5.png"
+hash = "be83aecf840bdfdd3546c380143a3572a31f86808b63e236026b5f37b9187683"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/explorerscompass/models/item/equipment/held/explorerscompass.json"

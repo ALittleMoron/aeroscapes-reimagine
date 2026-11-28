@@ -67,6 +67,10 @@ Farmer’s Delight and its additions expand ingredients and cooking. Create’s 
 
 Comforts adds portable sleeping bags and hammocks without changing the player’s spawn point. Comfortable Campfires gives nearby players Farmer’s Delight’s Comfort effect while the campfire is lit.
 
+Set an ordinary supported meal down by sneaking and using it on a table. Break a displayed bowl to retrieve its serving. Keep servings with cooking talent bonuses for eating. Place cobblestone, stone bricks or mud bricks directly under earthen paths to prevent wear. [Display Delight](https://modrinth.com/mod/display-delight)
+
+Put a filled water cauldron outside for local birds. Set a barrel sideways on a wooden fence to make a covered perch. Leave the sky open and give birds two clear blocks above the stations. Wild birds may rest in a nearby empty Animal Husbandry nest.
+
 ## Photography and music
 
 [Exposure](https://modrinth.com/mod/exposure) adds film photography for recording journeys and decorating a home. Load film into a camera, take photographs through its viewfinder, then develop the film and print photographs at a lightroom. The resulting photographs can be displayed in the world.
@@ -79,4 +83,4 @@ The **Sky Photo Journal** advancement tab opens with your first camera and recor
 
 Food groups, thirst with water quality, and moderate heat and cold add reasons to prepare varied meals, drinking water, equipment and shelter. Ordinary hunger remains. [Cooking and farming](food/#nutrition-and-drinking-water) explains the supplies and their effects.
 
-Seasons remain optional. Their interaction with food supplies and drinking water is part of [household planning](food/#seasons-and-household-planning).
+The shared calendar changes garden work and temperature. See [seasonal household planning](food/#seasons-and-household-planning).

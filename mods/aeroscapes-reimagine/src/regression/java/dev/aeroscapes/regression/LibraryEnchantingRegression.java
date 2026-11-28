@@ -90,7 +90,10 @@ final class LibraryEnchantingRegression {
                 .lookupOrThrow(Registries.ENCHANTMENT)
                 .getOrThrow(Enchantments.SHARPNESS);
         verifyApplication(player, menu, Objects.requireNonNull(shelf), sharpness);
-        verifyCopy(player, menu, sharpness);
+        verifyCopy(player, menu, sharpness, 8);
+        learn(player, "enchanting_book_copy");
+        require(player.openMenu(provider).isPresent(), "Reopen the table for the copy discount");
+        verifyCopy(player, (EnchantingTableMenu) player.containerMenu, sharpness, 6);
         EquipmentCurseRegression.verify(level, player, tablePos);
       } finally {
         player.closeContainer();
@@ -191,8 +194,9 @@ final class LibraryEnchantingRegression {
   }
 
   private static void verifyCopy(
-      ServerPlayer player, EnchantingTableMenu menu, Holder<Enchantment> sharpness) {
+      ServerPlayer player, EnchantingTableMenu menu, Holder<Enchantment> sharpness, int levels) {
     var packet = new ReplicatePacket();
+    menu.getToolSlot().set(new ItemStack(Items.IRON_SWORD));
     var context = new ServerPayloadContext(player.connection, packet.type().id());
     var cost = new ItemStack(Items.WRITABLE_BOOK);
     var lapis = new ItemStack(Items.LAPIS_LAZULI, 2);
@@ -214,9 +218,10 @@ final class LibraryEnchantingRegression {
     menu.getToolSlot().set(source);
     packet.exec(context);
     require(
-        player.experienceLevel == EXPERIENCE_LEVELS - 8 && cost.isEmpty() && lapis.getCount() == 1,
-        "Copy consumes one writable book, one lapis and eight levels despite enchanting"
-            + " efficiency");
+        player.experienceLevel == EXPERIENCE_LEVELS - levels
+            && cost.isEmpty()
+            && lapis.getCount() == 1,
+        "Copy consumes one writable book, one lapis and " + levels + " levels");
     require(
         menu.getToolSlot().getItem().isEmpty() && player.containerMenu == player.inventoryMenu,
         "Copy removes the input and closes the table");

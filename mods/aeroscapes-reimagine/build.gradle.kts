@@ -42,6 +42,7 @@ repositories {
       includeModule("maven.modrinth", "better-combat")
       includeModule("maven.modrinth", "playeranimator")
       includeModule("maven.modrinth", "irons-spells-n-spellbooks")
+      includeModule("maven.modrinth", "ecliptic-seasons")
       includeModule("maven.modrinth", "project-mmo")
       includeModule("maven.modrinth", "neo-origins")
       includeModule("maven.modrinth", "pehkui-rebuilt")
@@ -78,7 +79,9 @@ repositories {
       includeModule("maven.modrinth", "sophisticated-core")
       includeModule("maven.modrinth", "toms-storage")
       includeModule("maven.modrinth", "easy-anvils")
+      includeModule("maven.modrinth", "aspect-alchemy")
       includeModule("maven.modrinth", "immersive-enchanting")
+      includeModule("maven.modrinth", "toil-and-trouble")
       includeModule("maven.modrinth", "alfinolib")
       includeModule("maven.modrinth", "horseman")
       includeModule("maven.modrinth", "simple-backups")
@@ -220,12 +223,15 @@ val extractSableApi =
 dependencies {
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:immersive-enchanting:1axWAPS7") { isTransitive = false }
+  compileOnly("maven.modrinth:toil-and-trouble:cweMFXSb") { isTransitive = false }
+  compileOnly("maven.modrinth:aspect-alchemy:MVAFcYOT") { isTransitive = false }
   compileOnly("maven.modrinth:alfinolib:T3iUMjhn") { isTransitive = false }
   compileOnly("maven.modrinth:hexcast-neoforged:3qkLQwpf") { isTransitive = false }
   equipmentAssets("maven.modrinth:hexcast-neoforged:3qkLQwpf") { isTransitive = false }
   compileOnly("maven.modrinth:animalhusbandry:Evazn2xm") { isTransitive = false }
   compileOnly("curse.maven:agricraft-rereloaded-1616052:9559254") { isTransitive = false }
   compileOnly("maven.modrinth:sky-whales:bDTUgqZ5") { isTransitive = false }
+  compileOnly("maven.modrinth:ecliptic-seasons:ReqQpW6c") { isTransitive = false }
   compileOnly("maven.modrinth:project-mmo:9lu4zNd1") { isTransitive = false }
   compileOnly("maven.modrinth:better-combat:VhIOvcXP") { isTransitive = false }
   compileOnly("maven.modrinth:neo-origins:XGLQQPkP") { isTransitive = false }
@@ -1097,14 +1103,6 @@ val abilityInputPressesTest =
     mainClass = "dev.aeroscapes.magic.client.AbilityInputPressesTest"
   }
 
-val abilityHudSelectionTest =
-  tasks.register<JavaExec>("abilityHudSelectionTest") {
-    group = "verification"
-    dependsOn(tasks.named(policy.classesTaskName))
-    classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.magic.client.AbilityHudSelectionTest"
-  }
-
 val abilityCatalogueTest =
   tasks.register<JavaExec>("abilityCatalogueTest") {
     group = "verification"
@@ -1201,7 +1199,6 @@ tasks.check {
     preparationTest,
     abilityWheelGeometryTest,
     abilityInputPressesTest,
-    abilityHudSelectionTest,
     abilityCatalogueTest,
     magicTalentsTest,
     husbandryLootTransformerTest,

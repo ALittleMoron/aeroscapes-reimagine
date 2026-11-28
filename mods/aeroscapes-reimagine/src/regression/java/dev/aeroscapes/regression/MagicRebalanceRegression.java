@@ -1,6 +1,7 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
+import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.magic.MagicPractice;
 import dev.aeroscapes.magic.MagicPracticeProgress;
 import dev.aeroscapes.magic.MagicTalents;
@@ -219,9 +220,15 @@ public final class MagicRebalanceRegression {
             "Readiness 50 leaves most of the complete allocation to later practice");
         MagicPractice.award(player, 100);
         require(
-            MagicPractice.credit(player) == 72801 && MagicPractice.level(player) == 50,
-            "Actual practice continues to earn credit beyond readiness 50");
+            session.takePayload(AbilityNetwork.PracticeGain.class).amount() == 100
+                && MagicPractice.credit(player) == 72801
+                && MagicPractice.level(player) == 50,
+            "Actual practice reports the earned credit beyond readiness 50");
         MagicPractice.award(player, Long.MAX_VALUE);
+        require(
+            session.takePayload(AbilityNetwork.PracticeGain.class).amount()
+                == MagicPracticeProgress.xpForPoints(MagicTalents.pointCap()) - 72801,
+            "The feedback shows only the practice accepted at the cap");
         ProgressionBridge.sync(player);
         require(
             MagicPractice.credit(player)

@@ -1,0 +1,5 @@
+[Features]
+Disable-Vanila-Food-Placement = true
+SilkTouchDropFoodBlock = false
+WanderingTraderSellFoodBlock = false
+DisableCreativeTabItems = true

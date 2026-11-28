@@ -103,6 +103,26 @@ public final class WorldgenRegression {
   private static void verify(ServerStartedEvent event) {
     ServerLevel level = event.getServer().overworld();
     require(event.getServer().isDedicatedServer(), "Use only a disposable dedicated server");
+    if (Boolean.getBoolean("aeroscapes.regression.homeLife")
+        || Boolean.getBoolean("aeroscapes.regression.seasonData")
+        || Boolean.getBoolean("aeroscapes.regression.habitats")
+        || Boolean.getBoolean("aeroscapes.regression.poisoner")) return;
+    if (Boolean.getBoolean("aeroscapes.regression.brewingProviders")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(), () -> BrewingProviderRegression.verify(level)));
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.brewing")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(), () -> BrewingRegression.verify(level)));
+      return;
+    }
     String islandSurvey = System.getProperty("aeroscapes.regression.largeIslandSurvey");
     if (islandSurvey != null) {
       LargeIslandSurvey.write(level, Path.of(islandSurvey));

@@ -2181,5 +2181,16 @@
     "scope": "Guarded provider-text corrections clarify knapping, restore Overgeared branding and supply missing Russian player-facing text. Scoped configuration hooks translate the visible labels, blacklist captions and counters, and the forging recipe book's anvil-tier warning.",
     "source_comparison": "Checked native English and Russian dictionaries and the 1.7.1 bytecode for the configuration screen, row constructors, blacklist editor and forging recipe book. Each native numeric value, rule, config key and item or tag identifier stays provider-owned.",
     "terms": "Overgeared declares MIT. Exact expected native strings retain the provider's terms. Added Russian and English display text is authored for the pack."
+  },
+  "ecliptic_seasons_ru_0_11": {
+    "scope": "Independently authored Russian registered seasonal item and block names, instrument and greenhouse help, weather/calendar readouts, EMI/Jade labels, advancement and Patchouli cover text. Existing incorrect Russian values for the thermometer and branded creative tab and advancement title are guarded by exact expected values.",
+    "source": "Ecliptic Seasons 0.15.5.1, https://modrinth.com/mod/ecliptic-seasons/version/ReqQpW6c. Exact distributed language keys and translation call sites.",
+    "provider_authors": "joe_vettek (jianzoushihu), Sam_Chai and RoitoLeonine",
+    "license": "CC-BY-NC-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "authorship": "Russian adaptation of the corresponding provider strings, with revised format and concise gameplay wording. Native icon/model art remains in the distributed provider archive.",
+    "resource": "assets/eclipticseasons/lang/ru_ru.json",
+    "entries": 312,
+    "sha256": "0b100e3d72a06c11941f1cf9c16d5ea82b7f7c494ef0beffbcab82d2e50c8f0b"
   }
 }

@@ -3,7 +3,6 @@
   "aeroscapes_reimagine.abilities.ready": "Ready",
   "aeroscapes_reimagine.abilities.waiting": "Waiting for your abilities from the server.",
   "aeroscapes_reimagine.abilities.empty": "Empty slot",
-  "aeroscapes_reimagine.abilities.empty_hud": "Empty",
   "aeroscapes_reimagine.abilities.empty_selected": "Ability slot %s is empty",
   "aeroscapes_reimagine.abilities.prepare_hint": "Prepare abilities from your inventory",
   "aeroscapes_reimagine.abilities.mana": "Mana %s / cost %s",

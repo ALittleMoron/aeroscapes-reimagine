@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:water_cauldron",
+    "minecraft:barrel",
+    "animalhusbandry:chicken_nest"
+  ]
+}

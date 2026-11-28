@@ -1,0 +1,24 @@
+{
+  "brewing_mastery_1": {
+    "x": -30,
+    "y": 35,
+    "definition": "brewing_mastery_1",
+    "root": true
+  },
+  "brewing_mastery_2": {
+    "x": -30,
+    "y": -30,
+    "definition": "brewing_mastery_2"
+  },
+  "brewing_manual_practice": {
+    "x": 30,
+    "y": 35,
+    "definition": "brewing_manual_practice",
+    "root": true
+  },
+  "brewing_experiments": {
+    "x": 38,
+    "y": -31,
+    "definition": "brewing_experiments"
+  }
+}

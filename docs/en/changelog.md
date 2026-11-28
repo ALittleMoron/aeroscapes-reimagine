@@ -4,6 +4,30 @@ description: Version history.
 status: available
 ---
 
+## 0.11.0
+
+- Choose a starting season when creating a world. Open the calendar from the inventory to see the saved world season.
+- Outdoor crops and AgriCraft beds follow the same seasonal rules. A lit, enclosed greenhouse protects crops from the outdoor season.
+- Serve supported meals on furniture, breed and clip decorative flowers, and protect earthen paths with a stone or brick foundation.
+- Outdoor baths, birdhouses and empty nests attract nearby wild birds. Robins make short seasonal flights in loaded areas.
+- Start as a Brewer or Enchanter. Manual brewing earns practice, and recipe mastery unlocks longer or stronger potions.
+- Learn Poisoner in Ranger to prepare a hit, coat a dagger, throw poison darts or brew longer-lasting splash poison.
+- The character sheet shows health, mana, a full learning rate chart, and starter item and identity tooltips. Open searchable Skills, Appearance, Talents and Abilities from the sheet. A learned active talent can open the wheel editor with that ability selected.
+- The calendar also opens in Creative and Curios inventories. Hover over its marker to see the current season and time left.
+- Edit hair, ears, facial hair, markings and other cosmetic details in Appearance after character creation. Ranger Talents shows practice and progress to the next point.
+- Wild wheat uses ordinary seeds, and genetic seeds show crop seasons. Magic practice appears in the experience gain list.
+- Loose items automatically fill matching carried stacks. Shift-clicking specialist armor shows its missing training.
+- Choose an ordinary, mountain or low island, a land or sky village, or a pilotable airship as the starting location. Airships can start docked or in open air.
+- View active companions and their health, combat stats and suitable food from Animals on the character sheet. Name a companion there and feed injured companions from your hand.
+- Classes learn some combat skills more slowly. Elves, dwarves and goblins each learn one profession more slowly.
+- Cooldown rings stay clear of icons and slot numbers. Beastmaster summons give an audiovisual cue. Both orders also reach nearby tamed wolves, and Focus Attack accepts wild creatures.
+- Open clothing and headgear leave unobstructed character details visible. After you reach safe shore, summoned companions and standing tamed wolves can follow from the ship.
+- The open-sky starter ship can be recovered when it moves into unloaded storage before the first login. Lost cargo balloons move smoothly between position updates.
+- Seasonal instruments, tools and the Seasons Chronicle have three-dimensional held models.
+- With Carry On, both hands support the carried block or animal in first and third person.
+- Active summoned companions survive saving and reopening the world.
+- Fixed a client crash when Ecliptic Seasons reads chunk data during background rendering.
+
 ## 0.10.0
 
 - Choose Warrior, Ranger or Mage and compare their two subclasses. A selected subclass grants a starting ability or spell and extra practice for its characteristic actions.

@@ -28,6 +28,11 @@ public final class ScrollViewport {
     offset = Math.clamp(offset - amount * 25, 0, maximum());
   }
 
+  public void reveal(int start, int end) {
+    if (start < offset || end - start >= viewport) offset = Math.clamp(start, 0, maximum());
+    else if (end > offset + viewport) offset = Math.clamp(end - viewport, 0, maximum());
+  }
+
   public int thumbSize() {
     return Math.min(viewport, Math.max(16, viewport * viewport / Math.max(1, content)));
   }

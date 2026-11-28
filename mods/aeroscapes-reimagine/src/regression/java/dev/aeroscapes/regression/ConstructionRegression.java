@@ -29,6 +29,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Unit;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -37,6 +39,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.neoforged.neoforge.common.NeoForge;
@@ -59,6 +62,7 @@ import team.creative.littletiles.common.math.box.LittleBox;
 public final class ConstructionRegression {
   private static final String MARKER = "aeroscapes_construction_fixture";
   private static final String BODY_LABEL = "aeroscapes_construction_body";
+  private static final String MIXED_BODY = "littletiles_with_vanilla_carrier";
   private static final String PLATFORM_TOP = "aeroscapes_construction_platform_top";
   private final ServerLevel level;
   private final Path output;
@@ -71,6 +75,8 @@ public final class ConstructionRegression {
   private ServerSubLevel ship;
   private int elapsed;
   private int retainedTicks;
+  private Vector3d mixedAssemblyOrigin;
+  private Vector3d mixedEditOrigin;
   private boolean finished;
 
   private ConstructionRegression(ServerLevel level, Path output, boolean reload) {
@@ -351,7 +357,8 @@ public final class ConstructionRegression {
                         -1,
                         new LittleBox(0, 0, 0, 16, 8, 16))));
     level.setBlockAndUpdate(mixed.east(), Blocks.OAK_PLANKS.defaultBlockState());
-    assembleBody(mixed, List.of(mixed, mixed.east()), "littletiles_with_vanilla_carrier");
+    ServerSubLevel mixedBody = assembleBody(mixed, List.of(mixed, mixed.east()), MIXED_BODY);
+    mixedAssemblyOrigin = tileOrigin(mixedBody);
     writeReport();
     if (Boolean.getBoolean("aeroscapes.regression.constructionNativeMassRebuild")) {
       var pipeline = SubLevelContainer.getContainer(level).physicsSystem().getPipeline();
@@ -523,8 +530,8 @@ public final class ConstructionRegression {
             0.5,
             "vanilla_bottom_slab",
             0.25,
-            "littletiles_with_vanilla_carrier",
-            0.75);
+            MIXED_BODY,
+            mixedTileEdited() ? 0.625 : 0.75);
     require(
         diagnosticBodies.keySet().equals(expected.keySet()), "Missing native mass comparison body");
     JsonObject masses = new JsonObject();
@@ -547,7 +554,7 @@ public final class ConstructionRegression {
           localCenter(entry.getKey()),
           entry.getKey());
     }
-    ServerSubLevel mixed = diagnosticBodies.get("littletiles_with_vanilla_carrier");
+    ServerSubLevel mixed = diagnosticBodies.get(MIXED_BODY);
     require(
         level.getBlockEntity(mixed.getPlot().getCenterBlock()) instanceof BETiles tiles
             && tiles.boxesCount() == 1,
@@ -569,11 +576,12 @@ public final class ConstructionRegression {
     assertCenter(tracker, position, expected, "world tile shape");
   }
 
-  private static Vector3d localCenter(String label) {
+  private Vector3d localCenter(String label) {
     return switch (label) {
       case "littletiles", "vanilla_bottom_slab" -> new Vector3d(0.5, 0.25, 0.5);
       case "vanilla_full_plank" -> new Vector3d(0.5);
-      case "littletiles_with_vanilla_carrier" -> new Vector3d(7.0 / 6, 5.0 / 12, 0.5);
+      case MIXED_BODY ->
+          mixedTileEdited() ? new Vector3d(1.3, 0.575, 0.5) : new Vector3d(7.0 / 6, 5.0 / 12, 0.5);
       default -> throw new IllegalArgumentException("Unknown mass fixture " + label);
     };
   }
@@ -589,6 +597,46 @@ public final class ConstructionRegression {
             + data.getCenterOfMass()
             + " != "
             + center);
+  }
+
+  private boolean mixedTileEdited() {
+    return reload || mixedEditOrigin != null;
+  }
+
+  private static Vector3d tileOrigin(ServerSubLevel body) {
+    BlockPos tile = body.getPlot().getCenterBlock();
+    return body.logicalPose()
+        .transformPosition(new Vector3d(tile.getX(), tile.getY(), tile.getZ()));
+  }
+
+  private void assertTileContact(ServerSubLevel body, double localY, boolean expected) {
+    var probe = EntityType.ARMOR_STAND.create(level);
+    require(probe != null, "Native construction collision probe could not be created");
+    BlockPos tile = body.getPlot().getCenterBlock();
+    var pose = body.logicalPose();
+    var start =
+        pose.transformPosition(
+            new Vector3d(tile.getX() - 1, tile.getY() + localY, tile.getZ() + 0.5));
+    var motion = new Vector3d(1.45, 0, 0).rotate(pose.orientation());
+    probe.setPos(start.x, start.y, start.z);
+    probe.move(MoverType.SELF, new Vec3(motion.x, motion.y, motion.z));
+    require(
+        probe.horizontalCollision == expected,
+        "Native entity contact disagrees with the moved tile at local height " + localY);
+  }
+
+  private void editMixedTile(ServerSubLevel body) {
+    BlockPos position = body.getPlot().getCenterBlock();
+    require(level.getBlockEntity(position) instanceof BETiles, "Missing tile for native edit");
+    BETiles tile = (BETiles) level.getBlockEntity(position);
+    tile.updateTiles(
+        collection -> {
+          var contents = collection.noneStructureTiles();
+          contents.clear();
+          contents.add(
+              new LittleTile(
+                  Blocks.OAK_PLANKS.defaultBlockState(), -1, new LittleBox(0, 12, 0, 16, 16, 16)));
+        });
   }
 
   private void settledBodies() {
@@ -744,7 +792,8 @@ public final class ConstructionRegression {
                 diagnostics.add(event);
                 LogUtils.getLogger()
                     .info(
-                        "Construction diagnostic body {} removed at fixture tick {} physicalY={} reason={}",
+                        "Construction diagnostic body {} removed at fixture tick {} physicalY={}"
+                            + " reason={}",
                         data.getString(BODY_LABEL),
                         elapsed,
                         body.logicalPose().position().y(),
@@ -801,6 +850,27 @@ public final class ConstructionRegression {
     retainedTicks++;
     if (retainedTicks < 100) return;
     settledBodies();
+    ServerSubLevel mixed = diagnosticBodies.get(MIXED_BODY);
+    if (!mixedTileEdited()) {
+      Vector3d moved = tileOrigin(mixed);
+      require(
+          mixedAssemblyOrigin != null && mixedAssemblyOrigin.y - moved.y > 10,
+          "Mixed hull did not move to the native platform");
+      assertTileContact(mixed, 0.125, true);
+      assertTileContact(mixed, 0.625, false);
+      editMixedTile(mixed);
+      mixedEditOrigin = moved;
+      report.addProperty("native_moved_tile_contact", true);
+      return;
+    }
+    assertTileContact(mixed, 0.875, true);
+    assertTileContact(mixed, 1.125, false);
+    if (!reload) {
+      require(
+          mixedEditOrigin.distance(tileOrigin(mixed)) < 0.15,
+          "Editing tile mass displaced the assembled hull");
+    }
+    report.addProperty("native_edited_tile_contact_and_mass", true);
     report.addProperty("littletiles_only_ship_uuid", ship.getUniqueId().toString());
     report.addProperty("littletiles_only_ship_native_ticks", retainedTicks);
     report.addProperty("littletiles_only_ship_mass", shipMass);

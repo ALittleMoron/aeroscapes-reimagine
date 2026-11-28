@@ -24,7 +24,7 @@ public final class AmuletStep {
   public static final String GROUP = "aeroscapes_reimagine:equipment";
   private static final String DEADLINE = "amulet_step_ready_at";
   private static final int RANGE = 16;
-  private static final int COOLDOWN = 20 * 20;
+  public static final int COOLDOWN_TICKS = 20 * 20;
 
   private AmuletStep() {}
 
@@ -67,7 +67,7 @@ public final class AmuletStep {
     if (NeoForge.EVENT_BUS.post(teleport).isCanceled()) return;
     // Quark's myalite conduits redirect teleport events. Only this supported path was checked.
     player.teleportTo(landing.x, landing.y, landing.z);
-    TravelMagic.startCooldown(player, DEADLINE, COOLDOWN);
+    TravelMagic.startCooldown(player, DEADLINE, COOLDOWN_TICKS);
     var level = player.serverLevel();
     for (var point : java.util.List.of(start, player.position()))
       level.playSound(

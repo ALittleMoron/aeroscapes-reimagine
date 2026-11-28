@@ -1,0 +1,7 @@
+{
+  "parent": ["eclipticseasons:seasons/summer"],
+  "apply_target": {
+    "blocks": "#aeroscapes_reimagine:seasonal_crops"
+  },
+  "climate": "eclipticseasons:temperate"
+}

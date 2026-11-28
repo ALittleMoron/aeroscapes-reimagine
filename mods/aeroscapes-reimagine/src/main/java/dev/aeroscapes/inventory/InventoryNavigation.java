@@ -1,7 +1,10 @@
 package dev.aeroscapes.inventory;
 
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 import top.theillusivec4.curios.common.inventory.container.CuriosContainer;
@@ -12,8 +15,8 @@ public final class InventoryNavigation {
 
   public static boolean openInventory() {
     var client = Minecraft.getInstance();
-    var player = client.player;
-    if (player == null || client.level == null || !player.isAlive() || player.isRemoved()) {
+    var player = activePlayer(client);
+    if (player == null) {
       client.setScreen(null);
       return false;
     }
@@ -30,5 +33,22 @@ public final class InventoryNavigation {
       client.setScreen(new InventoryScreen(player));
     }
     return true;
+  }
+
+  public static void returnTo(@Nullable Screen parent) {
+    if (parent == null) {
+      openInventory();
+      return;
+    }
+    var client = Minecraft.getInstance();
+    client.setScreen(activePlayer(client) == null ? null : parent);
+  }
+
+  @Nullable
+  private static LocalPlayer activePlayer(Minecraft client) {
+    var player = client.player;
+    return client.level != null && player != null && player.isAlive() && !player.isRemoved()
+        ? player
+        : null;
   }
 }

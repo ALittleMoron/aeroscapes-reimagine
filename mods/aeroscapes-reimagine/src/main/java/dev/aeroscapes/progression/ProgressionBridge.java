@@ -35,7 +35,7 @@ public final class ProgressionBridge {
   public static final int LEVELS_PER_POINT = 5;
   public static final int CLASS_PRACTICE_MAX_LEVEL = 50;
   public static final int COMBAT_POINT_CAP = 21;
-  public static final int RANGER_POINT_CAP = 35;
+  public static final int RANGER_POINT_CAP = 45;
   public static final String COMBAT_CATEGORY = "aeroscapes_reimagine:combat";
   public static final String RANGER_CATEGORY = "aeroscapes_reimagine:ranger";
   public static final String MAGIC_CATEGORY = "aeroscapes_reimagine:magic";

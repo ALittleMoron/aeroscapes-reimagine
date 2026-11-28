@@ -50,6 +50,16 @@
       "displayGroupName": false,
       "showInList": true
     },
+    "brewing": {
+      "maxLevel": 50,
+      "icon": "minecraft:textures/item/brewing_stand.png",
+      "iconSize": 16,
+      "useTotalLevels": false,
+      "color": 11632639,
+      "noAfkPenalty": true,
+      "displayGroupName": false,
+      "showInList": true
+    },
     "enchanting": {
       "maxLevel": 50,
       "icon": "aeroscapes_reimagine:textures/gui/skills/talents/enchanting_mastery_1.png",
@@ -181,6 +191,7 @@
         "smithing",
         "building",
         "cooking",
+        "brewing",
         "enchanting",
         "pickaxe_handling",
         "axe_handling",

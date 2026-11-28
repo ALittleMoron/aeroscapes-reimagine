@@ -322,5 +322,15 @@
   "book.aeroscapes_reimagine.field_guide.magic.study_ranks.summary": "Use a stronger physical scroll to raise a known spell within your current mastery limit.",
   "book.aeroscapes_reimagine.field_guide.workshop.field_repair.name": "Field repair",
   "book.aeroscapes_reimagine.field_guide.workshop.field_repair.text": "Learn Field Repair after Sound Mend in Smithing. Hold a kit and a damaged item in opposite hands. Carry a matching anvil material. Stand still and hold Use for two seconds. A successful repair spends the kit and one material.",
-  "book.aeroscapes_reimagine.field_guide.workshop.field_repair.summary": "Restore part of a favorite item’s durability away from the anvil."
+  "book.aeroscapes_reimagine.field_guide.workshop.field_repair.summary": "Restore part of a favorite item’s durability away from the anvil.",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.name": "Meals, flowers and paths",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.summary": "Set a meal on the table, breed a flower and keep an earthen trail from wearing away.",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.table.title": "Serve beef stew",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.table.text": "Look up Beef Stew in EMI and cook it in a Farmer's Delight Cooking Pot. Hold an ordinary serving, sneak and right-click the top of a solid table. Break the displayed bowl to pick up the serving, then eat it from your hand to get an empty bowl. A serving with a Cooking talent bonus keeps its bonus and stays in your hand.",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.flowers.title": "Grow a dandelion",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.flowers.text": "Grow an AgriCraft pumpkin and wheat on crop sticks on wet farmland. Put two sets of matching crop sticks on podzol between them. When the cross produces a dandelion, grow it in spring or in a lit greenhouse. Use AgriCraft clippers on the mature plant to recover a flower for a bed or pot. Ordinary harvest produces dye.",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.paths.title": "Lay a foundation",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.paths.text": "Frequent footsteps turn grass or dirt into a dirt path. A dirt path can wear farther into coarse dirt. Put cobblestone, stone bricks or mud bricks directly under the earthen blocks to prevent wear.",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.birds.title": "Make a garden for visiting birds",
+  "book.aeroscapes_reimagine.field_guide.workshop.household.birds.text": "Put a filled water cauldron outdoors for a birdbath. For a birdhouse, set a barrel sideways directly on a wooden fence. Leave open sky and two clear blocks above the stations. Wild songbirds already nearby may visit. An empty Animal Husbandry Chicken Nest can hold a resting wild bird. Nests with eggs remain for chickens. In early spring and late autumn, watch for flying robins passing through."
 }

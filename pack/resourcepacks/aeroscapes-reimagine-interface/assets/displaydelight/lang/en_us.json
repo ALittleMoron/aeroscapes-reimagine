@@ -1,0 +1,7 @@
+{
+  "item.displaydelight.tooltip.displayable": "Sneak and right-click to place an ordinary serving",
+  "item.displaydelight.tooltip.can_placed_on": "Ordinary servings fit on: ",
+  "displaydelight.jei.info.foodblockitems": "Serve an ordinary portion of a supported dish to display it. Break a placed bowl or take portions from a plate to get the original food back.",
+  "displaydelight.jei.info.food_plate": "Set matching snacks on the plate. Right-click with an empty hand to take a serving.",
+  "displaydelight.jei.info.small_food_plate": "Set matching small snacks on the plate. Right-click with an empty hand to take a serving."
+}

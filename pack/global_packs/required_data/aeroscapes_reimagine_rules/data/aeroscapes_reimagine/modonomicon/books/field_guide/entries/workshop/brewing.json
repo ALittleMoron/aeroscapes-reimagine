@@ -1,0 +1,32 @@
+{
+  "category": "workshop",
+  "name": "book.aeroscapes_reimagine.field_guide.workshop.brewing.name",
+  "description": "book.aeroscapes_reimagine.field_guide.workshop.brewing.summary",
+  "icon": {
+    "item": "minecraft:brewing_stand"
+  },
+  "x": 25,
+  "y": 0,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.brewing.name",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.brewing.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.brewing.mastery_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.brewing.mastery_text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.brewing.cauldron_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.brewing.cauldron_text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.brewing.experiment_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.brewing.experiment_text"
+    }
+  ]
+}

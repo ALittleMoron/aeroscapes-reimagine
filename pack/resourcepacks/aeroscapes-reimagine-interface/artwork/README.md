@@ -63,3 +63,17 @@ are original Atlas vector artwork.
 Immersive Enchanting 6.0.1 uses the same digest-guarded recoloring for the main
 panel, both canvas tiles and the book tab widgets. The original slot positions,
 tab geometry, enchantment icons and node graphics remain in the provider textures.
+
+## Seasonal calendar
+
+The 100 × 100 wheel at
+`assets/aeroscapes_reimagine/textures/gui/season/season_wheel.png` follows the
+approved 0.11.0 calendar mockup. An AI-assisted deterministic Python script
+rasterized the four forest scenes, the circular frame and transparent padding
+using the standard library. The companion renders the localized labels and
+the date marker over the wheel.
+
+The companion's original 12 × 12 calendar button states are
+`assets/aeroscapes_reimagine/textures/gui/sprites/skills/calendar.png` and
+`assets/aeroscapes_reimagine/textures/gui/sprites/skills/calendar_highlighted.png`.
+The same deterministic composition produced these sprites.

@@ -7,6 +7,7 @@ import dev.aeroscapes.progression.client.ScrollViewport;
 import dev.aeroscapes.progression.client.TalentClient.ClassTree;
 import dev.aeroscapes.progression.client.TalentNavigationTest;
 import dev.aeroscapes.progression.client.TreeViewport;
+import dev.aeroscapes.season.SeasonCalendarLayoutTest;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -23,8 +24,14 @@ public final class ProgressionViewTest {
     TalentNavigationTest.verify();
     checkPointBanks();
     checkMagicPaths();
-    var buttons = IntStream.range(0, 4).mapToObj(InventoryButtonLayout::button).toList();
+    RpgMenuNavigationTest.verify();
+    SeasonCalendarLayoutTest.verify();
+    var buttons = IntStream.range(0, 3).mapToObj(InventoryButtonLayout::button).toList();
     var offhand = new ScreenRectangle(76, 61, 20, 20);
+    var rpg = InventoryButtonLayout.rpgButton();
+    require(
+        !rpg.overlaps(offhand) && buttons.stream().noneMatch(rpg::overlaps),
+        "The shared character entry stays clear of the side controls and the offhand");
     require(
         buttons.stream().noneMatch(button -> button.overlaps(offhand)),
         "Every inventory button must clear the offhand slot and its border");
@@ -58,6 +65,15 @@ public final class ProgressionViewTest {
     scroll.wheel(-2);
     scroll.reset();
     require(scroll.offset() == 0, "A new search starts at its first match");
+
+    scroll.resize(310, 61);
+    scroll.reveal(124, 153);
+    require(scroll.offset() == 92, "A preselected ability below the viewport becomes visible");
+    scroll.reveal(31, 60);
+    require(scroll.offset() == 31, "A preselected ability above the viewport becomes visible");
+    scroll.resize(310, 22);
+    scroll.reveal(93, 122);
+    require(scroll.offset() == 93, "A narrow editor starts at the selected ability's top edge");
 
     var camera = new TreeViewport();
     camera.fit(-34, 0, 238, 68, 400, 240);
@@ -140,9 +156,9 @@ public final class ProgressionViewTest {
         "Warrior, Ranger and Mage each open their own provider balance");
     var professions = Arrays.stream(ProfessionDiscipline.values()).toList();
     require(
-        professions.stream().filter(tree -> !tree.toolHandling()).count() == 6
+        professions.stream().filter(tree -> !tree.toolHandling()).count() == 7
             && professions.stream().filter(ProfessionDiscipline::toolHandling).count() == 5,
-        "The overview accounts for six professions and five independent tool banks");
+        "The overview accounts for seven professions and five independent tool banks");
     require(
         professions.stream().map(ProfessionDiscipline::category).distinct().count()
             == professions.size(),

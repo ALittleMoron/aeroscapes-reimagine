@@ -150,6 +150,9 @@ public final class MartialTechniques {
               reason.isEmpty(),
               status.isEmpty() ? reason : status,
               remaining,
+              technique.beastmaster()
+                  ? BeastmasterCompanions.cooldownDuration(player, technique.talent())
+                  : technique.cooldownTicks(),
               0));
     }
   }
@@ -195,6 +198,7 @@ public final class MartialTechniques {
         stance.offenseEnd = end;
         stance.offenseSwings = true;
       }
+      case POISONER_PREPARED_HIT -> Poisoner.prime(player, end);
       case DUELIST_PARRY -> STANCES.computeIfAbsent(player, ignored -> new Stance()).parryEnd = end;
     }
     startCooldown(player, technique);
@@ -228,6 +232,7 @@ public final class MartialTechniques {
       case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT ->
           MartialArchery.reason(player, technique);
       case DASH, DISENGAGE -> footworkReason(player);
+      case POISONER_PREPARED_HIT -> "";
       case BEASTMASTER_FOX,
           BEASTMASTER_WOLF,
           BEASTMASTER_BEAR,
@@ -279,6 +284,7 @@ public final class MartialTechniques {
       case SHIELD_SHOVE -> "";
       case OFFENSIVE_STANCE -> offensiveStance(player) ? PRIMED : "";
       case DUELIST_PARRY -> parryActive(player) ? PRIMED : "";
+      case POISONER_PREPARED_HIT -> Poisoner.primed(player) ? PRIMED : "";
       case BEASTMASTER_FOX,
           BEASTMASTER_WOLF,
           BEASTMASTER_BEAR,
@@ -665,11 +671,13 @@ public final class MartialTechniques {
         braceMovement(player, false);
       }
     }
+    if (!slots.contains(MartialTechnique.POISONER_PREPARED_HIT.id())) Poisoner.clear(player);
     MartialArchery.reconcile(player, slots);
   }
 
   public static void reset(ServerPlayer player) {
     if (STANCES.remove(player) != null) braceMovement(player, false);
+    Poisoner.clear(player);
     MartialArchery.reset(player);
     BerserkerTechniques.reset(player);
     SwingTempo.reset(player);

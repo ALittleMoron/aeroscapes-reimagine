@@ -55,6 +55,17 @@ public final class SpecialistArmor {
     }
   }
 
+  public static void explainBlockedEquip(Player player, ItemStack stack) {
+    if (!player.level().isClientSide()
+        && stack.getItem() instanceof Piece piece
+        && !piece.canEquip(stack, piece.getEquipmentSlot(), player)) {
+      player.displayClientMessage(
+          Component.translatable(
+              ArmorProficiency.TOOLTIP + "equip_denied", piece.set.trainingName()),
+          true);
+    }
+  }
+
   public enum Set {
     WINDWARD("windward", "ranger_armor_training", 2, 5, 5, 2, 16, Items.COPPER_INGOT),
     DUSKSTRIDE("duskstride", "rogue_armor_training", 2, 5, 4, 2, 15, Items.PHANTOM_MEMBRANE);
@@ -156,11 +167,7 @@ public final class SpecialistArmor {
         Level level, Player player, InteractionHand hand) {
       var stack = player.getItemInHand(hand);
       if (canEquip(stack, getEquipmentSlot(), player)) return super.use(level, player, hand);
-      if (!level.isClientSide()) {
-        player.displayClientMessage(
-            Component.translatable(ArmorProficiency.TOOLTIP + "equip_denied", set.trainingName()),
-            true);
-      }
+      explainBlockedEquip(player, stack);
       return InteractionResultHolder.fail(stack);
     }
 

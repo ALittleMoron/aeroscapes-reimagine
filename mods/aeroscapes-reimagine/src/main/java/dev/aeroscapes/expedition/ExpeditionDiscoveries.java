@@ -35,7 +35,7 @@ public final class ExpeditionDiscoveries {
   private static final String DEEP_BREATH = "deep_breath";
   private static final String DISTRACTION = "distraction_throw";
   private static final String NEXT_DISTRACTION = "next_distraction";
-  private static final int DISTRACTION_COOLDOWN = 100;
+  public static final int DISTRACTION_COOLDOWN = 100;
   private static final AttributeModifier BREATH =
       new AttributeModifier(
           ResourceLocation.fromNamespaceAndPath(MOD_ID, DEEP_BREATH),

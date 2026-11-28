@@ -6,6 +6,32 @@ Exact files, hashes, sides and embedded/API license differences live in [`metada
 
 Keep original upstream JARs byte-identical, retain notices, and prefer independently authored field-level integration over distributing complete modified upstream resources. Bind each change to exact provider/platform versions, distinguish artifact descriptors from file-specific terms, and preserve the scope of those terms when changing a dependency or extending an integration. Runtime processing does not itself relicense source material. Re-evaluate new scope using the actual files and applicable terms; do not treat the current pack's arrangement as blanket permission for future versions or other projects.
 
+## Seasons and household life in 0.11.0
+
+Ecliptic Seasons supplies the saved calendar, climate rules, greenhouse checks
+and physical snowfall. The companion uses the same crop rules for AgriCraft
+and leaves temperature effects to Legendary Survival Overhaul's Ecliptic
+integration. The unchanged file is downloaded from its provider. Its descriptor
+assigns separate terms to code, resources and an authorized recording.
+[Ecliptic Seasons 0.15.5.1](https://modrinth.com/mod/ecliptic-seasons/version/ReqQpW6c)
+
+Display Delight serves ordinary supported portions. Its native placement
+stores the item identity, so the companion lets meals with per-item bonuses
+remain in hand. The recipe for a large plate uses the same three wooden slabs
+and gives two plates in a different pattern to coexist with Handcrafted's
+wooden cup. The provider JAR is unchanged.
+[Display Delight 1.7.0](https://modrinth.com/mod/display-delight/version/xiS3GrrW)
+
+The Brewing adapters record the player who supplied an ingredient and award
+practice once when the batch produces a result. Toil and Trouble uses its own
+cauldron recipes alongside the vanilla stand. Aspect Alchemy adds manual
+experiments after the first recipe mastery. Its provider dependencies are
+already pinned, except for the exact Asphodel API required by Toil and Trouble.
+The three provider files remain byte-identical.
+[Toil and Trouble 1.6.3](https://modrinth.com/mod/toil-and-trouble/version/cweMFXSb),
+[Asphodel API 1.1.2](https://modrinth.com/mod/asphodel-api/version/mUEAjEyY),
+[Aspect Alchemy 2.0.0](https://modrinth.com/mod/aspect-alchemy/version/MVAFcYOT)
+
 ## Melee in 0.8.4
 
 [Better Combat 2.4.0](https://modrinth.com/mod/better-combat/version/VhIOvcXP) is installed on both sides and uses the existing Cloth Config API and playerAnimator pins. The [CurseForge file](https://www.curseforge.com/minecraft/mc-mods/better-combat-by-daedelus/files/8430183) is byte-identical. The NeoForge descriptor and relevant weapon data and APIs were compared with the [2.4.0 source tag](https://github.com/ZsoltMolnarrr/BetterCombat/tree/e4a6a4a2ae109045d7a1eae334728bd726c305ea). Punchy's existing adapter consumes Better Combat attack events for first-person hands and leaves gameplay and third-person attacks to Better Combat.

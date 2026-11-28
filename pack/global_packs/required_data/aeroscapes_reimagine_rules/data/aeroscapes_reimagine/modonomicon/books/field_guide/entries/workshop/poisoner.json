@@ -1,0 +1,22 @@
+{
+  "category": "workshop",
+  "name": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.name",
+  "description": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.summary",
+  "icon": {
+    "item": "aeroscapes_reimagine:poison_dart"
+  },
+  "x": 25,
+  "y": 4,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.name",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_text"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "biomes": "#aeroscapes_reimagine:frost_free",
+  "default_mapping": {
+    "summer_solstice": 1.0
+  },
+  "seasonal_signal_durations": [
+    {
+      "summer": 24
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package dev.aeroscapes.races.client;
 
+import dev.aeroscapes.progression.client.InventoryButtonLayout;
 import dev.aeroscapes.races.CharacterClass;
 import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
@@ -7,6 +8,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.resources.ResourceLocation;
@@ -20,6 +22,7 @@ import top.theillusivec4.curios.client.gui.CuriosScreen;
 
 @EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class InventoryRaceButton extends ImageButton {
+  private static final ScreenRectangle PLACEMENT = InventoryButtonLayout.rpgButton();
   private static final WidgetSprites SPRITES =
       new WidgetSprites(
           ResourceLocation.parse("aeroscapes_race_visuals:race_card"),
@@ -28,22 +31,36 @@ public final class InventoryRaceButton extends ImageButton {
   @Nullable private RaceClient.Profile shownProfile;
 
   private InventoryRaceButton(AbstractContainerScreen<?> screen) {
-    super(10, 10, SPRITES, button -> RaceVisuals.openFromInventory(), RaceVisuals.text("title"));
+    super(
+        PLACEMENT.width(),
+        PLACEMENT.height(),
+        SPRITES,
+        button -> RaceVisuals.openFromInventory(),
+        RaceVisuals.text("rpg_menu"));
     this.screen = screen;
-    setTooltip(Tooltip.create(RaceVisuals.text("sheet_hint")));
+    setTooltip(Tooltip.create(RaceVisuals.text("rpg_menu_hint")));
     update();
   }
 
   private void update() {
-    setPosition(screen.getGuiLeft() + 63, screen.getGuiTop() + 10);
+    setPosition(screen.getGuiLeft() + PLACEMENT.left(), screen.getGuiTop() + PLACEMENT.top());
     var player = Minecraft.getInstance().player;
     var profile = player == null ? null : RaceClient.profile(player.getUUID());
-    active = profile != null && profile.complete();
-    if (active && !profile.equals(shownProfile)) {
-      var label =
-          CharacterDetails.identity(profile.race(), profile.characterClass(), profile.profession());
-      setMessage(label);
-      setTooltip(Tooltip.create(label.copy().append("\n").append(RaceVisuals.text("sheet_hint"))));
+    active = profile != null;
+    if (profile != null && profile.complete() && !profile.equals(shownProfile)) {
+      setTooltip(
+          Tooltip.create(
+              RaceVisuals.text("rpg_menu")
+                  .append("\n")
+                  .append(
+                      CharacterDetails.identity(
+                          profile.race(), profile.characterClass(), profile.profession()))
+                  .append("\n")
+                  .append(RaceVisuals.text("rpg_menu_hint"))));
+    } else if ((profile == null || !profile.complete())
+        && shownProfile != null
+        && shownProfile.complete()) {
+      setTooltip(Tooltip.create(RaceVisuals.text("rpg_menu_hint")));
     }
     shownProfile = profile;
   }

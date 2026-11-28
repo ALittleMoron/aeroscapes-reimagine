@@ -38,6 +38,13 @@ public final class EnchantingMastery {
     return Math.max(1, baseLevels - reduction);
   }
 
+  public static int discountedCopyLevels(Player player, int baseLevels) {
+    return baseLevels > 1
+            && ProfessionProgression.hasTalent(player, DISCIPLINE, "enchanting_book_copy")
+        ? Math.max(1, baseLevels - 2)
+        : baseLevels;
+  }
+
   public static void award(Player player, int appliedLevel) {
     if (appliedLevel <= 0
         || !PracticeActions.personal(player)

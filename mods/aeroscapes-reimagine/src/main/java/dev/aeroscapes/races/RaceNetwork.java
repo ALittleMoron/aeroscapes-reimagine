@@ -28,7 +28,7 @@ public final class RaceNetwork {
   }
 
   private static void payloads(RegisterPayloadHandlersEvent event) {
-    var registrar = event.registrar("5");
+    var registrar = event.registrar("6");
     registrar.playToServer(
         Choose.TYPE,
         Choose.CODEC,
@@ -76,13 +76,15 @@ public final class RaceNetwork {
           }
         });
     registrar.playToServer(
-        Recolor.TYPE,
-        Recolor.CODEC,
+        Customize.TYPE,
+        Customize.CODEC,
         (msg, ctx) -> {
           if (!(ctx.player() instanceof ServerPlayer player)) return;
           Race race = Race.byId(msg.race());
-          if (race != null && RaceIdentity.recolor(player, race, msg.style(), msg.tint()))
+          if (race != null
+              && RaceIdentity.customize(player, race, msg.style(), msg.tint(), msg.cosmetics()))
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(player, snapshot(player));
+          else PacketDistributor.sendToPlayer(player, snapshot(player));
         });
     registrar.playToClient(Snapshot.TYPE, Snapshot.CODEC, (msg, ctx) -> RaceClient.accept(msg));
   }
@@ -119,9 +121,9 @@ public final class RaceNetwork {
     PacketDistributor.sendToServer(new ChooseSubclass(""));
   }
 
-  public static void recolor(Race race, int style, int tint) {
-    if (race.canTint(style, tint))
-      PacketDistributor.sendToServer(new Recolor(race.id(), style, tint));
+  public static void customize(Race race, int style, int tint, AppearanceChoices cosmetics) {
+    if (race.canTint(style, tint) && cosmetics.valid())
+      PacketDistributor.sendToServer(new Customize(race.id(), style, tint, cosmetics));
   }
 
   static Snapshot snapshot(ServerPlayer player) {
@@ -135,6 +137,7 @@ public final class RaceNetwork {
         race == null ? "" : race.id(),
         RaceIdentity.style(player),
         RaceIdentity.tint(player),
+        RaceIdentity.cosmetics(player),
         chosenClass == null ? "" : chosenClass.id(),
         RaceIdentity.starter(player),
         profession == null ? "" : profession.id(),
@@ -220,20 +223,27 @@ public final class RaceNetwork {
     }
   }
 
-  private record Recolor(String race, int style, int tint) implements CustomPacketPayload {
-    private static final Type<Recolor> TYPE =
-        new Type<>(ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "race_recolor"));
-    private static final StreamCodec<RegistryFriendlyByteBuf, Recolor> CODEC =
+  private record Customize(String race, int style, int tint, AppearanceChoices cosmetics)
+      implements CustomPacketPayload {
+    private static final Type<Customize> TYPE =
+        new Type<>(ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "race_customize"));
+    private static final StreamCodec<RegistryFriendlyByteBuf, Customize> CODEC =
         StreamCodec.of(
             (buf, msg) -> {
               buf.writeUtf(msg.race(), 16);
               buf.writeVarInt(msg.style());
               buf.writeInt(msg.tint());
+              AppearanceChoices.CODEC.encode(buf, msg.cosmetics());
             },
-            buf -> new Recolor(buf.readUtf(16), buf.readVarInt(), buf.readInt()));
+            buf ->
+                new Customize(
+                    buf.readUtf(16),
+                    buf.readVarInt(),
+                    buf.readInt(),
+                    AppearanceChoices.CODEC.decode(buf)));
 
     @Override
-    public Type<Recolor> type() {
+    public Type<Customize> type() {
       return TYPE;
     }
   }
@@ -243,6 +253,7 @@ public final class RaceNetwork {
       String race,
       int style,
       int tint,
+      AppearanceChoices cosmetics,
       String classId,
       String starter,
       String professionId,
@@ -261,6 +272,7 @@ public final class RaceNetwork {
               buf.writeUtf(msg.race(), 16);
               buf.writeVarInt(msg.style());
               buf.writeInt(msg.tint());
+              AppearanceChoices.CODEC.encode(buf, msg.cosmetics());
               buf.writeUtf(msg.classId(), 16);
               buf.writeUtf(msg.starter(), 32);
               buf.writeUtf(msg.professionId(), 16);
@@ -275,6 +287,7 @@ public final class RaceNetwork {
                     buf.readUtf(16),
                     buf.readVarInt(),
                     buf.readInt(),
+                    AppearanceChoices.CODEC.decode(buf),
                     buf.readUtf(16),
                     buf.readUtf(32),
                     buf.readUtf(16),

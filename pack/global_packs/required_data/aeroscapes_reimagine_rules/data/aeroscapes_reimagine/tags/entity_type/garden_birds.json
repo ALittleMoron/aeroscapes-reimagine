@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "fowlplay:sparrow",
+    "fowlplay:chickadee",
+    "fowlplay:cardinal",
+    "fowlplay:robin"
+  ]
+}

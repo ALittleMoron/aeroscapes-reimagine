@@ -66,6 +66,8 @@ final class PointOverviewScreen extends Screen {
           FIRST_ROW + tree.ordinal() * ROW_HEIGHT);
     }
 
+    int rowHeight =
+        Math.min(ROW_HEIGHT, (height - FIRST_ROW - 42) / ProfessionDiscipline.values().length);
     int y = FIRST_ROW;
     for (var section : TalentScreen.PROFESSION_SECTIONS) {
       for (var tree : ProfessionDiscipline.values()) {
@@ -77,7 +79,7 @@ final class PointOverviewScreen extends Screen {
             professionLeft + (tree.toolHandling() ? 9 : 0),
             professionRight,
             y);
-        y += ROW_HEIGHT;
+        y += rowHeight;
       }
     }
   }

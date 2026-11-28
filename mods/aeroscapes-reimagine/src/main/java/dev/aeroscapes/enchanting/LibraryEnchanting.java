@@ -100,7 +100,7 @@ public final class LibraryEnchanting {
       Player player,
       CostHolder prices,
       CostHolder fuels,
-      boolean discounted) {
+      boolean applying) {
     if (prices.costs().isEmpty() || fuels.costs().isEmpty()) return false;
     if (player.hasInfiniteMaterials()) return true;
     ItemStack material = menu.getCostSlot().getItem();
@@ -108,9 +108,9 @@ public final class LibraryEnchanting {
     for (Cost price : prices.costs()) {
       if (!matches(price, material)) continue;
       int levels =
-          discounted
+          applying
               ? EnchantingMastery.discountedLevels(player, price.xpLevels())
-              : price.xpLevels();
+              : EnchantingMastery.discountedCopyLevels(player, price.xpLevels());
       for (Cost fuelPrice : fuels.costs()) {
         if (!matches(fuelPrice, fuel) || player.experienceLevel < levels + fuelPrice.xpLevels())
           continue;

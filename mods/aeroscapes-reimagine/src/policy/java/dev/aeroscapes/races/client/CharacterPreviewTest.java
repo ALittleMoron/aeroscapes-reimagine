@@ -2,6 +2,8 @@ package dev.aeroscapes.races.client;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.aeroscapes.races.AppearanceChoices;
+import dev.aeroscapes.races.AppearanceChoices.Part;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.CharacterSubclass;
 import dev.aeroscapes.races.Profession;
@@ -32,6 +34,7 @@ public final class CharacterPreviewTest {
 
   public static void verify() throws IOException {
     checkReturningCharacters();
+    checkAppearance();
     var definitionsByProfession = new EnumMap<Profession, JsonObject>(Profession.class);
     for (var job : Profession.values()) {
       Path definitionFile =
@@ -79,14 +82,35 @@ public final class CharacterPreviewTest {
                     && stats.armor() == (role == CharacterClass.WARRIOR ? 2 : 0),
                 "Class and talent totals for " + starter);
             require(
-                RaceTraits.practiceBonusPercent(race, role, job, job.practiceSkill()) == 20,
+                RaceTraits.practiceBonusPercent(race, role, job, job.practiceSkill())
+                    == 20 + RaceTraits.racePracticeModifier(race, job.practiceSkill()),
                 "Profile skill affinity for " + job);
           }
         }
       }
     }
-    require(identities == 48, "Expected all 48 sets of starting attributes");
+    require(identities == 72, "Expected all 72 sets of starting attributes");
     for (var locale : List.of(Locale.US, Locale.forLanguageTag("ru-RU"))) checkTranslations(locale);
+  }
+
+  private static void checkAppearance() {
+    require(
+        AppearanceChoices.read(new int[0]).equals(AppearanceChoices.NONE),
+        "Legacy NBT keeps every new layer disabled");
+    var choices = AppearanceChoices.NONE;
+    for (Part part : Part.values()) {
+      choices =
+          choices
+              .withChoice(part, part.ordinal() % 2 + 1)
+              .withTint(part, 0x334455 + part.ordinal());
+    }
+    require(
+        AppearanceChoices.read(choices.save()).equals(choices),
+        "Every independent cosmetic layer and tint survives persistence");
+    require(
+        AppearanceChoices.read(new int[] {3, -1, -1, -1, -1}).equals(AppearanceChoices.NONE)
+            && !choices.withTint(Part.HAIR, 0x1000000).valid(),
+        "Malformed choices and out-of-range colors cannot become a saved appearance");
   }
 
   private static void checkTranslations(Locale locale) throws IOException {

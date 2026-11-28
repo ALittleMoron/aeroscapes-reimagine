@@ -67,8 +67,16 @@ public final class TalentBudgetTest {
         enchanting.earned(4, false) == 0
             && enchanting.earned(5, false) == 1
             && enchanting.earned(30, false) == 6
+            && enchanting.earned(35, false) == 7
             && enchanting.earned(40, false) == enchanting.cap(),
         "Enchanting practice funds the first lesson, mastery path and full tree in order");
+    var brewing = ProfessionDiscipline.BREWING;
+    require(
+        brewing.earned(0, true) == 1
+            && brewing.earned(4, false) == 0
+            && brewing.earned(5, false) == 1
+            && brewing.earned(20, false) == brewing.cap(),
+        "Brewery starter credit and ordinary practice fund the same open tree");
     Set<String> registered = new HashSet<>();
     for (JsonElement value : config.getAsJsonArray("categories")) {
       String id = value.getAsString();

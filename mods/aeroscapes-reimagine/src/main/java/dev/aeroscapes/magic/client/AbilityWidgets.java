@@ -9,6 +9,19 @@ final class AbilityWidgets {
 
   private AbilityWidgets() {}
 
+  static void cooldownRing(
+      GuiGraphics graphics, int centerX, int centerY, int radius, double progress) {
+    int inside = (radius - 2) * (radius - 2);
+    for (int y = -radius; y <= radius; y++) {
+      for (int x = -radius; x <= radius; x++) {
+        int squared = x * x + y * y;
+        if (squared < inside || squared > radius * radius) continue;
+        int color = AbilityWheelGeometry.clockwiseFraction(x, y) < progress ? GOLD : 0xff5a6d84;
+        graphics.fill(centerX + x, centerY + y, centerX + x + 1, centerY + y + 1, color);
+      }
+    }
+  }
+
   static void panel(GuiGraphics graphics, int x, int y, int width, int height) {
     graphics.fill(x, y, x + width, y + height, 0xff111b29);
     graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, 0xff3d536d);

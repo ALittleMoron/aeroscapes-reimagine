@@ -1,0 +1,14 @@
+{
+  "normal": {
+    "unidirectional": [
+      [
+        "brewing_mastery_1",
+        "brewing_mastery_2"
+      ],
+      [
+        "brewing_mastery_1",
+        "brewing_experiments"
+      ]
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import com.agricraft.agricraft.api.AgriApi;
 import com.agricraft.agricraft.api.crop.AgriGrowthStage;
 import com.agricraft.agricraft.api.genetic.AgriGenePair;
 import com.agricraft.agricraft.api.genetic.AgriGenome;
+import com.agricraft.agricraft.api.genetic.AgriGenomeProviderItem;
 import com.agricraft.agricraft.common.block.CropBlock;
 import com.agricraft.agricraft.common.block.CropState;
 import com.agricraft.agricraft.common.block.entity.CropBlockEntity;
@@ -18,7 +19,9 @@ import com.simibubi.create.content.contraptions.behaviour.MovementContext;
 import com.simibubi.create.content.contraptions.mounted.MountedContraption;
 import dev.aeroscapes.equipment.ReforgeProfiles;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
@@ -258,22 +261,32 @@ public final class AgricultureRegression {
             && level.getBlockState(pos).is(Blocks.WHEAT)
             && seeds.getCount() == 1,
         "An ordinary seed plants and consumes exactly one native wheat seed");
-    var state = Blocks.SHORT_GRASS.defaultBlockState();
-    var params =
-        new LootParams.Builder(level)
-            .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
-            .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
-            .withParameter(LootContextParams.BLOCK_STATE, state)
-            .create(LootContextParamSets.BLOCK);
-    var loot =
-        level.getServer().reloadableRegistries().getLootTable(Blocks.SHORT_GRASS.getLootTable());
-    boolean ordinarySeeds = false;
-    for (int sample = 0; sample < 128 && !ordinarySeeds; sample++) {
-      ordinarySeeds =
-          loot.getRandomItems(params, (sample + 1L) * 0x9e3779b97f4a7c15L).stream()
-              .anyMatch(stack -> stack.is(Items.WHEAT_SEEDS));
+    for (var grass : List.of(Blocks.SHORT_GRASS, Blocks.TALL_GRASS)) {
+      var params =
+          new LootParams.Builder(level)
+              .withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(pos))
+              .withParameter(LootContextParams.TOOL, ItemStack.EMPTY)
+              .withParameter(LootContextParams.BLOCK_STATE, grass.defaultBlockState())
+              .create(LootContextParamSets.BLOCK);
+      var loot = level.getServer().reloadableRegistries().getLootTable(grass.getLootTable());
+      boolean ordinarySeeds = false;
+      Set<String> geneticSpecies = new HashSet<>();
+      for (int sample = 1; sample <= 256; sample++) {
+        for (ItemStack drop : loot.getRandomItems(params, sample * 0x9e3779b97f4a7c15L)) {
+          ordinarySeeds |= drop.is(Items.WHEAT_SEEDS);
+          if (drop.getItem() instanceof AgriGenomeProviderItem seed) {
+            seed.getGenome(drop)
+                .ifPresent(genome -> geneticSpecies.add(genome.getSpeciesGene().getTrait()));
+          }
+        }
+      }
+      require(
+          ordinarySeeds && !geneticSpecies.contains("minecraft:wheat"),
+          grass + " drops ordinary wheat seeds without a second wild wheat variant");
+      require(
+          geneticSpecies.containsAll(Set.of("minecraft:carrot", "minecraft:potato")),
+          grass + " retains its other wild AgriCraft plants");
     }
-    require(ordinarySeeds, "AgriCraft grass loot preserves ordinary native seed acquisition");
   }
 
   private static final class RecordingHarvester extends HarvesterMovementBehaviour {

@@ -8,11 +8,15 @@ import java.util.Map;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.saveddata.SavedData;
 
 /** The saved roster owns membership even when a companion's chunk is unloaded. */
@@ -20,26 +24,34 @@ final class BeastmasterState extends SavedData {
   private static final String KEY = "aeroscapes_reimagine_beastmaster";
   private static final Factory<BeastmasterState> FACTORY =
       new Factory<>(BeastmasterState::new, BeastmasterState::load, null);
-  private static final Owner EMPTY = new Owner(0, null);
+  private static final Owner EMPTY = new Owner(0, 0, null);
   private final Map<UUID, Owner> owners = new HashMap<>();
 
   enum Species {
-    FOX("fox", "minecraft:fox", 3, 10, 2),
-    WOLF("wolf", "minecraft:wolf", 2, 18, 4),
-    BEAR("bear", "naturalist:bear", 1, 30, 6);
+    FOX("fox", "minecraft:fox", 3, 10, 2, ItemTags.FOX_FOOD),
+    WOLF("wolf", "minecraft:wolf", 2, 18, 4, ItemTags.WOLF_FOOD),
+    BEAR(
+        "bear",
+        "naturalist:bear",
+        1,
+        30,
+        6,
+        TagKey.create(Registries.ITEM, ResourceLocation.parse("naturalist:bear_tempt_items")));
 
     final String node;
     final ResourceLocation entityType;
     final int limit;
     final int health;
     final int damage;
+    final TagKey<Item> food;
 
-    Species(String name, String entityType, int limit, int health, int damage) {
+    Species(String name, String entityType, int limit, int health, int damage, TagKey<Item> food) {
       node = "beastmaster_" + name;
       this.entityType = ResourceLocation.parse(entityType);
       this.limit = limit;
       this.health = health;
       this.damage = damage;
+      this.food = food;
     }
 
     @Nullable
@@ -51,9 +63,18 @@ final class BeastmasterState extends SavedData {
     }
   }
 
-  record Member(UUID identity, UUID entityId, ResourceLocation dimension, float health) {
+  record Member(
+      UUID identity, UUID entityId, ResourceLocation dimension, float health, String name) {
+    Member(UUID identity, UUID entityId, ResourceLocation dimension, float health) {
+      this(identity, entityId, dimension, health, "");
+    }
+
     Member withHealth(float remaining) {
-      return new Member(identity, entityId, dimension, remaining);
+      return new Member(identity, entityId, dimension, remaining, name);
+    }
+
+    Member withName(String updatedName) {
+      return new Member(identity, entityId, dimension, health, updatedName);
     }
   }
 
@@ -85,7 +106,7 @@ final class BeastmasterState extends SavedData {
     }
   }
 
-  record Owner(long cooldownUntil, @Nullable Group group) {}
+  record Owner(long cooldownUntil, int cooldownDuration, @Nullable Group group) {}
 
   static BeastmasterState get(MinecraftServer server) {
     return server.overworld().getDataStorage().computeIfAbsent(FACTORY, KEY);
@@ -96,7 +117,11 @@ final class BeastmasterState extends SavedData {
   }
 
   void put(UUID id, long cooldownUntil, @Nullable Group group) {
-    var state = new Owner(cooldownUntil, group);
+    put(id, cooldownUntil, cooldownUntil > 0 ? owner(id).cooldownDuration() : 0, group);
+  }
+
+  void put(UUID id, long cooldownUntil, int cooldownDuration, @Nullable Group group) {
+    var state = new Owner(cooldownUntil, cooldownDuration, group);
     if (state.equals(owner(id))) return;
     if (state.equals(EMPTY)) owners.remove(id);
     else owners.put(id, state);
@@ -111,7 +136,9 @@ final class BeastmasterState extends SavedData {
       long cooldown = Math.max(0, owner.getLong("cooldown"));
       Group group = readGroup(owner.getCompound("group"));
       if (cooldown > 0 || group != null)
-        state.owners.put(owner.getUUID("owner"), new Owner(cooldown, group));
+        state.owners.put(
+            owner.getUUID("owner"),
+            new Owner(cooldown, Math.max(0, owner.getInt("cooldown_duration")), group));
     }
     return state;
   }
@@ -135,8 +162,16 @@ final class BeastmasterState extends SavedData {
           && member.hasUUID("entity")) {
         UUID identity = member.getUUID("identity");
         UUID entity = member.getUUID("entity");
-        if (identities.add(identity) && entities.add(entity))
-          members.add(new Member(identity, entity, dimension, Math.min(health, species.health)));
+        if (identities.add(identity) && entities.add(entity)) {
+          String name = member.getString("name");
+          members.add(
+              new Member(
+                  identity,
+                  entity,
+                  dimension,
+                  Math.min(health, species.health),
+                  BeastmasterNetwork.validName(name) ? name : ""));
+        }
       }
     }
     if (members.isEmpty()) return null;
@@ -158,6 +193,7 @@ final class BeastmasterState extends SavedData {
       var owner = new CompoundTag();
       owner.putUUID("owner", entry.getKey());
       owner.putLong("cooldown", entry.getValue().cooldownUntil());
+      owner.putInt("cooldown_duration", entry.getValue().cooldownDuration());
       var group = entry.getValue().group();
       if (group != null) owner.put("group", writeGroup(group));
       list.add(owner);
@@ -180,6 +216,7 @@ final class BeastmasterState extends SavedData {
       member.putUUID("entity", entry.entityId());
       member.putString("dimension", entry.dimension().toString());
       member.putFloat("health", entry.health());
+      if (!entry.name().isEmpty()) member.putString("name", entry.name());
       members.add(member);
     }
     tag.put("members", members);

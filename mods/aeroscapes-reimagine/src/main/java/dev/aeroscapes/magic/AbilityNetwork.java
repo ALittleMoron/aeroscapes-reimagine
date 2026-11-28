@@ -55,14 +55,20 @@ public final class AbilityNetwork {
           if (context.player() instanceof ServerPlayer player)
             PreparedAbilities.firstStudy(player, message.containerId(), message.spellId());
         });
-    registrar.playToClient(
-        Snapshot.TYPE,
-        Snapshot.CODEC,
-        (message, context) -> dev.aeroscapes.magic.client.AbilityClient.accept(message));
+    registrar
+        .versioned("7")
+        .playToClient(
+            Snapshot.TYPE,
+            Snapshot.CODEC,
+            (message, context) -> dev.aeroscapes.magic.client.AbilityClient.accept(message));
     registrar.playToClient(
         StudyCompleted.TYPE,
         StudyCompleted.CODEC,
         (message, context) -> dev.aeroscapes.magic.client.AbilityClient.studyCompleted(message));
+    registrar.playToClient(
+        PracticeGain.TYPE,
+        PracticeGain.CODEC,
+        (message, context) -> dev.aeroscapes.magic.client.AbilityClient.practiceGained(message));
     registrar.playToClient(
         Footwork.TYPE,
         Footwork.CODEC,
@@ -93,6 +99,7 @@ public final class AbilityNetwork {
       boolean usable,
       String reason,
       int cooldownTicks,
+      int cooldownDurationTicks,
       int manaCost,
       @Nullable Program program) {
     public Entry(
@@ -105,7 +112,68 @@ public final class AbilityNetwork {
         String reason,
         int cooldownTicks,
         int manaCost) {
-      this(id, school, level, cap, maxLevel, usable, reason, cooldownTicks, manaCost, null);
+      this(
+          id,
+          school,
+          level,
+          cap,
+          maxLevel,
+          usable,
+          reason,
+          cooldownTicks,
+          cooldownTicks,
+          manaCost,
+          null);
+    }
+
+    public Entry(
+        String id,
+        String school,
+        int level,
+        int cap,
+        int maxLevel,
+        boolean usable,
+        String reason,
+        int cooldownTicks,
+        int manaCost,
+        Program program) {
+      this(
+          id,
+          school,
+          level,
+          cap,
+          maxLevel,
+          usable,
+          reason,
+          cooldownTicks,
+          cooldownTicks,
+          manaCost,
+          program);
+    }
+
+    public Entry(
+        String id,
+        String school,
+        int level,
+        int cap,
+        int maxLevel,
+        boolean usable,
+        String reason,
+        int cooldownTicks,
+        int cooldownDurationTicks,
+        int manaCost) {
+      this(
+          id,
+          school,
+          level,
+          cap,
+          maxLevel,
+          usable,
+          reason,
+          cooldownTicks,
+          cooldownDurationTicks,
+          manaCost,
+          null);
     }
 
     public boolean innate() {
@@ -139,6 +207,19 @@ public final class AbilityNetwork {
 
   public record StudyEntry(
       String spellId, int casts, int requiredCasts, int requiredMastery, String reason) {}
+
+  public record PracticeGain(long amount) implements CustomPacketPayload {
+    public static final Type<PracticeGain> TYPE = AbilityNetwork.type("magic_practice_gain");
+    public static final StreamCodec<RegistryFriendlyByteBuf, PracticeGain> CODEC =
+        StreamCodec.of(
+            (buffer, message) -> buffer.writeVarLong(message.amount()),
+            buffer -> new PracticeGain(buffer.readVarLong()));
+
+    @Override
+    public Type<PracticeGain> type() {
+      return TYPE;
+    }
+  }
 
   public record StudyCompleted(String spellId, int rank) implements CustomPacketPayload {
     public static final Type<StudyCompleted> TYPE = AbilityNetwork.type("study_completed");
@@ -182,6 +263,7 @@ public final class AbilityNetwork {
                     output.writeBoolean(entry.usable());
                     output.writeUtf(entry.reason(), 128);
                     output.writeVarInt(entry.cooldownTicks());
+                    output.writeVarInt(entry.cooldownDurationTicks());
                     output.writeVarInt(entry.manaCost());
                     output.writeNullable(
                         entry.program(),
@@ -220,6 +302,7 @@ public final class AbilityNetwork {
                                 input.readVarInt(),
                                 input.readBoolean(),
                                 input.readUtf(128),
+                                input.readVarInt(),
                                 input.readVarInt(),
                                 input.readVarInt(),
                                 input.readNullable(

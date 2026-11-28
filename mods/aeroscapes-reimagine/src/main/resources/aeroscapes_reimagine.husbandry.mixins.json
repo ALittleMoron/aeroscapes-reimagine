@@ -6,6 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AnimalCareClockMixin",
+    "WildBirdNestingMixin",
     "HusbandryOwnersMixin",
     "HusbandryDeedRadarMixin",
     "HusbandryHighlightMixin",

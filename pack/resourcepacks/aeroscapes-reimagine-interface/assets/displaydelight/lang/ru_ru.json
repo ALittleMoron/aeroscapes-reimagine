@@ -1,0 +1,9 @@
+{
+  "block.displaydelight.food_plate": "Тарелка",
+  "block.displaydelight.small_food_plate": "Маленькая тарелка",
+  "item.displaydelight.tooltip.displayable": "Чтобы поставить обычную порцию, присядь и щёлкни правой кнопкой мыши",
+  "item.displaydelight.tooltip.can_placed_on": "Обычную порцию можно положить на: ",
+  "displaydelight.jei.info.foodblockitems": "Поставь обычную порцию подходящего блюда. Сломай поставленную миску или возьми порцию с тарелки, чтобы забрать еду.",
+  "displaydelight.jei.info.food_plate": "Положи подходящую закуску на тарелку. Чтобы взять порцию, щёлкни правой кнопкой мыши пустой рукой.",
+  "displaydelight.jei.info.small_food_plate": "Положи подходящую небольшую закуску на тарелку. Чтобы взять порцию, щёлкни правой кнопкой мыши пустой рукой."
+}

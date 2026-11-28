@@ -21,12 +21,14 @@ import org.lwjgl.glfw.GLFW;
 
 /** Manual preparation is independent of the focused book's native inscription slots. */
 public final class AbilitiesScreen extends Screen {
+  private final Screen parent;
   private final ScrollViewport scroll = new ScrollViewport();
   private final ScrollViewport detailsScroll = new ScrollViewport();
   private EditBox search;
   private String query = "";
   private String school = "";
-  private String chosen = "";
+  private String chosen;
+  private boolean revealChosen;
   private boolean learnedOnly = true;
   private String assignmentFailure = "";
   private int editingWheel = AbilityClient.snapshot().loadout().activeWheel();
@@ -35,8 +37,11 @@ public final class AbilitiesScreen extends Screen {
   private double grabOffset;
   private Button clear;
 
-  public AbilitiesScreen() {
+  public AbilitiesScreen(Screen parent, String preselected) {
     super(AbilityClient.text("title"));
+    this.parent = parent;
+    this.chosen = preselected;
+    this.revealChosen = !preselected.isEmpty();
   }
 
   @Override
@@ -89,6 +94,7 @@ public final class AbilitiesScreen extends Screen {
                     button -> {
                       AbilityClient.edit(editingWheel, targetSlot, "");
                       chosen = "";
+                      revealChosen = false;
                       assignmentFailure = "";
                     })
                 .bounds(detailsLeft(), height - 130, detailsWidth(), 20)
@@ -150,6 +156,7 @@ public final class AbilitiesScreen extends Screen {
     scroll.reset();
     detailsScroll.reset();
     assignmentFailure = "";
+    revealChosen = false;
     if (matching().stream().noneMatch(entry -> entry.id().equals(chosen))) chosen = "";
   }
 
@@ -172,6 +179,7 @@ public final class AbilitiesScreen extends Screen {
     AbilityWidgets.panel(graphics, detailsLeft() - 4, 67, detailsWidth() + 8, bodyHeight());
     var entries = matching();
     scroll.resize(entries.size() * 31, bodyHeight() - 8);
+    if (revealChosen) revealSelection(entries);
     graphics.enableScissor(20, 71, listWidth() + 8, 63 + bodyHeight());
     int y = 71 - (int) scroll.offset();
     for (var entry : entries) {
@@ -246,6 +254,15 @@ public final class AbilitiesScreen extends Screen {
     drawDetails(graphics);
     drawSlots(graphics, mouseX, mouseY);
     clear.active = !AbilityClient.slot(editingWheel, targetSlot).isEmpty();
+  }
+
+  private void revealSelection(List<AbilityNetwork.Entry> entries) {
+    for (int index = 0; index < entries.size(); index++) {
+      if (!entries.get(index).id().equals(chosen)) continue;
+      scroll.reveal(index * 31, index * 31 + 29);
+      revealChosen = false;
+      return;
+    }
   }
 
   private void drawDetails(GuiGraphics graphics) {
@@ -389,6 +406,7 @@ public final class AbilitiesScreen extends Screen {
         var entries = matching();
         if (index >= 0 && index < entries.size()) {
           chosen = entries.get(index).id();
+          revealChosen = false;
           assignmentFailure = "";
           detailsScroll.reset();
         }
@@ -405,6 +423,7 @@ public final class AbilitiesScreen extends Screen {
           if (assignmentFailure.isEmpty()) AbilityClient.edit(editingWheel, slot, chosen);
         } else {
           chosen = AbilityClient.slot(editingWheel, slot);
+          revealChosen = false;
           assignmentFailure = "";
         }
         targetSlot = slot;
@@ -459,7 +478,7 @@ public final class AbilitiesScreen extends Screen {
 
   @Override
   public void onClose() {
-    InventoryNavigation.openInventory();
+    InventoryNavigation.returnTo(parent);
   }
 
   @Override

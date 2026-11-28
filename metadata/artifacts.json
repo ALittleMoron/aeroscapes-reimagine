@@ -287,6 +287,43 @@
     "reason": "Beta camera patch, do not apply without reproducing the defect."
   },
   {
+    "slug": "aeronautics-wind-sound",
+    "name": "Aeronautics Wind Sound",
+    "project_id": "XU9MYvTx",
+    "version_id": "9p7pjRKb",
+    "version": "1.0.1",
+    "filename": "aeronautics_windsound-1.0.1.jar",
+    "sha512": "2a0cab5a1ca696443677a8b9b41c4ebf4a92deffde8c61ae7a02ebb576690161f7c19daab9cf7b95a52628d017ef6b25304354997d3893410363c6b1b0e32ee9",
+    "sha1": "85217302bce01231cbed608a2edfecc1f2cb2a81",
+    "file_size": 2090769,
+    "release_type": "release",
+    "side": "client",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "oWaK0Q19",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "native_route_note": "Client-only looping wind for a player riding a moving Sable sublevel. Uses Sable 2.0.6 EntityMovementExtension, ClientSubLevel poses and companion Pose3dc methods, all present in the pinned files. No mixins, no text.",
+    "status": "included",
+    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file"
+  },
+  {
     "slug": "aeroscapes-islands",
     "name": "Aero Islands [for Create Aeronautics]",
     "project_id": "tGVwBATM",
@@ -446,8 +483,12 @@
     "release_type": "release",
     "side": "both",
     "kind": "mod",
-    "loaders": ["neoforge"],
-    "game_versions": ["1.21.1"],
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
     "license": {
       "id": "GPL-3.0-only",
       "name": "GNU General Public License v3.0 only",
@@ -777,6 +818,96 @@
     "reason": "No required consumer remains after the native migration/reference filtering; omit unused libraries."
   },
   {
+    "slug": "aspect-alchemy",
+    "name": "Aspect Alchemy",
+    "project_id": "VIEeuGIh",
+    "version_id": "MVAFcYOT",
+    "version": "2.0.0",
+    "filename": "aspectalchemy-neoforge-2.0.0.jar",
+    "sha512": "ebd1f8f1dc35c5c41d215e88b2e80ba599f3ce04a3387dd5c6cc1be367f0683d5e7780c2e96c842cadb86ae79dc9ce29e3c3f043cde29311aac96ef2fd1a5feb",
+    "sha1": "227b53e60962a697bb2487bdecbf88f02779317e",
+    "file_size": 212710,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/NezerX/Aspect-Alchemy",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "nvQzSEkH",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "lhGA9TYQ",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "nU0bVIaL",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact approved file for the conditional 0.11.0 Brewing provider comparison",
+    "artifact_audit": {
+      "descriptor_mod_id": "aspectalchemy",
+      "descriptor_version": "2.0.0",
+      "descriptor_license": "MIT",
+      "provider_license_label": "MIT (Modrinth)",
+      "descriptor_authors": "NezerX"
+    }
+  },
+  {
+    "slug": "asphodel-api",
+    "name": "Asphodel API",
+    "project_id": "ZLBHdIxU",
+    "version_id": "mUEAjEyY",
+    "version": "1.1.2+1.21.1-neoforge",
+    "filename": "asphodel_api-1.1.2+1.21.1-neoforge.jar",
+    "sha1": "953a1c3115533f3532505aebdbbd61bcbbc7fe7d",
+    "sha512": "f830d8d154e28430e19841879be5c80bb0b954248172900d78e09906d5f491d25079ca0cd6cf040c77b7ea4f0d30b6af413a2b613f18e8369b02ad9f929ffb6d",
+    "file_size": 99189,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/cassiancc/Asphodel-API",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Exact approved file for the conditional 0.11.0 Brewing provider comparison",
+    "artifact_audit": {
+      "descriptor_mod_id": "asphodel_api",
+      "descriptor_version": "1.1.2+1.21.1",
+      "descriptor_license": "MIT",
+      "provider_license_label": "MIT (Modrinth)"
+    }
+  },
+  {
     "slug": "athena-ctm",
     "name": "Athena",
     "project_id": "b1ZV3DIJ",
@@ -880,6 +1011,62 @@
     "status": "included",
     "origin": "Owner-selected Priority 4 visual effects; unchanged official Modrinth file",
     "dependency_note": "Fabric client mod requires Fabric Loader >=0.18.2 and Fabric API. Author recommends Connector Extras and native Cloth Config for configuration."
+  },
+  {
+    "slug": "auroras",
+    "name": "Auroras",
+    "project_id": "Q7VPWopC",
+    "version_id": "L0KPECkM",
+    "version": "1.6.2",
+    "filename": "Auroras-1.21-1.6.2.jar",
+    "sha512": "221133d374299f4c224d30798ee9015cef0c6d595ae5f01c17a1d6d8a5644b1c438a582d23ec6095dea434bfee2ef29485a2cb58d80fa8785102608e1687a8b0",
+    "sha1": "2a27027b3c95823e4bf7e0aa635b92742ca407e0",
+    "file_size": 2116122,
+    "release_type": "release",
+    "side": "client",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "license": {
+      "id": "BSD-2-Clause",
+      "name": "BSD 2-Clause \"Simplified\" License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "JaCEZUhg",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "JD2NSu5O",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "YL57xq9U",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "YhmgMVyu",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "native_route_note": "Client-only renderer. Client mixins on LevelRenderer/GameRenderer plus optional Aether/Highlands targets that are absent here. The pack ships an Overworld-only overhead configuration; an owned exact-version mixin leaves shader users to Complementary's own aurora.",
+    "status": "included",
+    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file"
   },
   {
     "slug": "badoptimizations",
@@ -1100,52 +1287,6 @@
     "artifact_declared_license": "Descriptor MIT; official source LICENSE: code MIT, art/textures/models/sounds/structures All Rights Reserved, unchanged modpack inclusion permitted."
   },
   {
-    "slug": "better-combat",
-    "name": "Better Combat",
-    "project_id": "5sy6g3kz",
-    "version_id": "VhIOvcXP",
-    "version": "2.4.0+1.21.1-neoforge",
-    "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar",
-    "sha512": "db24730a42ae7e2dd546ee031d2f5e0dd6f9896418417a529fa21a44121761ebb29c8b8299db8f20500f7497f7b60a7d793b66c93abf37a8ea0aa3edafd80eb6",
-    "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
-    "file_size": 1045389,
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": "https://github.com/ZsoltMolnarrr/BetterCombat/blob/e4a6a4a2ae109045d7a1eae334728bd726c305ea/LICENSE"
-    },
-    "source_url": "https://github.com/ZsoltMolnarrr/BetterCombat",
-    "dependencies": [
-      {
-        "project_id": "gedNE4y2",
-        "version_id": null,
-        "dependency_type": "required"
-      },
-      {
-        "project_id": "9s6osm5g",
-        "version_id": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "Owner-selected melee integration for 0.8.4",
-    "provider_environment": {
-      "client": "required",
-      "server": "required"
-    },
-    "embedded_license": "All Rights Reserved"
-  },
-  {
     "slug": "better-clouds",
     "name": "Better Clouds",
     "project_id": "5srFLIaK",
@@ -1199,6 +1340,52 @@
       "integration_decision": "metadata/README.md"
     },
     "dependency_note": "Native YACL range [3.5.0,4.0.0) includes installed 3.8.2. Prepared shader profiles use the vanilla-cloud route for Better Clouds; no broad renderer or platform update."
+  },
+  {
+    "slug": "better-combat",
+    "name": "Better Combat",
+    "project_id": "5sy6g3kz",
+    "version_id": "VhIOvcXP",
+    "version": "2.4.0+1.21.1-neoforge",
+    "filename": "bettercombat-neoforge-2.4.0+1.21.1.jar",
+    "sha512": "db24730a42ae7e2dd546ee031d2f5e0dd6f9896418417a529fa21a44121761ebb29c8b8299db8f20500f7497f7b60a7d793b66c93abf37a8ea0aa3edafd80eb6",
+    "sha1": "bacbc8c86671663e9998b141c5732250c1f4d4fb",
+    "file_size": 1045389,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": "https://github.com/ZsoltMolnarrr/BetterCombat/blob/e4a6a4a2ae109045d7a1eae334728bd726c305ea/LICENSE"
+    },
+    "source_url": "https://github.com/ZsoltMolnarrr/BetterCombat",
+    "dependencies": [
+      {
+        "project_id": "gedNE4y2",
+        "version_id": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "9s6osm5g",
+        "version_id": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected melee integration for 0.8.4",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "embedded_license": "All Rights Reserved"
   },
   {
     "slug": "better-leaves",
@@ -1750,6 +1937,44 @@
     ],
     "sha1": "2ceb0d9284525b6cb2a214c88cf6511cab91f601",
     "file_size": 361486
+  },
+  {
+    "slug": "celestia-sky",
+    "name": "Celestia: Shooting Stars",
+    "project_id": "wNm4ZRCd",
+    "version_id": "1FDmpHXg",
+    "version": "celestia-neoforge-1.21.1-1.2.4",
+    "filename": "celestia-neoforge-1.21.1-1.2.4.jar",
+    "sha512": "ba5d80fa5ceb71a7255c94be2e4b306b2b3f9f45a331cf94885ed7764d092091e2a867538c66bc929bab8f091fbbff4257c4d22db20748fbff2430fd721aa864",
+    "sha1": "88895f11ef37a0663c564813c1d6719a186cc17b",
+    "file_size": 1494758,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "mOgUt4GM",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "native_route_note": "Both sides: the server schedules nightly stars and showers and grants the once-per-night Luck I wish; the client draws star particles. No mixins (empty mixin config) and no libraries. English/Spanish provider text; Russian is supplied by the owned mod.",
+    "status": "included",
+    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file",
+    "artifact_declared_license": "The embedded LICENSE_Celestia is CC0 1.0 Universal; the Modrinth project and descriptor declare MIT."
   },
   {
     "slug": "chalk-mod",
@@ -4085,6 +4310,52 @@
     }
   },
   {
+    "slug": "display-delight",
+    "name": "Display Delight",
+    "project_id": "yXepZhp8",
+    "version_id": "xiS3GrrW",
+    "version": "1.7.0",
+    "filename": "displaydelight-1.7.0.jar",
+    "sha512": "6409537fe29b483998aff0f24920936ca72c2840f6d7ba887e0da9f303cd4f6a6c88917ea0874fc7180dca6f5beb74d5af5d54be9d383b7e7b12dd667178ffe3",
+    "sha1": "0d2040a348a1d42907561babff9ac983c466b825",
+    "file_size": 1144367,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LGPL-3.0-or-later",
+      "name": "GNU Lesser General Public License v3.0 or later",
+      "url": "https://github.com/jkvin114/display-delight-neoforge/blob/main/LICENSE"
+    },
+    "source_url": "https://github.com/jkvin114/display-delight-neoforge",
+    "dependencies": [
+      {
+        "project_id": "R2OftAxM",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-approved 0.11.0 household serving integration; unchanged official provider file",
+    "dependency_note": "The version API has no listed dependency. The descriptor labels Farmer's Delight optional under dependencies.farmersdelight. The pack already supplies Farmer's Delight for the selected compatible meal roster.",
+    "artifact_audit": {
+      "descriptor_mod_id": "displaydelight",
+      "descriptor_version": "1.7.0",
+      "descriptor_authors": "jkvin114",
+      "descriptor_license": "https://github.com/jkvin114/display-delight-neoforge/blob/main/LICENSE",
+      "provider_license_label": "LGPL-3.0-or-later (Modrinth project listing and linked source license)",
+      "source_comparison": "Exact artifact descriptor, recipes and native placement, serving and retrieval classes checked against the published file. Provider release hash verified."
+    }
+  },
+  {
     "slug": "distanthorizons",
     "name": "Distant Horizons",
     "project_id": "uCdwusMi",
@@ -4451,6 +4722,45 @@
     "status": "included",
     "origin": "Owner-selected Priority 4 visual effects; unchanged official Modrinth file",
     "dependency_note": "Provider labels 1.21; exact NeoForge descriptor permits Minecraft [1.21.0,1.22). GroovyModLoader includes CommonGroovyLibrary and GML core."
+  },
+  {
+    "slug": "ecliptic-seasons",
+    "name": "Ecliptic Seasons",
+    "project_id": "ofdM7yJE",
+    "version_id": "ReqQpW6c",
+    "version": "0.15.5.1",
+    "filename": "EclipticSeasons-1.21.1-neoforge-0.15.5.1.jar",
+    "sha512": "b9773b6c3152babcf46735f1fc7ceeb4efd4adfc2c15df348a3da57322d317765be4c44bdccb5bbb7430665496f3af87162a1e704d4eadbf61f580091aea0f30",
+    "sha1": "e8617446b332aff51b838478b654c42f7921a9cb",
+    "file_size": 10329975,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/TeamTeaMC/Ecliptic-Seasons",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Owner-approved 0.11.0 seasons and greenhouse integration; unchanged official provider file",
+    "distribution_note": "Export downloads the unchanged official artifact. The descriptor records separate terms for code, resources and the authorized music disc.",
+    "dependency_note": "Both sides; native NeoForge >=21.1.197 and Minecraft [1.21,1.21.2). No third-party dependency in the exact Modrinth version; the Distant Horizons example in the descriptor is commented. Pack integrations with AgriCraft and Legendary Survival Overhaul use the installed content.",
+    "artifact_audit": {
+      "descriptor_mod_id": "eclipticseasons",
+      "descriptor_version": "0.15.5.1",
+      "descriptor_authors": "joe_vettek(jianzoushihu), Sam_Chai, RoitoLeonine",
+      "descriptor_license": "Code licensed under BSD-3-Clause, resources under CC BY-NC-SA 4.0, disc Snowless Homeland used under special authorization from Beishanwei & Orangesoda.",
+      "provider_license_label": "All Rights Reserved (Modrinth project listing)",
+      "source_comparison": "Exact release descriptor, crop and greenhouse handlers, solar data, API and mod compatibility classes inspected against the version-specific source branch. Provider release hash verified."
+    }
   },
   {
     "slug": "effecttimerplus",
@@ -5267,6 +5577,64 @@
     "file_size": 121559
   },
   {
+    "slug": "feur-extension-desert",
+    "name": "Feur Extension Desert",
+    "project_id": "qRG5vR8U",
+    "version_id": "oBjuO3Ki",
+    "version": "1.6.0",
+    "filename": "feur_extension_desert-1.21.1-neoforge.jar",
+    "sha512": "b1bf4c6763ee4c7be2c94190cdaebb07ec663e36618f1a4dbbdd9b37f534790d0f63fd915e6f64b928d972258560e2e952ebb620edb3afd368829f66245d0f41",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21.1"
+    ],
+    "sha1": "105dc3d36bf2f5847bfba124342b2d3f61aef06b",
+    "file_size": 524777
+  },
+  {
+    "slug": "feur-extension-jungle",
+    "name": "Feur Extension Jungle",
+    "project_id": "Uzp5QboY",
+    "version_id": "EWBUZ2tO",
+    "version": "1.1.2",
+    "filename": "feur_extension_jungle-1.21.1-neoforge.jar",
+    "sha512": "dc1ee57a54a74c2c5f4b731b8da9e61685a74489aae9ae77d79b29d125fd866739d779f98ed026e5a39035ddb1fe44f1923b3206e818b51a81e79929464ae98a",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21.1"
+    ],
+    "sha1": "7e69d6ec5548ff88d8ddb2ed03c6497657da27f2",
+    "file_size": 354679
+  },
+  {
     "slug": "first-person-model",
     "name": "First-person Model",
     "project_id": "H5XMjpHi",
@@ -5474,6 +5842,91 @@
     "status": "included",
     "origin": "Owner-selected Priority 3 rain puddles",
     "native_route_note": "Required by Puddles & Floods. Native outer descriptor requires NeoForge >=21.1.169; all 44 nested NeoForge requirements are >=21.1.219, compatible with pinned21.1.230. Later2.3.5 requires248 in nested modules and2.3.6 requires262, despite the unchanged outer minimum. Native API modules and loader remain unchanged official artifacts; Connector is not needed. Moonlight3.0.18 logs its Fabric API warning without throwing; client startup and visual acceptance remain owner checks."
+  },
+  {
+    "slug": "formations",
+    "name": "Formations (Structure Library)",
+    "project_id": "tPe4xnPd",
+    "version_id": "ybUmDE8h",
+    "version": "1.0.4-neoforge-mc1.21",
+    "filename": "formations-1.0.4-neoforge-mc1.21.jar",
+    "sha512": "09fd3bcb9b7d63f18a89693e4bd84548fa15761a60214e3e2f010c680c06914e92794661d1887746c9b4dfa1907d21533738ecda8557abf5801774f4875fc77f",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/SuperMartijn642/Formations",
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "3845f96c9304f6956688f7a35205e9354bf411b0",
+    "file_size": 287525
+  },
+  {
+    "slug": "formations-overworld",
+    "name": "Formations Overworld",
+    "project_id": "KX1XC0Oo",
+    "version_id": "jRPqlunS",
+    "version": "1.0.5c-mc1.21+",
+    "filename": "formationsoverworld-1.0.5c-mc1.21+.jar",
+    "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge",
+      "quilt"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/SuperMartijn642/FormationsOverworld",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "tPe4xnPd",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21",
+      "1.21.1",
+      "1.21.10",
+      "1.21.11",
+      "1.21.2",
+      "1.21.3",
+      "1.21.4",
+      "1.21.5",
+      "1.21.6",
+      "1.21.7",
+      "1.21.8",
+      "1.21.9",
+      "26.1",
+      "26.1.1",
+      "26.1.2",
+      "26.2",
+      "26.3"
+    ],
+    "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
+    "file_size": 600780
   },
   {
     "slug": "fowlplay",
@@ -6444,8 +6897,12 @@
     "release_type": "release",
     "side": "both",
     "kind": "mod",
-    "loaders": ["neoforge"],
-    "game_versions": ["1.21.1"],
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
     "license": {
       "id": "GPL-3.0-only",
       "name": "GNU General Public License v3.0 only",
@@ -6508,6 +6965,53 @@
     "project_id": "PKoLkD98",
     "status": "excluded",
     "reason": "Owner declined this option in the bounded miscellaneous-content selection; historical technical evidence is not an installation queue."
+  },
+  {
+    "slug": "immersive-structures",
+    "name": "Immersive structures",
+    "project_id": "CVBAErky",
+    "version_id": "1fkB1mdT",
+    "version": "2.2.1c",
+    "filename": "[neoforge]imst-2.2.1c.jar",
+    "sha512": "b1affee3278a7e1c0dbd792e0b325513f2fa9f7253a12c41120b063d170223b861591f7e8af0b11e97525f1fa684a8697d1a2cede5984ba38f23fd382cff53db",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "CC-BY-NC-SA-4.0",
+      "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
+      "url": null
+    },
+    "source_url": "https://github.com/ChoiceTheorem/Immersive-structures",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "lhGA9TYQ",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21",
+      "1.21.1",
+      "1.21.10",
+      "1.21.11",
+      "1.21.2",
+      "1.21.3",
+      "1.21.4",
+      "1.21.5",
+      "1.21.6",
+      "1.21.7",
+      "1.21.8",
+      "1.21.9"
+    ],
+    "sha1": "9f281293eb19d0c7155147cd86d4f3d2c0807b37",
+    "file_size": 460128
   },
   {
     "slug": "immersive-weather-renewed",
@@ -7837,6 +8341,90 @@
     }
   },
   {
+    "slug": "moogs-structure-lib",
+    "name": "Moog's Structure Lib (moogs_structures)",
+    "project_id": "1oUDhxuy",
+    "version_id": "wcg4mE4e",
+    "version": "3.4.2-neoforge-1.21.1",
+    "filename": "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
+    "sha512": "378d5da579e65e8c37d81aee510302f99b3097f0c6a4245f3621478f741fac3b55a3715227d9408153a66c98624f8fcb5f93e98027212e0f0a82b768315d0651",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LGPL-3.0-only",
+      "name": "GNU Lesser General Public License v3.0 only",
+      "url": null
+    },
+    "source_url": "https://github.com/FinnSetchell/MoogsStructureLib/",
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "c379b8d5dc1a4b1e8987da1052d6b4de81354d72",
+    "file_size": 1094979
+  },
+  {
+    "slug": "moogs-voyager-structures",
+    "name": "MVS - Moog's Voyager Structures",
+    "project_id": "OQAgZMH1",
+    "version_id": "PiFoSPXI",
+    "version": "5.1.3",
+    "filename": "MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
+    "sha512": "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "fabric",
+      "forge",
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/Moog-s-Mods/MoogsVoyagerStructures",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "1oUDhxuy",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "0.8.0 surface discoveries",
+    "game_versions": [
+      "1.21",
+      "1.21.1",
+      "1.21.10",
+      "1.21.11",
+      "1.21.2",
+      "1.21.3",
+      "1.21.4",
+      "1.21.5",
+      "1.21.6",
+      "1.21.7",
+      "1.21.8",
+      "1.21.9",
+      "26.1",
+      "26.1.1",
+      "26.1.2",
+      "26.2",
+      "26.3"
+    ],
+    "sha1": "6759fa57891f731e54f865c13ffa0601a829b76a",
+    "file_size": 2234287
+  },
+  {
     "slug": "moonlight",
     "name": "Moonlight Lib",
     "project_id": "twkfQtEc",
@@ -8146,6 +8734,54 @@
     ],
     "sha1": "6e98066515853318d1b760bed021045884d5c9ca",
     "file_size": 72381
+  },
+  {
+    "slug": "neo-origins",
+    "name": "NeoOrigins",
+    "project_id": "RUtQ9kfe",
+    "version_id": "XGLQQPkP",
+    "version": "2.2.38",
+    "filename": "neoorigins-2.2.38+1.21.1.jar",
+    "sha512": "1a904b85b433200efbd8b08a73e38738d97b55ed001bb3211701998ea59f6944dc4b4347f29f5da9c73864da1f152e78db3b616b169691a9bdbb4263856581a3",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/CyberDay1/NeoOrigins",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "fRiHVvU7",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "u6dRKJwZ",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "nvQzSEkH",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "0.6.3 playable races",
+    "game_versions": [
+      "1.21.1"
+    ],
+    "sha1": "dc9a4bb978ddca3c62c33c08bb57ed1cdf2cefcb",
+    "file_size": 12519860
   },
   {
     "slug": "no-chat-reports",
@@ -8706,6 +9342,37 @@
     "exception": "Owner selected this exact NeoForge 1.21.1 alpha as the dependency of HexCast NEOFORGED 0.11.1-19."
   },
   {
+    "slug": "pehkui-rebuilt",
+    "name": "Pehkui Rebuilt",
+    "project_id": "cxwMAgWQ",
+    "version_id": "pQdozoO0",
+    "version": "3.9.2+1.21.1",
+    "filename": "pehkui-rebuilt-neoforge-3.9.2+1.21.1.jar",
+    "sha512": "2637d01b99d78b60bf493c21d8bb92e66071c572b5080e0e44e1d46bbfc7d78426872367581768f60d894629a18d83b3c71461f627caf8bf440aca80279d12fb",
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/wuhenqiubai/Pehkui-Rebuilt/blob/fabric/1.21.11/LICENSE"
+    },
+    "source_url": "https://github.com/wuhenqiubai/Pehkui-Rebuilt",
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.6.3 playable races",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "918e74e6772c563973872e060d6938d10ec05669",
+    "file_size": 323553,
+    "exception": "Owner conditionally selected the exact 3.9.2+1.21.1 NeoForge beta for race body scaling. Physical and graphical compatibility are acceptance gates."
+  },
+  {
     "slug": "pf-neoforge",
     "name": "Presence Footsteps (NeoForge)",
     "project_id": "JIEwmDVI",
@@ -8976,6 +9643,37 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected QoL batches 1A/1B for 0.2.2"
+  },
+  {
+    "slug": "project-mmo",
+    "name": "Project MMO",
+    "project_id": "KFQYC1Uy",
+    "version_id": "9lu4zNd1",
+    "version": "2.10.47",
+    "filename": "pmmo-1.21.1-2.10.47.jar",
+    "sha512": "c5f4c0000bcdb847b36dfe11fc48bfb17bff3696f2be7f44f03a8ed09490c3dd06864eb914321251f65a79059bac4be47a800c427e8bab5e92a949399693c067",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": "https://github.com/Caltinor/Project-MMO-2.0#readme"
+    },
+    "source_url": "https://github.com/Caltinor/Project-MMO-2.0",
+    "dependencies": [],
+    "status": "included",
+    "origin": "0.6.1 character progression",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "f3ce94787a9ab22dd95f67ec7bb7c4139040465f",
+    "file_size": 2000305,
+    "source_review": "The author README permits use in free modpacks that link the project page. The descriptor requires only NeoForge [21.1.0,) and Minecraft [1.21.1,1.22). Configuration is supplied through its native data/pmmo/config datapack route."
   },
   {
     "slug": "puddles-floods",
@@ -9778,6 +10476,58 @@
       "source_revision": "b3cc8b033f042471592031c6d69297e55e36ba67",
       "source_comparison": "Exact distributed entrypoints, configuration schema, relevant APIs and native behavior compared with the selected author source; no reproduced-build claim."
     }
+  },
+  {
+    "slug": "skills",
+    "name": "Pufferfish's Skills",
+    "project_id": "hqQqvaa4",
+    "version_id": "ppOVyisF",
+    "version": "0.19.2",
+    "filename": "puffish_skills-0.19.2-1.21-fabric.jar",
+    "sha512": "002ffac59b74b7d38f22e016b7c467903be46d651c8867271a1cea5ca2a03252be448d88d94333b2a775acea983ca3cf21326b7c880523cc8ae9e16c05b575d2",
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "fabric"
+    ],
+    "license": {
+      "id": "LicenseRef-Custom",
+      "name": "",
+      "url": "https://github.com/pufmat/skillsmod/wiki/License"
+    },
+    "source_url": "https://github.com/pufmat/skillsmod",
+    "status": "included",
+    "origin": "0.6.1 character progression",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "074ebb4b6fcbf05b8fbade6ec56d6fafb8bda7ca",
+    "file_size": 643801,
+    "source_review": "Owner-selected Fabric beta loaded through Sinytra Connector on both sides: the NeoForge 0.19.2 JAR and upstream source declare Minecraft [1.21,1.21.1). The author license permits modpack use and addons but not rehosting; code is All Rights Reserved and configuration and translations are MIT.",
+    "exception": "Owner selected this exact Fabric beta file through Connector on both sides for the 0.7.0 talent tree (2026-11-16); no permission for later experimental updates.",
+    "provider_dependencies": [
+      {
+        "version_id": null,
+        "project_id": "P7dR8mSH",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "dependencies": [
+      {
+        "project_id": "u58R1TMW",
+        "version_id": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "Aqlf1Shp",
+        "version_id": null,
+        "dependency_type": "required"
+      }
+    ],
+    "dependency_note": "Exact Fabric file on both sides uses the existing Connector 2.0.0-beta.17, Connector Extras 1.12.1 and Forgified Fabric API 0.116.15+2.3.4, now installed on the server too. Descriptor requires fabricloader >=0.15.11, fabric-api and Minecraft ~1.21."
   },
   {
     "slug": "sky-villages",
@@ -10992,6 +11742,64 @@
     "reason": "EMI is the single recipe viewer; no JEI/REI bridge is needed."
   },
   {
+    "slug": "toil-and-trouble",
+    "name": "Toil and Trouble",
+    "project_id": "67iT29W2",
+    "version_id": "cweMFXSb",
+    "version": "1.6.3+1.21.1-neoforge",
+    "filename": "toil_and_trouble-1.6.3+1.21.1-neoforge.jar",
+    "sha1": "9376982ff47ac2c8f7db0af64481e1814b303369",
+    "sha512": "a2fbfbf513b8215054c187fd1aabb9a54d0dc755ca4765d74a6ba4f803a2bcd69c3b6f69ebaab0303467031a00d211bb790ddb3dde23ab2fba0a9abc382f605b",
+    "file_size": 465055,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/cassiancc/Toil-and-Trouble",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "fRiHVvU7",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "tNmWwdI2",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "ZLBHdIxU",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact approved file for the conditional 0.11.0 Brewing provider comparison",
+    "artifact_audit": {
+      "descriptor_mod_id": "toil_and_trouble",
+      "descriptor_version": "1.6.3+1.21.1",
+      "descriptor_license": "MIT",
+      "provider_license_label": "MIT (Modrinth)",
+      "descriptor_authors": "cassiancc",
+      "source_archive_url": "https://cdn.modrinth.com/data/67iT29W2/versions/cweMFXSb/toil_and_trouble-1.6.3%2B1.21.1-neoforge-sources.jar",
+      "source_archive_sha512": "76dbf64bcb40edaa697d11b73b711977b0aa139eb988c19e27a6d54472ff83f9daf95582cb2c3baee83a976e07185bd2647edd70144248d570e4214328fb2fde"
+    },
+    "exception": "Owner approved testing this exact file as part of the conditional 0.11.0 provider comparison."
+  },
+  {
     "slug": "toms-storage",
     "name": "Tom's Simple Storage Mod",
     "project_id": "XZNI4Cpy",
@@ -11821,572 +12629,5 @@
     ],
     "sha1": "72f6efe421cfc0547c774ae8241d727b7d996754",
     "file_size": 763725
-  },
-  {
-    "slug": "celestia-sky",
-    "name": "Celestia: Shooting Stars",
-    "project_id": "wNm4ZRCd",
-    "version_id": "1FDmpHXg",
-    "version": "celestia-neoforge-1.21.1-1.2.4",
-    "filename": "celestia-neoforge-1.21.1-1.2.4.jar",
-    "sha512": "ba5d80fa5ceb71a7255c94be2e4b306b2b3f9f45a331cf94885ed7764d092091e2a867538c66bc929bab8f091fbbff4257c4d22db20748fbff2430fd721aa864",
-    "sha1": "88895f11ef37a0663c564813c1d6719a186cc17b",
-    "file_size": 1494758,
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21.1"
-    ],
-    "license": {
-      "id": "MIT",
-      "name": "MIT License",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "mOgUt4GM",
-        "file_name": null,
-        "dependency_type": "optional"
-      }
-    ],
-    "native_route_note": "Both sides: the server schedules nightly stars and showers and grants the once-per-night Luck I wish; the client draws star particles. No mixins (empty mixin config) and no libraries. English/Spanish provider text; Russian is supplied by the owned mod.",
-    "status": "included",
-    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file",
-    "artifact_declared_license": "The embedded LICENSE_Celestia is CC0 1.0 Universal; the Modrinth project and descriptor declare MIT."
-  },
-  {
-    "slug": "auroras",
-    "name": "Auroras",
-    "project_id": "Q7VPWopC",
-    "version_id": "L0KPECkM",
-    "version": "1.6.2",
-    "filename": "Auroras-1.21-1.6.2.jar",
-    "sha512": "221133d374299f4c224d30798ee9015cef0c6d595ae5f01c17a1d6d8a5644b1c438a582d23ec6095dea434bfee2ef29485a2cb58d80fa8785102608e1687a8b0",
-    "sha1": "2a27027b3c95823e4bf7e0aa635b92742ca407e0",
-    "file_size": 2116122,
-    "release_type": "release",
-    "side": "client",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "license": {
-      "id": "BSD-2-Clause",
-      "name": "BSD 2-Clause \"Simplified\" License",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "JaCEZUhg",
-        "file_name": null,
-        "dependency_type": "optional"
-      },
-      {
-        "version_id": null,
-        "project_id": "JD2NSu5O",
-        "file_name": null,
-        "dependency_type": "optional"
-      },
-      {
-        "version_id": null,
-        "project_id": "YL57xq9U",
-        "file_name": null,
-        "dependency_type": "optional"
-      },
-      {
-        "version_id": null,
-        "project_id": "YhmgMVyu",
-        "file_name": null,
-        "dependency_type": "optional"
-      }
-    ],
-    "native_route_note": "Client-only renderer. Client mixins on LevelRenderer/GameRenderer plus optional Aether/Highlands targets that are absent here. The pack ships an Overworld-only overhead configuration; an owned exact-version mixin leaves shader users to Complementary's own aurora.",
-    "status": "included",
-    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file"
-  },
-  {
-    "slug": "aeronautics-wind-sound",
-    "name": "Aeronautics Wind Sound",
-    "project_id": "XU9MYvTx",
-    "version_id": "9p7pjRKb",
-    "version": "1.0.1",
-    "filename": "aeronautics_windsound-1.0.1.jar",
-    "sha512": "2a0cab5a1ca696443677a8b9b41c4ebf4a92deffde8c61ae7a02ebb576690161f7c19daab9cf7b95a52628d017ef6b25304354997d3893410363c6b1b0e32ee9",
-    "sha1": "85217302bce01231cbed608a2edfecc1f2cb2a81",
-    "file_size": 2090769,
-    "release_type": "release",
-    "side": "client",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21.1"
-    ],
-    "license": {
-      "id": "MIT",
-      "name": "MIT License",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "oWaK0Q19",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "native_route_note": "Client-only looping wind for a player riding a moving Sable sublevel. Uses Sable 2.0.6 EntityMovementExtension, ClientSubLevel poses and companion Pose3dc methods, all present in the pinned files. No mixins, no text.",
-    "status": "included",
-    "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file"
-  },
-  {
-    "slug": "project-mmo",
-    "name": "Project MMO",
-    "project_id": "KFQYC1Uy",
-    "version_id": "9lu4zNd1",
-    "version": "2.10.47",
-    "filename": "pmmo-1.21.1-2.10.47.jar",
-    "sha512": "c5f4c0000bcdb847b36dfe11fc48bfb17bff3696f2be7f44f03a8ed09490c3dd06864eb914321251f65a79059bac4be47a800c427e8bab5e92a949399693c067",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": "https://github.com/Caltinor/Project-MMO-2.0#readme"
-    },
-    "source_url": "https://github.com/Caltinor/Project-MMO-2.0",
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.6.1 character progression",
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "sha1": "f3ce94787a9ab22dd95f67ec7bb7c4139040465f",
-    "file_size": 2000305,
-    "source_review": "The author README permits use in free modpacks that link the project page. The descriptor requires only NeoForge [21.1.0,) and Minecraft [1.21.1,1.22). Configuration is supplied through its native data/pmmo/config datapack route."
-  },
-  {
-    "slug": "skills",
-    "name": "Pufferfish's Skills",
-    "project_id": "hqQqvaa4",
-    "version_id": "ppOVyisF",
-    "version": "0.19.2",
-    "filename": "puffish_skills-0.19.2-1.21-fabric.jar",
-    "sha512": "002ffac59b74b7d38f22e016b7c467903be46d651c8867271a1cea5ca2a03252be448d88d94333b2a775acea983ca3cf21326b7c880523cc8ae9e16c05b575d2",
-    "release_type": "beta",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "fabric"
-    ],
-    "license": {
-      "id": "LicenseRef-Custom",
-      "name": "",
-      "url": "https://github.com/pufmat/skillsmod/wiki/License"
-    },
-    "source_url": "https://github.com/pufmat/skillsmod",
-    "status": "included",
-    "origin": "0.6.1 character progression",
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "sha1": "074ebb4b6fcbf05b8fbade6ec56d6fafb8bda7ca",
-    "file_size": 643801,
-    "source_review": "Owner-selected Fabric beta loaded through Sinytra Connector on both sides: the NeoForge 0.19.2 JAR and upstream source declare Minecraft [1.21,1.21.1). The author license permits modpack use and addons but not rehosting; code is All Rights Reserved and configuration and translations are MIT.",
-    "exception": "Owner selected this exact Fabric beta file through Connector on both sides for the 0.7.0 talent tree (2026-11-16); no permission for later experimental updates.",
-    "provider_dependencies": [
-      {
-        "version_id": null,
-        "project_id": "P7dR8mSH",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "dependencies": [
-      {
-        "project_id": "u58R1TMW",
-        "version_id": null,
-        "dependency_type": "required"
-      },
-      {
-        "project_id": "Aqlf1Shp",
-        "version_id": null,
-        "dependency_type": "required"
-      }
-    ],
-    "dependency_note": "Exact Fabric file on both sides uses the existing Connector 2.0.0-beta.17, Connector Extras 1.12.1 and Forgified Fabric API 0.116.15+2.3.4, now installed on the server too. Descriptor requires fabricloader >=0.15.11, fabric-api and Minecraft ~1.21."
-  },
-  {
-    "slug": "neo-origins",
-    "name": "NeoOrigins",
-    "project_id": "RUtQ9kfe",
-    "version_id": "XGLQQPkP",
-    "version": "2.2.38",
-    "filename": "neoorigins-2.2.38+1.21.1.jar",
-    "sha512": "1a904b85b433200efbd8b08a73e38738d97b55ed001bb3211701998ea59f6944dc4b4347f29f5da9c73864da1f152e78db3b616b169691a9bdbb4263856581a3",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "MIT",
-      "name": "MIT License",
-      "url": null
-    },
-    "source_url": "https://github.com/CyberDay1/NeoOrigins",
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "fRiHVvU7",
-        "file_name": null,
-        "dependency_type": "optional"
-      },
-      {
-        "version_id": null,
-        "project_id": "u6dRKJwZ",
-        "file_name": null,
-        "dependency_type": "optional"
-      },
-      {
-        "version_id": null,
-        "project_id": "nvQzSEkH",
-        "file_name": null,
-        "dependency_type": "optional"
-      }
-    ],
-    "status": "included",
-    "origin": "0.6.3 playable races",
-    "game_versions": [
-      "1.21.1"
-    ],
-    "sha1": "dc9a4bb978ddca3c62c33c08bb57ed1cdf2cefcb",
-    "file_size": 12519860
-  },
-  {
-    "slug": "pehkui-rebuilt",
-    "name": "Pehkui Rebuilt",
-    "project_id": "cxwMAgWQ",
-    "version_id": "pQdozoO0",
-    "version": "3.9.2+1.21.1",
-    "filename": "pehkui-rebuilt-neoforge-3.9.2+1.21.1.jar",
-    "sha512": "2637d01b99d78b60bf493c21d8bb92e66071c572b5080e0e44e1d46bbfc7d78426872367581768f60d894629a18d83b3c71461f627caf8bf440aca80279d12fb",
-    "release_type": "beta",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "MIT",
-      "name": "MIT License",
-      "url": "https://github.com/wuhenqiubai/Pehkui-Rebuilt/blob/fabric/1.21.11/LICENSE"
-    },
-    "source_url": "https://github.com/wuhenqiubai/Pehkui-Rebuilt",
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.6.3 playable races",
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "sha1": "918e74e6772c563973872e060d6938d10ec05669",
-    "file_size": 323553,
-    "exception": "Owner conditionally selected the exact 3.9.2+1.21.1 NeoForge beta for race body scaling. Physical and graphical compatibility are acceptance gates."
-  },
-  {
-    "slug": "feur-extension-desert",
-    "name": "Feur Extension Desert",
-    "project_id": "qRG5vR8U",
-    "version_id": "oBjuO3Ki",
-    "version": "1.6.0",
-    "filename": "feur_extension_desert-1.21.1-neoforge.jar",
-    "sha512": "b1bf4c6763ee4c7be2c94190cdaebb07ec663e36618f1a4dbbdd9b37f534790d0f63fd915e6f64b928d972258560e2e952ebb620edb3afd368829f66245d0f41",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21.1"
-    ],
-    "sha1": "105dc3d36bf2f5847bfba124342b2d3f61aef06b",
-    "file_size": 524777
-  },
-  {
-    "slug": "feur-extension-jungle",
-    "name": "Feur Extension Jungle",
-    "project_id": "Uzp5QboY",
-    "version_id": "EWBUZ2tO",
-    "version": "1.1.2",
-    "filename": "feur_extension_jungle-1.21.1-neoforge.jar",
-    "sha512": "dc1ee57a54a74c2c5f4b731b8da9e61685a74489aae9ae77d79b29d125fd866739d779f98ed026e5a39035ddb1fe44f1923b3206e818b51a81e79929464ae98a",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21.1"
-    ],
-    "sha1": "7e69d6ec5548ff88d8ddb2ed03c6497657da27f2",
-    "file_size": 354679
-  },
-  {
-    "slug": "formations",
-    "name": "Formations (Structure Library)",
-    "project_id": "tPe4xnPd",
-    "version_id": "ybUmDE8h",
-    "version": "1.0.4-neoforge-mc1.21",
-    "filename": "formations-1.0.4-neoforge-mc1.21.jar",
-    "sha512": "09fd3bcb9b7d63f18a89693e4bd84548fa15761a60214e3e2f010c680c06914e92794661d1887746c9b4dfa1907d21533738ecda8557abf5801774f4875fc77f",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": null
-    },
-    "source_url": "https://github.com/SuperMartijn642/Formations",
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "sha1": "3845f96c9304f6956688f7a35205e9354bf411b0",
-    "file_size": 287525
-  },
-  {
-    "slug": "formations-overworld",
-    "name": "Formations Overworld",
-    "project_id": "KX1XC0Oo",
-    "version_id": "jRPqlunS",
-    "version": "1.0.5c-mc1.21+",
-    "filename": "formationsoverworld-1.0.5c-mc1.21+.jar",
-    "sha512": "1266db4bd02ea08ba73b0f8f525adddf4bfe3217eeca0f86715d72ee26db05ebb8d0c3c92c360132408015fed1391e7b20c459b3e6681372613367204390d3cf",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "fabric",
-      "forge",
-      "neoforge",
-      "quilt"
-    ],
-    "license": {
-      "id": "LicenseRef-All-Rights-Reserved",
-      "name": "",
-      "url": null
-    },
-    "source_url": "https://github.com/SuperMartijn642/FormationsOverworld",
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "tPe4xnPd",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21",
-      "1.21.1",
-      "1.21.10",
-      "1.21.11",
-      "1.21.2",
-      "1.21.3",
-      "1.21.4",
-      "1.21.5",
-      "1.21.6",
-      "1.21.7",
-      "1.21.8",
-      "1.21.9",
-      "26.1",
-      "26.1.1",
-      "26.1.2",
-      "26.2",
-      "26.3"
-    ],
-    "sha1": "717033f8239062de6eeac77d9664258fc6c657bc",
-    "file_size": 600780
-  },
-  {
-    "slug": "immersive-structures",
-    "name": "Immersive structures",
-    "project_id": "CVBAErky",
-    "version_id": "1fkB1mdT",
-    "version": "2.2.1c",
-    "filename": "[neoforge]imst-2.2.1c.jar",
-    "sha512": "b1affee3278a7e1c0dbd792e0b325513f2fa9f7253a12c41120b063d170223b861591f7e8af0b11e97525f1fa684a8697d1a2cede5984ba38f23fd382cff53db",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "CC-BY-NC-SA-4.0",
-      "name": "Creative Commons Attribution Non Commercial Share Alike 4.0 International",
-      "url": null
-    },
-    "source_url": "https://github.com/ChoiceTheorem/Immersive-structures",
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "lhGA9TYQ",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21",
-      "1.21.1",
-      "1.21.10",
-      "1.21.11",
-      "1.21.2",
-      "1.21.3",
-      "1.21.4",
-      "1.21.5",
-      "1.21.6",
-      "1.21.7",
-      "1.21.8",
-      "1.21.9"
-    ],
-    "sha1": "9f281293eb19d0c7155147cd86d4f3d2c0807b37",
-    "file_size": 460128
-  },
-  {
-    "slug": "moogs-structure-lib",
-    "name": "Moog's Structure Lib (moogs_structures)",
-    "project_id": "1oUDhxuy",
-    "version_id": "wcg4mE4e",
-    "version": "3.4.2-neoforge-1.21.1",
-    "filename": "MoogsStructureLib-neoforge-1.21.1-3.4.2.jar",
-    "sha512": "378d5da579e65e8c37d81aee510302f99b3097f0c6a4245f3621478f741fac3b55a3715227d9408153a66c98624f8fcb5f93e98027212e0f0a82b768315d0651",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "license": {
-      "id": "LGPL-3.0-only",
-      "name": "GNU Lesser General Public License v3.0 only",
-      "url": null
-    },
-    "source_url": "https://github.com/FinnSetchell/MoogsStructureLib/",
-    "dependencies": [],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21",
-      "1.21.1"
-    ],
-    "sha1": "c379b8d5dc1a4b1e8987da1052d6b4de81354d72",
-    "file_size": 1094979
-  },
-  {
-    "slug": "moogs-voyager-structures",
-    "name": "MVS - Moog's Voyager Structures",
-    "project_id": "OQAgZMH1",
-    "version_id": "PiFoSPXI",
-    "version": "5.1.3",
-    "filename": "MoogsVoyagerStructures-universal-1.21-5.1.3.jar",
-    "sha512": "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457",
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "fabric",
-      "forge",
-      "neoforge"
-    ],
-    "license": {
-      "id": "MIT",
-      "name": "MIT License",
-      "url": null
-    },
-    "source_url": "https://github.com/Moog-s-Mods/MoogsVoyagerStructures",
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "1oUDhxuy",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "0.8.0 surface discoveries",
-    "game_versions": [
-      "1.21",
-      "1.21.1",
-      "1.21.10",
-      "1.21.11",
-      "1.21.2",
-      "1.21.3",
-      "1.21.4",
-      "1.21.5",
-      "1.21.6",
-      "1.21.7",
-      "1.21.8",
-      "1.21.9",
-      "26.1",
-      "26.1.1",
-      "26.1.2",
-      "26.2",
-      "26.3"
-    ],
-    "sha1": "6759fa57891f731e54f865c13ffa0601a829b76a",
-    "file_size": 2234287
   }
 ]

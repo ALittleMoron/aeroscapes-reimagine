@@ -2,6 +2,7 @@ package dev.aeroscapes.races.client;
 
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.math.Axis;
+import dev.aeroscapes.races.AppearanceChoices;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceTraits;
 import net.minecraft.client.gui.GuiGraphics;
@@ -41,6 +42,7 @@ final class RacePreview {
       Race race,
       int style,
       int tint,
+      AppearanceChoices cosmetics,
       float yaw,
       int x,
       int y,
@@ -85,9 +87,11 @@ final class RacePreview {
           race,
           style,
           tint,
-          features,
-          false,
-          false);
+          features);
+      RaceFeatures.renderHeadLayers(
+          pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, cosmetics, features);
+      RaceFeatures.renderShoulder(
+          pose, buffers, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, cosmetics, features);
       graphics.flush();
     } finally {
       pose.popPose();

@@ -26,7 +26,16 @@ public final class AbilityWheelGeometryTest {
                 Math.sin(boundary + 0.001) * 60, -Math.cos(boundary + 0.001) * 60)
             == 1,
         "The neighboring sector owns the other side of the boundary");
-    System.out.println("Ability wheel: eight fixed sectors, neutral center and boundaries passed");
+    require(AbilityWheelGeometry.cooldownProgress(3000, 3000) == 0, "A full cooldown starts empty");
+    require(
+        AbilityWheelGeometry.cooldownProgress(1500, 3000) == 0.5, "A long cooldown fills halfway");
+    require(AbilityWheelGeometry.cooldownProgress(0, 120) == 1, "A ready ability is full");
+    require(AbilityWheelGeometry.cooldownProgress(0, 0) == 1, "No clock means no ring");
+    require(AbilityWheelGeometry.clockwiseFraction(0, -1) == 0, "Ring begins at twelve");
+    require(AbilityWheelGeometry.clockwiseFraction(1, 0) == 0.25, "Ring fills clockwise");
+    require(AbilityWheelGeometry.clockwiseFraction(-1, 0) == 0.75, "Ring reaches nine last");
+    System.out.println(
+        "Ability wheel: eight fixed sectors and circular cooldown progression passed");
   }
 
   private static void require(boolean condition, String message) {

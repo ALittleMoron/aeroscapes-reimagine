@@ -3,7 +3,7 @@ package dev.aeroscapes.progression.client;
 import dev.aeroscapes.magic.MagicPracticeProgress;
 import dev.aeroscapes.magic.MagicTalents;
 import dev.aeroscapes.magic.client.AbilityClient;
-import dev.aeroscapes.mixin.progression.InventoryLayoutAccess;
+import dev.aeroscapes.progression.ProgressionBridge;
 import harmonised.pmmo.client.gui.glossary.components.parts.PlayerSkillWidget;
 import harmonised.pmmo.config.Config;
 import harmonised.pmmo.config.codecs.SkillData;
@@ -23,44 +23,50 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.neoforged.fml.LogicalSide;
 
-/** Inventory-local practice levels, with real magic credit over the provider's other skill rows. */
+/** Project MMO practice levels, with the pack's authoritative magic credit. */
 public final class InventorySkillsPanel extends AbstractWidget {
-  public static final int PANEL_WIDTH = 130;
-  private final InventoryScreen screen;
   private final EditBox search;
-  private final List<Group> groups = new ArrayList<>();
+  private final List<Group> groups;
   private final ScrollViewport scroll = new ScrollViewport();
   private boolean dragging;
   private double grabOffset;
-  private int naturalLeft;
-  private int adjustedLeft;
-  private boolean shifted;
 
-  InventorySkillsPanel(InventoryScreen screen) {
+  InventorySkillsPanel(int x, int y, int width, int height) {
     super(
-        screen.getGuiLeft() - PANEL_WIDTH - 4,
-        screen.getGuiTop(),
-        PANEL_WIDTH,
-        screen.getYSize(),
+        x,
+        y,
+        width,
+        height,
         Component.translatable("aeroscapes_reimagine.progression.skills_button"));
-    this.screen = screen;
     search =
         new EditBox(
             Minecraft.getInstance().font,
-            0,
-            0,
-            PANEL_WIDTH - 16,
+            x + 8,
+            y + 8,
+            width - 16,
             14,
             Component.translatable("aeroscapes_reimagine.progression.search"));
     search.setHint(Component.translatable("aeroscapes_reimagine.progression.search"));
     search.setResponder(query -> scroll.reset());
+    groups = groups(width - 23, false);
+    AbilityClient.request();
+  }
+
+  public static List<String> visibleSkills() {
+    return groups(0, true).stream()
+        .flatMap(group -> group.rows().stream())
+        .map(Row::skill)
+        .toList();
+  }
+
+  private static List<Group> groups(int rowWidth, boolean includeRanger) {
+    var groups = new ArrayList<Group>();
     var placed = new HashSet<String>();
     Config.skills().types().entrySet().stream()
         .sorted(
@@ -72,8 +78,11 @@ public final class InventorySkillsPanel extends AbstractWidget {
               List<Row> rows = new ArrayList<>();
               for (String skill : entry.getValue().getSkills()) {
                 var data = Config.skills().skills().get(skill);
-                if (data != null && data.getShowInList() && placed.add(skill)) {
-                  rows.add(new Row(skill, data));
+                if (data != null
+                    && data.getShowInList()
+                    && (includeRanger || !skill.equals(ProgressionBridge.RANGER_PRACTICE))
+                    && placed.add(skill)) {
+                  rows.add(new Row(skill, data, rowWidth));
                 }
               }
               groups.add(
@@ -85,45 +94,14 @@ public final class InventorySkillsPanel extends AbstractWidget {
     var remaining = new ArrayList<Row>();
     Config.skills().skills().entrySet().stream()
         .sorted(Map.Entry.comparingByKey())
-        .filter(entry -> entry.getValue().getShowInList() && placed.add(entry.getKey()))
-        .forEach(entry -> remaining.add(new Row(entry.getKey(), entry.getValue())));
+        .filter(
+            entry ->
+                entry.getValue().getShowInList()
+                    && (includeRanger || !entry.getKey().equals(ProgressionBridge.RANGER_PRACTICE))
+                    && placed.add(entry.getKey()))
+        .forEach(entry -> remaining.add(new Row(entry.getKey(), entry.getValue(), rowWidth)));
     if (!remaining.isEmpty()) groups.add(new Group(Component.empty(), 0xff92a9c3, remaining));
-    AbilityClient.request();
-    update();
-  }
-
-  void update() {
-    if (screen.getRecipeBookComponent().isVisible()) SkillsPanelButton.hidePanel();
-    visible = SkillsPanelButton.panelShown();
-    if (!visible && shifted) {
-      if (screen.getGuiLeft() == adjustedLeft) moveInventory(naturalLeft);
-      shifted = false;
-    }
-    if (visible && screen.getGuiLeft() < PANEL_WIDTH + 6) {
-      naturalLeft = screen.getGuiLeft();
-      adjustedLeft = Math.min(PANEL_WIDTH + 6, screen.width - screen.getXSize() - 2);
-      moveInventory(adjustedLeft);
-      shifted = true;
-    }
-    setPosition(screen.getGuiLeft() - PANEL_WIDTH - 4, screen.getGuiTop());
-    search.setPosition(getX() + 8, getY() + 8);
-    if (!visible) {
-      search.setFocused(false);
-      dragging = false;
-    }
-  }
-
-  private void moveInventory(int left) {
-    int delta = left - screen.getGuiLeft();
-    ((InventoryLayoutAccess) screen).aeroscapes$leftPos(left);
-    for (var child : screen.children()) {
-      if (child instanceof AbstractWidget widget && child != this)
-        widget.setX(widget.getX() + delta);
-    }
-  }
-
-  void defocusSearch() {
-    search.setFocused(false);
+    return groups;
   }
 
   @Override
@@ -154,8 +132,6 @@ public final class InventorySkillsPanel extends AbstractWidget {
 
   @Override
   public void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-    update();
-    if (!visible) return;
     AtlasProgressionWidgets.panel(graphics, getX(), getY(), width, height);
     search.render(graphics, mouseX, mouseY, partialTick);
     int contentHeight =
@@ -214,7 +190,8 @@ public final class InventorySkillsPanel extends AbstractWidget {
     if (!magicTooltip.isEmpty()) {
       var lines = new ArrayList<FormattedCharSequence>();
       for (Component line : magicTooltip)
-        lines.addAll(Minecraft.getInstance().font.split(line, Math.min(220, screen.width - 24)));
+        lines.addAll(
+            Minecraft.getInstance().font.split(line, Math.min(220, graphics.guiWidth() - 24)));
       graphics.renderTooltip(
           Minecraft.getInstance().font, lines, DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
     }
@@ -227,7 +204,7 @@ public final class InventorySkillsPanel extends AbstractWidget {
   private void drawMagic(GuiGraphics graphics, SkillData data, int y, boolean hovered) {
     var font = Minecraft.getInstance().font;
     var snapshot = AbilityClient.snapshot();
-    int x = getX() + 10, rowWidth = PANEL_WIDTH - 23;
+    int x = getX() + 10, rowWidth = width - 23;
     int color = 0xff000000 | data.getColor();
     graphics.blitSprite(
         ResourceLocation.parse("pmmo:stat_background" + (hovered ? "_highlighted" : "")),
@@ -380,10 +357,12 @@ public final class InventorySkillsPanel extends AbstractWidget {
     private final SkillData data;
     private PlayerSkillWidget widget;
     private Experience experience;
+    private final int width;
 
-    private Row(String skill, SkillData data) {
+    private Row(String skill, SkillData data, int width) {
       this.skill = skill;
       this.data = data;
+      this.width = width;
     }
 
     private String skill() {
@@ -395,7 +374,7 @@ public final class InventorySkillsPanel extends AbstractWidget {
       // Provider packets replace Experience objects; its row retains the constructor reference.
       if (widget == null || current != experience) {
         experience = current;
-        widget = new PlayerSkillWidget(PANEL_WIDTH - 23, skill, data);
+        widget = new PlayerSkillWidget(width, skill, data);
       }
       return widget;
     }

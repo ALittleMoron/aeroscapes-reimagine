@@ -8,6 +8,11 @@ import dev.aeroscapes.magic.MagicTalents;
 import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.SpellPractice;
+import dev.aeroscapes.races.CharacterClass;
+import dev.aeroscapes.races.Profession;
+import dev.aeroscapes.races.Race;
+import dev.aeroscapes.races.RaceIdentity;
+import dev.aeroscapes.races.RaceTraits;
 import harmonised.pmmo.api.APIUtils;
 import harmonised.pmmo.config.Config;
 import harmonised.pmmo.core.Core;
@@ -72,6 +77,7 @@ final class ProgressionRegression {
                     "farming",
                     "cooking",
                     "enchanting",
+                    "brewing",
                     "pickaxe_handling",
                     "axe_handling",
                     "shovel_handling",
@@ -96,6 +102,7 @@ final class ProgressionRegression {
       }
     }
     verifyActionRouting(level, position);
+    verifyLearningRates(level, position);
     verifyCombatPath(
         level, position, WARRIOR, List.of("shield_handling", "shield_shove", "wide_shield_shove"));
     verifyCombatPath(
@@ -130,6 +137,69 @@ final class ProgressionRegression {
                   && provider.getPointsLeft(player, category).orElseThrow() == 0,
               category + " level " + practiceLevel + " funds " + node + " without class credit");
         }
+      } finally {
+        listPlayer(level, player, false);
+      }
+    }
+  }
+
+  private static void verifyLearningRates(ServerLevel level, Vec3 position) {
+    require(
+        RaceTraits.practiceBonusPercent(
+                    Race.ELF, CharacterClass.WARRIOR, Profession.FARMER, "magic")
+                == 0
+            && RaceTraits.practiceBonusPercent(
+                    Race.ELF, CharacterClass.WARRIOR, Profession.FARMER, "archery")
+                == 10
+            && RaceTraits.practiceBonusPercent(
+                    Race.DWARF, CharacterClass.MAGE, Profession.FARMER, "farming")
+                == 10
+            && RaceTraits.practiceBonusPercent(Race.HUMAN, CharacterClass.MAGE, null, "combat")
+                == -20
+            && RaceTraits.practiceBonusPercent(Race.HUMAN, CharacterClass.RANGER, null, "combat")
+                == -10
+            && RaceTraits.practiceBonusPercent(
+                    Race.GOBLIN, CharacterClass.RANGER, null, "enchanting")
+                == -10,
+        "The preview combines the selected race, class and profession rates");
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "LearningRates", position, null)) {
+      var player = session.player;
+      listPlayer(level, player, true);
+      try {
+        require(
+            RaceIdentity.choose(
+                player,
+                Race.DWARF,
+                0,
+                CharacterClass.WARRIOR,
+                "quick_block",
+                Profession.FARMER,
+                "extra_harvest"),
+            "A dwarf can choose Warrior and Farmer for the actual practice checks");
+        long archery = APIUtils.getXp("archery", player);
+        long magic = MagicPractice.credit(player);
+        long farming = APIUtils.getXp("farming", player);
+        CompoundTag identity =
+            player.getPersistentData().getCompound("aeroscapes_reimagine_racial_traits");
+        identity.putInt("archery_fifths", 4);
+        APIUtils.addXp("archery", player, 1);
+        require(
+            APIUtils.getXp("archery", player) - archery == 1,
+            "The first 90% award retains the legacy four-fifths fraction");
+        for (int i = 1; i < 10; i++) APIUtils.addXp("archery", player, 1);
+        require(
+            APIUtils.getXp("archery", player) - archery == 9,
+            "Ten one-point awards at 90% credit exactly nine Archery XP");
+        for (int i = 0; i < 10; i++) {
+          MagicPractice.award(player, 1);
+          APIUtils.addXp("farming", player, 1);
+        }
+        require(
+            MagicPractice.credit(player) - magic == 8, "Magic credit uses the Warrior's 80% rate");
+        require(
+            APIUtils.getXp("farming", player) - farming == 11,
+            "The chosen Farmer's bonus offsets the inherited Farming drawback");
       } finally {
         listPlayer(level, player, false);
       }

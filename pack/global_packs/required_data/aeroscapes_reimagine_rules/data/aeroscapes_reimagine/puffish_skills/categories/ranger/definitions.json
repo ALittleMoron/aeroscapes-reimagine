@@ -908,5 +908,135 @@
     },
     "rewards": [],
     "cost": 1
+  },
+  "poisoner_prepared_hit": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_prepared_hit.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_prepared_hit.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_prepared_hit.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 2
+  },
+  "poisoner_coating": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_coating.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_coating.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_coating.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 2
+  },
+  "poisoner_dart": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_dart.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_dart.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_dart.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 2
+  },
+  "poisoner_brewing_affinity": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_brewing_affinity.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_brewing_affinity.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_brewing_affinity.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 1
+  },
+  "poisoner_long_splash": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_long_splash.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_long_splash.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_long_splash.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 3
   }
 }

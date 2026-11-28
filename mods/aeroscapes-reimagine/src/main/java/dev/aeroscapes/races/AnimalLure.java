@@ -37,7 +37,7 @@ public final class AnimalLure {
   public static final String FOLLOWING = "animal_lure_active";
   private static final String UNAVAILABLE = "animal_lure_unavailable";
   private static final String COOLDOWN = "animal_lure_ready_at";
-  private static final int COOLDOWN_TICKS = 120 * 20;
+  public static final int COOLDOWN_TICKS = 120 * 20;
   private static final Map<UUID, Lure> ACTIVE = new HashMap<>();
 
   private AnimalLure() {}

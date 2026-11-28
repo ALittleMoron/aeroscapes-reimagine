@@ -1,6 +1,14 @@
 [
   {
     "targets": {
+      "ofdM7yJE": "ReqQpW6c",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Ecliptic Seasons 0.15.5.1 reads NeoForge 21.1.244 chunk attachments in background mesh builds. Initialize a thread-safe attachment map before each client LevelChunk is published, retaining native attachment APIs and seasonal rendering."
+  },
+  {
+    "targets": {
       "joEfVgkn": "PV8oLZ1q",
       "oWaK0Q19": "44pLdPGg",
       "LNytGWDc": "UjX6dr61",

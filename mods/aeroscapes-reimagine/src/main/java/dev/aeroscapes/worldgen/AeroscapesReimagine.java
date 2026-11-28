@@ -46,8 +46,15 @@ public final class AeroscapesReimagine {
           "aeroscapesLargeStartingIsland",
           GameRules.Category.MISC,
           GameRules.BooleanValue.create(false));
+  public static final GameRules.Key<GameRules.IntegerValue> STARTING_LOCATION =
+      GameRules.register(
+          "aeroscapesStartingLocation", GameRules.Category.MISC, GameRules.IntegerValue.create(-1));
+  public static final GameRules.Key<GameRules.IntegerValue> STARTING_SEASON =
+      GameRules.register(
+          "aeroscapesStartingSeason", GameRules.Category.MISC, GameRules.IntegerValue.create(-1));
   private static final Logger LOGGER = LogUtils.getLogger();
   private static final int MINIMUM_SPAWN_Y = 50;
+  private static final int MAXIMUM_LOW_SPAWN_Y = 112;
   private static final int SEARCH_RADIUS = 4096;
   private static final int SEARCH_STEP = 128;
   private static final int MAXIMUM_GENERATED_CANDIDATES = 12;
@@ -58,6 +65,7 @@ public final class AeroscapesReimagine {
 
   public AeroscapesReimagine(IEventBus modBus, ModContainer container) {
     dev.aeroscapes.magic.RacialAbilities.register(modBus);
+    dev.aeroscapes.equipment.combat.Poisoner.register(modBus);
     dev.aeroscapes.survival.NutritionDeficits.register(modBus);
     if (ModList.get().isLoaded("neoorigins") && ModList.get().isLoaded("pehkui")) {
       dev.aeroscapes.races.RaceIdentity.register();
@@ -118,6 +126,7 @@ public final class AeroscapesReimagine {
         dev.aeroscapes.equipment.combat.WeaponProficiency.register();
         dev.aeroscapes.progression.ProgressionBridge.register();
         dev.aeroscapes.equipment.combat.BeastmasterCompanions.register();
+        modBus.addListener(dev.aeroscapes.equipment.combat.BeastmasterNetwork::register);
         if (ModList.get().isLoaded("irons_spellbooks"))
           dev.aeroscapes.progression.SpellPractice.register();
       }
@@ -155,6 +164,10 @@ public final class AeroscapesReimagine {
     NonVoidProjectionProcessor.register(modBus);
     GroundedRibbitPaths.register(modBus);
     InteractiveStructureLocator.register();
+    if (ModList.get().isLoaded("sable")
+        && ModList.get().isLoaded("simulated")
+        && ModList.get().isLoaded("aeronautics")
+        && ModList.get().isLoaded("create")) StarterShips.register();
     NeoForge.EVENT_BUS.addListener(AeroscapesReimagine::selectSpawn);
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, FeaturePreparation::prepare);
   }
@@ -165,14 +178,52 @@ public final class AeroscapesReimagine {
         || !(level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator generator)) {
       return;
     }
-    BlockPos climateSpawn = level.getChunkSource().randomState().sampler().findSpawnPosition();
-    BlockPos origin = new ChunkPos(climateSpawn).getMiddleBlockPosition(0);
-    Map<Long, Integer> naturalHeights = new HashMap<>();
     IslandTerrain terrain = IslandTerrain.from(level.getChunkSource().randomState());
-    if (terrain != null && level.getGameRules().getBoolean(LARGE_STARTING_ISLAND)) {
-      selectMountainSpawn(event, level, generator, origin, terrain.layout(), naturalHeights);
-      return;
+    var location = StartingLocation.selected(level.getGameRules());
+    if (terrain != null) {
+      switch (location) {
+        case MOUNTAIN_ISLAND -> {
+          selectMountainSpawn(
+              event,
+              level,
+              generator,
+              climateSpawnOrigin(level),
+              terrain.layout(),
+              new HashMap<>());
+          return;
+        }
+        case LOW_ISLAND -> {
+          BlockPos low = lowIslandSpawn(level, generator, terrain.layout());
+          if (low != null) {
+            setSpawn(event, level, generator, low);
+            return;
+          }
+        }
+        case LAND_VILLAGE, SKY_VILLAGE -> {
+          if (trySelectVillageSpawn(event, level, location)) return;
+        }
+        case DOCKED_SHIP, FREE_SHIP ->
+            LOGGER.warn(
+                "Starter airship mode {} is unavailable for seed {}; using a natural island",
+                location,
+                level.getSeed());
+        case ORDINARY_ISLAND -> {}
+      }
+    } else if (location.requiresStructures()) {
+      logUnavailableVillage(level, location, "island terrain is inactive");
     }
+    setSpawn(event, level, generator, ordinarySpawnAnchor(level, generator));
+  }
+
+  public static BlockPos climateSpawnOrigin(ServerLevel level) {
+    BlockPos climateSpawn = level.getChunkSource().randomState().sampler().findSpawnPosition();
+    return new ChunkPos(climateSpawn).getMiddleBlockPosition(0);
+  }
+
+  public static BlockPos ordinarySpawnAnchor(
+      ServerLevel level, NoiseBasedChunkGenerator generator) {
+    BlockPos origin = climateSpawnOrigin(level);
+    Map<Long, Integer> naturalHeights = new HashMap<>();
     int generatedCandidates = 0;
     int gridRadius = SEARCH_RADIUS / SEARCH_STEP;
     for (int ring = 0; ring <= gridRadius; ring++) {
@@ -194,7 +245,6 @@ public final class AeroscapesReimagine {
           generatedCandidates++;
           BlockPos spawn = validateSpawn(level, x, z);
           if (spawn == null) continue;
-          setSpawn(event, level, generator, spawn);
           LOGGER.info(
               "Selected natural island spawn {} for seed {} after {} full candidate probes and {}"
                   + " raw columns",
@@ -202,11 +252,52 @@ public final class AeroscapesReimagine {
               level.getSeed(),
               generatedCandidates,
               naturalHeights.size());
-          return;
+          return spawn;
         }
       }
     }
     throw noSpawn(level, generatedCandidates);
+  }
+
+  @org.jetbrains.annotations.Nullable
+  private static BlockPos lowIslandSpawn(
+      ServerLevel level, NoiseBasedChunkGenerator generator, IslandLayout layout) {
+    BlockPos origin = climateSpawnOrigin(level);
+    Map<Long, Integer> naturalHeights = new HashMap<>();
+    int generated = 0;
+    for (BlockPos column : LowIslandSpawn.candidates(layout, origin, SEARCH_RADIUS)) {
+      if (generated == MAXIMUM_GENERATED_CANDIDATES) break;
+      int x = column.getX();
+      int z = column.getZ();
+      if (belowLowCeiling(naturalHeight(level, generator, naturalHeights, x, z))
+              == IslandFootprint.NO_LAND
+          || !IslandFootprint.accepts(
+              (dx, dz) ->
+                  belowLowCeiling(
+                      naturalHeight(level, generator, naturalHeights, x + dx, z + dz)))) {
+        continue;
+      }
+      generated++;
+      BlockPos spawn = validateSpawn(level, x, z, MAXIMUM_LOW_SPAWN_Y);
+      if (spawn == null) continue;
+      LOGGER.info(
+          "Selected low island spawn {} for seed {} after {} full candidate probes",
+          spawn,
+          level.getSeed(),
+          generated);
+      return spawn;
+    }
+    LOGGER.warn(
+        "Could not find a low island between Y {} and {} for seed {} after {} probes; using a natural island",
+        MINIMUM_SPAWN_Y,
+        MAXIMUM_LOW_SPAWN_Y,
+        level.getSeed(),
+        generated);
+    return null;
+  }
+
+  private static int belowLowCeiling(int y) {
+    return y <= MAXIMUM_LOW_SPAWN_Y ? y : IslandFootprint.NO_LAND;
   }
 
   private static void selectMountainSpawn(
@@ -259,22 +350,64 @@ public final class AeroscapesReimagine {
             + probed
             + " terrain probes and "
             + generated
-            + " full candidate probes). Turn off Large starting island or try another seed.");
+            + " full candidate probes). Choose another starting location or seed.");
   }
 
   private static BlockPos validateSpawn(ServerLevel level, int x, int z) {
+    return validateSpawn(level, x, z, Integer.MAX_VALUE);
+  }
+
+  private static BlockPos validateSpawn(ServerLevel level, int x, int z, int maximumY) {
     BlockPos spawn = PlayerRespawnLogic.getOverworldRespawnPos(level, x, z);
     return spawn != null
             && spawn.getY() >= MINIMUM_SPAWN_Y
+            && spawn.getY() <= maximumY
             && IslandFootprint.accepts(
-                (offsetX, offsetZ) ->
-                    generatedHeight(level, spawn.getX() + offsetX, spawn.getZ() + offsetZ))
-            && safeSpawnArea(level, spawn)
+                (offsetX, offsetZ) -> {
+                  int height =
+                      generatedHeight(level, spawn.getX() + offsetX, spawn.getZ() + offsetZ);
+                  return height <= maximumY ? height : IslandFootprint.NO_LAND;
+                })
+            && safeSpawnArea(level, spawn, maximumY)
         ? spawn
         : null;
   }
 
-  private static void setSpawn(
+  private static boolean trySelectVillageSpawn(
+      LevelEvent.CreateSpawnPosition event, ServerLevel level, StartingLocation location) {
+    var site =
+        VillageStartingSpawn.find(level, climateSpawnOrigin(level), location)
+            .resultOrPartial(reason -> logUnavailableVillage(level, location, reason))
+            .orElse(null);
+    if (site == null) return false;
+    BlockPos spawn = site.landing();
+    if (site.bonusChest() != null
+        && !VillageStartingSpawn.placeBonusChest(level, site.bonusChest())) {
+      logUnavailableVillage(level, location, "could not place the requested bonus chest");
+      return false;
+    }
+    VillageStartingLanding.record(level, spawn);
+    event.getSettings().setSpawn(spawn, 0.0f);
+    event.setCanceled(true);
+    LOGGER.info(
+        "Selected {} spawn {} in {} for seed {}",
+        location,
+        spawn,
+        site.structure(),
+        level.getSeed());
+    return true;
+  }
+
+  private static void logUnavailableVillage(
+      ServerLevel level, StartingLocation location, String reason) {
+    LOGGER.warn(
+        "Using an ordinary island for seed {} after {} was unavailable: {}",
+        level.getSeed(),
+        location,
+        reason);
+  }
+
+  static void setSpawn(
       LevelEvent.CreateSpawnPosition event,
       ServerLevel level,
       NoiseBasedChunkGenerator generator,
@@ -329,7 +462,7 @@ public final class AeroscapesReimagine {
         });
   }
 
-  private static boolean safeSpawnArea(ServerLevel level, BlockPos spawn) {
+  private static boolean safeSpawnArea(ServerLevel level, BlockPos spawn, int maximumY) {
     AABB standingBounds = EntityType.PLAYER.getDimensions().makeBoundingBox(Vec3.ZERO);
     if (!safeSpawnPosition(level, spawn)
         || !level.noCollision(standingBounds.move(spawn.getBottomCenter()))) {
@@ -344,7 +477,7 @@ public final class AeroscapesReimagine {
         if (feet == null || !level.noCollision(standingBounds.move(feet.getBottomCenter()))) {
           continue;
         }
-        if (!safeSpawnPosition(level, feet)) {
+        if (feet.getY() > maximumY || !safeSpawnPosition(level, feet)) {
           return false;
         }
       }

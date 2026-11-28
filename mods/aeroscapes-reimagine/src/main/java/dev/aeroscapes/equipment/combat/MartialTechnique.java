@@ -22,6 +22,7 @@ public enum MartialTechnique {
   SHIELD_SHOVE("shield_shove", 0, 100),
   OFFENSIVE_STANCE("offensive_stance", 100, 440),
   DUELIST_PARRY("duelist_parry", 8, 100),
+  POISONER_PREPARED_HIT("poisoner_prepared_hit", 160, 240),
   BEASTMASTER_FOX("beastmaster_fox", 0, 0),
   BEASTMASTER_WOLF("beastmaster_wolf", 0, 0),
   BEASTMASTER_BEAR("beastmaster_bear", 0, 0),
@@ -47,7 +48,12 @@ public enum MartialTechnique {
     this.cooldownTicks = cooldownTicks;
     this.icon =
         ResourceLocation.fromNamespaceAndPath(
-            "aeroscapes_reimagine", "textures/technique/" + talent + ".png");
+            "aeroscapes_reimagine",
+            (talent.equals("poisoner_prepared_hit")
+                    ? "textures/gui/skills/talents/"
+                    : "textures/technique/")
+                + talent
+                + ".png");
   }
 
   public String id() {

@@ -1,0 +1,7 @@
+{
+  "parent": ["eclipticseasons:seasons/spring"],
+  "apply_target": {
+    "blocks": ["minecraft:dandelion", "minecraft:allium"]
+  },
+  "climate": "eclipticseasons:temperate"
+}

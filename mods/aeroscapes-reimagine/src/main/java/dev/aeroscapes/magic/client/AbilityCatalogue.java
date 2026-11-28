@@ -1,11 +1,16 @@
 package dev.aeroscapes.magic.client;
 
+import dev.aeroscapes.equipment.combat.MartialTechnique;
 import dev.aeroscapes.magic.AbilityNetwork;
+import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.races.AnimalLure;
+import dev.aeroscapes.races.ClassProgression;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.Function;
+import javax.annotation.Nullable;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Catalogue visibility and preparation eligibility are independent of current casting resources.
@@ -29,6 +34,23 @@ public final class AbilityCatalogue {
                     || entry.id().toLowerCase(Locale.ROOT).contains(normalized))
         .sorted(Comparator.comparing(entry -> name.apply(entry.id())))
         .toList();
+  }
+
+  @Nullable
+  public static String assignableTalent(
+      ResourceLocation category,
+      String node,
+      boolean learned,
+      Function<String, AbilityNetwork.Entry> entries) {
+    if (!learned) return null;
+    String id = "aeroscapes_reimagine:" + node;
+    boolean martial =
+        MartialTechnique.byId(id) != null
+            && category.equals(ClassProgression.categoryForTalent(node));
+    boolean farming =
+        AnimalLure.ID.equals(id) && category.equals(ProfessionDiscipline.FARMING.category());
+    if (!martial && !farming) return null;
+    return assignmentReason(entries.apply(id)).isEmpty() ? id : null;
   }
 
   public static String assignmentReason(AbilityNetwork.Entry entry) {

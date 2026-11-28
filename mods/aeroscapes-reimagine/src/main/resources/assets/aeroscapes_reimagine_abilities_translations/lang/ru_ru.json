@@ -3,7 +3,6 @@
   "aeroscapes_reimagine.abilities.ready": "Готово к применению",
   "aeroscapes_reimagine.abilities.waiting": "Ожидание данных о ваших способностях.",
   "aeroscapes_reimagine.abilities.empty": "Пустая ячейка",
-  "aeroscapes_reimagine.abilities.empty_hud": "Пусто",
   "aeroscapes_reimagine.abilities.empty_selected": "Ячейка способностей %s пуста",
   "aeroscapes_reimagine.abilities.prepare_hint": "Подготовьте способности в инвентаре",
   "aeroscapes_reimagine.abilities.mana": "Мана: %s, затраты: %s",

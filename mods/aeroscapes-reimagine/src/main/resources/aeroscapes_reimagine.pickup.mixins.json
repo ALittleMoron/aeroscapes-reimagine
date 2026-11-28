@@ -8,7 +8,8 @@
     "ItemPickupDelayAccess",
     "PickupPacketMixin",
     "DropPacketMixin",
-    "PickupTransferMixin"
+    "PickupTransferMixin",
+    "ItemContactPickupMixin"
   ],
   "client": [
     "CreativeCoreIngredientTypeMixin",

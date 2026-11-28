@@ -2,6 +2,7 @@ package dev.aeroscapes.worldgen;
 
 /** Seeded, bounded island geometry shared by terrain and local-water placement. */
 public record IslandLayout(long seed) {
+  static final int SMALL_CELL_SIZE = 256;
   static final int LARGE_CELL_SIZE = 1536;
   private static final long LARGE_SALT = 0x576da367de7L;
   private static final double LARGE_CHANCE = 0.153;
@@ -34,11 +35,11 @@ public record IslandLayout(long seed) {
   }
 
   public SmallIsland smallIsland(int x, int z, int layer) {
-    long key = cell(x, z, 256, layer * 42595009L);
+    long key = cell(x, z, SMALL_CELL_SIZE, layer * 42595009L);
     if (random(key) >= 0.12) return null;
     return new SmallIsland(
-        Math.floorDiv(x, 256) * 256 + 80 + (int) (random(key + 1) * 96),
-        Math.floorDiv(z, 256) * 256 + 80 + (int) (random(key + 2) * 96),
+        Math.floorDiv(x, SMALL_CELL_SIZE) * SMALL_CELL_SIZE + 80 + (int) (random(key + 1) * 96),
+        Math.floorDiv(z, SMALL_CELL_SIZE) * SMALL_CELL_SIZE + 80 + (int) (random(key + 2) * 96),
         16 + Math.pow(random(key + 4), 2) * 48,
         -72 + layer * 94 + random(key + 3) * 60 - 30,
         0.75 + random(key + 9) * 0.35,

@@ -216,6 +216,13 @@ final class TestShipPlayerSession implements AutoCloseable {
     return reason;
   }
 
+  @Nullable
+  TranslatableContents takeArmorEquipDenial() {
+    var denial = connection.armorEquipDenial;
+    connection.armorEquipDenial = null;
+    return denial;
+  }
+
   int jellyShelterHints() {
     return connection.jellyShelterHints;
   }
@@ -312,6 +319,7 @@ final class TestShipPlayerSession implements AutoCloseable {
     private final Map<Holder<MobEffect>, Packet<?>> effectChanges = new HashMap<>();
     @Nullable private AbilityNetwork.Snapshot abilities;
     @Nullable private TranslatableContents studyProgress;
+    @Nullable private TranslatableContents armorEquipDenial;
     @Nullable private AbilityNetwork.StudyCompleted studyCompleted;
     private final Map<
             String, net.puffish.skillsmod.server.network.packets.out.PointsUpdateOutPacket>
@@ -359,6 +367,11 @@ final class TestShipPlayerSession implements AutoCloseable {
           && chat.content().getContents() instanceof TranslatableContents text
           && text.getKey().equals("aeroscapes_reimagine.abilities.study.notice.progress"))
         studyProgress = text;
+      if (packet instanceof ClientboundSystemChatPacket chat
+          && chat.overlay()
+          && chat.content().getContents() instanceof TranslatableContents text
+          && text.getKey().equals("tooltip.aeroscapes_reimagine.armor.equip_denied"))
+        armorEquipDenial = text;
       if (packet instanceof ClientboundCustomPayloadPacket message) lastPayload = message.payload();
       if (packet instanceof ClientboundUpdateMobEffectPacket effect)
         effectChanges.put(effect.getEffect(), effect);

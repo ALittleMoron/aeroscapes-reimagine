@@ -15,7 +15,9 @@ public final class HusbandryMixinPlugin implements IMixinConfigPlugin {
   public boolean shouldApplyMixin(String target, String mixin) {
     return available("animalhusbandry", "0.6.0")
         && available("neoforge", "21.1.244")
-        && (!mixin.endsWith("FowlGeneticAppearanceMixin") || available("fowlplay", "1.2.3"));
+        && (!(mixin.endsWith("FowlGeneticAppearanceMixin")
+                || mixin.endsWith("WildBirdNestingMixin"))
+            || available("fowlplay", "1.2.3"));
   }
 
   private static boolean available(String id, String expected) {

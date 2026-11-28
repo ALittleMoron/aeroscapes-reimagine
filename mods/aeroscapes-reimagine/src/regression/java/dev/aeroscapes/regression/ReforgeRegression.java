@@ -57,6 +57,7 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.CrossbowItem;
@@ -89,6 +90,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.puffish.skillsmod.SkillsMod;
 import sfiomn.legendarysurvivaloverhaul.api.thirst.HydrationEnum;
 import sfiomn.legendarysurvivaloverhaul.api.thirst.ThirstUtil;
+import top.theillusivec4.curios.common.inventory.container.CuriosContainer;
 
 final class ReforgeRegression {
   private ReforgeRegression() {}
@@ -275,7 +277,7 @@ final class ReforgeRegression {
       verifyTheurgy(player);
       verifySharedDefense(player);
       verifyArmorSpellSelection(player);
-      verifySpecialistArmor(player);
+      verifySpecialistArmor(session);
       verifyPaidCasting(player);
       verifyEngineering(player);
     }
@@ -696,7 +698,8 @@ final class ReforgeRegression {
     }
   }
 
-  private static void verifySpecialistArmor(ServerPlayer player) {
+  private static void verifySpecialistArmor(TestShipPlayerSession session) {
+    var player = session.player;
     var level = player.serverLevel();
     var skills = SkillsMod.getInstance();
     var combat = ResourceLocation.parse(ProgressionBridge.COMBAT_CATEGORY);
@@ -743,6 +746,7 @@ final class ReforgeRegression {
     var inventory = player.inventoryMenu;
     var source = inventory.getSlot(9);
     var previous = source.getItem();
+    var menus = List.of(inventory, new CuriosContainer(121, player.getInventory()));
     for (var set : SpecialistArmor.Set.values()) {
       String talent =
           set == SpecialistArmor.Set.WINDWARD ? "ranger_armor_training" : "rogue_armor_training";
@@ -759,9 +763,23 @@ final class ReforgeRegression {
                     .getResult()
                     .consumesAction(),
             "Untrained specialist armor is denied by the equipment predicate, menu and item use");
-        source.set(piece.getDefaultInstance());
-        inventory.quickMoveStack(player, 9);
-        require(menuSlot.getItem().isEmpty(), "Shift-click cannot equip an untrained " + piece);
+        require(session.takeArmorEquipDenial() != null, "Item use names the required training");
+        for (var menu : menus) {
+          var input = menu.getSlot(9);
+          for (int button : new int[] {0, 1}) {
+            input.set(piece.getDefaultInstance());
+            menu.clicked(9, button, ClickType.QUICK_MOVE, player);
+            var denial = session.takeArmorEquipDenial();
+            require(
+                player.getItemBySlot(slot).isEmpty() && input.getItem().is(piece),
+                "Shift-click cannot equip untrained " + piece + " from " + menu.getClass());
+            require(
+                denial != null
+                    && denial.getArgs().length == 1
+                    && set.trainingName().equals(denial.getArgs()[0]),
+                "Shift-click reports the required training for " + piece);
+          }
+        }
       }
       skills.tryUnlockSkill(player, ranger, talent, true);
       for (var piece : set.items()) {
@@ -769,12 +787,19 @@ final class ReforgeRegression {
         var slot = player.getEquipmentSlotForItem(stack);
         require(stack.canEquip(slot, player), "Ranger talent permits equipping the matching set");
         if (slot == EquipmentSlot.CHEST) stack.enchant(protection, 4);
-        source.set(stack);
-        require(
-            !inventory.quickMoveStack(player, 9).isEmpty()
-                && source.getItem().isEmpty()
-                && player.getItemBySlot(slot).is(piece),
-            "Shift-click equips a trained " + piece);
+        for (var menu : menus) {
+          var input = menu.getSlot(9);
+          for (int button : new int[] {0, 1}) {
+            player.setItemSlot(slot, ItemStack.EMPTY);
+            input.set(stack.copy());
+            menu.clicked(9, button, ClickType.QUICK_MOVE, player);
+            require(
+                input.getItem().isEmpty()
+                    && ItemStack.isSameItemSameComponents(player.getItemBySlot(slot), stack)
+                    && session.takeArmorEquipDenial() == null,
+                "Shift-click equips trained " + piece + " from " + menu.getClass());
+          }
+        }
       }
       player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
       detectEquipmentUpdates(player);

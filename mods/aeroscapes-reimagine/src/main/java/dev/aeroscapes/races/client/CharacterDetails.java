@@ -3,6 +3,7 @@ package dev.aeroscapes.races.client;
 import static dev.aeroscapes.races.client.RaceVisuals.text;
 
 import dev.aeroscapes.progression.ProfessionDiscipline;
+import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.CharacterSubclass;
 import dev.aeroscapes.races.ClassProgression;
@@ -10,7 +11,9 @@ import dev.aeroscapes.races.ClassTraits;
 import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceTraits;
+import harmonised.pmmo.setup.datagen.LangProvider;
 import java.text.NumberFormat;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -20,6 +23,10 @@ final class CharacterDetails {
 
   static MutableComponent className(CharacterClass characterClass) {
     return text("class." + characterClass.id() + ".name");
+  }
+
+  static MutableComponent classBenefits(CharacterClass characterClass) {
+    return text("class." + characterClass.id() + ".benefits");
   }
 
   static MutableComponent subclassName(CharacterSubclass subclass) {
@@ -134,8 +141,13 @@ final class CharacterDetails {
       CharacterClass characterClass, String starter, boolean expanded) {
     String key = "class." + characterClass.id() + ".";
     var details = className(characterClass).append("\n").append(text(key + "description"));
-    section(details, text("class_benefits"), ChatFormatting.GREEN, text(key + "benefits"));
-    section(details, text("class_drawbacks"), ChatFormatting.GOLD, text("no_class_penalty"));
+    section(
+        details,
+        text("class_benefits"),
+        ChatFormatting.GREEN,
+        classBenefits(characterClass).append("\n").append(classRates(characterClass, true)));
+    section(
+        details, text("class_drawbacks"), ChatFormatting.GOLD, classRates(characterClass, false));
     section(
         details,
         text("starter", talent(starter, "title")),
@@ -147,6 +159,23 @@ final class CharacterDetails {
       if (characterClass == CharacterClass.RANGER)
         details.append("\n").append(text("light_weapons"));
       details.append("\n").append(text("talent_access"));
+    }
+    return details;
+  }
+
+  private static Component classRates(CharacterClass characterClass, boolean benefits) {
+    var details = Component.empty();
+    for (String skill :
+        List.of(
+            ProgressionBridge.WARRIOR_PRACTICE,
+            ProgressionBridge.RANGER_PRACTICE,
+            "archery",
+            "magic")) {
+      int modifier = RaceTraits.classPracticeModifier(characterClass, skill);
+      if (modifier == 0 || (modifier > 0) != benefits) continue;
+      if (!details.getSiblings().isEmpty()) details.append(" · ");
+      details.append(
+          text("rate_source", LangProvider.skill(skill), benefits ? "+" + modifier : modifier));
     }
     return details;
   }

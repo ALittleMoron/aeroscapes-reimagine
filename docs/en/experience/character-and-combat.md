@@ -38,7 +38,9 @@ Practice XP appears below Jade's information about the block or creature you are
 
 [Project MMO](https://modrinth.com/mod/project-mmo) tracks skills that grow through your own work, from melee and spellcasting to gathering, crafting and handling tools. Each skill reaches level 50, and every level takes a little more practice than the previous one. Death keeps all levels.
 
-Hits with swords, axes and other conventional melee weapons and successful blocks with a shield earn Warrior points through practice. Ranged and light-weapon hits and damage dealt by your Beastmaster companions build the same Ranger balance. Magic practice earns Mage points and credits each native casting pulse with half its actual mana cost after discounts, rounded down with a minimum of one XP. Scroll pulses use their original mana cost and a free recast gives one XP. Continuous spells train while you channel them. Ordinary repeated or safe spell practice keeps giving experience. Enchanting at an enchanting table also trains Magic. Brewing or using potions gives no skill experience.
+Open **Skills** on the character sheet to search your trained levels. Archery tracks ranged proficiency. Open **Talents → Ranger** to see the separate Ranger practice level and progress to the next talent point.
+
+Hits with swords, axes and other conventional melee weapons and successful blocks with a shield earn Warrior points through practice. Ranged and light-weapon hits and damage dealt by your Beastmaster companions build the same Ranger balance. Magic practice earns Mage points and uses half the mana cost after discounts as the base XP for each ordinary casting pulse, rounded down to at least one before learning modifiers. Scroll pulses use their original mana cost and a free recast gives one XP. Continuous spells train while you channel them. Ordinary repeated or safe spell practice keeps giving experience. Enchanting at an enchanting table also trains Magic. Successful manual batches train Brewing once per batch. Drinking a potion and automated batches give no personal practice. Use a brewing stand or an ordinary cauldron with Toil and Trouble. After Recipe Mastery I, learn **Aspect Experiments** to prepare shared-aspect recipes in an Aspect Cauldron. The Field Guide shows how to combine a feather and sugar for a Speed aspect.
 
 Mining stone, cutting wood and digging train Gathering. Crafting trains Crafting, while crafting food trains Cooking instead. Taking finished items out of a furnace trains Cooking for food and Smithing for everything else, such as metal or glass; a furnace fed by hoppers trains nobody. Placing construction blocks trains Building. Harvesting ripe crops, breeding animals and making a successful catch train Farming. Ordinary mobs, mob farms where you land the blows and repeated cheap crafts always give some experience.
 
@@ -48,7 +50,7 @@ Copper and iron tool training are available independently. Steel, diamond and ne
 
 Before training, a tool breaks suitable blocks more slowly. Some right-click actions, such as tilling or shearing, have a short pause before you can repeat them. A diamond pickaxe can still harvest obsidian. On stone, an iron pickaxe with its talent can work faster than a diamond pickaxe whose talent you have yet to learn. Applied enchantments, including Efficiency and Mending, keep their effects. The Smithing tree still determines which tools you can make.
 
-Warrior, Ranger and Mage each earn and spend their own points. Any character can develop all three trees at the same costs and prerequisites. Subclasses share their class's balance. Warrior contains melee weapons, heavy armor, shields, Defender and Berserker. Ranger groups shooting, light weapons, light armor and animal companions on one tree. Mage keeps the four spell directions on one tree. The [magic guide](../magic/) explains spell learning, scroll ranks and special discoveries.
+Warrior, Ranger and Mage each earn and spend their own points. Any character can develop all three trees at the same costs and prerequisites. Subclasses share their class's balance. Warrior contains melee weapons, heavy armor, shields, Defender and Berserker. Ranger groups shooting, light weapons, light armor, animal companions and Poisoner on one tree. Mage keeps the four spell directions on one tree. The [magic guide](../magic/) explains spell learning, scroll ranks and special discoveries.
 
 | Credited magic XP | Interval between points | Total magic-earned points at the end of the stage |
 | ----------------- | ----------------------: | ------------------------------------------------: |
@@ -61,15 +63,15 @@ Magic practice continues earning points at the same rate after level 50. Each pr
 
 Magic levels now follow their own practice curve; the other skills keep their previous curves. Mastery readiness and point rewards use the same credited magic XP. For example, Magic level 15 requires 4,301 XP, level 30 requires 21,101, level 45 requires 57,701 and level 50 requires 72,701. Reaching a mastery level opens its prerequisite, while buying the talent still costs a point.
 
-Open the inventory and press **Talents** below the nutrients button. Pick **Classes** or **Professions**, then choose a tree on the second row. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows all three classes, six professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
+Open **Character → Talents** from the inventory. Pick **Classes** or **Professions**, then choose a tree on the second row. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows all three classes, seven professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
 
-Select a node to read its effect and price, then press **Learn**. Drag the tree to move, use the wheel to zoom, or press **Overview** to fit the whole tree. Search highlights matching talents. Enter selects and centers the next match. Some talents exclude each other, such as Onslaught and Firm footing. Dashed links mark these alternatives, and the details name the other choice. Closing Talents or Nutrients returns to the ordinary inventory.
+Select a node to read its effect and price, then press **Learn**. Drag the tree to move, use the wheel to zoom, or press **Overview** to fit the whole tree. Search highlights matching talents. Enter selects and centers the next match. Some talents exclude each other, such as Onslaught and Firm footing. Dashed links mark these alternatives, and the details name the other choice. Closing Talents returns to the character sheet. Closing Nutrients returns to the inventory.
 
-To check your levels, open the inventory and click the **Skills** button with gold bars, above the nutrients button between your character and the crafting grid: a panel attached to the left side of the inventory, where the recipe book also opens, lists combat and profession skills with their progress and a search field; scroll it with the mouse wheel or drag its scrollbar, and press the button again to hide it. The Skills, Nutrients and Talents buttons are also available with the accessory slots open. Skills and accessories replace each other; closing one leaves the other closed. **P** opens the Project MMO glossary in the world. In an inventory, hover over an item and press **Ctrl+P** to inspect it in the glossary. The level list on the game screen is hidden by default so it does not cover the minimap; assign _Toggle Skill List_ in Controls to show it.
+To check your levels, open the inventory and click the **Skills** button with gold bars, above the nutrients button between your character and the crafting grid: a panel attached to the left side of the inventory, where the recipe book also opens, lists combat and profession skills with their progress and a search field; scroll it with the mouse wheel or drag its scrollbar, and press the button again to hide it. Skills, Nutrients and the character sheet are also available with the accessory slots open. Skills and accessories replace each other; closing one leaves the other closed. **P** opens the Project MMO glossary in the world. In an inventory, hover over an item and press **Ctrl+P** to inspect it in the glossary. The level list on the game screen is hidden by default so it does not cover the minimap; assign _Toggle Skill List_ in Controls to show it.
 
 ## Prepared abilities
 
-Open **Prepared abilities** from the inventory or Curios to assign, clear and rearrange learned spells, racial abilities, Amulet Step and items carrying Hex programs in three wheels with eight slots each, including during combat. Passive talents do not use these slots. Hold the middle mouse button, press 1, 2 or 3 to switch wheels, then release over a slot to select it. Tap the button to use it. A learned spell requires an equipped spellbook focus and keeps its costs and cooldown. Racial abilities and Amulet Step work without a focus. For a Hex program, keep its assigned cypher, trinket or artifact on your hotbar or in your offhand. The [magic guide](../magic/) covers controls, books, scroll study and writing Hex programs. Personal ranks and preparation survive death, relogging and dimension changes.
+Open **Character → Abilities** from the inventory to assign, clear and rearrange learned spells, racial abilities, Amulet Step and items carrying Hex programs in three wheels with eight slots each, including during combat. Passive talents do not use these slots. Hold the middle mouse button, press 1, 2 or 3 to switch wheels, then release over a slot to select it. Tap the button to use it. A learned spell requires an equipped spellbook focus and keeps its costs and cooldown. Racial abilities and Amulet Step work without a focus. For a Hex program, keep its assigned cypher, trinket or artifact on your hotbar or in your offhand. The [magic guide](../magic/) covers controls, books, scroll study and writing Hex programs. Personal ranks and preparation survive death, relogging and dimension changes.
 
 Learn melee and shield techniques in Warrior and shooting and light-weapon techniques in Ranger. Assign them to the same wheels as other abilities. Activate Shield Brace with a raised shield to hold your ground and reduce shield wear. Counterattack rewards striking the enemy you blocked, and Heavy Strike can interrupt a skeleton or pillager preparing a shot. Use Slowing Shot to create space, Marking Shot to set up a stronger second arrow, or Quick Shot to fire under pressure. Dash covers up to six blocks and opens a stronger light-weapon hit; Disengage covers up to five blocks backwards and softens the next melee hit for a moment. Both stop at obstacles and gaps. Each has its own cooldown, so you can follow one with the other as soon as the first movement ends. Flank Strike rewards hitting from the side or rear.
 
@@ -85,15 +87,29 @@ In Ranger, learn **Duelist’s Parry** in the light weapon branch and prepare it
 
 Learn **Parry Sidestep** after Duelist’s Parry in Ranger. Hold your left or right movement key when the parry succeeds to take a short step in that direction. The step requires solid ground and stops at obstacles and edges. Use the same parry activation and cooldown. The quicker manual reply is still available if the step is blocked.
 
+When a learned active talent is eligible for a slot, choose **Add to wheel**. The Abilities editor opens with that technique selected. Choose a wheel and click a slot to assign it. Closing the editor returns to the same talent.
+
 ### Beastmaster companions
 
 Spend one Ranger point on **Summon Fox**, then add the summons you learn to your preparation wheels. The companion branch progresses from fox to wolf to brown bear. Each talent starts with one animal. A fox upgrade raises the count to three and a wolf upgrade raises it to two. You can summon one bear. Each species has its own damage and protection talents.
 
-A temporary group lasts 60 seconds. A successful summon starts a 150-second cooldown shared by all species and replaces your whole previous group, even when you call the same species. **Faster Summoning** shortens that wait to 120 seconds. If the summon fails, your current group stays. The cooldown keeps running if you lose your companions.
+A temporary group lasts 60 seconds. A successful summon starts a 150-second cooldown shared by all species and replaces your whole previous group, even when you call the same species. **Faster Summoning** shortens that wait to 120 seconds. A successful summon plays a sound and a brief effect. If the summon fails, your current group stays. The cooldown keeps running if you lose your companions.
 
-Learn and prepare **Recall Companions** and **Focus Attack** in separate slots. Recall breaks off the chase and calls companions back along a reachable route, even when you aim at an enemy. For Focus Attack, aim at a hostile creature you can see within 24 blocks. Your summons earn Ranger practice for you when they deal qualifying damage, including when they attack on their own.
+Active companions keep their names, health and remaining lifetime when you save and reopen the world.
+
+Learn and prepare **Recall Companions** and **Focus Attack** in separate slots. Recall breaks off the chase and calls companions back along a reachable route, even when you aim at an enemy. For Focus Attack, aim at a visible wild creature within 24 blocks. Players, allies, villagers and owned or domesticated animals are protected. Your summons earn Ranger practice for you when they deal qualifying damage, including when they attack on their own.
+
+Both orders also reach your normally tamed wolves within 32 blocks without a summon. A seated wolf nearby stands to execute the order and stays up. Wolves you left sitting beyond that range stay where you left them.
+
+When you leave a ship for dry, safe ground, nearby summons and standing tamed wolves sharing the deck can follow you to shore. Seated wolves stay aboard.
 
 With **Persistent Companions**, summoned groups have no time limit and living animals follow you on paid waystone trips. They keep their injuries, and the shared summon cooldown keeps running. If you arrive without a safe place for the group, the same animals wait until they can land nearby. Your death dismisses them.
+
+When you have active summons, open **Animals** from the character sheet. Select an animal to see its health, attack, armor, remaining time and suitable food, or to give it a name. To heal it, hold a food listed for that animal and use it on the injured animal in the world. One item restores up to two hearts.
+
+### Poisoner
+
+Learn Poisoner with Ranger points. Activate its prepared technique before a direct melee hit. A miss or successful block keeps the charge. Later talents unlock a lasting dagger coating, single-target poison darts and longer-lasting splash poison. For the coating, sneak and use an eligible dagger with a spider eye in your other hand. Use a water bottle the same way to rinse it off. Read the Field Guide or EMI for recipes and the required talents.
 
 ## Making tools and equipment
 
@@ -159,7 +175,9 @@ In singleplayer, the world pauses until you confirm. On a server or in a world o
 
 Your race, appearance, class, subclass, profession and starting abilities persist through death, dimension changes and login. Open the portrait button in the inventory or Curios to read the same character sheet again.
 
-Open **Ear color** or **Beard color** during creation or on the character sheet. Use the rainbow strip to pick a hue, then choose its saturation and brightness in the palette. The close-up updates as you drag. Select **Done** during creation or **Apply** on the sheet to keep the choice. **Default color** restores the skin color for ears or the original brown for beards.
+Hover over a role or starter item icon on the character sheet for its details. Health and mana sit beside the portrait. The learning chart compares every skill against 100%. Hover over a row to see which traits affect it.
+
+Open **Appearance** to preview choices over your skin. Depending on your race, you can change hair, ears or a beard, and choose separate markings and adornments. Pick a hue, saturation and brightness in a color control where available. Apply saves the new look. Cancel restores the saved appearance.
 
 | Race   | Hearts | Stamina | In play                                                                                                                                                                   |
 | ------ | -----: | ------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -193,7 +211,7 @@ For a crew emblem, put a banner and dye in a loom and choose a wind rose, stone 
 | Ranger  | Fully drawn bow shots travel 10% faster | Choose Bow Stride, Steady Aim, Quick Recovery or Opening Strike. These improve movement while drawing, stationary accuracy, light-weapon attack speed or a fully charged light-weapon hit against a target at full health. |
 | Mage    | +20 maximum mana                        | Start with Magic Access, Magic Missile I and Heal I. Equip the Flimsy Journal and assign spells to your preparation wheels.                                                                                                |
 
-Warriors, Rangers and Mages earn 20% more XP from their matching class practice. Ranger practice includes ranged hits, light-weapon hits and qualifying attacks by your summons. An elf's extra archery or magic practice stacks when applicable. Your starting profession has its own practice bonus.
+Each class learns its own practice 20% faster. Warriors earn 20% less Magic XP and 10% less Archery XP. Rangers earn 20% less Magic XP and 10% less Warrior practice XP. Mages earn 20% less Archery and Warrior practice XP. Elves earn 10% less Smithing XP, dwarves 10% less Farming XP, and goblins 10% less Enchanting XP. These changes add to applicable race, class and profession bonuses.
 
 Class and subclass starting abilities are grants. Every character can learn the same talents through the appropriate tree. Light weapons include the five Farmer's Delight knives, the Wetland Whimsy dagger and the Iron's Spells 'n Spellbooks amethyst rapier.
 
@@ -207,6 +225,8 @@ Choose a profession independently of your race and class. It gives 20% more prac
 | Builder    | Reach one block farther to place, use or break blocks, or dismantle construction blocks 15% faster with the appropriate tool.          | Stone axe, 16 cobblestone                        |
 | Farmer     | Gain a 10% chance of one extra unit of ripe produce when harvesting by hand, or a 25% chance to spare your hoe when tilling.           | Stone hoe, 6 wheat seeds                         |
 | Cook       | Meals you prepare give one extra saturation point, or take 25% less time to eat. The benefit travels with the food to whoever eats it. | 2 bowls, a red and a brown mushroom, flint knife |
+| Brewer     | Learn Recipe Mastery I for longer potions or earn more practice from successful manual batches.                                        | Swiftness potion, 3 glass bottles, 2 sugar       |
+| Enchanter  | Learn Enchanting Mastery I or pay two fewer XP levels to copy a discovered Ancient Book.                                               | 2 books, 1 lapis lazuli                          |
 
 Your starter kit is issued once. If your inventory is full, make room to receive the remaining items. A machine working unattended earns no personal bonuses.
 

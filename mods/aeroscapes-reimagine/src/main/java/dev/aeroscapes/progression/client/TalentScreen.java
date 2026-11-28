@@ -3,11 +3,18 @@ package dev.aeroscapes.progression.client;
 import dev.aeroscapes.inventory.InventoryNavigation;
 import dev.aeroscapes.magic.MagicTalents;
 import dev.aeroscapes.magic.SpellKnowledge;
+import dev.aeroscapes.magic.client.AbilitiesScreen;
+import dev.aeroscapes.magic.client.AbilityCatalogue;
 import dev.aeroscapes.magic.client.AbilityClient;
+import dev.aeroscapes.mixin.progression.SkillsClientAccessor;
 import dev.aeroscapes.mixin.progression.SkillsScreenAccessor;
+import dev.aeroscapes.progression.CombatDirection;
 import dev.aeroscapes.progression.CombatTalentRequirements;
 import dev.aeroscapes.progression.ProfessionDiscipline;
+import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.client.TalentClient.ClassTree;
+import harmonised.pmmo.core.Core;
+import harmonised.pmmo.storage.Experience;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -20,7 +27,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.Predicate;
+import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -31,6 +40,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.LogicalSide;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
@@ -57,6 +67,7 @@ public final class TalentScreen extends Screen {
   private static final Location DEFAULT_LOCATION =
       new Location(Page.CLASSES, ClassTree.WARRIOR, PROFESSION_SECTIONS.getFirst());
   private final ClientSkillScreenData data;
+  @Nullable private final Screen parent;
   private final TreeViewport camera = new TreeViewport();
   private final ScrollViewport detailsScroll = new ScrollViewport();
   private final List<Button> tabs = new ArrayList<>();
@@ -66,6 +77,7 @@ public final class TalentScreen extends Screen {
   private final Set<TreeNode> searchMatches = new HashSet<>();
   private List<ClientCategoryData> fittedCategories;
   private List<TreeBranch> branches = List.of();
+  private List<TreeHeading> headings = List.of();
   private List<TreeNode> visibleNodes = List.of();
   private Page page;
   private ClassTree classTree;
@@ -74,7 +86,8 @@ public final class TalentScreen extends Screen {
   private TreeNode selected;
   private EditBox search;
   private Button overview;
-  private Button learn;
+  private Button fitButton;
+  private Button selectionAction;
   private Map<String, MagicTalentPath.Node> magicGraph = Map.of();
   private String pathGoal;
   private Set<String> pathOwned = Set.of();
@@ -87,8 +100,13 @@ public final class TalentScreen extends Screen {
   private double detailsGrab;
 
   public TalentScreen(ClientSkillScreenData data) {
+    this(data, null);
+  }
+
+  private TalentScreen(ClientSkillScreenData data, @Nullable Screen parent) {
     super(text("talents_button"));
     this.data = data;
+    this.parent = parent;
     var previous = TalentClient.lastView;
     var location = previous == null ? DEFAULT_LOCATION : previous.location();
     var available = location.available(id -> data.getCategory(id).isPresent());
@@ -96,6 +114,12 @@ public final class TalentScreen extends Screen {
     classTree = available.classTree();
     profession = available.profession();
     if (location.category().equals(available.category())) restoredView = previous;
+  }
+
+  public static void openFrom(Screen parent) {
+    if (SkillsClientMod.getInstance() instanceof SkillsClientAccessor provider) {
+      Minecraft.getInstance().setScreen(new TalentScreen(provider.aeroscapes$screenData(), parent));
+    }
   }
 
   Location location() {
@@ -162,10 +186,11 @@ public final class TalentScreen extends Screen {
     search.setResponder(this::updateSearch);
     search.setValue(query);
     addRenderableWidget(search);
-    addRenderableWidget(
-        Button.builder(text("fit"), button -> fit())
-            .bounds(24 + search.getWidth(), controlsTop(), 62, 20)
-            .build());
+    fitButton =
+        addRenderableWidget(
+            Button.builder(text("fit"), button -> fit())
+                .bounds(24 + search.getWidth(), controlsTop(), 62, 20)
+                .build());
     updateTabs();
     var overviewLabel = text("all_points");
     overview =
@@ -180,9 +205,9 @@ public final class TalentScreen extends Screen {
         Button.builder(Component.literal("×"), button -> onClose())
             .bounds(width - 33, 13, 17, 18)
             .build());
-    learn =
+    selectionAction =
         addRenderableWidget(
-            Button.builder(text("learn"), button -> purchase())
+            Button.builder(text("learn"), button -> useSelection())
                 .bounds(inspectorX() + 8, height - 57, 140, 20)
                 .build());
     refreshTree();
@@ -258,6 +283,8 @@ public final class TalentScreen extends Screen {
     detailsScroll.reset();
     fittedCategories = null;
     search.setValue("");
+    search.setY(controlsTop() + 2);
+    fitButton.setY(controlsTop());
     refreshTree();
     updateTabs();
   }
@@ -307,6 +334,7 @@ public final class TalentScreen extends Screen {
     }
     branches = List.copyOf(next);
     visibleNodes = branches.stream().flatMap(branch -> branch.nodes().stream()).toList();
+    headings = treeHeadings();
     if (selected != null) {
       var previous = selected;
       selected =
@@ -328,16 +356,67 @@ public final class TalentScreen extends Screen {
     loadMagicGraph(primary);
   }
 
+  private List<TreeHeading> treeHeadings() {
+    if (page == Page.PROFESSION) {
+      if (branches.size() < 2) return List.of();
+      return branches.stream()
+          .map(
+              branch -> {
+                String skill = branch.category().getConfig().id().getPath();
+                var label =
+                    text(
+                        skill.equals(profession.skill())
+                            ? "page.general"
+                            : "page." + skill + "_short");
+                return new TreeHeading(
+                    label, branch.placement().labelX(), TreeViewport.BRANCH_LABEL_Y);
+              })
+          .toList();
+    }
+    if (showingMage()) return List.of();
+    var groups = new HashMap<String, List<TreeNode>>();
+    for (var node : visibleNodes) {
+      String key = combatHeading(node.id());
+      if (key != null) groups.computeIfAbsent(key, ignored -> new ArrayList<>()).add(node);
+    }
+    return groups.entrySet().stream()
+        .sorted(Map.Entry.comparingByKey())
+        .map(
+            group -> {
+              var nodes = group.getValue();
+              int left = nodes.stream().mapToInt(TreeNode::x).min().orElseThrow();
+              int right = nodes.stream().mapToInt(TreeNode::x).max().orElseThrow();
+              int top = nodes.stream().mapToInt(TreeNode::y).min().orElseThrow();
+              return new TreeHeading(
+                  text("combat_section." + group.getKey()), (left + right) / 2, top - 36);
+            })
+        .toList();
+  }
+
+  @Nullable
+  private static String combatHeading(String node) {
+    if (node.startsWith("beastmaster_")) return "beastmaster";
+    if (node.startsWith("poisoner_")) return "poisoner";
+    for (var direction : CombatDirection.values()) {
+      if (direction.nodes().contains(node)) return direction.key();
+    }
+    return null;
+  }
+
   private int canvasWidth() {
     return Math.max(80, width - 204);
   }
 
   private int canvasHeight() {
-    return Math.max(60, height - canvasTop() - 38);
+    return Math.max(34, height - canvasTop() - 38);
+  }
+
+  private boolean showingRanger() {
+    return page == Page.CLASSES && classTree == ClassTree.RANGER;
   }
 
   private int controlsTop() {
-    return 90;
+    return showingRanger() ? 119 : 90;
   }
 
   private int canvasTop() {
@@ -364,11 +443,11 @@ public final class TalentScreen extends Screen {
     int minX = visibleNodes.stream().mapToInt(TreeNode::x).min().orElseThrow();
     int maxX = visibleNodes.stream().mapToInt(TreeNode::x).max().orElseThrow();
     int minY = visibleNodes.stream().mapToInt(TreeNode::y).min().orElseThrow();
-    if (branches.size() > 1) {
-      int halfWidth = TreeViewport.BRANCH_LABEL_HALF_WIDTH;
-      minX = Math.min(minX, branches.getFirst().placement().labelX() - halfWidth);
-      maxX = Math.max(maxX, branches.getLast().placement().labelX() + halfWidth);
-      minY = TreeViewport.BRANCH_LABEL_Y;
+    for (var heading : headings) {
+      int halfWidth = (font.width(heading.label()) + 1) / 2;
+      minX = Math.min(minX, heading.x() - halfWidth);
+      maxX = Math.max(maxX, heading.x() + halfWidth);
+      minY = Math.min(minY, heading.y());
     }
     camera.fit(
         minX,
@@ -487,6 +566,7 @@ public final class TalentScreen extends Screen {
     var category = activeCategory();
     updatePath(showingMage() ? category : null);
     if (category != null) drawActiveBalance(graphics, category);
+    if (showingRanger()) drawRangerPractice(graphics, category);
     int top = canvasTop();
     AtlasProgressionWidgets.panel(graphics, 16, top, canvasWidth(), canvasHeight());
     AtlasProgressionWidgets.panel(graphics, inspectorX(), top, 156, height - top - 32);
@@ -505,25 +585,58 @@ public final class TalentScreen extends Screen {
         drawConnections(graphics, branch, config.exclusiveConnections(), true);
       }
       for (var node : visibleNodes) drawNode(graphics, node, node == hoveredNode);
-      if (branches.size() > 1) {
-        for (var branch : branches) {
-          var name =
-              branch.category().getConfig().id().getPath().equals(profession.skill())
-                  ? text("page.general")
-                  : text("page." + branch.category().getConfig().id().getPath() + "_short");
-          graphics.drawCenteredString(
-              font,
-              name,
-              branch.placement().labelX(),
-              TreeViewport.BRANCH_LABEL_Y - font.lineHeight / 2,
-              MUTED);
-        }
+      for (var heading : headings) {
+        graphics.drawCenteredString(
+            font, heading.label(), heading.x(), heading.y() - font.lineHeight / 2, MUTED);
       }
       graphics.pose().popPose();
     }
     graphics.disableScissor();
     drawDetails(graphics, category);
     graphics.drawString(font, text("navigation"), 20, height - 24, MUTED, false);
+  }
+
+  private void drawRangerPractice(GuiGraphics graphics, @Nullable ClientCategoryData category) {
+    int top = 89, center = width / 2, half = Math.min(140, (width - 48) / 2);
+    AtlasProgressionWidgets.panel(graphics, 16, top, width - 32, 26);
+    var xp =
+        Core.get(LogicalSide.CLIENT)
+            .getData()
+            .getXpMap(null)
+            .get(ProgressionBridge.RANGER_PRACTICE);
+    int level =
+        xp == null
+            ? 0
+            : Math.clamp(xp.getLevel().getLevel(), 0, ProgressionBridge.CLASS_PRACTICE_MAX_LEVEL);
+    int cap = ProgressionBridge.CLASS_PRACTICE_MAX_LEVEL;
+    int maxPoints = ProgressionBridge.RANGER_POINT_CAP;
+    int currentPoints = ProgressionBridge.classPracticePoints(level, maxPoints);
+    int previous = level;
+    while (previous > 0
+        && ProgressionBridge.classPracticePoints(previous - 1, maxPoints) == currentPoints)
+      previous--;
+    int next = Math.min(cap, level + 1);
+    while (next < cap && ProgressionBridge.classPracticePoints(next, maxPoints) == currentPoints)
+      next++;
+    boolean capped =
+        level >= cap
+            || category != null
+                && category.getEarnedPoints() >= category.getConfig().spentPointsLimit();
+    Component status = capped ? text("ranger_practice_max") : text("ranger_practice_next", next);
+    double partial =
+        xp == null
+            ? 0
+            : Math.clamp(
+                (double) xp.getXp() / Math.max(1, Experience.XpLevel.getXpForNextLevel(level)),
+                0,
+                1);
+    double fraction =
+        capped ? 1 : Math.clamp((level - previous + partial) / (next - previous), 0, 1);
+    graphics.drawCenteredString(font, text("ranger_practice_level", level), center, top + 4, GOLD);
+    graphics.fill(center - half, top + 14, center + half, top + 24, 0xff23384c);
+    graphics.fill(
+        center - half, top + 14, center - half + (int) (2 * half * fraction), top + 24, 0xff47794e);
+    graphics.drawCenteredString(font, status, center, top + 15, TEXT);
   }
 
   private void drawActiveBalance(GuiGraphics graphics, ClientCategoryData category) {
@@ -777,7 +890,8 @@ public final class TalentScreen extends Screen {
   }
 
   private void drawDetails(GuiGraphics graphics, ClientCategoryData category) {
-    learn.active = false;
+    selectionAction.active = false;
+    selectionAction.setMessage(text("learn"));
     int top = detailsTop();
     if (category == null) {
       graphics.drawWordWrap(font, text("waiting"), inspectorX() + 9, top, 138, TEXT);
@@ -827,7 +941,12 @@ public final class TalentScreen extends Screen {
                     graphics, text("excludes", otherDefinition.title()), x, y + 6, 0xffd49a83);
           }
         }
-        learn.active = state(category, node) == Skill.State.AFFORDABLE;
+        var state = state(category, node);
+        selectionAction.active = state == Skill.State.AFFORDABLE;
+        if (wheelAbility(category, node, state) != null) {
+          selectionAction.setMessage(text("add_to_wheel"));
+          selectionAction.active = true;
+        }
       }
     }
     graphics.disableScissor();
@@ -847,13 +966,26 @@ public final class TalentScreen extends Screen {
     return y;
   }
 
-  private void purchase() {
-    if (selected == null
-        || !learn.active
-        || state(selected.category(), selected.skill()) != Skill.State.AFFORDABLE) return;
-    SkillsClientMod.getInstance()
-        .getPacketSender()
-        .send(new SkillClickOutPacket(selected.category().getConfig().id(), selected.id()));
+  @Nullable
+  private static String wheelAbility(
+      ClientCategoryData category, ClientSkillConfig node, Skill.State state) {
+    return AbilityCatalogue.assignableTalent(
+        category.getConfig().id(), node.id(), state == Skill.State.UNLOCKED, AbilityClient::entry);
+  }
+
+  private void useSelection() {
+    if (selected == null) return;
+    var category = selected.category();
+    var node = selected.skill();
+    var state = state(category, node);
+    if (state == Skill.State.AFFORDABLE) {
+      SkillsClientMod.getInstance()
+          .getPacketSender()
+          .send(new SkillClickOutPacket(category.getConfig().id(), node.id()));
+      return;
+    }
+    var ability = wheelAbility(category, node, state);
+    if (ability != null) minecraft.setScreen(new AbilitiesScreen(this, ability));
   }
 
   private TreeNode nodeAt(double x, double y) {
@@ -941,7 +1073,7 @@ public final class TalentScreen extends Screen {
 
   @Override
   public void onClose() {
-    InventoryNavigation.openInventory();
+    InventoryNavigation.returnTo(parent);
   }
 
   @Override
@@ -991,6 +1123,8 @@ public final class TalentScreen extends Screen {
     }
     return super.keyPressed(key, scan, modifiers);
   }
+
+  private record TreeHeading(Component label, int x, int y) {}
 
   private record TreeBranch(
       ClientCategoryData category, List<TreeNode> nodes, TreeViewport.BranchPlacement placement) {}

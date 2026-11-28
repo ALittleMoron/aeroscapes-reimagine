@@ -59,7 +59,12 @@ public enum CombatDirection {
       "dash",
       "flank_strike",
       "duelist_parry",
-      "duelist_sidestep");
+      "duelist_sidestep",
+      "poisoner_prepared_hit",
+      "poisoner_brewing_affinity",
+      "poisoner_coating",
+      "poisoner_dart",
+      "poisoner_long_splash");
 
   private final ResourceLocation category;
   private final String key;

@@ -62,7 +62,7 @@ public final class AbilityWheel {
         y - game.getWindow().getGuiScaledHeight() / 2.0);
   }
 
-  public static void render(GuiGraphics graphics) {
+  static void render(GuiGraphics graphics, float partialTick) {
     if (!active) return;
     var game = Minecraft.getInstance();
     int centerX = game.getWindow().getGuiScaledWidth() / 2;
@@ -111,15 +111,24 @@ public final class AbilityWheel {
         AbilityWidgets.GOLD);
     for (int slot = 0; slot < AbilityClient.SLOT_COUNT; slot++) {
       double angle = slot * Math.PI / 4;
-      int x = centerX + (int) Math.round(Math.sin(angle) * 53);
-      int y = centerY - (int) Math.round(Math.cos(angle) * 53);
+      double outwardX = Math.sin(angle);
+      double outwardY = -Math.cos(angle);
+      int x = centerX + (int) Math.round(outwardX * 53);
+      int y = centerY + (int) Math.round(outwardY * 53);
       String id = AbilityClient.slot(wheel, slot);
       AbilityClient.icon(graphics, id, x - 9, y - 9, 18);
+      double progress = AbilityClient.cooldownProgress(AbilityClient.entry(id), partialTick);
+      if (progress < 1) AbilityWidgets.cooldownRing(graphics, x, y, 15, progress);
+
+      // Keep the digit clockwise of the ring within its own wedge.
+      String number = Integer.toString(slot + 1);
+      int numberX = centerX + (int) Math.round(outwardX * 63 - outwardY * 19);
+      int numberY = centerY + (int) Math.round(outwardY * 63 + outwardX * 19);
       graphics.drawString(
           game.font,
-          Integer.toString(slot + 1),
-          x + 8,
-          y + 6,
+          number,
+          numberX - game.font.width(number) / 2,
+          numberY - game.font.lineHeight / 2,
           slot == selected ? AbilityWidgets.GOLD : AbilityWidgets.MUTED,
           false);
     }

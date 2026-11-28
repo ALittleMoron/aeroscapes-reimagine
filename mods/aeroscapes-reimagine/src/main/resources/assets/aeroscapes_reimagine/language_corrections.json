@@ -19339,5 +19339,23 @@
     "key": "tooltip.overgeared.cools_in",
     "expected": "Cools in %ss",
     "replacement": "Остынет через %s с"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.eclipticseasons.thermometer",
+    "expected": "Thermometer",
+    "replacement": "Термометр"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.eclipticseasons.core",
+    "expected": "Эклиптические Сезоны",
+    "replacement": "Ecliptic Seasons"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancement.eclipticseasons.base",
+    "expected": "Эклиптические сезоны",
+    "replacement": "Ecliptic Seasons"
   }
 ]

@@ -73,6 +73,12 @@ public final class TravelMagic {
     return remaining(player, key);
   }
 
+  public static int cooldownDuration(AbstractSpell spell) {
+    if (spell == SpellRegistry.ANGEL_WINGS_SPELL.get())
+      return TravelMagicPolicy.WINGS_COOLDOWN_TICKS;
+    return spell == SpellRegistry.PORTAL_SPELL.get() ? TravelMagicPolicy.PORTAL_COOLDOWN_TICKS : 0;
+  }
+
   static int remaining(ServerPlayer player, String key) {
     return TravelMagicPolicy.remainingTicks(time(player.serverLevel()), state(player).getLong(key));
   }

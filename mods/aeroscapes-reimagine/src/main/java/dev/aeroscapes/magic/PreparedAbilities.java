@@ -6,6 +6,7 @@ import dev.aeroscapes.equipment.expedition.ExceptionalAccessory;
 import dev.aeroscapes.equipment.expedition.StoredBreath;
 import dev.aeroscapes.expedition.ExpeditionDiscoveries;
 import dev.aeroscapes.magic.travel.AmuletStep;
+import dev.aeroscapes.magic.travel.TravelMagic;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.races.AnimalLure;
 import dev.aeroscapes.races.RaceIdentity;
@@ -337,15 +338,23 @@ public final class PreparedAbilities {
     if (!projected.equals(ISpellContainer.get(focus))) ISpellContainer.set(focus, projected);
   }
 
+  private record Cooldown(int remaining, int duration) {}
+
   public static int cooldownTicks(ServerPlayer player, AbstractSpell spell) {
-    var cooldown =
+    return cooldownState(player, spell).remaining();
+  }
+
+  private static Cooldown cooldownState(ServerPlayer player, AbstractSpell spell) {
+    var nativeCooldown =
         MagicData.getPlayerMagicData(player)
             .getPlayerCooldowns()
             .getSpellCooldowns()
             .get(spell.getSpellId());
-    return Math.max(
-        cooldown == null ? 0 : cooldown.getCooldownRemaining(),
-        dev.aeroscapes.magic.travel.TravelMagic.cooldownTicks(player, spell));
+    int remaining = nativeCooldown == null ? 0 : Math.max(0, nativeCooldown.getCooldownRemaining());
+    int travel = TravelMagic.cooldownTicks(player, spell);
+    if (travel > remaining) return new Cooldown(travel, TravelMagic.cooldownDuration(spell));
+    int duration = nativeCooldown == null ? 0 : nativeCooldown.getSpellCooldown();
+    return new Cooldown(remaining, Math.max(remaining, duration));
   }
 
   public static void sync(ServerPlayer player, boolean project) {
@@ -374,6 +383,7 @@ public final class PreparedAbilities {
             lure.isEmpty() || lure.equals(AnimalLure.FOLLOWING),
             lure,
             AnimalLure.cooldownTicks(player),
+            AnimalLure.COOLDOWN_TICKS,
             0));
     boolean amulet = AmuletStep.available(player);
     if (amulet) {
@@ -381,7 +391,16 @@ public final class PreparedAbilities {
       String reason = !magicAccess ? "magic_access" : cooldown > 0 ? "cooldown" : "";
       entries.add(
           new AbilityNetwork.Entry(
-              AmuletStep.ID, AmuletStep.GROUP, 0, 0, 0, reason.isEmpty(), reason, cooldown, 0));
+              AmuletStep.ID,
+              AmuletStep.GROUP,
+              0,
+              0,
+              0,
+              reason.isEmpty(),
+              reason,
+              cooldown,
+              AmuletStep.COOLDOWN_TICKS,
+              0));
     }
     var race = RaceIdentity.race(player);
     for (var innate : InnateAbility.values()) {
@@ -394,19 +413,16 @@ public final class PreparedAbilities {
     for (AbstractSpell spell : SpellKnowledge.spells()) {
       int rank = SpellKnowledge.rank(player, spell, skills);
       String reason = SpellKnowledge.knowledgeReason(player, spell, skills);
-      int cooldown = cooldownTicks(player, spell);
+      var cooldown = cooldownState(player, spell);
+      boolean recast =
+          MagicData.getPlayerMagicData(player).getPlayerRecasts().hasRecastForSpell(spell);
       if (reason.isEmpty() && !SpellKnowledge.hasFocus(player)) reason = "focus";
-      if (reason.isEmpty()
-          && cooldown > 0
-          && !MagicData.getPlayerMagicData(player).getPlayerRecasts().hasRecastForSpell(spell))
-        reason = "cooldown";
+      if (reason.isEmpty() && cooldown.remaining() > 0 && !recast) reason = "cooldown";
       int effectiveRank = spell.getLevelFor(Math.max(1, rank), player);
       int mana =
           MagicBonuses.manaCost(
               spell, effectiveRank, player, CastSource.SPELLBOOK, spell.getManaCost(effectiveRank));
-      if (reason.isEmpty()
-          && MagicData.getPlayerMagicData(player).getMana() < mana
-          && !MagicData.getPlayerMagicData(player).getPlayerRecasts().hasRecastForSpell(spell))
+      if (reason.isEmpty() && MagicData.getPlayerMagicData(player).getMana() < mana && !recast)
         reason = "mana";
       entries.add(
           new AbilityNetwork.Entry(
@@ -417,7 +433,8 @@ public final class PreparedAbilities {
               spell.getMaxLevel(),
               reason.isEmpty(),
               reason,
-              cooldown,
+              recast ? 0 : cooldown.remaining(),
+              cooldown.duration(),
               mana));
     }
     PacketDistributor.sendToPlayer(
@@ -479,17 +496,26 @@ public final class PreparedAbilities {
                 0));
       } else {
         var spell = accessory.spell();
-        int cooldown = cooldownTicks(player, spell);
+        var cooldown = cooldownState(player, spell);
         int mana =
             MagicBonuses.manaCost(spell, 1, player, CastSource.SPELLBOOK, spell.getManaCost(1));
         String reason = "";
         if (!spell.isEnabled()) reason = "disabled";
         else if (!magicAccess) reason = "magic_access";
-        else if (cooldown > 0) reason = "cooldown";
+        else if (cooldown.remaining() > 0) reason = "cooldown";
         else if (MagicData.getPlayerMagicData(player).getMana() < mana) reason = "mana";
         entries.add(
             new AbilityNetwork.Entry(
-                accessory.id, AmuletStep.GROUP, 1, 1, 1, reason.isEmpty(), reason, cooldown, mana));
+                accessory.id,
+                AmuletStep.GROUP,
+                1,
+                1,
+                1,
+                reason.isEmpty(),
+                reason,
+                cooldown.remaining(),
+                cooldown.duration(),
+                mana));
       }
     }
     if (ExpeditionDiscoveries.knowsDistraction(player)) {
@@ -504,6 +530,7 @@ public final class PreparedAbilities {
               cooldown == 0,
               cooldown == 0 ? "" : "cooldown",
               cooldown,
+              ExpeditionDiscoveries.DISTRACTION_COOLDOWN,
               0));
     }
   }
@@ -549,24 +576,33 @@ public final class PreparedAbilities {
 
   private static void captureCooldowns(ServerPlayer player) {
     CompoundTag cooldowns = new CompoundTag();
+    CompoundTag durations = new CompoundTag();
     MagicData.getPlayerMagicData(player)
         .getPlayerCooldowns()
         .getSpellCooldowns()
         .forEach(
             (id, value) -> {
-              if (value.getCooldownRemaining() > 0)
+              if (value.getCooldownRemaining() > 0) {
                 cooldowns.putLong(id, now(player) + value.getCooldownRemaining());
+                durations.putInt(id, value.getSpellCooldown());
+              }
             });
-    SpellKnowledge.data(player).put("cooldowns", cooldowns);
+    var data = SpellKnowledge.data(player);
+    data.put("cooldowns", cooldowns);
+    data.put("cooldown_durations", durations);
   }
 
   private static void restoreCooldowns(ServerPlayer player) {
-    CompoundTag cooldowns = SpellKnowledge.data(player).getCompound("cooldowns");
+    var data = SpellKnowledge.data(player);
+    CompoundTag cooldowns = data.getCompound("cooldowns");
+    CompoundTag durations = data.getCompound("cooldown_durations");
     for (String id : cooldowns.getAllKeys()) {
       AbstractSpell spell = SpellKnowledge.spell(id);
       int ticks = Math.clamp(cooldowns.getLong(id) - now(player), 0, Integer.MAX_VALUE);
       if (ticks > 0 && spell != SpellRegistry.none())
-        MagicData.getPlayerMagicData(player).getPlayerCooldowns().addCooldown(spell, ticks);
+        MagicData.getPlayerMagicData(player)
+            .getPlayerCooldowns()
+            .addCooldown(spell, Math.max(ticks, durations.getInt(id)), ticks);
     }
     MagicData.getPlayerMagicData(player).getPlayerCooldowns().syncToPlayer(player);
   }
@@ -618,7 +654,10 @@ public final class PreparedAbilities {
   }
 
   private static void cooldown(SpellCooldownAddedEvent.Post event) {
-    if (event.getEntity() instanceof ServerPlayer player) captureCooldowns(player);
+    if (event.getEntity() instanceof ServerPlayer player) {
+      captureCooldowns(player);
+      sync(player, false);
+    }
   }
 
   private static void curioChanged(CurioChangeEvent event) {

@@ -208,6 +208,14 @@ public final class PracticeActions {
     }
   }
 
+  public static void poison(ServerPlayer player, LivingEntity target) {
+    if (personal(player)
+        && ModList.get().isLoaded("pmmo")
+        && !target.getType().is(Reference.NO_XP_DAMAGE_DEALT)) {
+      awardClass(player, ProgressionBridge.RANGER_PRACTICE, 2, false, false);
+    }
+  }
+
   public static void awardRangerSummonHit(
       ServerPlayer owner, LivingDamageEvent.Post event, boolean affinity) {
     long xp = damagePractice(event);

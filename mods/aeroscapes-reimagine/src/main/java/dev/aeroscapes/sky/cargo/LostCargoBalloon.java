@@ -55,6 +55,10 @@ public final class LostCargoBalloon extends Entity {
           Registries.LOOT_TABLE, ResourceLocation.fromNamespaceAndPath(MOD_ID, "entities/" + NAME));
 
   private int driftTicks;
+  private Vec3 receivedPosition = Vec3.ZERO;
+  private float receivedYaw;
+  private float receivedPitch;
+  private int positionSteps;
 
   private LostCargoBalloon(EntityType<? extends LostCargoBalloon> type, Level level) {
     super(type, level);
@@ -108,9 +112,33 @@ public final class LostCargoBalloon extends Entity {
   }
 
   @Override
+  public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
+    if (!level().isClientSide() || steps <= 0) {
+      positionSteps = 0;
+      super.lerpTo(x, y, z, yaw, pitch, steps);
+      return;
+    }
+    receivedPosition = new Vec3(x, y, z);
+    receivedYaw = yaw;
+    receivedPitch = pitch;
+    positionSteps = steps;
+  }
+
+  @Override
   public void tick() {
     super.tick();
-    if (!(level() instanceof ServerLevel level)) return;
+    if (!(level() instanceof ServerLevel level)) {
+      if (positionSteps > 0) {
+        lerpPositionAndRotationStep(
+            positionSteps--,
+            receivedPosition.x,
+            receivedPosition.y,
+            receivedPosition.z,
+            receivedYaw,
+            receivedPitch);
+      }
+      return;
+    }
     if (++driftTicks >= LIFETIME || getY() < level.getMinBuildHeight() + 4) {
       discard();
       return;

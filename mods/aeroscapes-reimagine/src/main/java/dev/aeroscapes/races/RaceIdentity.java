@@ -29,6 +29,7 @@ public final class RaceIdentity {
   private static final ResourceLocation LAYER = ResourceLocation.parse("neoorigins:origin");
   private static final String DATA = "aeroscapes_reimagine_racial_traits";
   private static final String TINT = "appearance_tint";
+  private static final String COSMETICS = "appearance_layers";
   private static final String PROFESSION_STARTER_PAID = "profession_starter_personally_learned";
   private static final String PENDING_SUBCLASS = "subclass_grant_pending";
   private static final String DEFERRED_SUBCLASS = "subclass_deferred_for";
@@ -81,15 +82,24 @@ public final class RaceIdentity {
     return race != null && race.canTint(style(player), color) ? color : Race.DEFAULT_TINT;
   }
 
-  static boolean recolor(ServerPlayer player, Race race, int style, int tint) {
+  public static AppearanceChoices cosmetics(Player player) {
+    return AppearanceChoices.read(
+        player.getPersistentData().getCompound(DATA).getIntArray(COSMETICS));
+  }
+
+  static boolean customize(
+      ServerPlayer player, Race race, int style, int tint, AppearanceChoices cosmetics) {
     if (!player.isAlive()
         || player.isSpectator()
         || awaitingChoice(player)
         || race != race(player)
-        || style != style(player)
-        || !(race.hasEars() || race.hasBeard(style))
-        || !race.canTint(style, tint)) return false;
-    saveTint(data(player), tint);
+        || !race.canTint(style, tint)
+        || !cosmetics.valid()) return false;
+    var identity = data(player);
+    identity.putInt("style", style);
+    saveTint(identity, tint);
+    if (cosmetics.equals(AppearanceChoices.NONE)) identity.remove(COSMETICS);
+    else identity.putIntArray(COSMETICS, cosmetics.save());
     return true;
   }
 
@@ -371,6 +381,7 @@ public final class RaceIdentity {
     var identity = data(player);
     identity.putInt("style", style);
     identity.remove(TINT);
+    identity.remove(COSMETICS);
     RaceTraits.applyBody(player, race);
     float gain = firstSelection ? player.getMaxHealth() - previousHealth : 0;
     player.setHealth(Math.clamp(health + gain, firstSelection ? 1 : 0, player.getMaxHealth()));

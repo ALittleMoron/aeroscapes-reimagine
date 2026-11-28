@@ -12,11 +12,11 @@ import dev.aeroscapes.magic.MagicBonuses;
 import dev.aeroscapes.magic.PreparedAbilities;
 import dev.aeroscapes.magic.RacialAbilities;
 import dev.aeroscapes.magic.travel.AmuletStep;
+import harmonised.pmmo.client.events.ClientTickHandler;
 import io.redspace.ironsspellbooks.api.registry.SpellRegistry;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.toasts.SystemToast;
@@ -48,12 +48,17 @@ public final class AbilityClient {
   private static int selectionSequence;
   private static int pendingWheel = -1;
   private static long receivedAt;
-  private static final AbilityHudSelection HUD_SELECTION = new AbilityHudSelection();
   private static final SystemToast.SystemToastId STUDY_TOAST = new SystemToast.SystemToastId();
 
   private record PendingSelection(int sequence, int slot) {}
 
   private AbilityClient() {}
+
+  public static void practiceGained(AbilityNetwork.PracticeGain update) {
+    if (Minecraft.getInstance().player != null && update.amount() > 0) {
+      ClientTickHandler.addToGainList("magic", update.amount());
+    }
+  }
 
   public static void accept(AbilityNetwork.Snapshot update) {
     var game = Minecraft.getInstance();
@@ -66,8 +71,6 @@ public final class AbilityClient {
       if (wheel == pendingWheel) pendingWheel = -1;
     }
     MagicBonuses.setClientSkills(Set.copyOf(snapshot.talents()));
-    HUD_SELECTION.accept(
-        activeWheel() * SLOT_COUNT + selectedSlot(), slot(selectedSlot()), Util.getMillis());
     receivedAt = game.level.getGameTime();
   }
 
@@ -255,9 +258,27 @@ public final class AbilityClient {
   }
 
   public static int cooldown(AbilityNetwork.Entry entry) {
+    return (int) Math.ceil(cooldownRemaining(entry, 0));
+  }
+
+  private static double cooldownRemaining(AbilityNetwork.Entry entry, float partialTick) {
     var level = Minecraft.getInstance().level;
     long elapsed = level == null ? 0 : Math.max(0, level.getGameTime() - receivedAt);
-    return (int) Math.max(0, entry.cooldownTicks() - elapsed);
+    return Math.max(0, entry.cooldownTicks() - elapsed - partialTick);
+  }
+
+  static double cooldownProgress(AbilityNetwork.Entry entry, float partialTick) {
+    if (entry == null) return 1;
+    var player = Minecraft.getInstance().player;
+    if (entry.program() != null && player != null) {
+      var type = HexPrograms.itemType(entry.id());
+      if (type != null) {
+        var item = BuiltInRegistries.ITEM.get(type);
+        return 1 - player.getCooldowns().getCooldownPercent(item, partialTick);
+      }
+    }
+    return AbilityWheelGeometry.cooldownProgress(
+        cooldownRemaining(entry, partialTick), entry.cooldownDurationTicks());
   }
 
   public static void request() {
@@ -289,7 +310,6 @@ public final class AbilityClient {
   public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
     resetSelection();
     MagicBonuses.clearClientSkills();
-    HUD_SELECTION.reset();
     request();
   }
 
@@ -297,7 +317,6 @@ public final class AbilityClient {
   public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
     resetSelection();
     MagicBonuses.clearClientSkills();
-    HUD_SELECTION.reset();
     AbilityWheel.cancel(false);
   }
 
@@ -327,32 +346,33 @@ public final class AbilityClient {
         || game.screen != null
         || game.getOverlay() != null) return;
     var graphics = event.getGuiGraphics();
+    float partialTick = event.getPartialTick().getGameTimeDeltaPartialTick(false);
     if (AbilityWheel.active()) {
-      AbilityWheel.render(graphics);
+      AbilityWheel.render(graphics, partialTick);
       return;
     }
     var entry = selected();
+    if (entry == null) return;
     int left = 8;
     int top = Math.max(8, game.getWindow().getGuiScaledHeight() - 38);
     int width = Math.max(16, Math.min(180, game.getWindow().getGuiScaledWidth() / 2 - 107));
-    if (entry == null) {
-      if (HUD_SELECTION.showEmptyHint(Util.getMillis()))
-        graphics.drawString(
-            game.font,
-            game.font.plainSubstrByWidth(text("empty_hud").getString(), width),
-            left,
-            top + 4,
-            AbilityWidgets.MUTED,
-            true);
-      return;
-    }
     icon(graphics, entry.id(), left, top, 16);
-    if (width <= 22) return;
+    int textOffset = 22;
+    double progress = cooldownProgress(entry, partialTick);
+    if (progress < 1) {
+      if (width >= 36) {
+        AbilityWidgets.cooldownRing(graphics, left + 25, top + 8, 6, progress);
+        textOffset = 35;
+      } else AbilityWidgets.cooldownRing(graphics, left + 8, top + 8, 10, progress);
+    }
+    int textWidth = width - textOffset;
+    int ellipsis = game.font.width("…");
+    if (textWidth <= ellipsis) return;
     String name = name(entry.id()).getString();
-    String visible = game.font.plainSubstrByWidth(name, width - 22);
+    String visible = game.font.plainSubstrByWidth(name, textWidth);
     if (!visible.equals(name))
-      visible = game.font.plainSubstrByWidth(name, width - 22 - game.font.width("…")) + "…";
-    graphics.drawString(game.font, visible, left + 22, top + 4, AbilityWidgets.GOLD, true);
+      visible = game.font.plainSubstrByWidth(name, textWidth - ellipsis) + "…";
+    graphics.drawString(game.font, visible, left + textOffset, top + 4, AbilityWidgets.GOLD, true);
   }
 
   public static void icon(GuiGraphics graphics, String id, int x, int y, int size) {

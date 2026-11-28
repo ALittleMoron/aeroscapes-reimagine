@@ -18,6 +18,7 @@
     "MasonryMappingsMixin",
     "MasonryInteractionsMixin",
     "WeatheringRandomTicksMixin",
+    "EarthenPathWearMixin",
     "CampfireSootSourcesMixin",
     "PinkSandstoneErosionMixin",
     "SnowyScoriaMappingMixin"

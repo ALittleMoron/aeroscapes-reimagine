@@ -61,8 +61,16 @@ public final class ThirdPersonArmPose {
       boolean nativeCombatAttack,
       float partialTick,
       Runnable render) {
+    renderFrame(
+        new Frame(player, arm, attackWeight, nativeCombatAttack, partialTick, false), render);
+  }
+
+  public static void renderCarry(AbstractClientPlayer player, Runnable render) {
+    renderFrame(new Frame(player, null, 0, false, 0, true), render);
+  }
+
+  private static void renderFrame(Frame frame, Runnable render) {
     var previous = ACTIVE.get();
-    var frame = new Frame(player, arm, attackWeight, nativeCombatAttack, partialTick);
     ACTIVE.set(frame);
     try {
       render.run();
@@ -76,9 +84,17 @@ public final class ThirdPersonArmPose {
   public static void usedNativePose(
       AbstractClientPlayer player, PlayerModel<?> model, boolean attacking) {
     var frame = ACTIVE.get();
-    if (frame != null && frame.player == player && frame.attacking() == attacking) {
+    if (frame != null && frame.player == player && !frame.carry && frame.attacking() == attacking) {
       frame.model = model;
       if (attacking) frame.capture();
+    }
+  }
+
+  public static void usedCarryPose(AbstractClientPlayer player, PlayerModel<?> model) {
+    var frame = ACTIVE.get();
+    if (frame != null && frame.player == player && frame.carry) {
+      frame.model = model;
+      frame.capture();
     }
   }
 
@@ -93,6 +109,7 @@ public final class ThirdPersonArmPose {
     final float attackWeight;
     final boolean nativeCombatAttack;
     final float partialTick;
+    final boolean carry;
     PlayerModel<?> model;
     List<Part> nativePose = List.of();
     List<Part> beforePose = List.of();
@@ -104,12 +121,14 @@ public final class ThirdPersonArmPose {
         HumanoidArm side,
         float attackWeight,
         boolean nativeCombatAttack,
-        float partialTick) {
+        float partialTick,
+        boolean carry) {
       this.player = player;
       this.side = side;
       this.attackWeight = attackWeight;
       this.nativeCombatAttack = nativeCombatAttack;
       this.partialTick = partialTick;
+      this.carry = carry;
     }
 
     boolean attacking() {
@@ -117,7 +136,16 @@ public final class ThirdPersonArmPose {
     }
 
     void capture() {
-      if (nativeCombatAttack) {
+      if (carry) {
+        var right = model.rightArm.storePose();
+        var left = model.leftArm.storePose();
+        nativePose =
+            List.of(
+                new Part(model.rightArm, right),
+                new Part(model.rightSleeve, right),
+                new Part(model.leftArm, left),
+                new Part(model.leftSleeve, left));
+      } else if (nativeCombatAttack) {
         nativePose = captureUpperBody(model);
       } else if (attacking()) {
         // NEA smooths the model arms during setupAnim. Sample the action layer directly so

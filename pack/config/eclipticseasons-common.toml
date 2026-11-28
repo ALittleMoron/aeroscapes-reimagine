@@ -1,0 +1,26 @@
+[Core]
+SeasonalSimulationLevel = "CUSTOM"
+
+[Season]
+LastingDaysOfEachTerm = 7
+InitialSolarTermIndex = 1
+RealWorldSolarTerms = false
+
+[Temperature]
+IceAndSnow = true
+IceAndSnowMelt = true
+HeatStroke = false
+
+[Crop]
+EnableSeasonalCrop = true
+EnableCropHumidityControl = false
+RestrictBoneMeal = true
+LowLightGreenhouseFailChance = 10000
+SimpleGreenHouseMode = true
+GreenHouseCheckMode = "FULL"
+
+[Animal]
+EnableSeasonalBreed = false
+EnableTimeBreed = false
+EnableSeasonalBee = false
+EnableSeasonalFishing = false

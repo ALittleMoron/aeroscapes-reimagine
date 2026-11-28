@@ -1,5 +1,6 @@
 package dev.aeroscapes.races.client;
 
+import dev.aeroscapes.races.AppearanceChoices;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.CharacterSubclass;
 import dev.aeroscapes.races.Profession;
@@ -24,12 +25,14 @@ public final class RaceClient {
   public static void accept(RaceNetwork.Snapshot snapshot) {
     Race race = Race.byId(snapshot.race());
     var characterClass = CharacterClass.byId(snapshot.classId());
-    if (race != null && !race.canTint(snapshot.style(), snapshot.tint())) return;
+    if (race != null && !race.canTint(snapshot.style(), snapshot.tint())
+        || !snapshot.cosmetics().valid()) return;
     var profile =
         new Profile(
             race,
             snapshot.style(),
             snapshot.tint(),
+            snapshot.cosmetics(),
             characterClass,
             snapshot.starter(),
             Profession.byId(snapshot.professionId()),
@@ -60,6 +63,7 @@ public final class RaceClient {
       @Nullable Race race,
       int style,
       int tint,
+      AppearanceChoices cosmetics,
       @Nullable CharacterClass characterClass,
       String starter,
       @Nullable Profession profession,
@@ -67,6 +71,31 @@ public final class RaceClient {
       @Nullable CharacterSubclass subclass,
       boolean subclassDeferred,
       boolean grantPending) {
+    Profile(
+        @Nullable Race race,
+        int style,
+        int tint,
+        @Nullable CharacterClass characterClass,
+        String starter,
+        @Nullable Profession profession,
+        String professionStarter,
+        @Nullable CharacterSubclass subclass,
+        boolean subclassDeferred,
+        boolean grantPending) {
+      this(
+          race,
+          style,
+          tint,
+          AppearanceChoices.NONE,
+          characterClass,
+          starter,
+          profession,
+          professionStarter,
+          subclass,
+          subclassDeferred,
+          grantPending);
+    }
+
     Profile(
         Race race,
         int style,

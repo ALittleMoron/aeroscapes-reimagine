@@ -15,12 +15,15 @@ import harmonised.pmmo.api.APIUtils;
 import io.redspace.ironsspellbooks.api.util.Utils;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;
 import java.util.UUID;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -85,6 +88,17 @@ final class ProfessionIdentityRegression {
       require(
           player.getInventory().countItem(kitItem.getItem()) == kitItem.getCount(),
           "Received " + kitItem);
+    if (profession == Profession.BREWER) {
+      require(
+          player.getInventory().items.stream()
+              .anyMatch(
+                  stack ->
+                      stack.is(Items.POTION)
+                          && stack
+                              .getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+                              .is(Potions.SWIFTNESS)),
+          "Brewer starts with the ordinary Swiftness potion");
+    }
     if (profession == Profession.FARMER) {
       require(
           player.getInventory().countItem(Items.STONE_HOE) == 1
@@ -94,10 +108,12 @@ final class ProfessionIdentityRegression {
     for (var branch : Profession.values()) {
       String skill = branch.practiceSkill();
       long before = APIUtils.getXp(skill, player);
-      for (int i = 0; i < 5; i++) APIUtils.addXp(skill, player, 1);
+      for (int i = 0; i < 10; i++) APIUtils.addXp(skill, player, 1);
+      int expected = profession == branch ? 12 : 10;
+      if (branch == Profession.BLACKSMITH) expected--;
       require(
-          APIUtils.getXp(skill, player) - before == (profession == branch ? 6 : 5),
-          "Personal practice affinity " + profession + "/" + skill);
+          APIUtils.getXp(skill, player) - before == expected,
+          "Personal profession affinity plus elf smithing adjustment " + profession + "/" + skill);
     }
     require(!choose(player, profession, starter), "Repeated selection");
     require(!choose(player, Profession.FARMER, "extra_harvest"), "Confirmed profession is locked");

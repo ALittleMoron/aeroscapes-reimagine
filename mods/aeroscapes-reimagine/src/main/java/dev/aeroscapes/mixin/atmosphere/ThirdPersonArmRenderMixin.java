@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.aeroscapes.atmosphere.BetterCombatThirdPerson;
+import dev.aeroscapes.atmosphere.CarryOnPresentation;
 import dev.aeroscapes.atmosphere.ShortBladeAttackPresentation;
 import dev.aeroscapes.atmosphere.ThirdPersonArmPose;
 import net.minecraft.client.model.EntityModel;
@@ -51,6 +52,10 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       ThirdPersonArmPose.usedNativePose(player, playerModel, true);
     } else {
       original.call(model, entity, limbSwing, limbAmount, age, headYaw, headPitch);
+      if (entity instanceof AbstractClientPlayer player
+          && model instanceof PlayerModel<?> playerModel) {
+        ThirdPersonArmPose.usedCarryPose(player, playerModel);
+      }
     }
   }
 
@@ -68,6 +73,11 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       int light,
       Operation<Void> original) {
     if (entity instanceof AbstractClientPlayer player) {
+      if (CarryOnPresentation.thirdPersonArms(player)) {
+        ThirdPersonArmPose.renderCarry(
+            player, () -> original.call(entity, yaw, delta, pose, buffers, light));
+        return;
+      }
       boolean nativeCombatAttack = BetterCombatThirdPerson.active(player, delta);
       float attackWeight =
           nativeCombatAttack ? 0 : ShortBladeAttackPresentation.renderWeight(player, delta);

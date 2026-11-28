@@ -10,8 +10,8 @@ import net.neoforged.fml.ModList;
 import virtuoel.pehkui.api.ScaleTypes;
 
 public final class RaceTraits {
-  private static final int PRACTICE_DIVISOR = 5;
-  public static final int PRACTICE_AFFINITY_PERCENT = 100 / PRACTICE_DIVISOR;
+  private static final int PRACTICE_DIVISOR = 10;
+  public static final int PRACTICE_AFFINITY_PERCENT = 20;
 
   private static final ThreadLocal<ClassPractice> CLASS_PRACTICE = new ThreadLocal<>();
 
@@ -19,8 +19,18 @@ public final class RaceTraits {
 
   public static void withClassPractice(
       ServerPlayer player, String skill, boolean archery, boolean subclass, Runnable award) {
+    withPractice(player, skill, archery, subclass ? 1 : 0, award);
+  }
+
+  public static void withBrewingPractice(
+      ServerPlayer player, int learnedAffinities, Runnable award) {
+    withPractice(player, "brewing", false, learnedAffinities, award);
+  }
+
+  private static void withPractice(
+      ServerPlayer player, String skill, boolean archery, int learnedAffinities, Runnable award) {
     var prior = CLASS_PRACTICE.get();
-    CLASS_PRACTICE.set(new ClassPractice(player, skill, archery, subclass));
+    CLASS_PRACTICE.set(new ClassPractice(player, skill, archery, learnedAffinities));
     try {
       award.run();
     } finally {
@@ -59,41 +69,83 @@ public final class RaceTraits {
       @Nullable CharacterClass characterClass,
       @Nullable Profession profession,
       String skill) {
-    int affinities = 0;
-    if (race == Race.ELF && ("archery".equals(skill) || "magic".equals(skill))) affinities++;
-    if (matchesClass(characterClass, skill)) affinities++;
-    if (profession != null && profession.practiceSkill().equals(skill)) affinities++;
-    return affinities * PRACTICE_AFFINITY_PERCENT;
+    return racePracticeModifier(race, skill)
+        + classPracticeModifier(characterClass, skill)
+        + professionPracticeModifier(profession, skill);
   }
 
-  private static boolean matchesClass(@Nullable CharacterClass characterClass, String skill) {
-    if (characterClass == null) return false;
-    if (characterClass == CharacterClass.RANGER) {
-      return "archery".equals(skill) || ProgressionBridge.RANGER_PRACTICE.equals(skill);
-    }
-    return characterClass.practiceSkill().equals(skill);
+  public static int racePracticeModifier(@Nullable Race race, String skill) {
+    if (race == null) return 0;
+    return switch (race) {
+      case HUMAN -> 0;
+      case DWARF -> "farming".equals(skill) ? -10 : 0;
+      case GOBLIN -> "enchanting".equals(skill) ? -10 : 0;
+      case ELF ->
+          switch (skill) {
+            case "archery", "magic" -> PRACTICE_AFFINITY_PERCENT;
+            case "smithing" -> -10;
+            default -> 0;
+          };
+    };
+  }
+
+  public static int classPracticeModifier(@Nullable CharacterClass characterClass, String skill) {
+    if (characterClass == null) return 0;
+    return switch (characterClass) {
+      case WARRIOR ->
+          switch (skill) {
+            case ProgressionBridge.WARRIOR_PRACTICE -> PRACTICE_AFFINITY_PERCENT;
+            case "magic" -> -20;
+            case "archery" -> -10;
+            default -> 0;
+          };
+      case RANGER ->
+          switch (skill) {
+            case "archery", ProgressionBridge.RANGER_PRACTICE -> PRACTICE_AFFINITY_PERCENT;
+            case "magic" -> -20;
+            case ProgressionBridge.WARRIOR_PRACTICE -> -10;
+            default -> 0;
+          };
+      case MAGE ->
+          switch (skill) {
+            case "magic" -> PRACTICE_AFFINITY_PERCENT;
+            case "archery", ProgressionBridge.WARRIOR_PRACTICE -> -20;
+            default -> 0;
+          };
+    };
+  }
+
+  public static int professionPracticeModifier(@Nullable Profession profession, String skill) {
+    return profession != null && profession.practiceSkill().equals(skill)
+        ? PRACTICE_AFFINITY_PERCENT
+        : 0;
   }
 
   public static long practiceAward(ServerPlayer player, String skill, long amount) {
     if (amount <= 0) return amount;
     var race = RaceIdentity.race(player);
-    int fifths =
-        practiceBonusPercent(
-                race, RaceIdentity.characterClass(player), RaceIdentity.profession(player), skill)
-            / PRACTICE_AFFINITY_PERCENT;
+    int percent =
+        100
+            + practiceBonusPercent(
+                race, RaceIdentity.characterClass(player), RaceIdentity.profession(player), skill);
     var context = CLASS_PRACTICE.get();
     if (context != null && context.player() == player && context.skill().equals(skill)) {
       CLASS_PRACTICE.remove();
-      if (context.archery() && race == Race.ELF) fifths++;
-      if (context.subclass()) fifths++;
+      if (context.archery() && race == Race.ELF) percent += PRACTICE_AFFINITY_PERCENT;
+      percent += context.learnedAffinities() * PRACTICE_AFFINITY_PERCENT;
     }
-    if (fifths == 0) return amount;
+    if (percent == 100) return amount;
+    int tenths = percent / PRACTICE_DIVISOR;
     var data = RaceIdentity.data(player);
-    String key = skill + "_fifths";
-    long remainder = amount % PRACTICE_DIVISOR * fifths + data.getInt(key);
-    long bonus = amount / PRACTICE_DIVISOR * fifths + remainder / PRACTICE_DIVISOR;
+    String key = skill + "_tenths";
+    String legacyKey = skill + "_fifths";
+    int carry = data.contains(key) ? data.getInt(key) : data.getInt(legacyKey) * 2;
+    long remainder = amount % PRACTICE_DIVISOR * tenths + carry;
     data.putInt(key, (int) (remainder % PRACTICE_DIVISOR));
-    return amount + Math.min(bonus, Long.MAX_VALUE - amount);
+    data.remove(legacyKey);
+    long whole = amount / PRACTICE_DIVISOR;
+    long extra = remainder / PRACTICE_DIVISOR;
+    return whole > (Long.MAX_VALUE - extra) / tenths ? Long.MAX_VALUE : whole * tenths + extra;
   }
 
   public static boolean qualifiesMagicPractice(ServerPlayer player, String spellId) {
@@ -118,5 +170,5 @@ public final class RaceTraits {
   }
 
   private record ClassPractice(
-      ServerPlayer player, String skill, boolean archery, boolean subclass) {}
+      ServerPlayer player, String skill, boolean archery, int learnedAffinities) {}
 }

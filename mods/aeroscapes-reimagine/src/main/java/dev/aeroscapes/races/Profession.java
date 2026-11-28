@@ -7,12 +7,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
 
 public enum Profession {
   BLACKSMITH("smithing", "material_repair", "frugal_repair"),
   BUILDER("building", "long_reach", "quick_dismantling"),
   FARMER("farming", "extra_harvest", "careful_tilling"),
-  COOK("cooking", "hearty_meal", "quick_meal");
+  COOK("cooking", "hearty_meal", "quick_meal"),
+  BREWER("brewing", "brewing_mastery_1", "brewing_manual_practice"),
+  ENCHANTER("enchanting", "enchanting_mastery_1", "enchanting_book_copy");
 
   private final String practiceSkill;
   private final List<String> starters;
@@ -48,6 +52,12 @@ public enum Profession {
                   BuiltInRegistries.ITEM
                       .getOptional(ResourceLocation.parse("farmersdelight:flint_knife"))
                       .orElseThrow()));
+      case BREWER ->
+          List.of(
+              PotionContents.createItemStack(Items.POTION, Potions.SWIFTNESS),
+              new ItemStack(Items.GLASS_BOTTLE, 3),
+              new ItemStack(Items.SUGAR, 2));
+      case ENCHANTER -> List.of(new ItemStack(Items.BOOK, 2), new ItemStack(Items.LAPIS_LAZULI));
     };
   }
 
@@ -58,6 +68,8 @@ public enum Profession {
       case "builder" -> BUILDER;
       case "farmer" -> FARMER;
       case "cook" -> COOK;
+      case "brewer" -> BREWER;
+      case "enchanter" -> ENCHANTER;
       default -> null;
     };
   }

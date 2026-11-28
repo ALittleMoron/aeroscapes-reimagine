@@ -17,8 +17,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -64,6 +66,10 @@ public final class PickupRegression {
       require(ItemPhysic.CONFIG.pickup.customPickup, "Custom pickup must be active");
       verifyPickup(level, player, position);
       report.addProperty("deliberate_crouch_and_material_pickup", true);
+      verifyCarriedStackPickup(level, player, position);
+      report.addProperty("contact_fills_only_matching_carried_stacks", true);
+      verifyAutomaticWheatSeeds(level, player, position);
+      report.addProperty("automatic_wheat_seeds_stack_and_can_fill_a_new_slot", true);
       verifyRejectedRequests(level, player, position);
       report.addProperty("distance_wall_target_and_disabled_guards", true);
       verifyVisibleEdge(level, player, position);
@@ -99,7 +105,9 @@ public final class PickupRegression {
     ItemEntity manual = item(level, position.add(0, 0, 1), new ItemStack(Items.BONE, 7));
     try {
       manual.playerTouch(player);
-      require(manual.getItem().getCount() == 7, "Ordinary contact collected a manual-only item");
+      require(
+          !manual.isRemoved() && manual.getItem().getCount() == 7,
+          "Ordinary contact collected a manual-only item");
       targetedPickup(player, manual);
       require(
           manual.isRemoved() && player.getInventory().countItem(Items.BONE) == 7,
@@ -130,6 +138,84 @@ public final class PickupRegression {
       } finally {
         automatic.discard();
       }
+    }
+  }
+
+  private static void verifyCarriedStackPickup(
+      ServerLevel level, ServerPlayer player, Vec3 position) {
+    var inventory = player.getInventory();
+    inventory.clearContent();
+    var named = new ItemStack(Items.BONE, 7);
+    named.set(DataComponents.CUSTOM_NAME, Component.literal("Bone stock"));
+    inventory.setItem(9, named);
+    ItemEntity bones = item(level, position.add(0, 0, 1), new ItemStack(Items.BONE, 6));
+    try {
+      require(
+          !ItemPhysic.CONFIG.pickup.alwaysPickup.canPass(bones.getItem()),
+          "Bones exercise the merge-only path");
+      bones.playerTouch(player);
+      require(
+          !bones.isRemoved() && bones.getItem().getCount() == 6,
+          "A different component does not enable pickup");
+
+      inventory.setItem(inventory.selected, new ItemStack(Items.BONE, 62));
+      inventory.setItem(10, new ItemStack(Items.BONE, 63));
+      player.setItemSlot(EquipmentSlot.OFFHAND, new ItemStack(Items.BONE, 63));
+      bones.setTarget(UUID.randomUUID());
+      bones.playerTouch(player);
+      require(
+          !bones.isRemoved()
+              && bones.getItem().getCount() == 6
+              && inventory.getSelected().getCount() == 62,
+          "Matching inventory space does not bypass a different pickup owner");
+      bones.setTarget(player.getUUID());
+      bones.playerTouch(player);
+      require(
+          !bones.isRemoved()
+              && bones.getItem().getCount() == 2
+              && inventory.getSelected().getCount() == 64
+              && inventory.getItem(10).getCount() == 64
+              && player.getOffhandItem().getCount() == 64
+              && inventory.countItem(Items.BONE) == 199,
+          "Contact fills matching hotbar, inventory and offhand stacks while leaving excess");
+
+      bones.playerTouch(player);
+      require(
+          !bones.isRemoved() && bones.getItem().getCount() == 2,
+          "Full stacks do not allow a new automatic stack");
+      player.setShiftKeyDown(true);
+      player.setPose(Pose.CROUCHING);
+      bones.playerTouch(player);
+      require(
+          bones.isRemoved() && inventory.countItem(Items.BONE) == 201,
+          "Crouching still collects the remainder into a new stack");
+    } finally {
+      player.setShiftKeyDown(false);
+      player.setPose(Pose.STANDING);
+      bones.discard();
+      inventory.clearContent();
+    }
+  }
+
+  private static void verifyAutomaticWheatSeeds(
+      ServerLevel level, ServerPlayer player, Vec3 position) {
+    var inventory = player.getInventory();
+    inventory.clearContent();
+    inventory.setItem(inventory.selected, new ItemStack(Items.WHEAT_SEEDS, 62));
+    var seeds = item(level, position.add(0, 0, 1), new ItemStack(Items.WHEAT_SEEDS, 4));
+    try {
+      require(
+          ItemPhysic.CONFIG.pickup.alwaysPickup.canPass(seeds.getItem()),
+          "Wheat seeds retain their native automatic pickup rule");
+      seeds.playerTouch(player);
+      require(
+          seeds.isRemoved()
+              && inventory.getSelected().getCount() == 64
+              && inventory.countItem(Items.WHEAT_SEEDS) == 66,
+          "Ordinary wheat seed pickup fills the existing stack before starting another");
+    } finally {
+      seeds.discard();
+      inventory.clearContent();
     }
   }
 

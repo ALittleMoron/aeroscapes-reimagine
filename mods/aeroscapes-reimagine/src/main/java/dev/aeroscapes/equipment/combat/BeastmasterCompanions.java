@@ -8,6 +8,7 @@ import dev.aeroscapes.progression.PracticeActions;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.races.ClassProgression;
 import dev.aeroscapes.races.RaceIdentity;
+import dev.ryanhcode.sable.Sable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -18,35 +19,55 @@ import java.util.WeakHashMap;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.Saddleable;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.entity.animal.Fox;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.animal.SnowGolem;
 import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.animal.allay.Allay;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.npc.Npc;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.minecraft.world.level.pathfinder.PathfindingContext;
+import net.minecraft.world.level.pathfinder.WalkNodeEvaluator;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.EntityMobGriefingEvent;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -55,6 +76,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import org.athisworkshop.animalhusbandry.registry.neoforge.ModAttachmentsImpl;
 
 public final class BeastmasterCompanions {
   private static final String OWNER = "aeroscapes_reimagine:beastmaster_owner";
@@ -69,11 +91,12 @@ public final class BeastmasterCompanions {
   private static final int FOLLOW_RANGE = 32;
   private static final int COMMAND_TICKS = 100;
   private static final int ACTION_CHECK_TICKS = 10;
+  private static final float FOOD_HEALING = 4.0F;
   private static final int[] LANDING_HEIGHTS = {0, 1, -1, 2, -2};
   private static final Set<Mob> SPAWNING = new HashSet<>();
   private static final WeakHashMap<Mob, Command> COMMANDS = new WeakHashMap<>();
 
-  private record Command(@Nullable LivingEntity target, long until) {}
+  private record Command(UUID owner, @Nullable LivingEntity target, long until) {}
 
   private record Placement(PathfinderMob mob, Member member) {}
 
@@ -90,6 +113,9 @@ public final class BeastmasterCompanions {
     NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::leave);
     NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::tickPlayer);
     NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::tickCompanion);
+    NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BeastmasterShipFollow::teleported);
+    NeoForge.EVENT_BUS.addListener(BeastmasterShipFollow::loggedOut);
+    NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::keepWolfTarget);
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, BeastmasterCompanions::death);
     NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::incoming);
     NeoForge.EVENT_BUS.addListener(BeastmasterCompanions::damaged);
@@ -113,6 +139,17 @@ public final class BeastmasterCompanions {
     return Math.clamp(remaining, 0, Integer.MAX_VALUE);
   }
 
+  static int cooldownDuration(ServerPlayer player, String node) {
+    if (Species.byNode(node) == null) return 0;
+    int duration = BeastmasterState.get(player.server).owner(player.getUUID()).cooldownDuration();
+    // Older saves retain the deadline but have no recorded duration.
+    return duration > 0 ? duration : summonCooldown(player);
+  }
+
+  private static int summonCooldown(ServerPlayer player) {
+    return learned(player, COOLDOWN) ? TRAINED_COOLDOWN_TICKS : BASE_COOLDOWN_TICKS;
+  }
+
   public static String status(ServerPlayer player, String node) {
     if (Species.byNode(node) == null) return "";
     var group = currentGroup(player);
@@ -121,49 +158,147 @@ public final class BeastmasterCompanions {
     return group.persistent() ? "beastmaster_persistent" : "beastmaster_temporary";
   }
 
+  static BeastmasterNetwork.Snapshot roster(ServerPlayer owner) {
+    var group = currentGroup(owner);
+    if (group == null || group.destination() != null) {
+      return new BeastmasterNetwork.Snapshot(List.of());
+    }
+    var species = group.species();
+    var food =
+        BuiltInRegistries.ITEM
+            .getTag(species.food)
+            .map(tag -> tag.stream().map(holder -> new ItemStack(holder.value())).toList())
+            .orElseGet(List::of);
+    long remainingTicks = group.persistent() ? -1 : group.expiresAt() - now(owner.server);
+    double defaultDamage = species.damage * (group.stronger() ? 1.5 : 1.0);
+    var members = new ArrayList<BeastmasterNetwork.Member>(group.members().size());
+    for (var member : group.members()) {
+      var entity = loaded(owner.server, member);
+      LivingEntity living = entity instanceof LivingEntity mob ? mob : null;
+      if (living != null && !living.isAlive()) continue;
+      double damage =
+          living != null && living.getAttributes().hasAttribute(Attributes.ATTACK_DAMAGE)
+              ? living.getAttributeValue(Attributes.ATTACK_DAMAGE)
+              : defaultDamage;
+      members.add(
+          new BeastmasterNetwork.Member(
+              member.identity(),
+              species.entityType.toString(),
+              member.name(),
+              living == null ? member.health() : living.getHealth(),
+              living == null ? species.health : living.getMaxHealth(),
+              damage,
+              living == null ? 0 : living.getArmorValue(),
+              remainingTicks,
+              food,
+              group.protectedGroup()));
+    }
+    return new BeastmasterNetwork.Snapshot(members);
+  }
+
+  static void rename(ServerPlayer owner, UUID identity, String submitted) {
+    if (!PracticeActions.personal(owner) || !owner.isAlive()) return;
+    var name = submitted.strip();
+    if (!BeastmasterNetwork.validName(name)) return;
+    var group = currentGroup(owner);
+    if (group == null || group.destination() != null) return;
+    var members = new ArrayList<>(group.members());
+    for (int index = 0; index < members.size(); index++) {
+      var member = members.get(index);
+      if (!member.identity().equals(identity)) continue;
+      var entity = loaded(owner.server, member);
+      if (entity != null && !entity.isAlive()) return;
+      members.set(index, member.withName(name));
+      var state = BeastmasterState.get(owner.server);
+      state.put(
+          owner.getUUID(),
+          state.owner(owner.getUUID()).cooldownUntil(),
+          group.withMembers(members));
+      if (entity != null) applyName(entity, name);
+      return;
+    }
+  }
+
+  private static void applyName(Entity entity, String name) {
+    entity.setCustomName(name.isEmpty() ? null : Component.literal(name));
+  }
+
   public static String reason(ServerPlayer player, String node) {
+    String reason = accessReason(player, node);
+    if (!reason.isEmpty() || Species.byNode(node) != null) return reason;
+    return order(player, node).reason();
+  }
+
+  private static String accessReason(ServerPlayer player, String node) {
     if (!learned(player, node)) return "beastmaster_unlearned";
     if (player.isCreative() || player.isSpectator()) return "beastmaster_mode";
     if (!PracticeActions.personal(player) || !player.isAlive() || player.isSleeping())
       return "beastmaster_inactive";
     var species = Species.byNode(node);
-    if (species != null) {
-      if (cooldownTicks(player, node) > 0) return "cooldown";
-      return BuiltInRegistries.ENTITY_TYPE.containsKey(species.entityType)
-          ? ""
-          : "beastmaster_species_unavailable";
-    }
-    if (!node.equals(RECALL) && !node.equals(FOCUS)) return "beastmaster_unavailable";
+    if (species == null)
+      return node.equals(RECALL) || node.equals(FOCUS) ? "" : "beastmaster_unavailable";
+    if (cooldownTicks(player, node) > 0) return "cooldown";
+    return BuiltInRegistries.ENTITY_TYPE.containsKey(species.entityType)
+        ? ""
+        : "beastmaster_species_unavailable";
+  }
+
+  private record Order(List<PathfinderMob> members, @Nullable LivingEntity target, String reason) {}
+
+  private static Order order(ServerPlayer player, String node) {
     var group = currentGroup(player);
-    if (group != null && group.destination() != null) return "beastmaster_pending";
-    if (group == null || localMembers(player, group).isEmpty()) return "beastmaster_no_group";
-    return node.equals(FOCUS) && focusTarget(player) == null ? "beastmaster_no_target" : "";
+    boolean pending = group != null && group.destination() != null;
+    List<PathfinderMob> members =
+        group == null || pending ? new ArrayList<>() : localMembers(player, group);
+    members.addAll(
+        player
+            .serverLevel()
+            .getEntitiesOfClass(
+                Wolf.class,
+                player.getBoundingBox().inflate(FOLLOW_RANGE),
+                wolf ->
+                    wolf.isAlive()
+                        && wolf.isTame()
+                        && player.getUUID().equals(wolf.getOwnerUUID())
+                        && ownerId(wolf) == null
+                        && wolf.distanceToSqr(player) <= FOLLOW_RANGE * FOLLOW_RANGE));
+    if (members.isEmpty())
+      return new Order(members, null, pending ? "beastmaster_pending" : "beastmaster_no_group");
+    if (!node.equals(FOCUS)) return new Order(members, null, "");
+    var target = focusTarget(player);
+    if (target == null) return new Order(members, null, "beastmaster_no_target");
+    if (!focusEligible(player, target))
+      return new Order(members, null, "beastmaster_protected_target");
+    return new Order(members, target, "");
   }
 
   public static boolean activate(ServerPlayer player, String node) {
     reconcile(player);
-    String unavailable = reason(player, node);
-    if (!unavailable.isEmpty()) {
-      SpellKnowledge.message(player, unavailable);
-      return false;
+    String reason = accessReason(player, node);
+    if (reason.isEmpty()) {
+      var species = Species.byNode(node);
+      if (species != null) reason = summon(player, species);
+      else {
+        var order = order(player, node);
+        reason = order.reason();
+        if (reason.isEmpty()) applyOrder(player, order);
+      }
     }
-    var species = Species.byNode(node);
-    if (species != null) {
-      String failure = summon(player, species);
-      if (failure.isEmpty()) return true;
-      SpellKnowledge.message(player, failure);
-      return false;
+    if (!reason.isEmpty()) SpellKnowledge.message(player, reason);
+    return reason.isEmpty();
+  }
+
+  private static void applyOrder(ServerPlayer player, Order order) {
+    var command = new Command(player.getUUID(), order.target(), now(player.server) + COMMAND_TICKS);
+    for (var mob : order.members()) {
+      if (mob instanceof Wolf wolf) {
+        wolf.setOrderedToSit(false);
+        wolf.setInSittingPose(false);
+      }
+      COMMANDS.put(mob, command);
+      if (order.target() == null) recall(mob, player);
+      else mob.setTarget(order.target());
     }
-    var group = currentGroup(player);
-    if (group == null || group.destination() != null) return false;
-    var target = node.equals(FOCUS) ? focusTarget(player) : null;
-    if (node.equals(FOCUS) && target == null) return false;
-    for (var mob : localMembers(player, group)) {
-      COMMANDS.put(mob, new Command(target, now(player.server) + COMMAND_TICKS));
-      if (target == null) recall(mob, player);
-      else mob.setTarget(target);
-    }
-    return true;
   }
 
   public static int groupCount(ServerPlayer player) {
@@ -209,14 +344,32 @@ public final class BeastmasterCompanions {
     if (!placed.reason().isEmpty()) return placed.reason();
     var state = BeastmasterState.get(player.server);
     var previous = state.owner(player.getUUID()).group();
-    int delay = learned(player, COOLDOWN) ? TRAINED_COOLDOWN_TICKS : BASE_COOLDOWN_TICKS;
-    state.put(player.getUUID(), now + delay, fresh.withMembers(placed.members()));
+    int delay = summonCooldown(player);
+    state.put(player.getUUID(), now + delay, delay, fresh.withMembers(placed.members()));
     discard(player.server, previous);
+    var level = player.serverLevel();
+    level.playSound(
+        null, player.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS);
+    for (var member : placed.members()) {
+      var entity = level.getEntity(member.entityId());
+      if (entity != null)
+        level.sendParticles(
+            ParticleTypes.POOF,
+            entity.getX(),
+            entity.getY() + 0.35,
+            entity.getZ(),
+            8,
+            0.3,
+            0.25,
+            0.3,
+            0.02);
+    }
     return "";
   }
 
   /** Called only after a successful paid Waystone move has settled. */
   public static void waystoneArrived(ServerPlayer player) {
+    BeastmasterShipFollow.clear(player);
     reconcile(player);
     var state = BeastmasterState.get(player.server);
     var owner = state.owner(player.getUUID());
@@ -323,6 +476,7 @@ public final class BeastmasterCompanions {
       if (!placeNear(player, mob, occupied)) return Arrival.refused("beastmaster_no_space");
       mob.getPersistentData().putUUID(OWNER, player.getUUID());
       configure(mob, group, player.getUUID(), member.health());
+      applyName(mob, member.name());
       occupied.add(mob.getBoundingBox());
       placements.add(
           new Placement(
@@ -331,7 +485,8 @@ public final class BeastmasterCompanions {
                   member.identity(),
                   mob.getUUID(),
                   level.dimension().location(),
-                  mob.getHealth())));
+                  mob.getHealth(),
+                  member.name())));
     }
 
     // A member can join only its committed roster. Reserve these entities during the atomic
@@ -360,6 +515,20 @@ public final class BeastmasterCompanions {
   }
 
   private static boolean placeNear(ServerPlayer player, PathfinderMob mob, List<AABB> occupied) {
+    Vec3 position = landingNear(player, mob, occupied, false);
+    if (position == null) return false;
+    mob.moveTo(position, player.getYRot(), 0);
+    return true;
+  }
+
+  @Nullable
+  static Vec3 shoreLandingNear(ServerPlayer player, PathfinderMob mob) {
+    return landingNear(player, mob, List.of(), true);
+  }
+
+  @Nullable
+  private static Vec3 landingNear(
+      ServerPlayer player, PathfinderMob mob, List<AABB> occupied, boolean onShore) {
     var level = player.serverLevel();
     var origin = player.blockPosition();
     for (int radius = 1; radius <= 3; radius++) {
@@ -369,22 +538,23 @@ public final class BeastmasterCompanions {
           for (int height : LANDING_HEIGHTS) {
             var position = origin.offset(x, height, z);
             if (!level.isLoaded(position)) continue;
-            mob.moveTo(Vec3.atBottomCenterOf(position), player.getYRot(), 0);
-            AABB bounds = mob.getBoundingBox();
+            Vec3 landing = Vec3.atBottomCenterOf(position);
+            AABB bounds = mob.getBoundingBox().move(landing.subtract(mob.position()));
             if (!bounds.intersects(player.getBoundingBox().inflate(0.1))
                 && occupied.stream().noneMatch(bounds::intersects)
                 && level.getWorldBorder().isWithinBounds(bounds)
                 && level.noCollision(mob, bounds)
                 && !level.containsAnyLiquid(bounds)
-                && safeFooting(level, position.getY(), bounds)) return true;
+                && safeFooting(mob, level, position.getY(), bounds, onShore)) return landing;
           }
         }
       }
     }
-    return false;
+    return null;
   }
 
-  private static boolean safeFooting(ServerLevel level, int y, AABB bounds) {
+  private static boolean safeFooting(
+      PathfinderMob mob, ServerLevel level, int y, AABB bounds, boolean onShore) {
     for (int x = (int) Math.floor(bounds.minX); x <= (int) Math.floor(bounds.maxX - 1.0E-5); x++) {
       for (int z = (int) Math.floor(bounds.minZ);
           z <= (int) Math.floor(bounds.maxZ - 1.0E-5);
@@ -396,6 +566,25 @@ public final class BeastmasterCompanions {
             || surface.is(Blocks.MAGMA_BLOCK)
             || surface.is(Blocks.CAMPFIRE)
             || surface.is(Blocks.SOUL_CAMPFIRE)) return false;
+        if (onShore && !walkableShore(mob, level, floor.above())) return false;
+      }
+    }
+    return true;
+  }
+
+  private static boolean walkableShore(PathfinderMob mob, ServerLevel level, BlockPos feet) {
+    var context = new PathfindingContext(level, mob);
+    var pathType = WalkNodeEvaluator.getPathTypeStatic(context, feet.mutable());
+    if (pathType == PathType.WALKABLE) return true;
+    if (pathType != PathType.WATER_BORDER) return false;
+    // An early water neighbour can mask a hazard on the opposite side of a pier.
+    for (var nearby : BlockPos.betweenClosed(feet.offset(-1, -1, -1), feet.offset(1, 1, 1))) {
+      if (!level.isLoaded(nearby)) return false;
+      switch (context.getPathTypeFromState(nearby.getX(), nearby.getY(), nearby.getZ())) {
+        case DAMAGE_FIRE, DANGER_FIRE, LAVA, DAMAGE_OTHER, DANGER_OTHER, DAMAGE_CAUTIOUS -> {
+          return false;
+        }
+        default -> {}
       }
     }
     return true;
@@ -441,7 +630,17 @@ public final class BeastmasterCompanions {
     if (!(event.getEntity() instanceof PathfinderMob mob)
         || !(mob.level() instanceof ServerLevel level)) return;
     var id = ownerId(mob);
-    if (id == null || SPAWNING.contains(mob)) return;
+    if (id == null) {
+      if (mob instanceof Wolf wolf) {
+        if (wolf.isTame()
+            && wolf.tickCount % ACTION_CHECK_TICKS == 0
+            && followToShore(wolf, wolf.getOwner() instanceof ServerPlayer player ? player : null))
+          return;
+        tickTamedWolf(wolf, level);
+      }
+      return;
+    }
+    if (SPAWNING.contains(mob)) return;
     var group = activeGroup(mob, level);
     if (group == null) {
       mob.discard();
@@ -451,12 +650,65 @@ public final class BeastmasterCompanions {
     if (mob.tickCount % ACTION_CHECK_TICKS != 0) return;
     updateHealth(mob, level, group);
     var owner = level.getServer().getPlayerList().getPlayer(id);
+    if (followToShore(mob, owner)) return;
     if (owner == null || !owner.isAlive() || owner.level() != level) {
       mob.setTarget(null);
       mob.getNavigation().stop();
       return;
     }
     control(mob, owner);
+  }
+
+  private static boolean followToShore(PathfinderMob mob, @Nullable ServerPlayer owner) {
+    if (!BeastmasterShipFollow.follow(mob, owner)) return false;
+    COMMANDS.remove(mob);
+    return true;
+  }
+
+  private static void tickTamedWolf(Wolf wolf, ServerLevel level) {
+    var command = COMMANDS.get(wolf);
+    if (command == null) return;
+    var owner = commandOwner(wolf, level, command);
+    var target = command.target();
+    if (owner == null
+        || target != null && !inFocusRange(owner, target)
+        || target == null && wolf.distanceToSqr(owner) <= 3 * 3) {
+      COMMANDS.remove(wolf);
+      if (target != null && wolf.getTarget() == target) wolf.setTarget(null);
+      return;
+    }
+    if (target == null && wolf.tickCount % ACTION_CHECK_TICKS == 0) recall(wolf, owner);
+    else if (target != null && wolf.getTarget() != target) wolf.setTarget(target);
+  }
+
+  private static void keepWolfTarget(LivingChangeTargetEvent event) {
+    if (!(event.getEntity() instanceof Wolf wolf)
+        || !(wolf.level() instanceof ServerLevel level)
+        || ownerId(wolf) != null) return;
+    var command = COMMANDS.get(wolf);
+    if (command == null) return;
+    var owner = commandOwner(wolf, level, command);
+    var target = command.target();
+    if (owner != null && (target == null || inFocusRange(owner, target))) {
+      // Native wolf defense goals resume after the brief player order.
+      event.setNewAboutToBeSetTarget(target);
+    }
+  }
+
+  @Nullable
+  private static ServerPlayer commandOwner(Wolf wolf, ServerLevel level, Command command) {
+    var id = wolf.getOwnerUUID();
+    if (!command.owner().equals(id)
+        || !wolf.isTame()
+        || wolf.isOrderedToSit()
+        || command.until() <= now(level.getServer())) return null;
+    var owner = level.getServer().getPlayerList().getPlayer(id);
+    return owner != null
+            && owner.isAlive()
+            && owner.level() == level
+            && wolf.distanceToSqr(owner) <= FOLLOW_RANGE * FOLLOW_RANGE
+        ? owner
+        : null;
   }
 
   private static void control(PathfinderMob mob, ServerPlayer owner) {
@@ -468,7 +720,7 @@ public final class BeastmasterCompanions {
         recall(mob, owner);
         return;
       }
-      if (hostile(owner, target) && owner.distanceToSqr(target) <= FOCUS_RANGE * FOCUS_RANGE) {
+      if (inFocusRange(owner, target)) {
         mob.setTarget(target);
         return;
       }
@@ -517,11 +769,61 @@ public final class BeastmasterCompanions {
 
   @Nullable
   private static LivingEntity focusTarget(ServerPlayer owner) {
-    var hit = ProjectileUtil.getHitResultOnViewVector(owner, Entity::isPickable, FOCUS_RANGE);
-    if (hit instanceof EntityHitResult entityHit
-        && entityHit.getEntity() instanceof LivingEntity target
-        && hostile(owner, target)) return target;
-    return null;
+    var start = owner.getEyePosition();
+    // The vanilla view-vector helper samples the previous rotation at partial tick zero.
+    var ray = owner.getLookAngle().scale(FOCUS_RANGE);
+    var level = owner.serverLevel();
+    var block =
+        level.clip(
+            new ClipContext(
+                start, start.add(ray), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, owner));
+    var hit =
+        ProjectileUtil.getEntityHitResult(
+            level,
+            owner,
+            start,
+            block.getLocation(),
+            owner.getBoundingBox().expandTowards(ray).inflate(1),
+            entity ->
+                entity.isPickable()
+                    && !owner.getUUID().equals(ownerId(entity))
+                    && !(entity instanceof TamableAnimal animal
+                        && owner.getUUID().equals(animal.getOwnerUUID())),
+            0);
+    return hit != null && hit.getEntity() instanceof LivingEntity target ? target : null;
+  }
+
+  private static boolean inFocusRange(ServerPlayer owner, @Nullable LivingEntity target) {
+    if (target == null || !focusEligible(owner, target)) return false;
+    var box = target.getBoundingBox();
+    var center = box.getCenter();
+    var worldCenter = Sable.HELPER.projectOutOfSubLevel(owner.level(), center);
+    var eye = Sable.HELPER.projectOutOfSubLevel(owner.level(), owner.getEyePosition());
+    return box.move(worldCenter.subtract(center)).distanceToSqr(eye) <= FOCUS_RANGE * FOCUS_RANGE;
+  }
+
+  private static boolean focusEligible(ServerPlayer owner, @Nullable LivingEntity target) {
+    return target instanceof Mob mob
+        && safeTarget(owner, target)
+        && !mob.isLeashed()
+        && mob.countPlayerPassengers() == 0
+        && !(target instanceof Saddleable saddleable && saddleable.isSaddled())
+        && !(target instanceof Bucketable animal && animal.fromBucket())
+        && !(target instanceof Allay allay
+            && allay.getBrain().hasMemoryValue(MemoryModuleType.LIKED_PLAYER))
+        && !(target instanceof Npc)
+        && !(target instanceof IronGolem)
+        && !(target instanceof SnowGolem)
+        && !(target instanceof AbstractHorse horse && horse.isTamed())
+        && !(target instanceof OwnableEntity pet && pet.getOwnerUUID() != null)
+        && !domesticated(target);
+  }
+
+  private static boolean domesticated(LivingEntity target) {
+    if (!ModList.get().isLoaded("animalhusbandry")) return false;
+    var care = target.getExistingDataOrNull(ModAttachmentsImpl.CARE_DATA);
+    return care != null
+        && (care.isDomesticated || care.ownerUUID != null || !care.coOwners.isEmpty());
   }
 
   private static boolean hostile(ServerPlayer owner, @Nullable LivingEntity target) {
@@ -599,7 +901,10 @@ public final class BeastmasterCompanions {
     var group = activeGroup(mob, level);
     var member = group == null ? null : group.member(mob.getUUID());
     if (member == null || !mob.isAlive()) event.setCanceled(true);
-    else configure(mob, group, owner, Math.min(mob.getHealth(), member.health()));
+    else {
+      configure(mob, group, owner, Math.min(mob.getHealth(), member.health()));
+      applyName(mob, member.name());
+    }
   }
 
   private static void leave(EntityLeaveLevelEvent event) {
@@ -608,10 +913,10 @@ public final class BeastmasterCompanions {
         || level.getServer().overworld() == null) return;
     var group = activeGroup(mob, level);
     if (group == null) return;
-    if (mob.getRemovalReason() == Entity.RemovalReason.UNLOADED_TO_CHUNK && mob.getHealth() > 0)
-      updateHealth(mob, level, group);
-    else if (mob.getRemovalReason() != Entity.RemovalReason.UNLOADED_WITH_PLAYER)
-      removeMember(mob, level, group);
+    // Chunk tracking can end before NeoForge assigns an unload reason.
+    var reason = mob.getRemovalReason();
+    if (reason != null && reason.shouldDestroy()) removeMember(mob, level, group);
+    else updateHealth(mob, level, group);
   }
 
   private static void updateHealth(Mob mob, ServerLevel level, Group group) {
@@ -649,6 +954,7 @@ public final class BeastmasterCompanions {
 
   private static void death(LivingDeathEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
+      BeastmasterShipFollow.clear(player);
       dismiss(player);
     } else if (event.getEntity().level() instanceof ServerLevel level) {
       var group = activeGroup(event.getEntity(), level);
@@ -696,7 +1002,26 @@ public final class BeastmasterCompanions {
   }
 
   private static void interact(PlayerInteractEvent.EntityInteract event) {
-    if (ownerId(event.getTarget()) != null) event.setCanceled(true);
+    var owner = ownerId(event.getTarget());
+    if (owner == null) return;
+    event.setCanceled(true);
+    if (!(event.getEntity() instanceof ServerPlayer player)
+        || !owner.equals(player.getUUID())
+        || !PracticeActions.personal(player)
+        || !player.isAlive()
+        || !(event.getTarget() instanceof Mob companion)
+        || !companion.isAlive()
+        || companion.getHealth() >= companion.getMaxHealth()) return;
+    var level = player.serverLevel();
+    var group = activeGroup(companion, level);
+    var stack = event.getItemStack();
+    if (group == null || !stack.is(group.species().food)) return;
+    float before = companion.getHealth();
+    companion.heal(FOOD_HEALING);
+    if (companion.getHealth() <= before) return;
+    stack.consume(1, player);
+    updateHealth(companion, level, group);
+    event.setCancellationResult(InteractionResult.CONSUME);
   }
 
   private static void interactSpecific(PlayerInteractEvent.EntityInteractSpecific event) {

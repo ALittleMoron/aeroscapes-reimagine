@@ -8,6 +8,7 @@ import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.util.KeyDispatchDataCodec;
 import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -322,7 +323,14 @@ public final class IslandTerrain implements DensityFunction.SimpleFunction {
       IslandTerrain terrain = retained.aeroscapesReimagine$islandTerrain();
       if (terrain != null) return terrain;
     }
-    DensityFunction density = state.router().finalDensity();
+    return fromDensity(state.router().finalDensity());
+  }
+
+  public static boolean supports(NoiseBasedChunkGenerator generator) {
+    return fromDensity(generator.generatorSettings().value().noiseRouter().finalDensity()) != null;
+  }
+
+  private static IslandTerrain fromDensity(DensityFunction density) {
     while (density
         instanceof net.minecraft.world.level.levelgen.DensityFunctions.HolderHolder holder)
       density = holder.function().value();

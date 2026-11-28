@@ -18,9 +18,9 @@ Crate Delight adds crates and bags for produce. Crops Love Rain makes crops grow
 
 ## Crop breeding
 
-[AgriCraft ReReloaded](https://www.curseforge.com/minecraft/mc-mods/agricraft-rereloaded) adds crop sticks, seed analysis, inherited dominant and recessive traits, mutations, soil requirements and irrigation. Ordinary seeds still plant ordinary crops. To begin breeding, crouch-use an ordinary seed on an empty seed analyzer to convert it, then grow the analyzed seed on crop sticks. Cross sticks between parents produce children for further analysis and selection. The journal records discoveries; EMI shows the equipment recipes.
+[AgriCraft ReReloaded](https://www.curseforge.com/minecraft/mc-mods/agricraft-rereloaded) adds crop sticks, seed analysis, inherited dominant and recessive traits, mutations, soil requirements and irrigation. Ordinary seeds still plant ordinary crops. Wild grass yields ordinary wheat seeds. Genetic wheat comes from analysis and breeding. To begin breeding, crouch-use an ordinary seed on an empty seed analyzer to convert it, then grow the analyzed seed on crop sticks. Cross sticks between parents produce children for further analysis and selection. The journal records discoveries; EMI shows the equipment recipes.
 
-The selection includes familiar food crops and decorative plants, including Farmer's Delight cabbage, onions, rice and tomatoes. Resource-producing AgriCraft plants are excluded. Create harvesters use the crop's genetic products and regrowth, leaving immature crops and empty sticks intact. Rakes, clippers and the trowel retain their native functions without reforging. The current pack has no seasonal growth restrictions.
+The selection includes familiar food crops and decorative plants, including Farmer's Delight cabbage, onions, rice and tomatoes. Resource-producing AgriCraft plants are excluded. Create harvesters use the crop's genetic products and regrowth, leaving immature crops and empty sticks intact. Rakes, clippers and the trowel retain their native functions without reforging.
 
 ## Livestock care and inheritance
 
@@ -52,4 +52,6 @@ Heat, cold and wetness make suitable clothing, shelter and heat sources useful. 
 
 Varied ingredient sources, cooking in batches and carrying clean water help establish dependable routines. Machinery can reduce repeated kitchen work, leaving time for building and journeys.
 
-[Ecliptic Seasons](https://modrinth.com/mod/ecliptic-seasons) is selected for the planned seasonal system. Outdoor crop suitability and protected growing areas should give farms different preparation through the year. Seasonal restrictions are not active in the current pack; AgriCraft crop sticks do not yet follow that calendar.
+A new world starts in spring by default. Choose another starting season in the **World** tab when creating it. Open the calendar from the inventory to read the current season and its progress. Each season has six terms and the year lasts 168 Minecraft days. Sleep and saving the world advance or preserve the same calendar.
+
+Outdoor crop growth depends on the plant, season and local climate. Ordinary beds and AgriCraft use the same crop rules. Grow sensitive crops in a closed, sufficiently lit greenhouse. A roof alone or a dark room is insufficient. Mild biomes and frost-free climates offer different planting opportunities. Where snow accumulates, clear it from paths and account for seasonal temperature when planning trips. [Ecliptic Seasons](https://modrinth.com/mod/ecliptic-seasons)

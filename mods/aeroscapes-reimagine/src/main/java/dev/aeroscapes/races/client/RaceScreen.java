@@ -3,6 +3,11 @@ package dev.aeroscapes.races.client;
 import static dev.aeroscapes.races.client.RaceVisuals.text;
 
 import com.mojang.realmsclient.RealmsMainScreen;
+import dev.aeroscapes.magic.client.AbilitiesScreen;
+import dev.aeroscapes.progression.client.SkillsScreen;
+import dev.aeroscapes.progression.client.TalentScreen;
+import dev.aeroscapes.races.AppearanceChoices;
+import dev.aeroscapes.races.AppearanceChoices.Part;
 import dev.aeroscapes.races.ChangeNetwork;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.CharacterSubclass;
@@ -18,6 +23,7 @@ import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
+import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -61,7 +67,7 @@ final class RaceScreen extends Screen implements ChangeView {
   private final boolean grantPending;
   private final boolean fromInventory;
   private final long changeSession;
-  private final Screen changeMenu;
+  @Nullable private final Screen previousScreen;
   private final RaceClient.Profile original;
   private Race race;
   private CharacterClass characterClass;
@@ -74,9 +80,14 @@ final class RaceScreen extends Screen implements ChangeView {
   private final EnumMap<Profession, String> professionStarters = new EnumMap<>(Profession.class);
   private Page page;
   private boolean expanded;
+  private boolean appearance;
+  private boolean showAnimals;
+  private int animalsRequestTicks;
   private int waiting;
   private boolean retry;
   private RaceTintPicker tintPicker;
+  @Nullable private Part tintPart;
+  private AppearanceChoices cosmetics;
   private float rotation = -18;
   private int left, top, panelWidth, panelHeight, previewWidth;
 
@@ -84,8 +95,9 @@ final class RaceScreen extends Screen implements ChangeView {
     this(profile, fromInventory, 0, null, null);
   }
 
-  static RaceScreen chooseSubclass(RaceClient.Profile profile, boolean fromInventory) {
-    return new RaceScreen(profile, fromInventory, 0, Page.SUBCLASS, null);
+  static RaceScreen chooseSubclass(
+      RaceClient.Profile profile, boolean fromInventory, @Nullable Screen previousScreen) {
+    return new RaceScreen(profile, fromInventory, 0, Page.SUBCLASS, previousScreen);
   }
 
   RaceScreen(RaceClient.Profile profile, long session, Page edit, Screen menu) {
@@ -93,11 +105,15 @@ final class RaceScreen extends Screen implements ChangeView {
   }
 
   private RaceScreen(
-      RaceClient.Profile profile, boolean fromInventory, long session, Page edit, Screen menu) {
+      RaceClient.Profile profile,
+      boolean fromInventory,
+      long session,
+      @Nullable Page edit,
+      @Nullable Screen previousScreen) {
     super(text(profile.complete() ? "title" : "create"));
     this.original = profile;
     this.changeSession = session;
-    this.changeMenu = menu;
+    this.previousScreen = previousScreen;
     this.fromInventory = fromInventory;
     pages = edit == null ? Page.remaining(profile) : List.of(edit);
     page = pages.getFirst();
@@ -110,6 +126,7 @@ final class RaceScreen extends Screen implements ChangeView {
     if (race.validStyle(profile.style())) styles[race.ordinal()] = profile.style();
     Arrays.fill(tints, Race.DEFAULT_TINT);
     tints[race.ordinal()] = profile.tint();
+    cosmetics = profile.cosmetics();
     characterClass = profile.hasClass() ? profile.characterClass() : CharacterClass.WARRIOR;
     if (profile.hasClass()) starters.put(characterClass, profile.starter());
     profession = profile.hasProfession() ? profile.profession() : Profession.BLACKSMITH;
@@ -179,7 +196,11 @@ final class RaceScreen extends Screen implements ChangeView {
   }
 
   private Component heading() {
-    if (tintPicker != null) return tintLabel();
+    if (tintPicker != null)
+      return tintPart == null
+          ? tintLabel()
+          : text("appearance_color_hint", text("appearance_" + tintPart.id()));
+    if (appearance) return text("appearance");
     if (sheet) return title;
     return switch (page) {
       case RACE -> text("race_page");
@@ -236,17 +257,21 @@ final class RaceScreen extends Screen implements ChangeView {
 
   @Override
   public Component getNarrationMessage() {
-    return tintPicker == null ? heading().copy().append("\n").append(details()) : heading();
+    if (tintPicker != null) return heading();
+    return heading().copy().append("\n").append(appearance ? appearanceStyle() : details());
   }
 
   @Override
   protected void init() {
-    panelWidth = Math.min(520, width - 8);
+    boolean editingAppearance = appearance && tintPicker == null;
+    int preferredWidth = editingAppearance ? 410 : 520;
+    panelWidth = Math.min(preferredWidth, width - 8);
     int preferredHeight = page == Page.SUBCLASS ? 184 : comparingSubclasses() ? 235 : 310;
-    panelHeight = Math.min(preferredHeight, height - 8);
+    panelHeight = Math.min(editingAppearance ? 254 : preferredHeight, height - 8);
     left = (width - panelWidth) / 2;
     top = (height - panelHeight) / 2;
-    previewWidth = Math.min(134, panelWidth / 4);
+    previewWidth =
+        editingAppearance ? Math.min(139, (panelWidth - 30) / 3) : Math.min(134, panelWidth / 4);
     int x = left + 10;
     int right = x + previewWidth + 10;
     int rightWidth = left + panelWidth - 10 - right;
@@ -263,6 +288,10 @@ final class RaceScreen extends Screen implements ChangeView {
       pickerControls(x, right, rightWidth, bottom);
       return;
     }
+    if (editingAppearance) {
+      appearanceControls(x, right, rightWidth, bottom);
+      return;
+    }
     int contentY =
         switch (page) {
           case RACE -> raceControls(right, rightWidth);
@@ -274,12 +303,40 @@ final class RaceScreen extends Screen implements ChangeView {
           case PROFESSION -> professionControls(right, rightWidth);
           case SUMMARY -> top + 32;
         };
-    if (hasTintControl()) {
+    if (sheet) {
+      addSheetControls(x, contentY, panelWidth - 20);
+      contentY += 26;
+      showAnimals = BeastmasterScreen.hasAnimals();
+      if (showAnimals) {
+        button(
+            text("animals"), right, contentY, rightWidth, 18, () -> BeastmasterScreen.open(this));
+        contentY += 23;
+      }
+    } else if (hasTintControl()) {
       button(tintLabel(), right, contentY, rightWidth, 18, this::openTintPicker);
       contentY += 23;
     }
     if (comparingSubclasses()) {
       subclassCards(x, contentY, panelWidth - 20, bottom);
+    } else if (summaryPanel()) {
+      int panelTop = sheet ? top + 58 : top + 34;
+      if (showAnimals) panelTop += 23;
+      addRenderableWidget(
+          new CharacterSheetPanel(
+              font,
+              right,
+              panelTop,
+              rightWidth,
+              bottom - panelTop - 32,
+              race,
+              characterClass,
+              subclass(),
+              profession,
+              starter(),
+              professionStarter(),
+              sheet));
+      button(
+          text("rotate"), x, bottom - 51, previewWidth, 18, () -> rotation = (rotation + 45) % 360);
     } else {
       addRenderableWidget(
           new FittingMultiLineTextWidget(
@@ -314,15 +371,22 @@ final class RaceScreen extends Screen implements ChangeView {
           };
       return;
     }
-    if (optionalSubclass || page == Page.SUBCLASS) {
-      button(text("subclass_later"), x, footer, half, 18, this::deferSubclass).active =
+    if (page == Page.SUBCLASS) {
+      boolean canGoBack = optionalSubclass || page != pages.getFirst();
+      int count = canGoBack ? 3 : 2;
+      int buttonWidth = (panelWidth - 20 - (count - 1) * 4) / count;
+      if (canGoBack)
+        button(CommonComponents.GUI_BACK, x, footer, buttonWidth, 18, this::onClose).active =
+            waiting == 0;
+      int laterX = x + (canGoBack ? buttonWidth + 4 : 0);
+      button(text("subclass_later"), laterX, footer, buttonWidth, 18, this::deferSubclass).active =
           waiting == 0;
       var confirm =
           button(
               text(waiting > 0 ? "saving" : retry ? "try_again" : "confirm"),
-              x + half + 4,
+              laterX + buttonWidth + 4,
               footer,
-              half,
+              buttonWidth,
               18,
               this::advance);
       confirm.active = waiting == 0 && subclass() != null;
@@ -338,7 +402,7 @@ final class RaceScreen extends Screen implements ChangeView {
             footer,
             half,
             18,
-            () -> RaceVisuals.openSubclassChoice(original, fromInventory));
+            () -> RaceVisuals.openSubclassChoice(original, fromInventory, this));
       } else button(CommonComponents.GUI_DONE, x, footer, panelWidth - 20, 18, this::closeSheet);
       return;
     }
@@ -391,9 +455,155 @@ final class RaceScreen extends Screen implements ChangeView {
     return text(race.hasEars() ? "ear_tint" : "beard_tint");
   }
 
+  private void addSheetControls(int x, int y, int width) {
+    sheetControl(text("appearance"), x, y, width, 0, () -> setAppearance(true));
+    sheetControl(
+        Component.translatable("aeroscapes_reimagine.progression.talents_button"),
+        x,
+        y,
+        width,
+        1,
+        () -> TalentScreen.openFrom(this));
+    sheetControl(
+        text("sheet_abilities"),
+        x,
+        y,
+        width,
+        2,
+        () -> minecraft.setScreen(new AbilitiesScreen(this, "")));
+    sheetControl(
+        Component.translatable("aeroscapes_reimagine.progression.skills_button"),
+        x,
+        y,
+        width,
+        3,
+        () -> minecraft.setScreen(new SkillsScreen(this)));
+  }
+
+  private void sheetControl(Component label, int x, int y, int width, int column, Runnable action) {
+    int available = width - 12;
+    int start = available * column / 4;
+    int end = available * (column + 1) / 4;
+    button(label, x + start + 4 * column, y, Math.max(1, end - start), 18, action)
+        .setTooltip(Tooltip.create(label));
+  }
+
+  private boolean summaryPanel() {
+    return page == Page.SUMMARY && changeSession == 0 && !grantPending && !retry;
+  }
+
+  private void setAppearance(boolean open) {
+    if (minecraft != null && minecraft.player != null) {
+      var current = RaceClient.profile(minecraft.player.getUUID());
+      restoreAppearance(current == null ? original : current);
+    }
+    appearance = open;
+    if (open && race == Race.HUMAN && style() == 1) {
+      styles[race.ordinal()] = 0;
+      if (cosmetics.choice(Part.HAIR) == 0) cosmetics = cosmetics.withChoice(Part.HAIR, 1);
+    }
+    rebuildWidgets();
+  }
+
+  private void restoreAppearance(RaceClient.Profile profile) {
+    if (profile.race() != race) return;
+    styles[race.ordinal()] = profile.style();
+    tints[race.ordinal()] = profile.tint();
+    cosmetics = profile.cosmetics();
+  }
+
+  private Component appearanceStyle() {
+    return text(race.id() + ".style." + style());
+  }
+
+  private void appearanceControls(int x, int right, int rightWidth, int bottom) {
+    int row = Math.min(24, Math.max(19, (panelHeight - 80) / 5));
+    int y = top + 32;
+    var styleTitle = text(race.hasEars() ? "appearance_ears" : "appearance_beard");
+    styleControl(
+        right,
+        y,
+        rightWidth,
+        styleTitle,
+        appearanceStyle(),
+        () -> {
+          int next =
+              race == Race.HUMAN ? (style() == 2 ? 0 : 2) : (style() + 1) % race.styleCount();
+          styles[race.ordinal()] = next;
+          rebuildWidgets();
+        },
+        hasTintControl(),
+        this::openTintPicker);
+    y += row;
+    for (Part part : Part.values()) {
+      int value = cosmetics.choice(part);
+      var title = text("appearance_" + part.id());
+      var variant = text(value == 0 ? "appearance_off" : "appearance_" + part.id() + "_" + value);
+      styleControl(
+          right,
+          y,
+          rightWidth,
+          title,
+          variant,
+          () -> {
+            cosmetics = cosmetics.withChoice(part, (value + 1) % 3);
+            rebuildWidgets();
+          },
+          value > 0,
+          () -> openTintPicker(part));
+      y += row;
+    }
+    button(
+        text("rotate"), x, bottom - 50, previewWidth, 18, () -> rotation = (rotation + 45) % 360);
+    int half = (panelWidth - 24) / 2;
+    button(CommonComponents.GUI_CANCEL, x, bottom - 26, half, 18, () -> setAppearance(false));
+    button(
+        text("apply_appearance"),
+        x + half + 4,
+        bottom - 26,
+        half,
+        18,
+        () -> {
+          RaceNetwork.customize(race, style(), tint(), cosmetics);
+          appearance = false;
+          rebuildWidgets();
+        });
+  }
+
+  private void styleControl(
+      int x,
+      int y,
+      int width,
+      Component label,
+      Component choice,
+      Runnable next,
+      boolean canColor,
+      Runnable recolor) {
+    int colorWidth = Math.min(47, width / 3);
+    var value = text("appearance_choice", label, choice);
+    var cycle = button(value, x, y, width - colorWidth - 4, 18, next);
+    int available = width - colorWidth - 12;
+    if (font.width(value) > available)
+      cycle.setMessage(
+          Component.literal(
+              font.plainSubstrByWidth(value.getString(), Math.max(1, available - 6)) + "…"));
+    cycle.setTooltip(Tooltip.create(value));
+    var color =
+        button(text("appearance_color"), x + width - colorWidth, y, colorWidth, 18, recolor);
+    color.active = canColor;
+    color.setTooltip(Tooltip.create(text("appearance_color_hint", label)));
+  }
+
   private void openTintPicker() {
+    openTintPicker(null);
+  }
+
+  private void openTintPicker(@Nullable Part part) {
     if (tintPicker != null) return;
-    tintPicker = new RaceTintPicker(tint(), race.hasEars() ? 0xc68b6d : 0x7c583f);
+    tintPart = part;
+    int chosen = part == null ? tint() : cosmetics.tint(part);
+    int fallback = part == null ? (race.hasEars() ? 0xc68b6d : 0x7c583f) : part.defaultColor();
+    tintPicker = new RaceTintPicker(chosen, fallback);
     rebuildWidgets();
   }
 
@@ -409,7 +619,11 @@ final class RaceScreen extends Screen implements ChangeView {
     int resetY = hueTop + 20;
     button(resetLabel, rightX + rightWidth - resetWidth, resetY, resetWidth, 18, picker::reset)
         .setTooltip(Tooltip.create(text(race.hasEars() ? "ear_tint_hint" : "beard_tint_hint")));
-    var autoLabel = text(race.hasEars() ? "tint_from_skin" : "tint_original_brown");
+    var autoLabel =
+        text(
+            tintPart == null
+                ? (race.hasEars() ? "tint_from_skin" : "tint_original_brown")
+                : "appearance_default_color");
     var customLabel = text("tint_custom");
     addRenderableOnly(
         (graphics, mouseX, mouseY, partialTick) -> {
@@ -432,26 +646,21 @@ final class RaceScreen extends Screen implements ChangeView {
     int footer = bottom - 26;
     int half = (panelWidth - 24) / 2;
     button(CommonComponents.GUI_CANCEL, leftX, footer, half, 18, this::closeTintPicker);
-    button(
-        sheet ? text("apply_tint") : CommonComponents.GUI_DONE,
-        leftX + half + 4,
-        footer,
-        half,
-        18,
-        this::acceptTint);
+    button(CommonComponents.GUI_DONE, leftX + half + 4, footer, half, 18, this::acceptTint);
   }
 
   private void acceptTint() {
     if (tintPicker == null) return;
     int selected = tintPicker.color();
-    if (sheet && tint() != selected) RaceNetwork.recolor(race, style(), selected);
-    tints[race.ordinal()] = selected;
+    if (tintPart == null) tints[race.ordinal()] = selected;
+    else cosmetics = cosmetics.withTint(tintPart, selected);
     closeTintPicker();
   }
 
   private void closeTintPicker() {
     if (tintPicker == null) return;
     tintPicker = null;
+    tintPart = null;
     rebuildWidgets();
   }
 
@@ -539,25 +748,44 @@ final class RaceScreen extends Screen implements ChangeView {
   }
 
   private int professionControls(int right, int rightWidth) {
+    int columnWidth = (rightWidth - 4) / 2;
     for (var choice : Profession.values()) {
-      tab(
-          CharacterDetails.professionName(choice),
-          choice.ordinal(),
-          Profession.values().length,
-          choice == profession,
-          () -> {
-            profession = choice;
-            rebuildWidgets();
-          });
+      int index = choice.ordinal();
+      var name = CharacterDetails.professionName(choice);
+      var selector =
+          button(
+              name,
+              right + index % 2 * (columnWidth + 4),
+              top + 30 + index / 2 * 20,
+              columnWidth,
+              18,
+              () -> {
+                profession = choice;
+                rebuildWidgets();
+              });
+      selector.active = choice != profession && waiting == 0;
+      selector.setTooltip(Tooltip.create(name));
     }
-    return starterControl(
-        right,
-        rightWidth,
-        profession.starters(),
-        professionStarter(),
-        id -> CharacterDetails.professionTalent(id, "title"),
-        id -> CharacterDetails.professionTalent(id, "description"),
-        id -> professionStarters.put(profession, id));
+
+    int y = top + 104;
+    for (String starter : profession.starters()) {
+      var selector =
+          button(
+              CharacterDetails.professionTalent(starter, "title"),
+              right,
+              y,
+              rightWidth,
+              18,
+              () -> {
+                professionStarters.put(profession, starter);
+                rebuildWidgets();
+              });
+      selector.active = !starter.equals(professionStarter()) && waiting == 0;
+      selector.setTooltip(
+          Tooltip.create(CharacterDetails.professionTalent(starter, "description")));
+      y += 21;
+    }
+    return y + 3;
   }
 
   private int starterControl(
@@ -629,9 +857,23 @@ final class RaceScreen extends Screen implements ChangeView {
   }
 
   @Override
+  public void added() {
+    if (sheet && !appearance) requestAnimals();
+  }
+
+  private void requestAnimals() {
+    animalsRequestTicks = 0;
+    BeastmasterScreen.request();
+  }
+
+  @Override
   public void tick() {
     if (changeSession != 0) return;
     if (minecraft == null || minecraft.player == null) return;
+    if (sheet && !appearance) {
+      if (++animalsRequestTicks >= BeastmasterScreen.UPDATE_INTERVAL) requestAnimals();
+      if (showAnimals != BeastmasterScreen.hasAnimals()) rebuildWidgets();
+    }
     var confirmed = RaceClient.profile(minecraft.player.getUUID());
     if (!sheet
         && confirmed != null
@@ -646,11 +888,14 @@ final class RaceScreen extends Screen implements ChangeView {
     if (tintPicker != null) {
       closeTintPicker();
     } else if (changeSession != 0) {
-      minecraft.setScreen(changeMenu);
+      minecraft.setScreen(previousScreen);
+    } else if (appearance) {
+      setAppearance(false);
     } else if (sheet) {
       closeSheet();
     } else if (optionalSubclass && waiting == 0) {
-      deferSubclass();
+      if (previousScreen != null) minecraft.setScreen(previousScreen);
+      else closeSheet();
     } else if (waiting == 0 && page != pages.getFirst()) {
       page = pages.get(pages.indexOf(page) - 1);
       retry = false;
@@ -702,7 +947,10 @@ final class RaceScreen extends Screen implements ChangeView {
     graphics.fill(left + 3, top + 3, left + panelWidth - 3, bottom - 3, 0xff1b2b3d);
     graphics.hLine(left + 7, left + 29, top + 4, 0xffb99a6c);
     graphics.hLine(left + panelWidth - 29, left + panelWidth - 7, bottom - 5, 0xffb99a6c);
-    graphics.drawString(font, heading(), x, top + 12, GOLD, false);
+    if (sheet && summaryPanel() && !appearance)
+      CharacterSheetPanel.centered(
+          graphics, font, heading(), left + panelWidth / 2, top + 12, panelWidth - 20, GOLD);
+    else graphics.drawString(font, heading(), x, top + 12, GOLD, false);
     if (comparingSubclasses()) {
       if (page == Page.CLASS && characterClass.starters().size() > 1)
         graphics.drawString(font, text("ability"), x, top + 51, GOLD, false);
@@ -710,10 +958,28 @@ final class RaceScreen extends Screen implements ChangeView {
     }
     boolean pickingTint = tintPicker != null;
     boolean tabsVisible = !pickingTint && page != Page.SUMMARY && page != Page.SUBCLASS;
-    int previewY = top + (tabsVisible ? 51 : 30), previewBottom = bottom - 76;
+    boolean professionPreview = page == Page.PROFESSION && !pickingTint;
+    boolean editingAppearance = appearance && !pickingTint;
+    int previewY = top + (tabsVisible && !professionPreview ? 51 : 30);
+    int previewBottom = bottom - (editingAppearance ? 56 : 76);
+    if (summaryPanel() && !appearance) {
+      previewY = sheet ? top + 58 : top + 34;
+      if (showAnimals) previewY += 23;
+      previewBottom = bottom - 88;
+      CharacterSheetPanel.vitals(
+          graphics,
+          font,
+          x,
+          bottom - 84,
+          previewWidth,
+          CharacterDetails.StartingAttributes.of(race, characterClass, professionStarter()),
+          sheet,
+          mouseX,
+          mouseY);
+    }
     graphics.fillGradient(x, previewY, x + previewWidth, previewBottom, 0xff162333, 0xff263c52);
     graphics.renderOutline(x, previewY, previewWidth, previewBottom - previewY, 0xff3d536d);
-    int floor = previewBottom - 6;
+    int floor = previewBottom - (professionPreview ? 26 : 6);
     if (!pickingTint) graphics.hLine(x + 5, x + previewWidth - 6, floor, 0xff718399);
     if (minecraft != null && minecraft.player != null && floor > previewY + 4) {
       graphics.enableScissor(x + 1, previewY + 1, x + previewWidth - 1, previewBottom - 1);
@@ -722,18 +988,33 @@ final class RaceScreen extends Screen implements ChangeView {
           minecraft.player,
           race,
           style(),
-          pickingTint ? tintPicker.color() : tint(),
+          pickingTint && tintPart == null ? tintPicker.color() : tint(),
+          pickingTint && tintPart != null
+              ? cosmetics.withTint(tintPart, tintPicker.color())
+              : race == original.race() || sheet ? cosmetics : AppearanceChoices.NONE,
           rotation,
           x + previewWidth / 2,
-          pickingTint ? (previewY + previewBottom) / 2 : floor,
+          pickingTint && tintPart != Part.SHOULDER ? (previewY + previewBottom) / 2 : floor,
           Math.min(floor - previewY - 4, (previewWidth - 8) * (pickingTint ? 1 : 2)),
-          pickingTint);
+          pickingTint && tintPart != Part.SHOULDER);
       graphics.disableScissor();
     }
+    if (professionPreview) {
+      int right = x + previewWidth + 10;
+      graphics.drawString(font, text("ability"), right, top + 91, GOLD, false);
+      var kit = profession.kit();
+      if (previewWidth >= kit.size() * 16 + 4 && previewBottom - previewY >= 24) {
+        int itemX = x + (previewWidth - kit.size() * 16) / 2;
+        int itemY = previewBottom - 20;
+        for (var stack : kit) {
+          graphics.renderItem(stack, itemX, itemY);
+          graphics.renderItemDecorations(font, stack, itemX, itemY);
+          itemX += 16;
+        }
+      }
+    }
     if (tabsVisible
-        && (page == Page.RACE
-            || page == Page.CLASS && characterClass.starters().size() > 1
-            || page == Page.PROFESSION && profession.starters().size() > 1)) {
+        && (page == Page.RACE || page == Page.CLASS && characterClass.starters().size() > 1)) {
       graphics.drawString(
           font,
           text(page == Page.RACE ? "appearance" : "ability"),

@@ -59,7 +59,8 @@
     "RuntimeTemplateRepairsMixin",
     "DramaticDoorsChippedRecipesMixin",
     "EnchantingTableLockMixin",
-    "EnchantingTableMenuLockMixin"
+    "EnchantingTableMenuLockMixin",
+    "VillageStartingLandingMixin"
   ],
   "client": ["WorldCreationIslandMixin"],
   "injectors": {

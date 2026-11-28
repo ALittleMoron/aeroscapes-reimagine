@@ -12,6 +12,12 @@ description = "Owned island generation, natural spawning and adapted native stru
 config = "aeroscapes_reimagine.mixins.json"
 
 [[mixins]]
+config = "aeroscapes_reimagine.brewing.mixins.json"
+
+[[mixins]]
+config = "aeroscapes_reimagine.household.mixins.json"
+
+[[mixins]]
 config = "aeroscapes_reimagine.enchanting.mixins.json"
 
 [[mixins]]
@@ -22,6 +28,9 @@ config = "aeroscapes_reimagine.startup.mixins.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.agriculture.mixins.json"
+
+[[mixins]]
+config = "aeroscapes_reimagine.season_client.mixins.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.husbandry.mixins.json"
@@ -58,6 +67,9 @@ config = "aeroscapes_reimagine.atmosphere.mixins.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.test_ship.mixins.json"
+
+[[mixins]]
+config = "aeroscapes_reimagine.starter_ship.mixins.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.backup.mixins.json"
