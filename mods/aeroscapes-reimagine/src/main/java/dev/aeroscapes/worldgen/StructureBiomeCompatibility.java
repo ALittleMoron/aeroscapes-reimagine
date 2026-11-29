@@ -2,6 +2,7 @@ package dev.aeroscapes.worldgen;
 
 import com.mojang.serialization.MapCodec;
 import java.util.stream.Stream;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -11,6 +12,12 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 /** Retains native climate eligibility for underground prefit checks and preferred-biome rings. */
 public final class StructureBiomeCompatibility {
   private StructureBiomeCompatibility() {}
+
+  static Biome.Precipitation generationPrecipitation(Biome biome, BlockPos pos) {
+    // Live seasonal weather can read chunks that the structure worker is still generating.
+    if (!biome.getModifiedClimateSettings().hasPrecipitation()) return Biome.Precipitation.NONE;
+    return biome.coldEnoughToSnow(pos) ? Biome.Precipitation.SNOW : Biome.Precipitation.RAIN;
+  }
 
   public static Climate.Sampler deferredSampler(Climate.Sampler sampler) {
     IslandBiomeSampler original = (IslandBiomeSampler) (Object) sampler;

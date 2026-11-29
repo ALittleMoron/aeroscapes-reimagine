@@ -1,0 +1,12 @@
+name = "Domum Ornamentum"
+filename = "domum-ornamentum-1.0.223-snapshot-main.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/7231/908/domum-ornamentum-1.0.223-snapshot-main.jar"
+hash-format = "sha512"
+hash = "3b6b98762751a951d5ae140fb6809cf5fa6e6abb33e0f31d3494e90ccde75a12a0f562344ee1084a29c1a258982a24371ff791de8526cedcd1a9927364853c39"
+
+[update.curseforge]
+project-id = 527361
+file-id = 7231908

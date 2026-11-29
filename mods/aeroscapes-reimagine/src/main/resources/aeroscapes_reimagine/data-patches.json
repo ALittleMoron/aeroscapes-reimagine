@@ -10667,5 +10667,49 @@
         "value": "supplementaries:ash"
       }
     ]
+  },
+  {
+    "id": "minecolonies:worldgen/structure/medieval_spruce_colony.json",
+    "mod": "minecolonies",
+    "source": "data/minecolonies/worldgen/structure/medieval_spruce_colony.json",
+    "sha256": "f99d2e71a204e5278a9930970143e65ff8611aa108ccbe94dbfdbeee539e582d",
+    "edits": [],
+    "wrappers": [
+      {
+        "type": "aeroscapes_reimagine:supported",
+        "terrain_check": "surface_footprint"
+      }
+    ]
+  },
+  {
+    "id": "minecolonies:worldgen/structure_set/empty_colony.json",
+    "mod": "minecolonies",
+    "source": "data/minecolonies/worldgen/structure_set/empty_colony.json",
+    "sha256": "b1ba30f256dbc3dda4aacc1c7937c8dfe30c828fbea824bcc81384e1e4324dbe",
+    "edits": [
+      {
+        "path": [
+          "structures"
+        ],
+        "op": "set",
+        "value": [
+          {
+            "structure": "minecolonies:medieval_spruce_colony",
+            "weight": 1
+          }
+        ]
+      },
+      {
+        "path": [
+          "placement",
+          "exclusion_zone"
+        ],
+        "op": "set",
+        "value": {
+          "other_set": "minecraft:villages",
+          "chunk_count": 14
+        }
+      }
+    ]
   }
 ]

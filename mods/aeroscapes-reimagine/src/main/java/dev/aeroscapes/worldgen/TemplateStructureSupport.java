@@ -196,7 +196,8 @@ final class TemplateStructureSupport {
     var biome = biomes.getBiome(point.below());
     if (!biome.is(SNOW_SHELTER_BIOMES)
         || (biome.is(PERMAFROST_BIOMES) && permafrostCanReach(x, z))
-        || biome.value().getPrecipitationAt(point) != Biome.Precipitation.SNOW) return false;
+        || StructureBiomeCompatibility.generationPrecipitation(biome.value(), point)
+            != Biome.Precipitation.SNOW) return false;
     // Plains rely on late snow layers, which were absent on the surveyed lower islands.
     if (biome.is(Biomes.SNOWY_PLAINS))
       return exposedSurface >= SNOWY_PLAINS_MIN_SURFACE

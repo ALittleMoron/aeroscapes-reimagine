@@ -4,6 +4,17 @@ description: Version history.
 status: available
 ---
 
+## 0.13.0
+
+- Meet MCA Reborn residents in island villages and isolated dwellings. Talk, trade and develop relationships.
+- Fixed chunk generation stalls caused by seasonal weather lookups when exploring island sites.
+- Equip village workrooms with Townstead. Cooks prepare food and shepherds collect wool.
+- Found a MineColonies colony or claim a naturally abandoned spruce colony. Supply builders through a warehouse and courier. Colony raids are disabled.
+- Choose Land Village or Ruined Colony when creating a world with structures. The ruined start leaves the Town Hall unclaimed.
+- Read the Field Guide pages on island settlements, staffed workrooms and colony supplies.
+- Reforge the MCA Reborn scythe and Staff of Life, and the Townstead scarf. Better staff grades can save a use on successful revival. Better scarves add cold resistance when worn on the head.
+- The GitHub archive downloads third-party files from their original hosts during import.
+
 ## 0.12.0
 
 - Add Nether biomes and discoveries from BetterNether: New Dawn and Luminous: Nether.

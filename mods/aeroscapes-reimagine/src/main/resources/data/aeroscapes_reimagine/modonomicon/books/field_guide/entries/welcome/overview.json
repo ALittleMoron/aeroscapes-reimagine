@@ -37,6 +37,21 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.welcome.reading.title",
       "text": "book.aeroscapes_reimagine.field_guide.welcome.reading.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.welcome.settlements.title",
+      "text": "book.aeroscapes_reimagine.field_guide.welcome.settlements.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.welcome.workrooms.title",
+      "text": "book.aeroscapes_reimagine.field_guide.welcome.workrooms.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.welcome.colonies.title",
+      "text": "book.aeroscapes_reimagine.field_guide.welcome.colonies.text"
     }
   ]
 }

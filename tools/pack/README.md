@@ -23,13 +23,12 @@ The Maven form has no automatic updater. Its metadata identity is
 `maven:<group>:<artifact>`; download hashes, installation sides and exported
 files are checked by the same artifact audit as Modrinth dependencies.
 
-Exports use packwiz's normal download-host restrictions. Artifact metadata
-explicitly selects `distribution=bundle` for the unchanged client-only Flywheel
-Maven file and ImmersiveThunder CurseForge file, so they are stored in
-`client-overrides` rather than the remote download
-manifest. Verification checks its side, size and exact SHA-512/SHA-1; unreviewed
-export-mode changes are rejected. See the
-[third-party integration reference](../../metadata/README.md).
+GitHub releases from 0.13.0 reference original publisher downloads in the local
+`.mrpack` import. The manifest option `aeroscapes-restrict-export-domains` selects
+this packwiz export mode. The verifier checks the exact URLs, sides, sizes and
+SHA-512/SHA-1 values. The Modrinth publishing command rejects archives using this
+mode. Historical source without the option retains the original restricted-host
+and bundled-file checks. See the [third-party integration reference](../../metadata/README.md).
 
 `build` fetches the pinned artifacts and audits native JARs before exporting.
 The audit checks required dependency presence and required NeoForge ranges,

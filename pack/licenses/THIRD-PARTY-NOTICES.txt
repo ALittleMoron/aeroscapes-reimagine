@@ -1,6 +1,22 @@
-Aeroscapes Reimagine 0.6.0 — third-party notices
+Aeroscapes Reimagine third-party notices
 
 This independent pack is not endorsed by the original projects.
+
+MCA Reborn 7.7.36: MCA Reborn team and contributors, GPL-3.0-only.
+The pack references the original Modrinth release.
+https://modrinth.com/mod/minecraft-comes-alive-reborn/version/S2Ln2tIn
+
+Townstead 0.7.6: AetherianArtificer and contributors, GPL-3.0-or-later.
+The pack references the original Modrinth release.
+https://modrinth.com/mod/townstead/version/UeECuHLT
+
+Settlement files from LDTTeam and contributors.
+MineColonies 1.1.1403 has GPLv3 code and All Rights Reserved assets.
+Structurize 1.0.833, BlockUI 1.0.199, Domum Ornamentum 1.0.223 and
+Multi-Piston 1.2.58 declare GPLv3. The GitHub archive references the publishers'
+original files for download during local import.
+Exact file and source references are in metadata/artifacts.json.
+https://www.curseforge.com/minecraft/mc-mods/minecolonies/files/9058295
 
 Better Combat 2.4.0: Zsolt Molnár (Daedelus) and contributors, All Rights Reserved.
 The pack references the original NeoForge JAR on both download platforms.

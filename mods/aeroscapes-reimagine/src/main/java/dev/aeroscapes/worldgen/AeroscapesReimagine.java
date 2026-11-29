@@ -199,8 +199,8 @@ public final class AeroscapesReimagine {
             return;
           }
         }
-        case LAND_VILLAGE, SKY_VILLAGE -> {
-          if (trySelectVillageSpawn(event, level, location)) return;
+        case LAND_VILLAGE, RUINED_COLONY -> {
+          if (trySelectSettlementSpawn(event, level, location)) return;
         }
         case DOCKED_SHIP, FREE_SHIP ->
             LOGGER.warn(
@@ -210,7 +210,7 @@ public final class AeroscapesReimagine {
         case ORDINARY_ISLAND -> {}
       }
     } else if (location.requiresStructures()) {
-      logUnavailableVillage(level, location, "island terrain is inactive");
+      logUnavailableSettlement(level, location, "island terrain is inactive");
     }
     setSpawn(event, level, generator, ordinarySpawnAnchor(level, generator));
   }
@@ -373,17 +373,17 @@ public final class AeroscapesReimagine {
         : null;
   }
 
-  private static boolean trySelectVillageSpawn(
+  private static boolean trySelectSettlementSpawn(
       LevelEvent.CreateSpawnPosition event, ServerLevel level, StartingLocation location) {
     var site =
         VillageStartingSpawn.find(level, climateSpawnOrigin(level), location)
-            .resultOrPartial(reason -> logUnavailableVillage(level, location, reason))
+            .resultOrPartial(reason -> logUnavailableSettlement(level, location, reason))
             .orElse(null);
     if (site == null) return false;
     BlockPos spawn = site.landing();
     if (site.bonusChest() != null
         && !VillageStartingSpawn.placeBonusChest(level, site.bonusChest())) {
-      logUnavailableVillage(level, location, "could not place the requested bonus chest");
+      logUnavailableSettlement(level, location, "could not place the requested bonus chest");
       return false;
     }
     VillageStartingLanding.record(level, spawn);
@@ -398,7 +398,7 @@ public final class AeroscapesReimagine {
     return true;
   }
 
-  private static void logUnavailableVillage(
+  private static void logUnavailableSettlement(
       ServerLevel level, StartingLocation location, String reason) {
     LOGGER.warn(
         "Using an ordinary island for seed {} after {} was unavailable: {}",

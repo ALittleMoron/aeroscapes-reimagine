@@ -63,9 +63,9 @@ def build(project: Project, source: SourcePack) -> None:
     checksum_path = output.with_suffix(".mrpack.sha256")
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".build-") as scratch:
         candidate = Path(scratch) / output.name
-        # Native host restrictions bundle reviewed external files with their declared side.
+        domain_flag = f"--restrictDomains={str(source.manifest.restrict_export_domains).lower()}"
         print(
-            run_packwiz(project, "modrinth", "export", "--output", str(candidate)),
+            run_packwiz(project, "modrinth", "export", domain_flag, "--output", str(candidate)),
             end="",
         )
         verify_mrpack(candidate, source, artifacts)

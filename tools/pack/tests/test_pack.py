@@ -1324,6 +1324,20 @@ def test_external_download_requires_explicit_bundling(
     audit_metadata(source, (replace(artifact, distribution="bundle"),))
 
 
+def test_github_export_keeps_original_download(source: SourcePack, artifact: Artifact) -> None:
+    dependency = replace(
+        source.dependencies["mods/client.jar"], url="https://maven.example.org/client.jar"
+    )
+    source = replace(
+        source,
+        manifest=replace(source.manifest, restrict_export_domains=False),
+        dependencies={"mods/client.jar": dependency},
+    )
+    audit_metadata(source, (artifact,))
+    with pytest.raises(PackError, match="export distribution"):
+        audit_metadata(source, (replace(artifact, distribution="bundle"),))
+
+
 @pytest.mark.parametrize("mutation", [None, "hash", "size", "side", "download", "sha1"])
 def test_bundled_client_dependency_preserves_bytes_and_installation_side(
     tmp_path: Path, source: SourcePack, artifact: Artifact, mutation: str | None

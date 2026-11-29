@@ -246,6 +246,8 @@ def publish_version(project: Project, github: GitHub, modrinth: Modrinth, releas
     if not release.immutable:
         raise PackError(f"GitHub release {release.tag} is not immutable")
     source = check_project(project)
+    if not source.manifest.restrict_export_domains:
+        raise PackError(f"GitHub release {release.tag} uses original downloads for local import")
     version = release.tag[1:]
     version_key(version)
     if source.manifest.version != version or release.prerelease != ("-" in version):

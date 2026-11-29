@@ -1,0 +1,25 @@
+{
+  "id": "aeroscapes_reimagine:wool_scarf_exceptional",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/wool_scarf"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "aqua"
+  },
+  "attributes": [
+    {
+      "type": "legendarysurvivaloverhaul:cold_resistance",
+      "modifier": {
+        "name": "aeroscapes_reimagine:wool_scarf_exceptional",
+        "operation": "ADD_VALUE",
+        "amount": 0.5
+      },
+      "required_equipment_slots": [
+        "HEAD"
+      ]
+    }
+  ]
+}

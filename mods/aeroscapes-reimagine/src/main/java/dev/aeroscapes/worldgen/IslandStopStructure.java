@@ -310,7 +310,8 @@ public final class IslandStopStructure extends Structure {
           if (candidate == null) continue;
           if (terrace == null) terrace = candidate;
           var gutter = candidate.pos(2, 1, 2);
-          if (biomes.getBiome(gutter).value().getPrecipitationAt(gutter)
+          if (StructureBiomeCompatibility.generationPrecipitation(
+                  biomes.getBiome(gutter).value(), gutter)
               == Biome.Precipitation.RAIN) {
             return new LandingFit(deck, terrace, candidate);
           }
@@ -343,7 +344,8 @@ public final class IslandStopStructure extends Structure {
     return switch (kind) {
       case GARDEN ->
           !marineShore
-              && biome.value().getPrecipitationAt(new BlockPos(x, y + 1, z))
+              && StructureBiomeCompatibility.generationPrecipitation(
+                      biome.value(), new BlockPos(x, y + 1, z))
                   == Biome.Precipitation.RAIN
               && NativeTerrainVolume.solid(raw.block(x, y - 1, z));
       case DEN ->

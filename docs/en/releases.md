@@ -46,9 +46,10 @@ The main development stages are:
 | `0.10.0`  | Subclasses and detailed combat and profession talent trees.                                                                 |
 | `0.11.0`  | Detailed construction, seasons, responsive plants, gardens and peaceful daily life.                                         |
 | `0.12.0`  | New places, creatures and activities in the Nether.                                                                         |
-| `0.13.0`  | Everyday NPC errands with tracking and rewards.                                                                             |
+| `0.13.0`  | Inhabited island villages, individual dwellings and player-founded or reclaimed colonies.                                   |
 | `0.14.0`  | New places, encounters and discoveries in the End.                                                                          |
-| `0.15.0`  | Growing settlements, resident life, relationships, supply and landing-post keepers.                                         |
+| `0.15.0`  | Resident errands, rescue calls, airship freight, a personal quest journal and landing-post keepers.                         |
+| `0.16.0`  | Open Nether islands and cooled airship cabins.                                                                              |
 | `1.0.0`   | The pack's core systems work together.                                                                                      |
 
 Character creation offers four races, four classes and four professions. Magic should offer worthwhile activities in both combat and daily life.

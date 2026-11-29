@@ -8,7 +8,7 @@ public enum StartingLocation {
   MOUNTAIN_ISLAND(1, false),
   LOW_ISLAND(2, false),
   LAND_VILLAGE(3, true),
-  SKY_VILLAGE(4, true),
+  RUINED_COLONY(7, true),
   DOCKED_SHIP(5, false),
   FREE_SHIP(6, false);
 

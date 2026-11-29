@@ -206,6 +206,12 @@
       "version_id": "vjpgXRBu",
       "filename": "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar",
       "sha512": "6f5bc44f88f5ca9d7900f052021f5b331d1160846a62d83f1f6e11b5975a9d7c4fbb1f1668986349f8d440b1dc4492f22f3abe4592d206df4c87b47cc0ef37ad"
+    },
+    {
+      "project_id": "curseforge:245506",
+      "version_id": "9058295",
+      "filename": "minecolonies-1.1.1403-1.21.1.jar",
+      "sha512": "9f19bbb911e9aeabbcbfaefc0947a0b0e492bfa006a0808726e80e87180c5da69d8e70ef40cb3d41394566ddf5bd359cf4962439e4ee00e3c7aaabe82b3e8f1f"
     }
   ],
   "resources": [
@@ -4190,6 +4196,22 @@
       "source_sha256": "f708e76ffcc460799a60a710fd4b76545e14cb5e9ebacbc8f5da58cbb37a1616",
       "result_json_sha256": "c88c2864d4de95cb5fc2e6fdf3e52a63ab8603f075c85e1cd7acb6cd3fdbe1cc",
       "reason": "Use the required 1.21.1 result ID field while preserving the native conversion of solid ash to four Supplementaries ash."
+    },
+    {
+      "id": "minecolonies:worldgen/structure/medieval_spruce_colony.json",
+      "provider": "curseforge:245506",
+      "version": "9058295",
+      "source": "data/minecolonies/worldgen/structure/medieval_spruce_colony.json",
+      "source_sha256": "f99d2e71a204e5278a9930970143e65ff8611aa108ccbe94dbfdbeee539e582d",
+      "result_json_sha256": "fbbcfae3a039135e687e9a893b6e2cfc2221416451045a824ec58a22b5cc4767"
+    },
+    {
+      "id": "minecolonies:worldgen/structure_set/empty_colony.json",
+      "provider": "curseforge:245506",
+      "version": "9058295",
+      "source": "data/minecolonies/worldgen/structure_set/empty_colony.json",
+      "source_sha256": "b1ba30f256dbc3dda4aacc1c7937c8dfe30c828fbea824bcc81384e1e4324dbe",
+      "result_json_sha256": "e767d5f62b0e7a7c7f9c8d83f17b366bc9def3c551ed298e2220d2dfbf465f55"
     }
   ]
 }

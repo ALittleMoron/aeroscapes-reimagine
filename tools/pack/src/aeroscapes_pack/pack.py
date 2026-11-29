@@ -55,6 +55,9 @@ RELEASE_EXCEPTIONS = frozenset(
         ("BaR4ijFC", "xaWwatoU", "beta"),
         ("curseforge:880630", "7858908", "beta"),
         ("curseforge:975460", "8787579", "beta"),
+        ("curseforge:298744", "8829722", "beta"),
+        ("curseforge:522992", "6367809", "beta"),
+        ("curseforge:527361", "7231908", "beta"),
         ("RCRxC1tD", "c2SowFEz", "beta"),
         ("AtjxBimt", "n3NgrJOg", "beta"),
         # Client acceptance of casting and the custom gesture is pending.
@@ -200,7 +203,11 @@ def audit_metadata(source: SourcePack, artifacts: tuple[Artifact, ...]) -> None:
         ):
             raise PackError(f"Artifact identity/hash/side mismatch: {dependency.name}")
         bundled = artifact.distribution == "bundle"
-        if bundled != (urlsplit(dependency.url).hostname not in MODRINTH_DOWNLOAD_HOSTS):
+        must_bundle = (
+            source.manifest.restrict_export_domains
+            and urlsplit(dependency.url).hostname not in MODRINTH_DOWNLOAD_HOSTS
+        )
+        if bundled != must_bundle:
             raise PackError(f"Re-evaluate export distribution for download host: {dependency.name}")
         validate_release(artifact)
         if artifact.kind == "mod" and "neoforge" not in artifact.loaders:

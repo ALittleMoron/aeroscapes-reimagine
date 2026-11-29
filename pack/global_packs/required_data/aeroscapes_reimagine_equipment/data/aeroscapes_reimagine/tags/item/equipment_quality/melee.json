@@ -29,6 +29,10 @@
     "betternether:cincinnasite_sword",
     "betternether:cincinnasite_sword_diamond",
     "betternether:nether_ruby_sword",
-    "betternether:flaming_ruby_sword"
+    "betternether:flaming_ruby_sword",
+    {
+      "id": "mca:scythe",
+      "required": false
+    }
   ]
 }

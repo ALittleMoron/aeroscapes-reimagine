@@ -6,6 +6,25 @@ Exact files, hashes, sides and embedded/API license differences live in [`metada
 
 Keep original upstream JARs byte-identical, retain notices, and prefer independently authored field-level integration over distributing complete modified upstream resources. Bind each change to exact provider/platform versions, distinguish artifact descriptors from file-specific terms, and preserve the scope of those terms when changing a dependency or extending an integration. Runtime processing does not itself relicense source material. Re-evaluate new scope using the actual files and applicable terms; do not treat the current pack's arrangement as blanket permission for future versions or other projects.
 
+## Settlement providers in 0.13.0
+
+[MCA Reborn 7.7.36](https://modrinth.com/mod/minecraft-comes-alive-reborn/version/S2Ln2tIn)
+provides resident identity, conversations, relationships and families.
+[Townstead 0.7.6](https://modrinth.com/mod/townstead/version/UeECuHLT)
+adds staffed rooms and requires MCA Reborn and the existing Patchouli pin
+on both sides. The published MCA release retains `beta.3` in its filename.
+
+[MineColonies 1.1.1403](https://www.curseforge.com/minecraft/mc-mods/minecolonies/files/9058295)
+provides colony founding, reclaiming abandoned settlements and worker supply
+chains. Its exact dependencies include Structurize, BlockUI, Domum Ornamentum
+and Multi-Piston on both sides. The three pinned snapshot files match the
+earlier compatibility bench and carry the publishers' beta designation.
+
+The MineColonies JAR distinguishes GPLv3 code from reserved assets in
+`assets/minecolonies/LICENSE`. The GitHub archive references the unchanged
+official files on their original hosts. Launchers fetch those files during
+local import and verify them against the pack's recorded hashes.
+
 ## Nether providers in 0.12.0
 
 [BetterNether: New Dawn 21.0.30](https://modrinth.com/mod/betternether-neoforge/version/yAcoDLIa)
@@ -114,14 +133,13 @@ is bundled with the attribution and GPL text. The publisher declares GPL v3
 and the JAR descriptor reports LGPL 3.0.
 [Tiny Item Animations 1.2.1](https://modrinth.com/mod/tiny-item-animations/version/mSJPeo1D)
 uses the native NeoForge file and animates cursor pickup and insertion.
-The Modrinth export bundles the unchanged native scrolling JAR and links to
-the original Tiny Item Animations JAR.
+The GitHub archive references the original downloads for both mods.
 Tiny Item Animations' LPUL prohibits independent public hosting of that JAR.
 [Animated Inventory 1.0.7](https://www.curseforge.com/minecraft/mc-mods/animated-inventory/files/8916978)
 animates item transfers between slots, including Shift-click quick moves.
 The pack uses its movement settings and keeps cursor, hotbar and window
-animations with their existing providers. The original client JAR is bundled
-under the modpack distribution permission in its embedded license.
+animations with their existing providers. The archive references the original
+client download. Its embedded license records the modpack distribution permission.
 
 ## Programmable magic in 0.6.8
 
@@ -741,7 +759,7 @@ The current JAR omits Russian. The owned supplement covers its 489 English keys 
 
 In `worldgen_adoption.json`, `resources` binds incorporated data to its source and result hashes. `authored_resources` separately binds independently authored Minecraft-namespace tag extensions to their result hashes and reasons. Both lists participate in complete resource coverage, duplicate checks and shipped-byte validation; an authored extension does not imply that it came from Aero.
 
-Unchanged files hosted on Modrinth are referenced through their official downloads under its [specific-file modpack policy](https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions). Redistribution of a separate unchanged MIT artifact retains its embedded license; Flywheel's packaging is described below.
+The GitHub archive references unchanged dependency files through the original publishers' download links. Modrinth-hosted dependencies retain their exact file identities under its [specific-file modpack policy](https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions).
 
 ## Local visual effects
 
@@ -797,9 +815,9 @@ displacement in its selected water program.
 [ImmersiveThunder 1.3.0](https://www.curseforge.com/minecraft/mc-mods/immersivethunder/files/6711308)
 uses its real CurseForge project/file identity in the packwiz metafile. The exact
 native file is MIT, copyright 2025 netcatgirl, with no additional libraries. Its
-embedded `LICENSE_Immersive Thunder` remains in the unchanged JAR, which packwiz
-bundles at `client-overrides/mods/` under its download-host policy. The metadata
-and export verifier bind its SHA-512, SHA-1, size and client-only destination.
+embedded `LICENSE_Immersive Thunder` remains in the unchanged JAR. The metadata
+and export verifier bind its original URL, SHA-512, SHA-1, size and client-only
+destination.
 The officially linked source branch contains Fabric code and is not used to
 infer native configuration; the selected JAR has distance-based strike sounds
 and no configuration class. Existing [Sounds](https://modrinth.com/mod/sound)
@@ -1202,4 +1220,4 @@ Owned EN/RU language supplements cover the actual client, common and server conf
 
 `pack/mods/flywheel.pw.toml` pins official Maven Flywheel 1.0.6, client-only. Its bytes match Create 6.0.10's nested copy and its embedded `META-INF/LICENSE.md` retains MIT and Jozufozu's copyright. Vanillin 1.1.3 contains 1.0.4 under another Maven coordinate; an explicit provider prevents NeoForge's JarJar selection from satisfying Sable/Simulated with that older mod. Create retains its nested server library.
 
-The Maven coordinate, URL and hashes remain provenance. `metadata/artifacts.json` selects `distribution=bundle`. The pinned packwiz Modrinth exporter uses its normal domain restrictions to place this exact file at `client-overrides/mods/flywheel-neoforge-1.21.1-1.0.6.jar`, outside the remote download manifest. Python verification checks the reviewed export mode, exact side-specific archive path, size, SHA-512 and SHA-1; a common/server copy or a remote-manifest entry is rejected. Reconsider the explicit provider only when the replacement combination selects the required version without it.
+The GitHub archive references the official Maven URL for the exact file. Export verification checks its client-only destination, SHA-512, SHA-1 and size. Reconsider the explicit provider only when the replacement combination selects the required version without it.

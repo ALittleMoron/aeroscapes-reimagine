@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:wool_scarf_ordinary",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/wool_scarf"
+    }
+  ],
+  "weight": 1,
+  "style": {
+    "color": "white"
+  },
+  "attributes": []
+}

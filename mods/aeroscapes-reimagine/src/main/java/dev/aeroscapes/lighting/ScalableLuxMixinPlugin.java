@@ -19,10 +19,18 @@ public final class ScalableLuxMixinPlugin implements IMixinConfigPlugin {
     if (mods.getModFileById("lucis") != null) {
       throw new IllegalStateException("Lucis and ScalableLux cannot be installed together");
     }
-    if (mixinClassName.endsWith(".BetterNetherServerLightMixin")) {
+    if (mixinClassName.endsWith(".ServerModelLightMixin")) {
+      if (!FMLEnvironment.dist.isDedicatedServer()) return false;
       var bclib = mods.getModFileById("bclib");
-      if (!FMLEnvironment.dist.isDedicatedServer() || bclib == null) return false;
-      requireVersion(bclib.getMods(), "bclib", "21.0.26");
+      var colonies = mods.getModFileById("minecolonies");
+      if (bclib == null && colonies == null) return false;
+      if (bclib != null) requireVersion(bclib.getMods(), "bclib", "21.0.26");
+      if (colonies != null) {
+        requireVersion(colonies.getMods(), "minecolonies", "1.1.1403-1.21.1");
+        var structurize = mods.getModFileById("structurize");
+        if (structurize != null)
+          requireVersion(structurize.getMods(), "structurize", "1.0.833-1.21.1-snapshot");
+      }
       requireVersion(scalable.getMods(), "scalablelux", "0.1.0.1+neoforge.1cb1e91");
       return true;
     }

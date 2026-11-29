@@ -5,7 +5,7 @@
   "plugin": "dev.aeroscapes.lighting.ScalableLuxMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "BetterNetherServerLightMixin",
+    "ServerModelLightMixin",
     "LevelLightEngineAccess",
     "LightEngineStorageAccess",
     "LightStorageAccess",

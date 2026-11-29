@@ -6,6 +6,13 @@
   "mixins": [
     "BeeGoalRandomMixin",
     "BclibFreshWorldMixin",
+    "McaVillagerCureMixin",
+    "TownsteadDedicatedServerMixin",
+    "StaffOfLifeReforgeMixin",
+    "ScarfItemEquipMixin",
+    "ScarfPlayerEquipMixin",
+    "ColonyChunkClaimsMixin",
+    "ColonyCreationMixin",
     "BlackstoneOreFeatureMixin",
     "BlackstoneBlobFeatureMixin",
     "BuriedTreasureSupportMixin",

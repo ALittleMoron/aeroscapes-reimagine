@@ -10,6 +10,8 @@
 
 A singleplayer Minecraft survival sandbox with **Create** and **Create Aeronautics**, set in an Overworld of floating islands.
 
+> **Testing is ongoing.** I have limited time to test the full pack. Some mechanics may be broken, behave differently than intended, or feel unbalanced. From 1.0.0 I plan to play through the pack and fix problems as I find them. If something seems wrong, include your pack version, what you expected, what happened and how to reproduce it. [Report a bug on GitHub](https://github.com/ALittleMoron/aeroscapes-reimagine/issues/new?template=bug.yml)
+
 ## 🧭 Explore the islands
 
 - 🏝️ **A world above the void.** Find forests, arid islands, caves and villages perched over sheer drops.

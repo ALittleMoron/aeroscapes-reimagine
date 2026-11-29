@@ -402,8 +402,7 @@
     ],
     "status": "included",
     "origin": "Owner-selected household and expedition improvements; unchanged author file.",
-    "distribution": "bundle",
-    "distribution_note": "Unchanged official CurseForge MIT file; bundled by the pinned Modrinth exporter with its original MIT notice."
+    "distribution_note": "Unchanged official CurseForge MIT file; original MIT notice retained."
   },
   {
     "slug": "air-hop",
@@ -642,8 +641,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected household and expedition improvements; unchanged author file.",
-    "distribution": "bundle",
-    "distribution_note": "Owner-local installation only. The pinned exporter bundles this CurseForge-only ARR file; a public redistribution grant has NOT been established. Do not publish an export containing it until that permission or an author-provided allowed external host is verified."
+    "distribution_note": "The GitHub archive references the original CurseForge file. A public redistribution grant for a bundled copy has not been established."
   },
   {
     "slug": "animalhusbandry",
@@ -722,8 +720,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected test for slot-to-slot item animation in 0.7.0.",
-    "distribution": "bundle",
-    "distribution_note": "Original CurseForge JAR in client-overrides/mods. The embedded LICENSE grants modpack distribution and preserves CappleApple's copyright and terms.",
+    "distribution_note": "Original CurseForge download. Its embedded LICENSE grants modpack distribution and preserves CappleApple's copyright and terms.",
     "native_route_note": "The descriptor requires NeoForge >=21.1.244 and Minecraft [1.21.1,1.21.2). Sophisticated Core enables the optional screen adapters. Native slot movement and quick transfer are enabled, while overlapping presentation defaults are disabled."
   },
   {
@@ -1706,6 +1703,43 @@
     "project_id": "DAXbR0Wj",
     "status": "deferred",
     "reason": "Beta bridge-dependent biome filtering; replace required mappings with native data."
+  },
+  {
+    "slug": "blockui",
+    "name": "BlockUI",
+    "project_id": "curseforge:522992",
+    "version_id": "6367809",
+    "version": "1.0.199-1.21.1-snapshot",
+    "filename": "blockui-1.0.199-1.21.1-snapshot.jar",
+    "sha512": "9d550dc92e3602825bc976c6a90a9791029b726ed5bb68bd0e2429e03244a9c8743f86b7dff000fe696ff4afe8bb01da2a657f48deb803766eb7cf78bc0facb3",
+    "sha1": "03281e5792c9e65b725f056decadb89fe07efcdf",
+    "file_size": 468231,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GPL-3.0-only",
+      "url": null
+    },
+    "source_url": "https://github.com/ldtteam/BlockUI/tree/29c2e55fa09f3d8168dc2677368188d22e2f3688",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 522992,
+      "file_id": 6367809,
+      "url": "https://mediafilez.forgecdn.net/files/6367/809/blockui-1.0.199-1.21.1-snapshot.jar"
+    },
+    "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled.",
+    "exception": "Exact minimum required by the selected MineColonies pin. This NeoForge beta matched the settlement coexistence bench."
   },
   {
     "slug": "blueprint",
@@ -4516,6 +4550,43 @@
     "reason": "Actual exact-file metadata supports Minecraft 1.21.4 only, despite its inclusion in the reference 1.21.1 pack. Keep native Aero/vanilla strongholds and the compatible Dungeons and Taverns pack."
   },
   {
+    "slug": "domum-ornamentum",
+    "name": "Domum Ornamentum",
+    "project_id": "curseforge:527361",
+    "version_id": "7231908",
+    "version": "1.0.223-snapshot",
+    "filename": "domum-ornamentum-1.0.223-snapshot-main.jar",
+    "sha512": "3b6b98762751a951d5ae140fb6809cf5fa6e6abb33e0f31d3494e90ccde75a12a0f562344ee1084a29c1a258982a24371ff791de8526cedcd1a9927364853c39",
+    "sha1": "c7adb80a1363834008cfce3022dba77e38a6f7fa",
+    "file_size": 1124673,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GPL-3.0-only",
+      "url": null
+    },
+    "source_url": "https://github.com/ldtteam/Domum-Ornamentum/tree/fe16a052f1eca2b8a2cc0a0a0ed3354f404c1d84",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 527361,
+      "file_id": 7231908,
+      "url": "https://mediafilez.forgecdn.net/files/7231/908/domum-ornamentum-1.0.223-snapshot-main.jar"
+    },
+    "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled.",
+    "exception": "Exact minimum required by the selected MineColonies pin. This NeoForge beta matched the settlement coexistence bench."
+  },
+  {
     "slug": "dramatic-doors",
     "name": "Dramatic Doors",
     "project_id": "aQ7h7gal",
@@ -5868,8 +5939,7 @@
     "dependencies": [],
     "origin": "Official Create Maven artifact; published SHA-512 verified; byte-identical to Create 6.0.10 embedded Flywheel 1.0.6. Explicit client pin overrides Vanillin 1.1.3 competing embedded 1.0.4.",
     "status": "included",
-    "distribution": "bundle",
-    "distribution_note": "The unchanged client-only Maven artifact is included as client-overrides/mods/flywheel-neoforge-1.21.1-1.0.6.jar by the pinned packwiz Modrinth exporter; original source coordinate, SHA-512 and embedded MIT notice are retained."
+    "distribution_note": "Original client-only Maven download. Keep the source coordinate, exact hash and embedded MIT notice."
   },
   {
     "slug": "forgematica",
@@ -7186,8 +7256,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Official native CurseForge release selected for Priority 3",
-    "distribution": "bundle",
-    "distribution_note": "Unchanged MIT native artifact bundled by packwiz as client-overrides/mods; exact CurseForge project/file identity retained. Embedded LICENSE_Immersive Thunder preserves copyright (c) 2025 netcatgirl.",
+    "distribution_note": "Original MIT CurseForge download on the client side. Embedded LICENSE_Immersive Thunder preserves copyright (c) 2025 netcatgirl.",
     "native_route_note": "NeoForge>=21.1.80; Minecraft[1.21.1,1.22). No external libraries. Replaces direct lightning strike audio by listener distance; Weather category, no independent config class. AmbientSounds supplies ambient storm beds and Sounds retains footsteps/actions."
   },
   {
@@ -7937,7 +8006,6 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected moderate survival and nutrition for 0.3.1",
-    "distribution": "bundle",
     "distribution_note": "Artifact metadata declares MIT; project listing says ARR and linked LICENSE.txt is Forge boilerplate. Preserve unchanged artifact and document conflicting declarations; repack/reuse rights need primary clarification."
   },
   {
@@ -8348,6 +8416,92 @@
     "reason": "No required consumer remains after the native migration/reference filtering; omit unused libraries."
   },
   {
+    "slug": "minecolonies",
+    "name": "MineColonies",
+    "project_id": "curseforge:245506",
+    "version_id": "9058295",
+    "version": "1.1.1403-1.21.1",
+    "filename": "minecolonies-1.1.1403-1.21.1.jar",
+    "sha512": "9f19bbb911e9aeabbcbfaefc0947a0b0e492bfa006a0808726e80e87180c5da69d8e70ef40cb3d41394566ddf5bd359cf4962439e4ee00e3c7aaabe82b3e8f1f",
+    "sha1": "3be2b5521f45271c77671673e834c57c2296d3e4",
+    "file_size": 78325447,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-MineColonies-Assets-GPL-3.0-Code",
+      "name": "GPL-3.0 code and All Rights Reserved assets",
+      "url": null
+    },
+    "source_url": "https://github.com/ldtteam/minecolonies/tree/1e514255dfbc1530a0cd6880c4f84ad7196537a9",
+    "dependencies": [
+      {
+        "project_id": "curseforge:298744",
+        "version_id": "8829722",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:303278",
+        "version_id": "7097877",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:522992",
+        "version_id": "6367809",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:527361",
+        "version_id": "7231908",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 245506,
+      "file_id": 9058295,
+      "url": "https://mediafilez.forgecdn.net/files/9058/295/minecolonies-1.1.1403-1.21.1.jar"
+    },
+    "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled."
+  },
+  {
+    "slug": "minecraft-comes-alive-reborn",
+    "name": "MCA Reborn",
+    "project_id": "1W98a849",
+    "version_id": "S2Ln2tIn",
+    "version": "7.7.36+1.21.1",
+    "filename": "mca-neoforge-7.7.36-beta.3+1.21.1.jar",
+    "sha512": "d001d10a3c0481cfe25fb22b89b11608bf3cf1290139edd119f3f9bf8d544c369a5a0ea57293eeac3e1390b97f8ece6d2c85f84b753f54db33c4218545356a01",
+    "sha1": "837241e4da732733c307b7385e14d9ec8e93182f",
+    "file_size": 12141510,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GPL-3.0-only",
+      "url": null
+    },
+    "source_url": "https://github.com/Luke100000/minecraft-comes-alive",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate."
+  },
+  {
     "slug": "mod-menu-neoforge-edition",
     "name": "Mod Menu (NeoForge Edition)",
     "project_id": "31TqAmXC",
@@ -8720,6 +8874,53 @@
     ],
     "sha1": "903f41bce1ff0b4bd13b66d46bfbd21423663bbc",
     "file_size": 243953
+  },
+  {
+    "slug": "multi-piston",
+    "name": "Multi-Piston",
+    "project_id": "curseforge:303278",
+    "version_id": "7097877",
+    "version": "1.2.58-1.21.1",
+    "filename": "multipiston-1.2.58-1.21.1.jar",
+    "sha512": "60007e72516857228c45cbfee14ec18c9c4e89b626ecdd659fff3a146d5dc527d52563645e3348b79820f7eeb0b6d3aeab4394e7b6d6a065666ed04333c05a48",
+    "sha1": "2b63be739da24247328e4052ec91c928230d0390",
+    "file_size": 34139,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GPL-3.0-only",
+      "url": null
+    },
+    "source_url": "https://github.com/ldtteam/Piston-Unlimited/tree/34ab47124a4329dafa92cb0d21017ca811b4daef",
+    "dependencies": [
+      {
+        "project_id": "curseforge:522992",
+        "version_id": "6367809",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:298744",
+        "version_id": "8829722",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 303278,
+      "file_id": 7097877,
+      "url": "https://mediafilez.forgecdn.net/files/7097/877/multipiston-1.2.58-1.21.1.jar"
+    },
+    "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled."
   },
   {
     "slug": "naturalist",
@@ -9112,7 +9313,6 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected moderate survival and nutrition for 0.3.1",
-    "distribution": "bundle",
     "distribution_note": "Unchanged official GPLv3 artifact. Retain corresponding-source link and notice."
   },
   {
@@ -9221,8 +9421,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected TreeChop/Panda combination for third QoL group",
-    "distribution": "bundle",
-    "distribution_note": "Unchanged official CurseForge file; embedded license retained; bundled by Modrinth export.",
+    "distribution_note": "Unchanged official CurseForge file; embedded license retained.",
     "exception": "Owner explicitly retained selected Panda falling-tree combination after exact beta disclosure in the supplied third-group context; this exact native file/dependency only.",
     "dependency_note": "Exact0.6.2 beta requires NeoForge>=21.1.218. Embedded Kotlin2.3.0/coroutines1.10.2/serialization1.9.0 retain original provider notices; runtime JarJar provider selection audited with existing KotlinForForge.",
     "artifact_audit": {
@@ -9271,8 +9470,7 @@
     ],
     "status": "included",
     "origin": "Owner-selected TreeChop/Panda combination for third QoL group",
-    "distribution": "bundle",
-    "distribution_note": "Unchanged official CurseForge file; embedded license retained; bundled by Modrinth export.",
+    "distribution_note": "Unchanged official CurseForge file; embedded license retained.",
     "exception": "Owner explicitly retained selected Panda falling-tree combination after exact beta disclosure in the supplied third-group context; this exact native file/dependency only.",
     "artifact_audit": {
       "source_revision": "2f2e447c9603edd0f53c83d2c7890abd9fbf8a69",
@@ -9309,7 +9507,6 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected travel equipment for 0.3.1",
-    "distribution": "bundle",
     "source": {
       "type": "curseforge",
       "project_id": 289240,
@@ -10955,8 +11152,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Native replacement for the first-launch Smooth Scrolling failure in 0.8.5 (issue #38).",
-    "distribution": "bundle",
-    "distribution_note": "Unmodified CurseForge JAR in client-overrides/mods. The publisher declares GPLv3 and the descriptor says LGPL 3.0. The pack provides the corresponding source at the matching 1.0.1 commit, original attribution and the GPL-3.0 license text.",
+    "distribution_note": "Unmodified CurseForge download on the client side. The publisher declares GPLv3 and the descriptor says LGPL 3.0. The pack provides the corresponding source at the matching 1.0.1 commit, original attribution and the GPL-3.0 license text.",
     "native_route_note": "The descriptor requires NeoForge [21,) and Minecraft [1.21.1,1.22). Client mixins cover chat, suggestions, lists, hotbar and creative inventory. The native plugin activates the optional Condensed Creative hook only if that mod is installed."
   },
   {
@@ -11412,8 +11608,7 @@
       "url": "https://edge.forgecdn.net/files/8338/853/spyglass-astronomy-neoforge-1.21.1-1.0.20.jar"
     },
     "dependencies": [],
-    "distribution": "bundle",
-    "distribution_note": "Unchanged native client file. Packwiz places the CurseForge download in client-overrides for Modrinth. The original port and comparison source are attributed in the pack notices.",
+    "distribution_note": "Unchanged native client file. The GitHub archive references the original CurseForge download. The original port and comparison source are attributed in the pack notices.",
     "native_route_note": "Client-only. Native Minecraft 1.21.1 build uses NeoForge without a Fabric bridge.",
     "status": "included",
     "origin": "Owner-selected 0.3.7 atmosphere and beekeeping trial"
@@ -11528,6 +11723,54 @@
     ],
     "sha1": "6c6e5c2edc956b2e1fb6909599b862bc2fe68dc4",
     "file_size": 372970
+  },
+  {
+    "slug": "structurize",
+    "name": "Structurize",
+    "project_id": "curseforge:298744",
+    "version_id": "8829722",
+    "version": "1.0.833-1.21.1-snapshot",
+    "filename": "structurize-1.0.833-1.21.1-snapshot.jar",
+    "sha512": "93a0b723c5a90da8b6ab45e9773836c92132d63db1eefa516c731ddd3cf8b98ec2ea98e5d3fc3d1c40ca649cdf20134334a37038d8cf51792ef164c28165cab4",
+    "sha1": "e81934809824cb1435b8221313a143480379893a",
+    "file_size": 1064029,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GPL-3.0-only",
+      "url": null
+    },
+    "source_url": "https://github.com/ldtteam/Structurize/tree/d0a1797da112abb75d2e5053ef09fb9f3caaf6c1",
+    "dependencies": [
+      {
+        "project_id": "curseforge:522992",
+        "version_id": "6367809",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:527361",
+        "version_id": "7231908",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 298744,
+      "file_id": 8829722,
+      "url": "https://mediafilez.forgecdn.net/files/8829/722/structurize-1.0.833-1.21.1-snapshot.jar"
+    },
+    "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled.",
+    "exception": "Exact NeoForge beta within the selected MineColonies range. This file matched the settlement coexistence bench."
   },
   {
     "slug": "subtle-effects",
@@ -12031,6 +12274,46 @@
     "file_size": 856803
   },
   {
+    "slug": "townstead",
+    "name": "Townstead",
+    "project_id": "A4ZpjU2k",
+    "version_id": "UeECuHLT",
+    "version": "0.7.6+1.21.1",
+    "filename": "townstead-0.7.6+1.21.1.jar",
+    "sha512": "ca06e8071c8114aa846a2de7feb2cc92e63b1a3ed4ff6c47870f09fb2bdc5bbb9b5fb8ee1c48a63ec830e178d0acd6e78bc900c917d0aa6af8ea24cb6c03dd1a",
+    "sha1": "83f78e2f209ef0ad298ef726f55b5947f2a97a61",
+    "file_size": 5301544,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GPL-3.0-or-later",
+      "url": null
+    },
+    "source_url": "https://github.com/AetherianArtificer/Townstead",
+    "dependencies": [
+      {
+        "project_id": "1W98a849",
+        "version_id": "S2Ln2tIn",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "nU0bVIaL",
+        "version_id": "BIogJv2D",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Exact official artifact selected for the 0.13.0 settlement candidate."
+  },
+  {
     "slug": "trade-cycling",
     "name": "Trade Cycling",
     "project_id": "qpPoAL6m",
@@ -12161,8 +12444,7 @@
     "dependencies": [],
     "status": "included",
     "origin": "Owner-selected TreeChop/Panda combination for third QoL group",
-    "distribution": "bundle",
-    "distribution_note": "Unchanged official CurseForge file; embedded license retained; bundled by Modrinth export.",
+    "distribution_note": "Unchanged official CurseForge file; embedded license retained.",
     "artifact_audit": {
       "source_comparison": "Official0.19.3 source and executable chop/event/tool-charge paths inspected; full reproducible source-to-binary identity is not claimed.",
       "source_revision": "2b77b906b89cbd2882114c1e83dae178a1f0b028"
@@ -12242,7 +12524,6 @@
     ],
     "status": "included",
     "origin": "Owner-selected 0.5.2 mechanical workshop; unchanged official CurseForge artifact.",
-    "distribution": "bundle",
     "embedded_license": "MIT",
     "distribution_note": "Keep both published declarations and fulfill both: unchanged replaceable binary, complete corresponding source with original attribution and MIT/LGPL-2.1 texts alongside it. No claim that publisher corrected its LGPL metadata or that descriptor overrides it. Forge/FML source LICENSE boilerplate is preserved and scoped separately.",
     "artifact_audit": {

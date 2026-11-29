@@ -1,0 +1,12 @@
+name = "BlockUI"
+filename = "blockui-1.0.199-1.21.1-snapshot.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/6367/809/blockui-1.0.199-1.21.1-snapshot.jar"
+hash-format = "sha512"
+hash = "9d550dc92e3602825bc976c6a90a9791029b726ed5bb68bd0e2429e03244a9c8743f86b7dff000fe696ff4afe8bb01da2a657f48deb803766eb7cf78bc0facb3"
+
+[update.curseforge]
+project-id = 522992
+file-id = 6367809

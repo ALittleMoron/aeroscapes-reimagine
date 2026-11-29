@@ -181,6 +181,10 @@ file = "config/litematica.json"
 hash = "a8d4f6ddb62b208260065ee9cf603c8d2e7e7756929acdb9d70c7b25aca07df4"
 
 [[files]]
+file = "config/mca.json"
+hash = "e3e1731bc7e5aa5e7ac8a148a1c03f6714ae9d0d132667b81a09753213001a03"
+
+[[files]]
 file = "config/modernfix-mixins.properties"
 hash = "8683b1a02d760ca7bcef7ac3a6a1954ec3287dba5eb76e2a41d1fdb72831e027"
 
@@ -339,6 +343,10 @@ hash = "8e8e267d50f65eaea7287d170546fa4a2f2a58c73a957bba99d6dc7ad3935f78"
 [[files]]
 file = "defaultconfigs/irons_spellbooks-server.toml"
 hash = "57b6ee87fec23218b6885acb9a9bc9e9cce775a03a25989aee42317ba968cbf5"
+
+[[files]]
+file = "defaultconfigs/minecolonies-server.toml"
+hash = "cdaff200cd5e7f746fddba3c693558d042c1bb17c587671b6b0a3d82c2852600"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/NOTICE.txt"
@@ -2397,6 +2405,30 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "d2ac663144582666fdbeba697ceb979291c635e28ff31dc156bb56303fc657d8"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_epic.json"
+hash = "1ab15d72720ee3436bd793818a08f95b7ea70a37c7e0300fa667c3e9c86c1794"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_exceptional.json"
+hash = "4b3a1f7d475e6784acd871a0511c875f10e17b4af1569d03398f1abb8a2f942a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_fine.json"
+hash = "6108bb459d0f45e804bc9d1b2609f011326c3ed737d85d4a63f3e658bb5a073a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_legendary.json"
+hash = "4c41dc9b5182a4da7de5d5b4b51f0f00dd4ad4b36f69d91c8f4f14ed4053a54c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_ordinary.json"
+hash = "06ac8ec596eefeaab9431d9611c3dec8ec5d0aeca36cbbc30494774c7404d5c5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/life_staff_poor.json"
+hash = "92d3bf95ca0abef964d3f7cd8a653a275e855b2dbdf8d8cf0b6a96297225bf0f"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/mace_epic.json"
 hash = "906c8aa149c98cf002c66d3278e5b99ddaccbc4f1602a724081dff5a0b0d5e66"
 
@@ -3557,6 +3589,30 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "0ef98c4766c42d529bf3ed5c62a8e4d56e6abbf02d447fab81aa0b3b044d1ec9"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_epic.json"
+hash = "741b246a90421fbc7c9a203bc335220b46a38b0c639e7227bd8af5ae4f51f789"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_exceptional.json"
+hash = "b724d815dc94d2596f2014823f038cad754f8007be6ed648964023c86d785dbf"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_fine.json"
+hash = "f6cdfad4f2189a3618be680cc8fabc1c375d9d1bd014d893e384154e280d285c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_legendary.json"
+hash = "4d16ce0ccdfeca30785581d052108eac7a89d25b1ec3549f6fe5d7df6a32031b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_ordinary.json"
+hash = "198aa62e21053d931720247eb34d1bed53d2f4974a76447c9d90f70dd5314aa4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/wool_scarf_poor.json"
+hash = "5091ec354d24ba011790be6940baeca44133c0d475fc935101b601e70b7f788d"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/loot_modifiers/legendary_frost_sword.json"
 hash = "f6909a8d73363d3a5fa103a3239c309506e05561250173776a39ef7f0547fdcd"
 
@@ -3961,6 +4017,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "872399e28bd5581ee97a999106793865e69c070e3bb440e24702c68834ae21e7"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/mca_scythe.json"
+hash = "f67d65601af26bc6332a0f068cdd97d4a6aa8b26f6dc6ebb0b249f6f2dab9faa"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/mca_staff_of_life.json"
+hash = "a9d82733b3cd9fa56c9c18769c4a0e1f7e46b4459596829a7922de1b1a326f3b"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/minecraft_brush.json"
 hash = "109ca977b568482d4ffe7b8068bb1a42a9f7a734956ef8fdb74fba0156f958a0"
 
@@ -4173,6 +4237,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "70d50b1db5c3ebdf120bf3338fc2703f74f68252385bbeb9e643661935e1b3b1"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/townstead_scarf.json"
+hash = "1db0c44079cce4b8a0ed9451a3a9b029fac890140070c6c77bf5579fbd473b14"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/wetland_whimsy_dagger.json"
 hash = "2b78cb6722b72eb31ffd43dd851de56b3aeeaa4814255b6521ad7123d33808fb"
 
@@ -4337,6 +4405,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "1938302b343e116cd14c89a7cecf569fb7ac73f2d01cfcf258fde42e1917716b"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/life_staff.json"
+hash = "9dbb79e9979b4937556e885108ee2ef32c91717b547f5e4e7a41b62d3a72bd04"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/mace.json"
 hash = "7887b7c893e24e1b85ffe0a78d00d975985e7ee51c12813dfbe87dc682609220"
 
@@ -4362,7 +4434,7 @@ hash = "fce976a954833a623363afaa6d98ea1aa9de43bab362893cf0f7d4ffcc98e58f"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/melee.json"
-hash = "31e5b4cdd0241a8c30c2aa006f4c3798af18696d9513e9497938aad69b8c686e"
+hash = "36bd05da1add6f29ae9c748a1582553ea547b88c650a33ab85247efab1f3e48d"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/pet_armor.json"
@@ -4475,6 +4547,10 @@ hash = "5f03ff48aa65db0c2b9af3f3571f309b3b4fec034f49814067cc2267c08cfea8"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/underwater_tool.json"
 hash = "dca84bead693bb2ba8e359567594af2a53cfc601a45d5b883e321800dcbcf034"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/wool_scarf.json"
+hash = "3608e72c70a76490d1b66a8e6e50846d35f080194a6ea3dcc42179eccb3f3ffa"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/light_weapons.json"
@@ -5907,7 +5983,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "0b61dde2533f323488580ec9383605ed692709789592cbf97189c26bbe13555c"
+hash = "c8a8a2707bfe543c50f6e0419184bd3070e4e91e51f82dee69cf4c8be1195b31"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -5923,7 +5999,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "e4cf006be5dbcc682ba1746f8dd1564ade061397c9379d509dbb67ceedd5253b"
+hash = "7150d522dfdf8a7b922fada37661108bffc3d164c4d95e99b2b3559a8c6e88ab"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -5977,7 +6053,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "9d5db5e3bd81c409ff3bd244a3a4726a6b9c3194a017461cd014ff9ddad00959"
+hash = "dd25e2870c69264650c5a060adf4a8ca76836000bbfb84ec8e5898779ba453b5"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"
@@ -6107,6 +6183,11 @@ metafile = true
 [[files]]
 file = "mods/biolith.pw.toml"
 hash = "c91c0ff99a3503cfa5b1088f1188e1416659e76520f99416148cfaeafedc0700"
+metafile = true
+
+[[files]]
+file = "mods/blockui.pw.toml"
+hash = "63cd7b23588f7ea1ef6d9b615a122f64e793bd070097e8820ced1f30698151d3"
 metafile = true
 
 [[files]]
@@ -6397,6 +6478,11 @@ metafile = true
 [[files]]
 file = "mods/distanthorizons.pw.toml"
 hash = "2802ae635c7d39e56f8b38d9b4cd8f3e636315f4e0a2502ed4de71e6927d4c60"
+metafile = true
+
+[[files]]
+file = "mods/domum-ornamentum.pw.toml"
+hash = "dddffd449487f28a7374d71d092aebe40318f58c810607bc518e0574a34dd74d"
 metafile = true
 
 [[files]]
@@ -6805,6 +6891,16 @@ hash = "cec49e98a86987a54a93dd26e56ce6dcceead1fa21511c49c698fd335cc9a895"
 metafile = true
 
 [[files]]
+file = "mods/minecolonies.pw.toml"
+hash = "fd8254c03a01e7b9ec99ce0b38b594ff241523707992b9476fbbbe5070c961ac"
+metafile = true
+
+[[files]]
+file = "mods/minecraft-comes-alive-reborn.pw.toml"
+hash = "b9c69e2e5185e865a5ab1d5baed0a16a389f75a87d7bad57b781598699048255"
+metafile = true
+
+[[files]]
 file = "mods/mod-menu-neoforge-edition.pw.toml"
 hash = "b16c14d086de27ed2108e74203665b6196be94cbdd2961f92da6ad2ef0a30f14"
 metafile = true
@@ -6857,6 +6953,11 @@ metafile = true
 [[files]]
 file = "mods/mru.pw.toml"
 hash = "01529c94dce623104e15277223d882ec69190f9663a3a919761a8c7cb63490c7"
+metafile = true
+
+[[files]]
+file = "mods/multi-piston.pw.toml"
+hash = "65f97d154ceed50c151b81c77d3b5de9400c3a34f61be8da5ee7e4d1c14b4808"
 metafile = true
 
 [[files]]
@@ -7190,6 +7291,11 @@ hash = "8480e2b68f28f93766096c7d418754e20481a9c97b68519c95287c1cef9bbc36"
 metafile = true
 
 [[files]]
+file = "mods/structurize.pw.toml"
+hash = "efe7f478ed5e3203496f02f8de4747b6c3df8e86cea69cf1a4700b5da4731d6b"
+metafile = true
+
+[[files]]
 file = "mods/subtle-effects.pw.toml"
 hash = "9b7b03b7c091674f75ed6f5f9b621f1437122a1d7b5c5a3ccb208b2542559e05"
 metafile = true
@@ -7242,6 +7348,11 @@ metafile = true
 [[files]]
 file = "mods/toms-storage.pw.toml"
 hash = "6af2d566831cbfd4aa0e516800843c5918aed4920f0ca661da05cd7b9de582be"
+metafile = true
+
+[[files]]
+file = "mods/townstead.pw.toml"
+hash = "dc86020a9c7b545645f03a8a72387affd833b79e219f512cc63a25ea94992b13"
 metafile = true
 
 [[files]]

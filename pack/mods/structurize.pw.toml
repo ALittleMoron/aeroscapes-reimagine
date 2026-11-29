@@ -1,0 +1,12 @@
+name = "Structurize"
+filename = "structurize-1.0.833-1.21.1-snapshot.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8829/722/structurize-1.0.833-1.21.1-snapshot.jar"
+hash-format = "sha512"
+hash = "93a0b723c5a90da8b6ab45e9773836c92132d63db1eefa516c731ddd3cf8b98ec2ea98e5d3fc3d1c40ca649cdf20134334a37038d8cf51792ef164c28165cab4"
+
+[update.curseforge]
+project-id = 298744
+file-id = 8829722

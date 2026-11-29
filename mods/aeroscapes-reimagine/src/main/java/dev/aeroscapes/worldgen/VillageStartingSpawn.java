@@ -6,6 +6,7 @@ import java.util.Comparator;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
@@ -19,6 +20,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -28,45 +31,50 @@ final class VillageStartingSpawn {
 
   private static final ResourceLocation LAND_SET =
       ResourceLocation.withDefaultNamespace("villages");
-  private static final ResourceLocation SKY_SET =
-      ResourceLocation.fromNamespaceAndPath("skyvillages", "skyvillage");
-  private static final int MAX_LAND_START_PROBES = 160;
-  private static final int MAX_SKY_START_PROBES = 48;
-  private static final int MAX_FULL_VILLAGE_PROBES = 8;
+  private static final ResourceLocation COLONY_SET =
+      ResourceLocation.fromNamespaceAndPath("minecolonies", "empty_colony");
+  private static final ResourceLocation SPRUCE_COLONY =
+      ResourceLocation.fromNamespaceAndPath("minecolonies", "medieval_spruce_colony");
+  private static final ResourceLocation TOWN_HALL =
+      ResourceLocation.fromNamespaceAndPath("minecolonies", "blockhuttownhall");
+  // Town Hall block offset in MineColonies 1.1.1403's medieval spruce root.
+  private static final BlockPos SPRUCE_HALL_OFFSET = new BlockPos(9, 2, 13);
+  private static final int MAX_VILLAGE_START_PROBES = 160;
+  private static final int MAX_COLONY_START_PROBES = 240;
+  private static final int MAX_FULL_PROBES = 8;
   private static final int PLAZA_SEARCH_RADIUS = 12;
-  // The pinned 15x40x15 Sky Villages fountain has its walkable plaza at template Y26.
-  private static final int SKY_FOUNTAIN_FEET = 26;
-  private static final int[] LAND_FLOOR_OFFSETS = {0, 1, -1, 2, -2, 3, -3};
+  private static final int HALL_SEARCH_RADIUS = 6;
+  private static final int[] FLOOR_OFFSETS = {0, 1, -1, 2, -2, 3, -3};
 
   private VillageStartingSpawn() {}
 
   static DataResult<Site> find(ServerLevel level, BlockPos origin, StartingLocation location) {
-    boolean sky = location == StartingLocation.SKY_VILLAGE;
+    boolean colony = location == StartingLocation.RUINED_COLONY;
     var options = level.getServer().getWorldData().worldGenOptions();
     if (!options.generateStructures()) {
       return DataResult.error(() -> "Generate Structures is disabled");
     }
     var state = level.getChunkSource().getGeneratorState();
-    ResourceLocation setId = sky ? SKY_SET : LAND_SET;
+    ResourceLocation setId = colony ? COLONY_SET : LAND_SET;
     var holder =
         state.possibleStructureSets().stream()
             .filter(candidate -> candidate.is(setId))
             .findFirst()
             .orElse(null);
     if (holder == null) {
-      return DataResult.error(() -> "no active village placement for " + setId);
+      return DataResult.error(() -> "no active settlement placement for " + setId);
     }
     var set = holder.value();
     if (!(set.placement() instanceof RandomSpreadStructurePlacement spread)) {
       return DataResult.error(() -> setId + " does not use random-spread placement");
     }
     boolean bonusChest = options.generateBonusChest();
-    int radius = sky ? 24_576 : 8_192;
-    int maxStarts = sky ? MAX_SKY_START_PROBES : MAX_LAND_START_PROBES;
+    int radius = colony ? 24_576 : 8_192;
+    int maxStarts = colony ? MAX_COLONY_START_PROBES : MAX_VILLAGE_START_PROBES;
     int starts = 0;
     int full = 0;
     for (ChunkPos candidate : candidates(state.getLevelSeed(), spread, origin, radius)) {
-      if (starts == maxStarts || full == MAX_FULL_VILLAGE_PROBES) break;
+      if (starts == maxStarts || full == MAX_FULL_PROBES) break;
       if (!spread.isStructureChunk(state, candidate.x, candidate.z)) continue;
       starts++;
       var chunk = level.getChunk(candidate.x, candidate.z, ChunkStatus.STRUCTURE_STARTS);
@@ -77,15 +85,18 @@ final class VillageStartingSpawn {
             || !(start.getPieces().getFirst() instanceof PoolElementStructurePiece root)) continue;
         full++;
         ResourceLocation structure = entry.structure().unwrapKey().orElseThrow().location();
-        Site site = plaza(level, root, structure, sky, bonusChest);
+        Site site =
+            colony
+                ? ruinedColony(level, root, structure, bonusChest)
+                : plaza(level, root, structure, bonusChest);
         if (site != null) return DataResult.success(site);
         break; // Native random-spread generation selects one start from this set.
       }
     }
     String failure =
-        "no safe plaza in "
+        "no safe settlement landing in "
             + setId
-            + " plaza within "
+            + " within "
             + radius
             + " blocks ("
             + starts
@@ -126,20 +137,56 @@ final class VillageStartingSpawn {
       ServerLevel level,
       PoolElementStructurePiece root,
       ResourceLocation structure,
-      boolean sky,
       boolean bonusChest) {
     var bounds = root.getBoundingBox();
-    int floorY = bounds.minY() + (sky ? SKY_FOUNTAIN_FEET : root.getGroundLevelDelta());
-    int[] offsets = sky ? new int[] {0} : LAND_FLOOR_OFFSETS;
-    for (int offset : offsets) {
-      BlockPos center = bounds.getCenter().atY(floorY + offset);
+    int floorY = bounds.minY() + root.getGroundLevelDelta();
+    return findLanding(
+        level, root, structure, bounds.getCenter().atY(floorY), PLAZA_SEARCH_RADIUS, 4, bonusChest);
+  }
+
+  private static Site ruinedColony(
+      ServerLevel level,
+      PoolElementStructurePiece root,
+      ResourceLocation structure,
+      boolean bonusChest) {
+    if (!SPRUCE_COLONY.equals(structure)) return null;
+    var settings = new StructurePlaceSettings().setRotation(root.getRotation());
+    var hall =
+        StructureTemplate.calculateRelativePosition(settings, SPRUCE_HALL_OFFSET)
+            .offset(root.getPosition());
+    level.getChunk(hall.getX() >> 4, hall.getZ() >> 4);
+    var block = level.getBlockState(hall).getBlock();
+    var entity = level.getBlockEntity(hall);
+    if (!TOWN_HALL.equals(BuiltInRegistries.BLOCK.getKey(block))
+        || entity == null
+        || entity.saveWithoutMetadata(level.registryAccess()).getInt("colony") != 0) return null;
+    var landing = findLanding(level, root, structure, hall, HALL_SEARCH_RADIUS, 2, bonusChest);
+    return landing != null
+            && ColonyClaimSafety.canFound(level, hall, ColonyClaimSafety.foundingRadius())
+        ? landing
+        : null;
+  }
+
+  private static Site findLanding(
+      ServerLevel level,
+      PoolElementStructurePiece root,
+      ResourceLocation structure,
+      BlockPos origin,
+      int radius,
+      int standingNeighbors,
+      boolean bonusChest) {
+    var bounds = root.getBoundingBox();
+    // Leave two walkable exits after placing the chest on one of the adjacent tiles.
+    int requiredNeighbors = bonusChest ? Math.max(3, standingNeighbors) : standingNeighbors;
+    for (int offset : FLOOR_OFFSETS) {
+      BlockPos center = origin.offset(0, offset, 0);
       for (BlockPos candidate :
-          BlockPos.spiralAround(center, PLAZA_SEARCH_RADIUS, Direction.EAST, Direction.SOUTH)) {
+          BlockPos.spiralAround(center, radius, Direction.EAST, Direction.SOUTH)) {
         if (candidate.getX() < bounds.minX()
             || candidate.getX() > bounds.maxX()
             || candidate.getZ() < bounds.minZ()
             || candidate.getZ() > bounds.maxZ()
-            || !walkablePlaza(level, candidate)) continue;
+            || !walkableLanding(level, candidate, requiredNeighbors)) continue;
         BlockPos chest = bonusChest ? adjacentChest(level, candidate) : null;
         if (!bonusChest || chest != null) return new Site(candidate.immutable(), chest, structure);
       }
@@ -147,12 +194,13 @@ final class VillageStartingSpawn {
     return null;
   }
 
-  private static boolean walkablePlaza(ServerLevel level, BlockPos feet) {
+  private static boolean walkableLanding(ServerLevel level, BlockPos feet, int requiredNeighbors) {
     if (!safeStanding(level, feet)) return false;
+    int neighbors = 0;
     for (Direction direction : Direction.Plane.HORIZONTAL) {
-      if (!safeStanding(level, feet.relative(direction))) return false;
+      if (safeStanding(level, feet.relative(direction))) neighbors++;
     }
-    return true;
+    return neighbors >= requiredNeighbors;
   }
 
   private static boolean safeStanding(ServerLevel level, BlockPos feet) {
@@ -189,7 +237,7 @@ final class VillageStartingSpawn {
   private static BlockPos adjacentChest(ServerLevel level, BlockPos feet) {
     for (Direction direction : Direction.Plane.HORIZONTAL) {
       BlockPos chest = feet.relative(direction);
-      if (level.isEmptyBlock(chest)) return chest;
+      if (level.isEmptyBlock(chest) && safeStanding(level, chest)) return chest;
     }
     return null;
   }

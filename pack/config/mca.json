@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "overwriteOriginalVillagers": true,
+  "overwriteOriginalZombieVillagers": true,
+  "enableAutoScanByDefault": true,
+  "innSpawnsAdventurers": false,
+  "launchIntoDestiny": false,
+  "allowDestinyTeleportation": false
+}

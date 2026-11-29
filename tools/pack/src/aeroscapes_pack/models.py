@@ -57,11 +57,16 @@ class Manifest:
     index_hash: str
     minecraft: str
     neoforge: str
+    restrict_export_domains: bool = True
 
     @classmethod
     def parse(cls, record: Table) -> Self:
         index = table(record.get("index"), "pack.index")
         versions = table(record.get("versions"), "pack.versions")
+        options = table(record.get("options", {}), "pack.options")
+        restrict_export_domains = options.get("aeroscapes-restrict-export-domains", True)
+        if not isinstance(restrict_export_domains, bool):
+            raise PackError("pack.options.aeroscapes-restrict-export-domains: expected a boolean")
         return cls(
             name=field(record, "name", "pack"),
             version=field(record, "version", "pack"),
@@ -70,6 +75,7 @@ class Manifest:
             index_hash=field(index, "hash", "pack.index"),
             minecraft=field(versions, "minecraft", "pack.versions"),
             neoforge=field(versions, "neoforge", "pack.versions"),
+            restrict_export_domains=restrict_export_domains,
         )
 
 

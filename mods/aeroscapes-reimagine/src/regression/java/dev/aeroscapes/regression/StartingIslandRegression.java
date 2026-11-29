@@ -3,11 +3,13 @@ package dev.aeroscapes.regression;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
 import dev.aeroscapes.worldgen.AeroscapesReimagine;
+import dev.aeroscapes.worldgen.ColonyClaimSafety;
 import dev.aeroscapes.worldgen.IslandTerrain;
 import dev.aeroscapes.worldgen.StartingLocation;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ClientInformation;
@@ -43,7 +45,7 @@ final class StartingIslandRegression {
           case "mountain" -> StartingLocation.MOUNTAIN_ISLAND;
           case "low" -> StartingLocation.LOW_ISLAND;
           case "land_village", "land_village_fallback" -> StartingLocation.LAND_VILLAGE;
-          case "sky_village" -> StartingLocation.SKY_VILLAGE;
+          case "ruined_colony", "ruined_colony_fallback" -> StartingLocation.RUINED_COLONY;
           default -> null;
         };
     if (choice != null) {
@@ -67,11 +69,11 @@ final class StartingIslandRegression {
       default -> {}
     }
     BlockPos spawn = level.getSharedSpawnPos();
-    if ("land_village".equals(mode) || "sky_village".equals(mode)) {
-      verifyVillage(level, spawn, "sky_village".equals(mode));
+    if ("land_village".equals(mode) || "ruined_colony".equals(mode)) {
+      verifySettlement(level, spawn, "ruined_colony".equals(mode));
       LogUtils.getLogger()
           .info(
-              "Starting village regression passed: mode={} seed={} spawn={}",
+              "Starting settlement regression passed: mode={} seed={} spawn={}",
               mode,
               level.getSeed(),
               spawn);
@@ -82,13 +84,16 @@ final class StartingIslandRegression {
             && spawn.equals(
                 PlayerRespawnLogic.getOverworldRespawnPos(level, spawn.getX(), spawn.getZ())),
         "Stored world spawn must be a real native respawn column: " + spawn);
-    if ("land_village_fallback".equals(mode)) {
+    if (mode.endsWith("_fallback")) {
       require(
           !level.getServer().getWorldData().worldGenOptions().generateStructures(),
-          "Disable Generate Structures for the village fallback fixture");
+          "Disable Generate Structures for the settlement fallback fixture");
       require(
-          StartingLocation.selected(level.getGameRules()) == StartingLocation.LAND_VILLAGE,
-          "Keep the requested village choice when its native structure is unavailable");
+          StartingLocation.selected(level.getGameRules())
+              == (mode.startsWith("land_")
+                  ? StartingLocation.LAND_VILLAGE
+                  : StartingLocation.RUINED_COLONY),
+          "Keep the requested server choice when its structure is unavailable");
     }
     if ("marine".equals(mode)) MarineBasinRegression.verifyGalleon(level);
     if ("low".equals(mode)) {
@@ -143,14 +148,14 @@ final class StartingIslandRegression {
             spawn);
   }
 
-  private static void verifyVillage(ServerLevel level, BlockPos spawn, boolean sky) {
-    var choice = sky ? StartingLocation.SKY_VILLAGE : StartingLocation.LAND_VILLAGE;
+  private static void verifySettlement(ServerLevel level, BlockPos spawn, boolean colony) {
+    var choice = colony ? StartingLocation.RUINED_COLONY : StartingLocation.LAND_VILLAGE;
     require(
         StartingLocation.selected(level.getGameRules()) == choice,
         "Village selection did not survive world creation or reload");
     var setId =
-        sky
-            ? ResourceLocation.parse("skyvillages:skyvillage")
+        colony
+            ? ResourceLocation.parse("minecolonies:empty_colony")
             : ResourceLocation.withDefaultNamespace("villages");
     var set = level.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(setId);
     require(set != null, "Village structure set is missing: " + setId);
@@ -165,10 +170,11 @@ final class StartingIslandRegression {
                   return spawn.getX() >= root.minX()
                       && spawn.getX() <= root.maxX()
                       && spawn.getZ() >= root.minZ()
-                      && spawn.getZ() <= root.maxZ()
-                      && (!sky || spawn.getY() == root.minY() + 26);
+                      && spawn.getZ() <= root.maxZ();
                 }),
-        "Village spawn must be within a naturally placed village root: " + spawn);
+        "Settlement spawn must be within a naturally placed root: " + spawn);
+    if (colony)
+      require(nearClaimableTownHall(level, spawn), "Expected a claimable Town Hall by the spawn");
 
     var player =
         new ServerPlayer(
@@ -190,6 +196,20 @@ final class StartingIslandRegression {
           hasAdjacentBonusChest(level, spawn),
           "Expected a reachable vanilla bonus chest beside the village landing");
     }
+  }
+
+  private static boolean nearClaimableTownHall(ServerLevel level, BlockPos spawn) {
+    var hall = ResourceLocation.parse("minecolonies:blockhuttownhall");
+    for (BlockPos pos : BlockPos.betweenClosed(spawn.offset(-6, -3, -6), spawn.offset(6, 3, 6))) {
+      if (!hall.equals(BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock())))
+        continue;
+      var entity = level.getBlockEntity(pos);
+      if (entity != null
+          && entity.saveWithoutMetadata(level.registryAccess()).getInt("colony") == 0
+          && ColonyClaimSafety.canFound(level, pos, ColonyClaimSafety.foundingRadius()))
+        return true;
+    }
+    return false;
   }
 
   private static boolean hasAdjacentBonusChest(ServerLevel level, BlockPos spawn) {
