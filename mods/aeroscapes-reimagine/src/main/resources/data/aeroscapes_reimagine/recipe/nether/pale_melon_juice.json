@@ -1,0 +1,32 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "luminous_nether"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendarysurvivaloverhaul"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "drink",
+  "ingredients": [
+    {
+      "item": "legendarysurvivaloverhaul:purified_water_bottle"
+    },
+    {
+      "item": "luminous_nether:pale_melon_slice"
+    },
+    {
+      "item": "luminous_nether:pale_melon_slice"
+    },
+    {
+      "item": "luminous_nether:pale_melon_slice"
+    }
+  ],
+  "result": {
+    "id": "legendarysurvivaloverhaul:melon_juice"
+  }
+}

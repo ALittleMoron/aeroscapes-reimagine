@@ -9,6 +9,10 @@
     "hybrid_aquatic:coral_shovel",
     "hybrid_aquatic:seashell_shovel",
     "overgeared:copper_shovel",
-    "overgeared:steel_shovel"
+    "overgeared:steel_shovel",
+    "betternether:cincinnasite_shovel",
+    "betternether:cincinnasite_shovel_diamond",
+    "betternether:nether_ruby_shovel",
+    "betternether:flaming_ruby_shovel"
   ]
 }

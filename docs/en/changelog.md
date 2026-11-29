@@ -4,6 +4,20 @@ description: Version history.
 status: available
 ---
 
+## 0.12.0
+
+- Add Nether biomes and discoveries from BetterNether: New Dawn and Luminous: Nether.
+- Reforge BetterNether tools and armor, the Cultist Axe and the Executioner Cowl.
+- Prepare for Nether heat with desert gear and cooling drinks, or cool down at a redstone-powered ground Ice Box.
+- Mix a cooling melon drink from pale melon slices and purified water.
+- Use all ten Luminous: Nether rituals. Night preserves the world day and seasonal calendar, and Sanctuary checks the Overworld return point before moving the player.
+- Encounter lava whales above open lakes and basalt whales over exposed basalt in Nether caverns.
+- Carry ship parts through an ordinary portal and assemble a ship for local flights in the Nether.
+- Read the new Nether chapter of the Field Guide for supplies, camp cooling, rituals and flight.
+- MakeUp Ultra Fast blends distant Nether terrain into the surrounding fog when Distant Horizons is active.
+- Gloomwood, bleached Gloomwood and Ash Leaves use the same layered models as Better Leaves.
+- Apply Soul Cleave at the Immersive Enchanting table. The table also recognizes the BetterNether curses.
+
 ## 0.11.0
 
 - Choose a starting season when creating a world. Open the calendar from the inventory to see the saved world season.

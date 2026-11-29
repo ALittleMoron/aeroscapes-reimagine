@@ -2,13 +2,23 @@ package dev.aeroscapes.sky;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import org.jetbrains.annotations.Nullable;
 
 /** Bounded inspection of already loaded columns; an encounter never requests terrain. */
 public final class WhaleHabitats {
+  private static final int NETHER_HABITAT_DEPTH = 32;
+  private static final ResourceKey<Biome> FLOODED_DELTAS =
+      ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betternether:flooded_deltas"));
+
   private WhaleHabitats() {}
 
   public static WhaleVariety at(ServerLevel level, BlockPos position) {
@@ -51,6 +61,30 @@ public final class WhaleHabitats {
     if (position.getY() < 32 || biomeId.contains("lush")) return WhaleVariety.MOSS;
     if (biome.is(BiomeTags.IS_FOREST) || biome.is(BiomeTags.IS_JUNGLE)) return WhaleVariety.ROOTED;
     return WhaleVariety.STONE;
+  }
+
+  /** The uninterrupted air column connects a Nether encounter to the habitat below it. */
+  public static @Nullable WhaleVariety netherAt(ServerLevel level, BlockPos position) {
+    int bottom = Math.max(level.getMinBuildHeight(), position.getY() - NETHER_HABITAT_DEPTH);
+    if (position.getY() >= netherRoof(level) || !level.isLoaded(position)) return null;
+    var cursor = position.mutable();
+    for (; cursor.getY() >= bottom; cursor.move(0, -1, 0)) {
+      var state = level.getBlockState(cursor);
+      if (state.isAir()) continue;
+      if (state.getFluidState().is(FluidTags.LAVA) && lavaLake(level, cursor))
+        return WhaleVariety.LAVA;
+      if (state.is(Blocks.BASALT) || state.is(Blocks.SMOOTH_BASALT)) return WhaleVariety.BASALT;
+      if (state.is(Blocks.BLACKSTONE)) {
+        var biome = level.getBiome(cursor);
+        if (biome.is(Biomes.BASALT_DELTAS) || biome.is(FLOODED_DELTAS)) return WhaleVariety.BASALT;
+      }
+      return null;
+    }
+    return null;
+  }
+
+  static int netherRoof(ServerLevel level) {
+    return level.getMinBuildHeight() + level.dimensionType().logicalHeight();
   }
 
   private static BlockPos surfaceBelow(ServerLevel level, BlockPos position) {

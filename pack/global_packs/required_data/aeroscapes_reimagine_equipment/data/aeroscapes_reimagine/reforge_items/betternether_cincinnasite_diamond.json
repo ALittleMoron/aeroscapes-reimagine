@@ -1,0 +1,12 @@
+{
+  "items": [
+    "betternether:cincinnasite_sword_diamond",
+    "betternether:cincinnasite_pickaxe_diamond",
+    "betternether:cincinnasite_axe_diamond",
+    "betternether:cincinnasite_shovel_diamond",
+    "betternether:cincinnasite_hoe_diamond"
+  ],
+  "base": [
+    "minecraft:diamond"
+  ]
+}

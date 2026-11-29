@@ -2,13 +2,14 @@ package dev.aeroscapes.lighting;
 
 import java.util.List;
 import java.util.Set;
+import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforgespi.language.IModInfo;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
-/** Enable the plot adapter only for the artifacts whose internals it targets. */
+/** Enable each lighting adapter only for the artifacts whose internals it targets. */
 public final class ScalableLuxMixinPlugin implements IMixinConfigPlugin {
   @Override
   public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
@@ -17,6 +18,13 @@ public final class ScalableLuxMixinPlugin implements IMixinConfigPlugin {
     if (scalable == null) return false;
     if (mods.getModFileById("lucis") != null) {
       throw new IllegalStateException("Lucis and ScalableLux cannot be installed together");
+    }
+    if (mixinClassName.endsWith(".BetterNetherServerLightMixin")) {
+      var bclib = mods.getModFileById("bclib");
+      if (!FMLEnvironment.dist.isDedicatedServer() || bclib == null) return false;
+      requireVersion(bclib.getMods(), "bclib", "21.0.26");
+      requireVersion(scalable.getMods(), "scalablelux", "0.1.0.1+neoforge.1cb1e91");
+      return true;
     }
     var sable = mods.getModFileById("sable");
     if (sable == null) return false;

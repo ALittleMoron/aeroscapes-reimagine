@@ -1,0 +1,26 @@
+{
+  "plantEnable": true,
+  "plantLarge": true,
+  "multiThread": true,
+  "showTitleOnOpConnected": false,
+  "ignoreShape": false,
+  "warnTaskQueue": true,
+  "autoBlackList": true,
+  "plantDelay": 40,
+  "avoidDense": 2,
+  "playerAround": 2,
+  "maxTask": 1000,
+  "language": "en_us",
+  "blacklist": [
+    "betternether:anchor_tree_sapling",
+    "betternether:gloomwood_sapling",
+    "betternether:mushroom_fir_sapling",
+    "betternether:nether_sakura_sapling",
+    "betternether:rubeus_sapling",
+    "betternether:stalagnate_seed",
+    "betternether:willow_sapling"
+  ],
+  "whitelist": [
+    "#minecraft:saplings"
+  ]
+}

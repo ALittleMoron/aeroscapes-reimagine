@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "BeeGoalRandomMixin",
+    "BclibFreshWorldMixin",
     "BlackstoneOreFeatureMixin",
     "BlackstoneBlobFeatureMixin",
     "BuriedTreasureSupportMixin",
@@ -57,6 +58,8 @@
     "BasinDrownedBeachMixin",
     "IslandCavernMixin",
     "RuntimeTemplateRepairsMixin",
+    "BetterNetherTemplateRepairMixin",
+    "TemplateEntityAttachmentMixin",
     "DramaticDoorsChippedRecipesMixin",
     "EnchantingTableLockMixin",
     "EnchantingTableMenuLockMixin",

@@ -4,6 +4,7 @@ import dev.dacite.skywhales.entity.SkyWhale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
@@ -57,7 +58,9 @@ public final class WhaleSpawnClearance {
   }
 
   private static boolean clear(ServerLevel level, AABB bounds) {
-    if (bounds.minY < level.getMinBuildHeight() || bounds.maxY > level.getMaxBuildHeight()) {
+    boolean nether = level.dimension() == Level.NETHER;
+    int top = nether ? WhaleHabitats.netherRoof(level) : level.getMaxBuildHeight();
+    if (bounds.minY < level.getMinBuildHeight() || bounds.maxY > top) {
       return false;
     }
     int minimumChunkX = Mth.floor(bounds.minX) >> 4;
@@ -71,7 +74,7 @@ public final class WhaleSpawnClearance {
         }
       }
     }
-    return level.noCollision(bounds);
+    return level.noCollision(bounds) && (!nether || !level.containsAnyLiquid(bounds));
   }
 
   private record PartOffset(double forward, double side, double bottom) {}

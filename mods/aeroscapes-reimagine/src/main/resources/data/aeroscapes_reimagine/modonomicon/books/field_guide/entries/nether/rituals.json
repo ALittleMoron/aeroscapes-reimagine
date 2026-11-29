@@ -1,0 +1,49 @@
+{
+  "category": "nether",
+  "name": "book.aeroscapes_reimagine.field_guide.nether.rituals.name",
+  "icon": {
+    "item": "luminous_nether:ghostly_essence"
+  },
+  "x": 9,
+  "y": 9,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.rituals.name",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.rituals.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "luminous_nether:pedestalrecipe",
+      "recipe_id_2": "luminous_nether:ritual_table_recipe"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.rituals.first_effects.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.rituals.first_effects.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.rituals.other_effects.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.rituals.other_effects.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.rituals.sanctuary.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.rituals.sanctuary.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.rituals.cargo.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.rituals.cargo.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "nether/reconnaissance",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.nether.rituals.summary"
+}

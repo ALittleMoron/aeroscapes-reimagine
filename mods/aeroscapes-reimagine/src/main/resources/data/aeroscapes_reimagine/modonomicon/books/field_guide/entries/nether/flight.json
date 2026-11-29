@@ -1,0 +1,29 @@
+{
+  "category": "nether",
+  "name": "book.aeroscapes_reimagine.field_guide.nether.flight.name",
+  "icon": {
+    "item": "aeronautics:white_envelope"
+  },
+  "x": 15,
+  "y": 9,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.flight.name",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.flight.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.flight.return.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.flight.return.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "nether/field_supplies",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.nether.flight.summary"
+}

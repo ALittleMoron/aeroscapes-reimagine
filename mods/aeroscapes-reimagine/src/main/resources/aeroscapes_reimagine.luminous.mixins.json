@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.season",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LuminousNightRitualMixin",
+    "LuminousSanctuaryCastMixin",
+    "LuminousSanctuaryReturnMixin",
+    "LuminousRitualMessageMixin"
+  ],
+  "client": ["LuminousRitualTooltipMixin"],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

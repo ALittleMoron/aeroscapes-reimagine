@@ -1,0 +1,7 @@
+{
+  "parent": "betterleaves:block/leaves_notint1",
+  "textures": {
+    "all": "aeroscapes_reimagine:block/nether_leaves/ash_leaves"
+  },
+  "render_type": "minecraft:cutout_mipped"
+}

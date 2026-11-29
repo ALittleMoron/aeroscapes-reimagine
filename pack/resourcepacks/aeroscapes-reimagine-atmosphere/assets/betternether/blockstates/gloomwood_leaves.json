@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves"},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves", "y": 90},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves", "y": 180},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves", "y": 270},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves2"},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves2", "y": 90},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves2", "y": 180},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves2", "y": 270},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves3"},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves3", "y": 90},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves3", "y": 180},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves3", "y": 270},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves4"},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves4", "y": 90},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves4", "y": 180},
+      {"model": "aeroscapes_reimagine:block/nether_leaves/gloomwood_leaves4", "y": 270}
+    ]
+  }
+}

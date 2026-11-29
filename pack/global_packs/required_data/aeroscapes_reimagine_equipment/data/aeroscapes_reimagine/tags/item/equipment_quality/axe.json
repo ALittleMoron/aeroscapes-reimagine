@@ -9,6 +9,11 @@
     "hybrid_aquatic:coral_axe",
     "hybrid_aquatic:seashell_axe",
     "overgeared:copper_axe",
-    "overgeared:steel_axe"
+    "overgeared:steel_axe",
+    "betternether:cincinnasite_axe",
+    "betternether:cincinnasite_axe_diamond",
+    "betternether:nether_ruby_axe",
+    "betternether:flaming_ruby_axe",
+    "luminous_nether:gold_cultist_axe"
   ]
 }

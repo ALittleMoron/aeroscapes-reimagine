@@ -1,13 +1,20 @@
 package dev.aeroscapes.regression;
 
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.klikli_dev.modonomicon.book.entries.BookEntry;
 import com.klikli_dev.modonomicon.book.page.BookCraftingRecipePage;
+import com.klikli_dev.modonomicon.book.page.BookTextPage;
 import com.klikli_dev.modonomicon.bookstate.BookUnlockStateManager;
 import com.klikli_dev.modonomicon.data.BookDataManager;
 import com.mojang.logging.LogUtils;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -26,6 +33,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -171,8 +179,9 @@ public final class FieldGuideRegression {
         chapters.stream()
             .map(category -> category.getId().getPath())
             .toList()
-            .equals(List.of("welcome", "island", "workshop", "flight", "magic")),
-        "The welcome tab precedes the existing chapters and the optional Magic chapter");
+            .equals(List.of("welcome", "island", "workshop", "flight", "magic", "nether")),
+        "The Nether chapter follows Magic and the existing chapters retain their order");
+    verifyNetherGuide(player, chapters.getLast().getName());
     var welcome = chapters.getFirst();
     var overview = entry("welcome/overview");
     require(
@@ -233,6 +242,97 @@ public final class FieldGuideRegression {
     require(
         !BookUnlockStateManager.get().isReadFor(player, entry("flight/first_flight")),
         "Readable pages do not mark a future step read automatically");
+  }
+
+  private static void verifyNetherGuide(ServerPlayer player, String chapterName) {
+    var core =
+        List.of(
+            entry("nether/reconnaissance"),
+            entry("nether/field_supplies"),
+            entry("nether/cooling_camp"),
+            entry("nether/rituals"));
+    for (var article : core) {
+      require(
+          article.getCategoryId().getPath().equals("nether")
+              && BookUnlockStateManager.get().isUnlockedFor(player, article)
+              && !BookUnlockStateManager.get().isReadFor(player, article)
+              && article.getUnlockedPagesFor(player).equals(article.getPages()),
+          "A new player can read the complete Nether article: " + article.getId());
+    }
+    for (String locale : List.of("en_us", "ru_ru")) {
+      var language = guideLanguage(locale);
+      requireLocalized(language, locale, chapterName);
+      for (var article : core) {
+        requireLocalized(language, locale, article.getName());
+        requireLocalized(language, locale, article.getDescription());
+        for (var page : article.getPages()) {
+          if (page instanceof BookTextPage text) {
+            requireLocalized(language, locale, text.getTitle().getKey());
+            requireLocalized(language, locale, text.getText().getKey());
+          }
+        }
+      }
+    }
+    var level = player.serverLevel();
+    requireRecipeCard(
+        level,
+        entry("nether/field_supplies"),
+        "aeroscapes_reimagine:nether/pale_melon_juice",
+        "legendarysurvivaloverhaul:melon_juice");
+    requireRecipeCard(
+        level,
+        entry("nether/cooling_camp"),
+        "legendarysurvivaloverhaul:cooler",
+        "legendarysurvivaloverhaul:cooler");
+    var rituals = entry("nether/rituals");
+    requireRecipeCard(level, rituals, "luminous_nether:pedestalrecipe", "luminous_nether:pedestal");
+    requireRecipeCard(
+        level, rituals, "luminous_nether:ritual_table_recipe", "luminous_nether:ritual_table");
+    LogUtils.getLogger()
+        .info("Nether Field Guide unlocks, languages and loaded recipe cards passed");
+  }
+
+  private static JsonObject guideLanguage(String locale) {
+    var provider = ModList.get().getModFileById(GUIDE.getNamespace());
+    var path = "assets/aeroscapes_reimagine_field_guide/lang/" + locale + ".json";
+    try (var reader =
+        Files.newBufferedReader(provider.getFile().findResource(path), StandardCharsets.UTF_8)) {
+      return JsonParser.parseReader(reader).getAsJsonObject();
+    } catch (IOException failure) {
+      throw new IllegalStateException(
+          "Read the installed Field Guide dictionary: " + path, failure);
+    }
+  }
+
+  private static void requireLocalized(JsonObject language, String locale, String key) {
+    var line = language.get(key);
+    require(
+        line != null
+            && line.isJsonPrimitive()
+            && line.getAsJsonPrimitive().isString()
+            && !line.getAsString().isBlank(),
+        "Missing guide translation for " + locale + ": " + key);
+  }
+
+  private static void requireRecipeCard(
+      ServerLevel level, BookEntry article, String recipeId, String resultId) {
+    var recipe =
+        article.getPages().stream()
+            .filter(BookCraftingRecipePage.class::isInstance)
+            .map(BookCraftingRecipePage.class::cast)
+            .flatMap(card -> Stream.of(card.getRecipe1(), card.getRecipe2()))
+            .filter(Objects::nonNull)
+            .filter(holder -> holder.id().equals(ResourceLocation.parse(recipeId)))
+            .findFirst()
+            .orElseThrow(
+                () -> new IllegalStateException("Missing loaded recipe card: " + recipeId));
+    var result = recipe.value().getResultItem(level.registryAccess());
+    require(
+        result.getCount() == 1
+            && BuiltInRegistries.ITEM
+                .getKey(result.getItem())
+                .equals(ResourceLocation.parse(resultId)),
+        "Expected one " + resultId + " from the recipe card for " + recipeId);
   }
 
   private static void grantInventoryMilestone(ServerPlayer player, String id, int count) {

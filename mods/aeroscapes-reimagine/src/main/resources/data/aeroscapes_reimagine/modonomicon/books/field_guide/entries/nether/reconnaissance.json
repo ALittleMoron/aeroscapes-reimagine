@@ -1,0 +1,17 @@
+{
+  "category": "nether",
+  "name": "book.aeroscapes_reimagine.field_guide.nether.reconnaissance.name",
+  "icon": {
+    "item": "minecraft:obsidian"
+  },
+  "x": 3,
+  "y": 4,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.reconnaissance.name",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.reconnaissance.text"
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.nether.reconnaissance.summary"
+}

@@ -168,7 +168,7 @@
   },
   {
     "targets": {
-      "VsM5EDoI": "YSWV62mG",
+      "VsM5EDoI": "LMGtMapI",
       "JcEFpckH": "9P9dNVUn",
       "T9PomCSv": "fg9dTRz9",
       "ZM3tt6p1": "UoPH8lO1"
@@ -176,7 +176,7 @@
     "files": [
       "pack.mcmeta"
     ],
-    "reason": "Filter Blueprint's invalid example data map and Gyro 1.2.2's obsolete physics_block_properties/joystick.json. Gyro's selector names the unregistered gyro:removed_block_placeholder; no registered block uses it, and Sable 2.0.6 correctly rejects it. Re-evaluate on target updates or before adding Blueprint biome-slice contributors. Diesel Generators 1.3.15 also ships an unguarded andesite-girder-strut loot table while its item is registered only with absent Strut Your Stuff; filter that inactive loot resource."
+    "reason": "Filter Blueprint's invalid example data map and Gyro 1.2.2's obsolete physics_block_properties/joystick.json. Gyro's selector names the unregistered gyro:removed_block_placeholder; no registered block uses it, and Sable 2.0.6 correctly rejects it. Blueprint 8.1.1 still ships the unregistered modid:example entry. The filter leaves Luminous biome slices available. Diesel Generators 1.3.15 also ships an unguarded andesite-girder-strut loot table while its item is registered only with absent Strut Your Stuff; filter that inactive loot resource."
   },
   {
     "targets": {
@@ -748,6 +748,35 @@
     },
     "files": [],
     "reason": "MakeUp Ultra Fast 9.6 renders magma as an emissive material while adjacent surfaces receive only the weak native block light. The Iris include adapter adds a small warm contribution for native levels 1 through 6 in the local vertex pass. It preserves dark cells, strong block light and Minecraft light values. The adjustment runs in memory for the pinned ZIP and the original light include SHA-256 1e3a5340d9abd96a384716f5673913fffcb4b49251a6ec9a4eb62f212d9924ff."
+  },
+  {
+    "targets": {
+      "YL57xq9U": "KduFYu4t",
+      "izsIPI7a": "t4YRxQug",
+      "uCdwusMi": "9w34y8ai",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "MakeUp Ultra Fast 9.6 skips its Nether background fog fill whenever Distant Horizons is active, exposing the outlines of fogged terrain where its color meets the background. The Iris include adapter applies the same fog tint only where both vanilla and distant depth are empty. It matches common/deferred_fragment.glsl SHA-256 6d6dbf4e7ca8a1818776a25fcc6bd0fc9597d0724e933642741f7cdd705ca5ac. The provider archive and shader options remain intact."
+  },
+  {
+    "targets": {
+      "uvpymuxq": "w4ReEpuG",
+      "fxX3RlL5": "yAcoDLIa",
+      "2CL6BDdJ": "vjpgXRBu",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Better Leaves 9.6 owns the untinted foliage templates and Rubeus silhouette. The atmosphere resourcepack links both Gloomwood leaf states and Luminous Ash Leaves to its full variant set, and the client composes the required atlas sprites from installed tiles at resource reload. The original provider artwork is not distributed in the patch."
+  },
+  {
+    "targets": {
+      "DfWQAvS4": "1axWAPS7",
+      "fxX3RlL5": "yAcoDLIa",
+      "2CL6BDdJ": "vjpgXRBu"
+    },
+    "files": [],
+    "reason": "The Immersive Enchanting cost registry must contain all live enchantments to synchronize to the client. The rules pack assigns Soul Cleave the existing two-tier application costs and registers the two native BetterNether curses as unavailable for table application."
   },
   {
     "targets": {

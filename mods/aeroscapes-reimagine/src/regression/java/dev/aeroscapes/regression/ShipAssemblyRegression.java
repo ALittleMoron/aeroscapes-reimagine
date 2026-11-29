@@ -8,11 +8,13 @@ import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
@@ -46,6 +48,8 @@ public final class ShipAssemblyRegression {
   private final Block engineBlock;
   private final boolean addedTicket;
   private final long startTick;
+  private final ServerPlayer carrier;
+  private final Consumer<ServerSubLevel> completion;
   private boolean assembled;
   private boolean fuelled;
   private long assembledAt;
@@ -53,14 +57,19 @@ public final class ShipAssemblyRegression {
   private boolean finished;
   private ServerSubLevel ship;
 
-  private ShipAssemblyRegression(ServerLevel level, ItemStack engine) {
+  private ShipAssemblyRegression(
+      ServerLevel level,
+      ItemStack portable,
+      BlockPos origin,
+      ServerPlayer carrier,
+      Consumer<ServerSubLevel> completion) {
     this.level = level;
-    ItemStack portable = craftPortableEngine(level, engine);
+    this.carrier = carrier;
+    this.completion = completion;
     engineBlock = Block.byItem(portable.getItem());
     if (engineBlock == Blocks.AIR) throw new IllegalStateException("Portable engine has no block");
-    chunk = new ChunkPos(level.getSharedSpawnPos());
-    int y = Math.min(level.getSharedSpawnPos().getY() + 40, level.getMaxBuildHeight() - 8);
-    enginePos = new BlockPos(chunk.getMiddleBlockX(), y, chunk.getMiddleBlockZ());
+    chunk = new ChunkPos(origin);
+    enginePos = origin;
     gluedPos = enginePos.east();
     ungluedPos = enginePos.west();
     assemblerPos = gluedPos.above();
@@ -72,10 +81,38 @@ public final class ShipAssemblyRegression {
   }
 
   public static void start(ServerLevel level, ItemStack engine) {
-    ShipAssemblyRegression fixture = new ShipAssemblyRegression(level, engine);
-    fixture.place();
-    NeoForge.EVENT_BUS.addListener(fixture::tick);
-    NeoForge.EVENT_BUS.addListener(fixture::stopping);
+    var chunk = new ChunkPos(level.getSharedSpawnPos());
+    int y = Math.min(level.getSharedSpawnPos().getY() + 40, level.getMaxBuildHeight() - 8);
+    var origin = new BlockPos(chunk.getMiddleBlockX(), y, chunk.getMiddleBlockZ());
+    new ShipAssemblyRegression(level, craftPortableEngine(level, engine), origin, null, null)
+        .register();
+  }
+
+  static void startNether(
+      ServerPlayer player, BlockPos origin, Consumer<ServerSubLevel> completion) {
+    if (player.level().dimension() != net.minecraft.world.level.Level.NETHER
+        || player.getAbilities().instabuild)
+      throw new IllegalStateException("Expected survival carrier in Nether");
+    var engine = take(player, item("simulated:red_portable_engine"));
+    take(player, item("create:shaft"));
+    take(player, Items.GOLD_BLOCK);
+    take(player, Items.DIAMOND_BLOCK);
+    take(player, item("simulated:physics_assembler"));
+    new ShipAssemblyRegression(player.serverLevel(), engine, origin, player, completion).register();
+  }
+
+  private void register() {
+    place();
+    NeoForge.EVENT_BUS.addListener(this::tick);
+    NeoForge.EVENT_BUS.addListener(this::stopping);
+  }
+
+  private static ItemStack take(ServerPlayer player, Item item) {
+    var inventory = player.getInventory();
+    for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+      if (inventory.getItem(slot).is(item)) return inventory.removeItem(slot, 1);
+    }
+    throw new IllegalStateException("Carrier lacks " + item);
   }
 
   private static Item item(String id) {
@@ -169,7 +206,9 @@ public final class ShipAssemblyRegression {
     if (assembled && ticks >= assembledAt + 20) {
       verifyShip();
       release();
-      LogUtils.getLogger().info("Ship progression recipe and loot regression passed");
+      if (completion == null)
+        LogUtils.getLogger().info("Ship progression recipe and loot regression passed");
+      else completion.accept(ship);
     }
   }
 
@@ -187,12 +226,15 @@ public final class ShipAssemblyRegression {
   private void feedEngine() {
     if (speedAt(enginePos) != 0 || speedAt(shaftPos) != 0)
       throw new IllegalStateException("Unfuelled engine or shaft is rotating");
-    FakePlayer player =
-        new FakePlayer(
-            level,
-            new GameProfile(UUID.fromString("d736dd15-05c2-4373-916a-b7fea7d96b7e"), "AeroFuel"));
+    ServerPlayer player =
+        carrier != null
+            ? carrier
+            : new FakePlayer(
+                level,
+                new GameProfile(
+                    UUID.fromString("d736dd15-05c2-4373-916a-b7fea7d96b7e"), "AeroFuel"));
     player.setPos(enginePos.getX() + 0.5, enginePos.getY() + 1, enginePos.getZ() + 2.5);
-    ItemStack coal = new ItemStack(Items.COAL);
+    ItemStack coal = carrier == null ? new ItemStack(Items.COAL) : take(player, Items.COAL);
     player.setItemInHand(InteractionHand.MAIN_HAND, coal);
     level
         .getBlockState(enginePos)
@@ -238,12 +280,17 @@ public final class ShipAssemblyRegression {
   }
 
   private void assemble() {
-    FakePlayer player =
-        new FakePlayer(
-            level,
-            new GameProfile(UUID.fromString("a2b67f8b-ea5a-4cc9-91e3-4a24ebd4e9f1"), "AeroGlue"));
+    ServerPlayer player =
+        carrier != null
+            ? carrier
+            : new FakePlayer(
+                level,
+                new GameProfile(
+                    UUID.fromString("a2b67f8b-ea5a-4cc9-91e3-4a24ebd4e9f1"), "AeroGlue"));
     player.setPos(enginePos.getX() + 0.5, enginePos.getY() + 1, enginePos.getZ() + 2.5);
-    player.getInventory().clearContent();
+    if (carrier == null) player.getInventory().clearContent();
+    else if (!player.getMainHandItem().isEmpty())
+      throw new IllegalStateException("Expected empty hand before terminal glue test");
     if (player.getAbilities().instabuild)
       throw new IllegalStateException("Glue fixture must use survival");
     try {
@@ -255,13 +302,14 @@ public final class ShipAssemblyRegression {
           packetClass
               .getConstructor(BlockPos.class, BlockPos.class)
               .newInstance(enginePos, gluedPos);
+      Item glueItem = item("create:super_glue");
+      ItemStack glue = carrier == null ? new ItemStack(glueItem) : take(player, glueItem);
       int before = glueEntities(glueClass).size();
       packetClass
           .getMethod("handle", net.minecraft.server.level.ServerPlayer.class)
           .invoke(packet, player);
       if (glueEntities(glueClass).size() != before)
         throw new IllegalStateException("Glue was created without glue in survival inventory");
-      ItemStack glue = new ItemStack(item("create:super_glue"));
       player.setItemInHand(InteractionHand.MAIN_HAND, glue);
       int damage = glue.getDamageValue();
       packetClass

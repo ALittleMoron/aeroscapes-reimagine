@@ -508,10 +508,10 @@
     "slug": "allurement",
     "name": "Allurement",
     "project_id": "eIO12l2t",
-    "version_id": "avOuW96I",
-    "version": "5.0.1",
-    "filename": "allurement-1.21.1-5.0.1.jar",
-    "sha512": "18fb094e60d8667caaff1eeb2c20364346cb97f42b3c8ea17982b1410ba25bb615dab642f3524d1c8b1603a246d5400d97d3bfb6931a85b9ba2873616bb14f65",
+    "version_id": "LPWZjZvj",
+    "version": "5.0.2",
+    "filename": "allurement-1.21.1-5.0.2.jar",
+    "sha512": "0419dae4a80dcb62549ce46fa3610d68e31ab2a65c11896c8c3509918287761020a3d1bc1006cc396f1db5af1a583c794ce92f3d7e0c9f91a267a791936f2ed9",
     "release_type": "release",
     "side": "both",
     "kind": "mod",
@@ -533,12 +533,14 @@
       }
     ],
     "status": "included",
-    "origin": "Aeroscapes 1.0.8",
+    "origin": "Aeroscapes 1.0.8. Updated for the Blueprint 8.1.1 remolder format in 0.12.0.",
     "game_versions": [
       "1.21.1"
     ],
-    "sha1": "0934eb6e4551077bc6c6a764514b5d190d0b09f7",
-    "file_size": 642317
+    "sha1": "c3157fd5fbcc1bffec33fd068e06c706801b809d",
+    "file_size": 642289,
+    "artifact_declared_license": "https://github.com/team-abnormals/allurement/blob/main/LICENSE.txt",
+    "native_route_note": "Both sides. The required Blueprint floor is 8.1.0. The three modified vanilla enchantment remolders use the corrected namespaced field syntax."
   },
   {
     "slug": "ambient-environment",
@@ -1134,6 +1136,51 @@
     }
   },
   {
+    "slug": "bclib-new-dawn",
+    "name": "BCLib: New Dawn",
+    "project_id": "7bdKEtKC",
+    "version_id": "QkXw8Fsl",
+    "version": "21.0.26",
+    "filename": "bclib-21.0.26.jar",
+    "sha512": "0724010228a724c77b021676310e96e6d428a5df1f66890ee11b74ea1c2592bdaf9be250bcdbd0eb8bf4a1d4d0c5bddde06fca5ab5d6d700be19d0c86fe67bf2",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/Reijin2312/BCLib-New-Dawn/blob/master/LICENSE"
+    },
+    "source_url": "https://github.com/Reijin2312/BCLib-New-Dawn",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "HZmhgdJk",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "R8uGDQpB",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "BetterNether: New Dawn dependency for 0.12.0",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "06cc971fd149d7dae65c75792798b98be7439141",
+    "file_size": 2159176,
+    "artifact_declared_license": "MIT (CC BY-NC-SA 4.0 for some Assets)",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.176+, WunderLib 21.0+ and WorldWeaver 21.0+."
+  },
+  {
     "slug": "beautiful-enchanted-books-mod-edition",
     "name": "Beautiful Enchanted Books [MOD EDITION]",
     "project_id": "pcqEicMM",
@@ -1567,6 +1614,57 @@
     "reason": "Actual Moonlight startup rejects the Fabric API compatibility path. Omit the two optional consumers and their libraries; keep native texture/cooking baseline."
   },
   {
+    "slug": "betternether-new-dawn",
+    "name": "BetterNether: New Dawn",
+    "project_id": "fxX3RlL5",
+    "version_id": "yAcoDLIa",
+    "version": "21.0.30",
+    "filename": "BetterNether-21.0.30.jar",
+    "sha512": "0f3f2ba7487b84c6968e8e1e1347e310aebf9b64d62784dbbfbaae88a6959aed4bef57bea185000d3b268c479811d776b82e82fe9d2f0aa2ebd2ae3e10f31547",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/Reijin2312/BetterNether-New-Dawn/blob/master/LICENSE"
+    },
+    "source_url": "https://github.com/Reijin2312/BetterNether-New-Dawn",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "7bdKEtKC",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "HZmhgdJk",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "R8uGDQpB",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected Nether habitats for 0.12.0",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "206bbe8a5cbfe3a351c1bcd9edf836ec388d8d3a",
+    "file_size": 26717104,
+    "artifact_declared_license": "MIT (CC BY-NC-SA 4.0 for some Assets)",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.176+, BCLib 21.0.14+, WorldWeaver 21.0.14+ and WunderLib 21.0.9+. The native Patchouli guide now declares resource pack content and ships its pages under assets."
+  },
+  {
     "slug": "bigshot",
     "name": "Bigshot",
     "project_id": "vNU5pyXC",
@@ -1613,10 +1711,10 @@
     "slug": "blueprint",
     "name": "Blueprint",
     "project_id": "VsM5EDoI",
-    "version_id": "YSWV62mG",
-    "version": "8.0.8",
-    "filename": "blueprint-1.21.1-8.0.8.jar",
-    "sha512": "3864af3a4204a60b88627887dd40efdd820376c465ebfa8201de1cdf21300c57881a08bbce7864f7dd81dbeaddfb6045881b52dfdddc03a7e7592bd6783c8d11",
+    "version_id": "LMGtMapI",
+    "version": "8.1.1",
+    "filename": "blueprint-1.21.1-8.1.1.jar",
+    "sha512": "44929a5a312a5dcc06603b8a36ca2a31e495c40efa89ec8c647353d3d3c56b12b0eb0d2bcfad454821df55168a0f3e84d485e73da5ba286d4723f96d298b8b18",
     "release_type": "release",
     "side": "both",
     "kind": "mod",
@@ -1626,17 +1724,19 @@
     "license": {
       "id": "LicenseRef-Abnormals-License",
       "name": "",
-      "url": "https://github.com/team-abnormals/blueprint/blob/1.20.x/LICENSE.txt"
+      "url": "https://github.com/team-abnormals/blueprint/blob/main/LICENSE.txt"
     },
     "source_url": "https://github.com/team-abnormals/blueprint",
     "dependencies": [],
     "status": "included",
-    "origin": "Aeroscapes 1.0.8",
+    "origin": "Aeroscapes 1.0.8. Updated for Luminous: Nether 1.3.4 in 0.12.0.",
     "game_versions": [
       "1.21.1"
     ],
-    "sha1": "9f9549cecaee3f4cb03d9c829b148a110a0efb54",
-    "file_size": 1098679
+    "sha1": "afe7842dbb10435917e5fb576be21883aaeba6f2",
+    "file_size": 1202822,
+    "artifact_declared_license": "https://github.com/team-abnormals/blueprint/blob/main/LICENSE.txt",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.160+. The same bytes are embedded in Luminous: Nether 1.3.4. This release includes the upstream ModernFix world-creation fix and retains the ModdedBiomeSource.originalSource field used by the owned accessor."
   },
   {
     "slug": "blur-perfected",
@@ -8023,6 +8123,76 @@
     "dependency_note": "Both sides; CreativeCore>=2.13.52 already selected. Native Sodium0.8, Iris and Sable integrations retained; exact Sable2.0.6 and Iris1.8.14-beta.1 API signatures inspected. Native mass remains upstream WIP; shaderless shading, full-tile sublevels, doors, collision, recipes and save/reload require affected-side checks."
   },
   {
+    "slug": "luminous-nether",
+    "name": "Luminous: Nether",
+    "project_id": "2CL6BDdJ",
+    "version_id": "vjpgXRBu",
+    "version": "1.3.4",
+    "filename": "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar",
+    "sha512": "6f5bc44f88f5ca9d7900f052021f5b331d1160846a62d83f1f6e11b5975a9d7c4fbb1f1668986349f8d440b1dc4492f22f3abe4592d206df4c87b47cc0ef37ad",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "8BmcQJ2H",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "VsM5EDoI",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "uX4Rl6YL",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected Nether habitats and rituals for 0.12.0",
+    "game_versions": [
+      "1.21.1"
+    ],
+    "sha1": "d70045e9463291dc06498863840e281b751244cd",
+    "file_size": 24107665,
+    "artifact_declared_license": "All Rights Reserved",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.160+, GeckoLib and Blueprint 8.1.0+. The Modrinth exact Blueprint 8.1.0 edge is retained as provider metadata. The JAR embeds the byte-identical Blueprint 8.1.1 CurseForge file 8397829, also pinned on its own for the other Blueprint consumers.",
+    "provider_dependencies": [
+      {
+        "version_id": null,
+        "project_id": "8BmcQJ2H",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": "5JOCYuQM",
+        "project_id": "VsM5EDoI",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "uX4Rl6YL",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ]
+  },
+  {
     "slug": "mafglib",
     "name": "MaFgLib",
     "project_id": "SKI34J7B",
@@ -12394,6 +12564,91 @@
     "project_id": "WCrhl0ep",
     "status": "deferred",
     "reason": "Fabric-only; adjustable native ambient sound covers atmosphere."
+  },
+  {
+    "slug": "worldweaver-new-dawn",
+    "name": "WorldWeaver: New Dawn",
+    "project_id": "R8uGDQpB",
+    "version_id": "TrReu8cF",
+    "version": "21.0.25",
+    "filename": "worldweaver-21.0.25.jar",
+    "sha512": "23926e6f737f9d73797ea7e5dfac2e6611a6cecdb768f236465c05e5750108100b6dbeb911e5f55b987f81a30f786e30a5910904dec6751e5c56bc8bf78eb2a7",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/Reijin2312/WorldWeaver-New-Dawn/blob/master/LICENSE"
+    },
+    "source_url": "https://github.com/Reijin2312/WorldWeaver-New-Dawn",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "HZmhgdJk",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "BetterNether: New Dawn biome and world-generation dependency for 0.12.0",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "b274b0bb221739d52a0f52bc969bd64d691f8bbc",
+    "file_size": 2215098,
+    "artifact_declared_license": "MIT",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.176+ and WunderLib 21.0.8+. The Modrinth BCLib edge is retained as provider metadata. The installed NeoForge descriptor has no BCLib requirement.",
+    "provider_dependencies": [
+      {
+        "version_id": null,
+        "project_id": "HZmhgdJk",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "7bdKEtKC",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ]
+  },
+  {
+    "slug": "wunderlib-new-dawn",
+    "name": "WunderLib: New Dawn",
+    "project_id": "HZmhgdJk",
+    "version_id": "5db3GZzg",
+    "version": "21.0.10",
+    "filename": "wunderlib-21.0.10.jar",
+    "sha512": "8785b16968ed82ead0fc3f6f42ca3dd7fa94b94a79eeb97a61e57b258bf8c0e6775002a561cf28a1840216bd06f3b86a31da420d4ccc2d37c14abe22058bdf96",
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/Reijin2312/WunderLib-New-Dawn/blob/master/LICENSE"
+    },
+    "source_url": "https://github.com/Reijin2312/WunderLib-New-Dawn",
+    "dependencies": [],
+    "status": "included",
+    "origin": "BetterNether: New Dawn dependency for 0.12.0",
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "sha1": "330ab9d6d8d92a9337e97ef22e64f83fe2d4bf2a",
+    "file_size": 378820,
+    "artifact_declared_license": "MIT",
+    "native_route_note": "Both sides. Descriptor requires NeoForge 21.1.176+."
   },
   {
     "slug": "xaeros-minimap",

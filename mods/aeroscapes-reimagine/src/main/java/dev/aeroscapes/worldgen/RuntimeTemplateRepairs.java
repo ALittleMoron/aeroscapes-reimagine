@@ -4,6 +4,7 @@ import java.util.BitSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.IntTag;
 import net.minecraft.nbt.ListTag;
@@ -116,6 +117,15 @@ public final class RuntimeTemplateRepairs {
 
   private static final String EXPERIMENT_LAB = "pink_salt_shrine/second_rooms/experiment_lab";
   private static final String TREASURE_ROOM = "pink_salt_shrine/second_rooms/treasure_room";
+  private static final String BETTER_NETHER_BOWL_FRAME = "city/city_building_06";
+  private static final String BOWL_FRAME_ATTACHMENT = "aeroscapesBetterNetherBowlFrameAttachment";
+  private static final Set<String> BETTER_NETHER_CHAIR_TEMPLATES =
+      Set.of(
+          "city/city_building_05",
+          BETTER_NETHER_BOWL_FRAME,
+          "city/city_building_07",
+          "city/city_building_10",
+          "city/city_library_03");
   private static final Map<String, String> PHILIPS_BLOCKS =
       Map.of(
           "philipsruins:chiseled_bone_bricks", "minecraft:bone_block",
@@ -136,8 +146,14 @@ public final class RuntimeTemplateRepairs {
       case "galosphere" ->
           id.getPath().equals(EXPERIMENT_LAB) || id.getPath().equals(TREASURE_ROOM);
       case "minecraft" -> ANCIENT_CITY.contains(id.getPath());
+      case "betternether" -> repairsBetterNetherCity(id);
       default -> false;
     };
+  }
+
+  public static boolean repairsBetterNetherCity(ResourceLocation id) {
+    return id.getNamespace().equals("betternether")
+        && BETTER_NETHER_CHAIR_TEMPLATES.contains(id.getPath());
   }
 
   /**
@@ -163,8 +179,39 @@ public final class RuntimeTemplateRepairs {
         }
       }
       case "minecraft" -> fillCityAir(data);
+      case "betternether" -> repairBetterNetherEntities(id, data);
       default -> throw new IllegalStateException("Unrecognized template repair " + id);
     }
+  }
+
+  private static void repairBetterNetherEntities(ResourceLocation id, CompoundTag data) {
+    var entities = data.getList("entities", Tag.TAG_COMPOUND);
+    // BCLib's furniture blocks create their current seat entity when used.
+    entities.removeIf(
+        entry ->
+            ((CompoundTag) entry).getCompound("nbt").getString("id").equals("betternether:chair"));
+    if (!id.getPath().equals(BETTER_NETHER_BOWL_FRAME)) return;
+    for (Tag entry : entities) {
+      var entity = ((CompoundTag) entry).getCompound("nbt");
+      if (entity.getString("id").equals("minecraft:item_frame")
+          && entity.getCompound("Item").getString("id").equals("minecraft:bowl")
+          && entity.getInt("TileX") == 11
+          && entity.getInt("TileY") == -54
+          && entity.getInt("TileZ") == 87) {
+        entity.putBoolean(BOWL_FRAME_ATTACHMENT, true);
+      }
+    }
+  }
+
+  public static void repairPlacedEntityAttachment(CompoundTag entity) {
+    if (!entity.getBoolean(BOWL_FRAME_ATTACHMENT)) return;
+    entity.remove(BOWL_FRAME_ATTACHMENT);
+    var pos = entity.getList("Pos", Tag.TAG_DOUBLE);
+    // This frame is centered within its authored attachment block, including after rotation.
+    var attachment = BlockPos.containing(pos.getDouble(0), pos.getDouble(1), pos.getDouble(2));
+    entity.putInt("TileX", attachment.getX());
+    entity.putInt("TileY", attachment.getY());
+    entity.putInt("TileZ", attachment.getZ());
   }
 
   private static void replacePalette(CompoundTag data, Map<String, String> replacements) {

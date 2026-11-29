@@ -19357,5 +19357,827 @@
     "key": "advancement.eclipticseasons.base",
     "expected": "Эклиптические сезоны",
     "replacement": "Ecliptic Seasons"
+  },
+  {
+    "language": "ru_ru",
+    "key": "betternether.jei.cooking.experience",
+    "expected": "%s РѕРїС‹С‚Р°",
+    "replacement": "%s опыта"
+  },
+  {
+    "language": "ru_ru",
+    "key": "betternether.jei.forge.category",
+    "expected": "Р¦РёРЅС†РёРЅРЅР°Р·РёС‚РѕРІР°СЏ РєСѓР·РЅРёС†Р°",
+    "replacement": "Цинцинназитовая кузница"
+  },
+  {
+    "language": "ru_ru",
+    "key": "biome.betternether.upside_down_forest_cleared",
+    "expected": "РњС‘СЂС‚РІС‹Р№ РїРµСЂРµРІС‘СЂРЅСѓС‚С‹Р№ Р»РµСЃ",
+    "replacement": "Мёртвый перевёрнутый лес"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.betternether.netherrack_slab",
+    "expected": "РџР»РёС‚Р° РёР· Р°РґСЃРєРѕРіРѕ РєР°РјРЅСЏ",
+    "replacement": "Плита из адского камня"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.betternether.netherrack_stairs",
+    "expected": "РЎС‚СѓРїРµРЅРё РёР· Р°РґСЃРєРѕРіРѕ РєР°РјРЅСЏ",
+    "replacement": "Ступени из адского камня"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.betternether.netherrack_wall",
+    "expected": "РЎС‚РµРЅР° РёР· Р°РґСЃРєРѕРіРѕ РєР°РјРЅСЏ",
+    "replacement": "Стена из адского камня"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.betternether.stripped_wood_mushroom_fir",
+    "expected": "РћР±С‚С‘СЃР°РЅРЅР°СЏ РґСЂРµРІРµСЃРёРЅР° РіСЂРёР±РЅРѕР№ РµР»Рё",
+    "replacement": "Обтёсанная древесина грибной ели"
+  },
+  {
+    "language": "ru_ru",
+    "key": "bn_config",
+    "expected": "РќР°СЃС‚СЂРѕР№РєРё РЈР»СѓС‡С€РµРЅРЅРѕРіРѕ РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Настройки BetterNether: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.category.intro",
+    "expected": "Р’РІРµРґРµРЅРёРµ",
+    "replacement": "Введение"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.category.intro.desc",
+    "expected": "Р“РґРµ РЅР°Р№С‚Рё СЂРµСЃСѓСЂСЃС‹ Рё РєР°Рє РїРѕР»СЊР·РѕРІР°С‚СЊСЃСЏ СЌС‚РёРј СЂСѓРєРѕРІРѕРґСЃС‚РІРѕРј.",
+    "replacement": "Где найти ресурсы и как пользоваться этим руководством."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.entry.welcome",
+    "expected": "РџРµСЂРІС‹Рµ С€Р°РіРё",
+    "replacement": "Первые шаги"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.entry.welcome.text",
+    "expected": "Better Nether РґРѕР±Р°РІР»СЏРµС‚ РЅРѕРІС‹Рµ Р±РёРѕРјС‹, СЂР°СЃС‚РµРЅРёСЏ, СЃРЅР°СЂСЏР¶РµРЅРёРµ Рё СЃС‚СЂСѓРєС‚СѓСЂС‹. РЎРѕР±РёСЂР°Р№С‚Рµ РЅРѕРІС‹Рµ РїРѕСЂРѕРґС‹ РґРµСЂРµРІСЊРµРІ Рё СЂСѓРґС‹, РёСЃСЃР»РµРґСѓР№С‚Рµ Р°РєРєСѓСЂР°С‚РЅРѕ Рё Р·Р°РіР»СЏРґС‹РІР°Р№С‚Рµ РІ СЌС‚Сѓ РєРЅРёРіСѓ Р·Р° СЃРІРµРґРµРЅРёСЏРјРё Рѕ Р±Р»РѕРєР°С… Рё СЃРѕРІРµС‚Р°РјРё.",
+    "replacement": "BetterNether: New Dawn добавляет биомы, растения, снаряжение и постройки. Собирайте новые породы древесины и руды и сверяйтесь с советами в путеводителе."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.landing",
+    "expected": "Р”РѕР±СЂРѕ РїРѕР¶Р°Р»РѕРІР°С‚СЊ РІ Better Nether! Р­С‚РѕС‚ РїСѓС‚РµРІРѕРґРёС‚РµР»СЊ СЂР°СЃСЃРєР°Р¶РµС‚ Рѕ РЅРѕРІС‹С… Р±РёРѕРјР°С…, Р±Р»РѕРєР°С… Рё СЃРЅР°СЂСЏР¶РµРЅРёРё.",
+    "replacement": "Познакомьтесь с биомами, блоками и снаряжением BetterNether: New Dawn."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.name",
+    "expected": "РџСѓС‚РµРІРѕРґРёС‚РµР»СЊ Better Nether",
+    "replacement": "Путеводитель по BetterNether: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.betternether.subtitle",
+    "expected": "Р’С‹Р¶РёРІР°РЅРёРµ РІ РіР»СѓР±РёРЅР°С… РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Выживание в глубинах Нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "config.jade.plugin_betternether.plant_growth",
+    "expected": "Р Р°СЃС‚РµРЅРёСЏ BetterNether",
+    "replacement": "Растения BetterNether"
+  },
+  {
+    "language": "ru_ru",
+    "key": "description.config.betternether.client.cosmetic.fog_density",
+    "expected": "BetterNether РґРѕР±Р°РІР»СЏРµС‚ С‚СѓРјР°РЅ РІ РќРёР¶РЅРёР№ РјРёСЂ. Р­С‚Р° РѕРїС†РёСЏ РїРѕР·РІРѕР»СЏРµС‚ РјРµРЅСЏС‚СЊ РїР»РѕС‚РЅРѕСЃС‚СЊ С‚СѓРјР°РЅР°. РњРµРЅСЊС€РёРµ Р·РЅР°С‡РµРЅРёСЏ РґРµР»Р°СЋС‚ С‚СѓРјР°РЅ РјРµРЅРµРµ РїР»РѕС‚РЅС‹Рј, Р° Р±РѕР»СЊС€РёРµ вЂ” Р±РѕР»РµРµ РїР»РѕС‚РЅС‹Рј.",
+    "replacement": "BetterNether добавляет туман в Нижний мир. Эта опция позволяет менять плотность тумана. Меньшие значения делают туман менее плотным, а большие — более плотным."
+  },
+  {
+    "language": "ru_ru",
+    "key": "description.config.betternether.default_game_rules.egg_plant.mob_damage",
+    "expected": "РљРѕРіРґР° РјРѕР±С‹ РєР°СЃР°СЋС‚СЃСЏ СЏР№С†РµРІРёРґРЅС‹С… СЂР°СЃС‚РµРЅРёР№, РѕРЅРё РїРѕР»СѓС‡Р°СЋС‚ СѓСЂРѕРЅ.",
+    "replacement": "Когда мобы касаются яйцевидных растений, они получают урон."
+  },
+  {
+    "language": "ru_ru",
+    "key": "description.config.betternether.default_game_rules.egg_plant.player_damage",
+    "expected": "РљРѕРіРґР° РёРіСЂРѕРєРё РєР°СЃР°СЋС‚СЃСЏ СЏР№С†РµРІРёРґРЅС‹С… СЂР°СЃС‚РµРЅРёР№, РѕРЅРё РїРѕР»СѓС‡Р°СЋС‚ СѓСЂРѕРЅ.",
+    "replacement": "Когда игроки касаются яйцевидных растений, они получают урон."
+  },
+  {
+    "language": "ru_ru",
+    "key": "description.config.betternether.default_game_rules.piglin.ignore_nether_armor",
+    "expected": "РџРёРіР»РёРЅС‹ СЃС‡РёС‚Р°СЋС‚ Р±СЂРѕРЅСЋ BetterNether Р·РѕР»РѕС‚РѕР№ Рё РЅРµ РЅР°РїР°РґР°СЋС‚, РµСЃР»Рё РІС‹ РµС‘ РЅРѕСЃРёС‚Рµ.",
+    "replacement": "Пиглины считают броню BetterNether золотой и не нападают, если вы её носите."
+  },
+  {
+    "language": "ru_ru",
+    "key": "description.config.betternether.default_game_rules.piglin.wear_nether_armor",
+    "expected": "Р•СЃС‚СЊ РЅРµР±РѕР»СЊС€РѕР№ С€Р°РЅСЃ, С‡С‚Рѕ РїРёРіР»РёРЅС‹ Р±СѓРґСѓС‚ РЅРѕСЃРёС‚СЊ (Рё РґСЂРѕРїР°С‚СЊ) Р±СЂРѕРЅСЋ BetterNether. Р‘СЂСѓС‚Р°Р»С‹ РїРёРіР»РёРЅРѕРІ РЅРѕСЃСЏС‚ С‚РѕР»СЊРєРѕ С€Р»РµРјС‹.",
+    "replacement": "Есть небольшой шанс, что пиглины будут носить (и дропать) броню BetterNether. Бруталы пиглинов носят только шлемы."
+  },
+  {
+    "language": "ru_ru",
+    "key": "enchantment.betternether.ruby_fire.desc",
+    "expected": "РђРІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїРµСЂРµРїР»Р°РІР»СЏРµС‚ СЂСѓРґС‹ (РєРёСЂРєР°) \\n РџРѕРґР¶РѕРі Рё РѕС‚Р±СЂР°СЃС‹РІР°РЅРёРµ (Р±СЂРѕРЅСЏ Рё РјРµС‡)",
+    "replacement": "Автоматически переплавляет руды (кирка) \\n Поджог и отбрасывание (броня и меч)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.bowl_upgrade_smithing_template",
+    "expected": "РљСѓР·РЅРµС‡РЅС‹Р№ С€Р°Р±Р»РѕРЅ",
+    "replacement": "Кузнечный шаблон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.cincinnasite_diamond_upgrade_smithing_template",
+    "expected": "РљСѓР·РЅРµС‡РЅС‹Р№ С€Р°Р±Р»РѕРЅ",
+    "replacement": "Кузнечный шаблон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.cincinnasite_upgrade_smithing_template",
+    "expected": "РљСѓР·РЅРµС‡РЅС‹Р№ С€Р°Р±Р»РѕРЅ",
+    "replacement": "Кузнечный шаблон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.flaming_ruby_upgrade_smithing_template",
+    "expected": "РљСѓР·РЅРµС‡РЅС‹Р№ С€Р°Р±Р»РѕРЅ",
+    "replacement": "Кузнечный шаблон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.nether_reed_boat",
+    "expected": "РўСЂРѕСЃС‚РЅРёРєРѕРІС‹Р№ РїР»РѕС‚",
+    "replacement": "Тростниковый плот"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.nether_reed_chest_boat",
+    "expected": "РўСЂРѕСЃС‚РЅРёРєРѕРІС‹Р№ РїР»РѕС‚ СЃ СЃСѓРЅРґСѓРєРѕРј",
+    "replacement": "Тростниковый плот с сундуком"
+  },
+  {
+    "language": "ru_ru",
+    "key": "pack.betternether.vanilla-hammers_extensions.description",
+    "expected": "Р”РѕР±Р°РІР»СЏРµС‚ РјРѕР»РѕС‚С‹ РёР· РјР°С‚РµСЂРёР°Р»РѕРІ BetterNether РґР»СЏ РјРѕРґР° Vanilla Hammers",
+    "replacement": "Добавляет молоты из материалов BetterNether для мода Vanilla Hammers"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.anchor_tree_logs",
+    "expected": "Р‘СЂРµРІРЅР° СЏРєРѕСЂРЅРѕРіРѕ РґРµСЂРµРІР°",
+    "replacement": "Бревна якорного дерева"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.flaming_ruby_enchantable",
+    "expected": "Р—Р°С‡Р°СЂРѕРІС‹РІР°РµРјРѕРµ РѕРіРЅРµСЂСѓР±РёРЅРѕРј",
+    "replacement": "Зачаровываемое огнерубином"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.mushroom_fir_logs",
+    "expected": "Р‘СЂРµРІРЅР° РіСЂРёР±РЅРѕР№ РµР»Рё",
+    "replacement": "Бревна грибной ели"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.nether_sakura_logs",
+    "expected": "Р‘СЂРµРІРЅР° СЃР°РєСѓСЂС‹",
+    "replacement": "Бревна сакуры"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.obsidian_breaker_enchantable",
+    "expected": "Р—Р°С‡Р°СЂРѕРІС‹РІР°РµРјРѕРµ СЃРѕРєСЂСѓС€РёС‚РµР»РµРј РѕР±СЃРёРґРёР°РЅР°",
+    "replacement": "Зачаровываемое сокрушителем обсидиана"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.pickaxes",
+    "expected": "РљРёСЂРєРё РЈР»СѓС‡С€РµРЅРЅРѕРіРѕ РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Кирки Улучшенного Нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.rubeus_logs",
+    "expected": "Р‘СЂРµРІРЅР° СЂСѓР±РµР№СЃР°",
+    "replacement": "Бревна рубейса"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.stalagnate_logs",
+    "expected": "Р‘СЂРµРІРЅР° СЃС‚Р°Р»Р°РіРЅР°С‚Р°",
+    "replacement": "Бревна сталагната"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.wart_logs",
+    "expected": "Р‘СЂРµРІРЅР° РЅР°СЂРѕСЃС‚Р°",
+    "replacement": "Бревна нароста"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.betternether.willow_logs",
+    "expected": "Р‘СЂРµРІРЅР° РёРІС‹ РЅРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Бревна ивы нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.c.compostable",
+    "expected": "РљРѕРјРїРѕСЃС‚РёСЂСѓРµРјРѕРµ",
+    "replacement": "Компостируемое"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tag.c.water_bottles",
+    "expected": "Р‘СѓС‚С‹Р»РєРё СЃ РІРѕРґРѕР№",
+    "replacement": "Бутылки с водой"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.client.cosmetic.fog_density",
+    "expected": "РџР»РѕС‚РЅРѕСЃС‚СЊ С‚СѓРјР°РЅР° РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Плотность тумана Нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.client.performance.lavafall_particles",
+    "expected": "РџРѕРєР°Р·С‹РІР°С‚СЊ С‡Р°СЃС‚РёС†С‹ Р»Р°РІРѕРїР°РґРѕРІ",
+    "replacement": "Показывать частицы лавопадов"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.client.performance.weeping_obsidian_particles",
+    "expected": "РџРѕРєР°Р·С‹РІР°С‚СЊ С‡Р°СЃС‚РёС†С‹ СЂС‹РґР°СЋС‰РµРіРѕ РѕР±СЃРёРґРёР°РЅР°",
+    "replacement": "Показывать частицы рыдающего обсидиана"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.default_game_rules.egg_plant.mob_damage",
+    "expected": "РЇР№С†РµРІРёРґРЅС‹Рµ СЂР°СЃС‚РµРЅРёСЏ СЂР°РЅСЏС‚ РјРѕР±РѕРІ",
+    "replacement": "Яйцевидные растения ранят мобов"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.default_game_rules.egg_plant.player_damage",
+    "expected": "РЇР№С†РµРІРёРґРЅС‹Рµ СЂР°СЃС‚РµРЅРёСЏ СЂР°РЅСЏС‚ РёРіСЂРѕРєРѕРІ",
+    "replacement": "Яйцевидные растения ранят игроков"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.default_game_rules.piglin.ignore_nether_armor",
+    "expected": "РџРёРіР»РёРЅС‹ РёРіРЅРѕСЂРёСЂСѓСЋС‚ Р±СЂРѕРЅСЋ РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Пиглины игнорируют броню Нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.default_game_rules.piglin.wear_nether_armor",
+    "expected": "РџРёРіР»РёРЅС‹ РЅРѕСЃСЏС‚ Р±СЂРѕРЅСЋ РќРёР¶РЅРµРіРѕ РјРёСЂР°",
+    "replacement": "Пиглины носят броню Нижнего мира"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betternether.world.structure.city_in_overworld",
+    "expected": "Р“РµРЅРµСЂРёСЂРѕРІР°С‚СЊ РіРѕСЂРѕРґ РќРёР¶РЅРµРіРѕ РјРёСЂР° РІ РѕР±С‹С‡РЅРѕРј РјРёСЂРµ",
+    "replacement": "Генерировать город Нижнего мира в обычном мире"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.group.betternether.damage",
+    "expected": "РЈСЂРѕРЅ",
+    "replacement": "Урон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "vanilla-hammers_extension.title",
+    "expected": "BetterNether РґР»СЏ Vanilla Hammers",
+    "replacement": "BetterNether для Vanilla Hammers"
+  },
+  {
+    "language": "en_us",
+    "key": "advancements.betternether.root.title",
+    "expected": "BetterNether",
+    "replacement": "BetterNether: New Dawn"
+  },
+  {
+    "language": "en_us",
+    "key": "block.luminous_nether.chiseled_fungirack_bricks",
+    "expected": "Chisled Fungirrack Bricks",
+    "replacement": "Chiseled Fungirack Bricks"
+  },
+  {
+    "language": "en_us",
+    "key": "block.luminous_nether.gilded_piglin_trophy.description_1",
+    "expected": "§bThis §btrophy §bis §ba §bspecial §breward §bgranted §bto §bplayers §bduring §bthe §b100k §bdownload §bcelebration §bof §bLUMINOUS: §bNETHER!",
+    "replacement": "§bSpecial reward celebrating 100,000 downloads of Luminous: Nether."
+  },
+  {
+    "language": "en_us",
+    "key": "bn_config",
+    "expected": "BetterNether Settings",
+    "replacement": "BetterNether: New Dawn Settings"
+  },
+  {
+    "language": "en_us",
+    "key": "book.betternether.entry.welcome.text",
+    "expected": "Better Nether adds new biomes, plants, gear, and structures. Gather new woods and ores, explore carefully, and check this book for block info and tips.",
+    "replacement": "BetterNether: New Dawn adds biomes, plants, gear and structures. Gather new wood and ores, explore carefully, and check this guide for tips."
+  },
+  {
+    "language": "en_us",
+    "key": "book.betternether.landing",
+    "expected": "Welcome to Better Nether! This guide highlights new biomes, blocks, and gear.",
+    "replacement": "Explore the biomes, blocks and equipment of BetterNether: New Dawn."
+  },
+  {
+    "language": "en_us",
+    "key": "book.betternether.name",
+    "expected": "Better Nether Guide",
+    "replacement": "BetterNether: New Dawn Guide"
+  },
+  {
+    "language": "en_us",
+    "key": "enchantment.luminous_nether.soul_cleave.description",
+    "expected": "Allows Ghostly Essense to drop from any mob when killed!",
+    "replacement": "Killed mobs can drop Ghostly Essence."
+  },
+  {
+    "language": "en_us",
+    "key": "item.luminous_nether.gilded_bundle.description_0",
+    "expected": "§bObtained §bduring §bthe §b100k §bcelebration §bof §bLuminous §bNether! ",
+    "replacement": "§bReward celebrating 100,000 downloads of Luminous: Nether."
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betternether.blocks",
+    "expected": "BetterNether: Blocks",
+    "replacement": "BetterNether: New Dawn (Blocks)"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betternether.items",
+    "expected": "BetterNether: Items",
+    "replacement": "BetterNether: New Dawn (Items)"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betternether.nature",
+    "expected": "BetterNether: Nature",
+    "replacement": "BetterNether: New Dawn (Nature)"
+  },
+  {
+    "language": "en_us",
+    "key": "item_group.luminous_nether.luminousnether",
+    "expected": "Luminous Nether",
+    "replacement": "Luminous: Nether"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.betternether.root.title",
+    "expected": "BetterNether",
+    "replacement": "BetterNether: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.kill_basalt_executioner.title",
+    "expected": "Еще более раздражающий полтергейст",
+    "replacement": "Ещё более надоедливый пиглин"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.kill_mushlin_king.descr",
+    "expected": "Kill The Mushlin King",
+    "replacement": "Победите грибного короля"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.kill_mushlin_king.title",
+    "expected": "Stubborn Sprout",
+    "replacement": "Упрямый росток"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.kill_warped_king.descr",
+    "expected": "Kill The Warped King",
+    "replacement": "Победите искажённого грибного короля"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.kill_warped_king.title",
+    "expected": "An Even More Stubborn Sprout",
+    "replacement": "Ещё более упрямый росток"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.blue_fungirack_lamp",
+    "expected": "Blue Fungirrack Lamp",
+    "replacement": "Синяя лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.chiseled_fungirack_bricks",
+    "expected": "Chisled Fungirrack Bricks",
+    "replacement": "Резные кирпичи из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.decorative_fungirack_bricks",
+    "expected": "Decorative Fungirrack Bricks",
+    "replacement": "Декоративные кирпичи из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.full_golden_mushroom_block",
+    "expected": "Full Golden Mushroom Block",
+    "replacement": "Блок золотистого гриба с полной шляпкой"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack",
+    "expected": "Fungirrack",
+    "replacement": "Грибной незерак"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_brick_dart_trap",
+    "expected": "§eFungirrack §eBrick §eDart §eTrap",
+    "replacement": "§eКирпичная ловушка с дротиком из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_bricks",
+    "expected": "Fungirrack Bricks",
+    "replacement": "Кирпичи из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_lamp",
+    "expected": "Fungirrack Lamp",
+    "replacement": "Лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_slab",
+    "expected": "Fungirrack Brick Slab",
+    "replacement": "Плита из кирпичей из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_stairs",
+    "expected": "Fungirrack Brick Stairs",
+    "replacement": "Ступеньки из кирпичей из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.fungirack_wall",
+    "expected": "Fungirrack Brick Wall",
+    "replacement": "Ограда из кирпичей из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.gilded_piglin_trophy.description_1",
+    "expected": "§bThis §btrophy §bis §ba §bspecial §breward §bgranted §bto §bplayers §bduring §bthe §b100k §bdownload §bcelebration §bof §bLUMINOUS: §bNETHER!",
+    "replacement": "§bОсобая награда в честь 100 000 загрузок Luminous: Nether."
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.golden_mushroom_block",
+    "expected": "Golden Mushroom Block",
+    "replacement": "Блок золотистого гриба"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.green_fungirack_lamp",
+    "expected": "Green Fungirrack Lamp",
+    "replacement": "Зелёная лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.heavy_ash_block",
+    "expected": "Heavy Ash Brick",
+    "replacement": "Тяжёлый пепельный кирпич"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.heavy_fungirack_bricks",
+    "expected": "Heavy Fungirrack Bricks",
+    "replacement": "Тяжёлые кирпичи из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.mushlin_king_trophy",
+    "expected": "§6Mushlin §6King §6Trophy",
+    "replacement": "§6Трофей грибного короля"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.mushlin_king_trophy.description_0",
+    "expected": "§6Beast §6Trophy",
+    "replacement": "§6Трофей зверя"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.mushroom_stipe",
+    "expected": "Mushroom Stipe",
+    "replacement": "Ножка гриба"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.orange_fungirack_lamp",
+    "expected": "Orange Fungirrack Lamp",
+    "replacement": "Оранжевая лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.pedestal",
+    "expected": "Пьедистал",
+    "replacement": "Пьедестал"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.pink_fungirack_lamp",
+    "expected": "Pink Fungirrack Lamp",
+    "replacement": "Розовая лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.purple_fungirack_lamp",
+    "expected": "Purple Fungirrack Lamp",
+    "replacement": "Фиолетовая лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.red_fungirack_lamp",
+    "expected": "Red Fungirrack Lamp",
+    "replacement": "Красная лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.shredded_mushroom_stipe",
+    "expected": "Shredded Mushroom Stipe",
+    "replacement": "Обтёсанная ножка гриба"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.tall_golden_mushrooms",
+    "expected": "Tall Golden Mushrooms",
+    "replacement": "Высокие золотистые грибы"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.warped_mushlin_king_trophy",
+    "expected": "§6Warped §6King §6Trophy",
+    "replacement": "§6Трофей искажённого грибного короля"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.warped_mushlin_king_trophy.description_0",
+    "expected": "§6Beast §6Trophy",
+    "replacement": "§6Трофей зверя"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.luminous_nether.white_fungirack_lamp",
+    "expected": "Pink Fungirrack Lamp",
+    "replacement": "Белая лампа из грибного незерака"
+  },
+  {
+    "language": "ru_ru",
+    "key": "effect.luminous_nether.perception",
+    "expected": "Obscurity",
+    "replacement": "Восприятие"
+  },
+  {
+    "language": "ru_ru",
+    "key": "enchantment.luminous_nether.soul_cleave.desc",
+    "expected": "Позволяет получать Призрачную эссенцию с любого убитого моба! ",
+    "replacement": "С убитых существ может выпадать призрачная эссенция."
+  },
+  {
+    "language": "ru_ru",
+    "key": "entity.luminous_nether.warped_mushlin_king",
+    "expected": "Warped King",
+    "replacement": "Искажённый грибной король"
+  },
+  {
+    "language": "ru_ru",
+    "key": "gui.luminous_nether.cleansing_gui.tooltip_ritual_of_experience",
+    "expected": "gui.luminous_nether.cleansing_gui.tooltip_ritual_of_experience",
+    "replacement": "Ритуал опыта"
+  },
+  {
+    "language": "ru_ru",
+    "key": "gui.luminous_nether.pottergeist_gui.tooltip_follow_mode_off",
+    "expected": "Follow Mode off",
+    "replacement": "Режим следования выключен"
+  },
+  {
+    "language": "ru_ru",
+    "key": "gui.luminous_nether.pottergeist_gui.tooltip_toggle_follow_mode",
+    "expected": "Переключить режим следования ",
+    "replacement": "Режим следования включён"
+  },
+  {
+    "language": "ru_ru",
+    "key": "gui.luminous_nether.ritual_gui.label_cast_ritual",
+    "expected": "Cast Ritual",
+    "replacement": "Провести ритуал"
+  },
+  {
+    "language": "ru_ru",
+    "key": "gui.luminous_nether.ritual_gui.tooltip_ritual_of_cleansing",
+    "expected": "Ritual of Cleansing",
+    "replacement": "Ритуал очищения"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.nether_ruby_hoe",
+    "expected": "Мотыга из рубина Незера",
+    "replacement": "Рубиновая мотыга"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.betternether.stalagnate_bowl_apple",
+    "expected": "Mиска c чёрным яблоком",
+    "replacement": "Миска с чёрным яблоком"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.cultist_armor_trim.description_6",
+    "expected": "§cDISABLED §cTEMPORARILY §cAS §cOF §cV1.3",
+    "replacement": "§cВременно отключено с версии 1.3"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.executioner_hood_helmet",
+    "expected": "§6Executioner §6Cowl",
+    "replacement": "§6Капюшон палача"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.executioner_hood_helmet.description_0",
+    "expected": "§6WEARABLE §e- §eWhile §ewearing, §eslaying §ean §eenemy §ewill §egrant §ethe §eplayer §etemporary §estrength",
+    "replacement": "§eПока капюшон надет, убийство врага ненадолго даёт силу."
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.gilded_bundle",
+    "expected": "Gilded Bundle",
+    "replacement": "Позолоченный свёрток"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.gilded_bundle.description_0",
+    "expected": "§bObtained §bduring §bthe §b100k §bcelebration §bof §bLuminous §bNether! ",
+    "replacement": "§bНаграда в честь 100 000 загрузок Luminous: Nether."
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.gold_cultist_axe",
+    "expected": "золотой топор культистов ",
+    "replacement": "Топор культиста"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.haunt_armor_trim",
+    "expected": "§9Доспехам",
+    "replacement": "Кузнечный шаблон"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.haunt_armor_trim.description_0",
+    "expected": "§7Отделка <Охота>",
+    "replacement": "§7Отделка «Призрак»"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.haunt_armor_trim.description_6",
+    "expected": "§cDISABLED §cTEMPORARILY §cAS §cOF §cV1.3",
+    "replacement": "§cВременно отключено с версии 1.3"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.music_disc_a_day_in_the_nether",
+    "expected": "Music Disc",
+    "replacement": "Пластинка"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.music_disc_ritual",
+    "expected": "Music Disc",
+    "replacement": "Пластинка"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.music_disc_sunset_at_glengorm",
+    "expected": "Music Disc",
+    "replacement": "Пластинка"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.music_disc_sunset_at_glengrom",
+    "expected": "Music Disc",
+    "replacement": "Пластинка"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.nether_beast_totem",
+    "expected": "Тотем силы существ",
+    "replacement": "Тотем зверей"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.nether_beast_totem.description_0",
+    "expected": "§7Излучает свет из глаз, когда рядом сильное существо",
+    "replacement": "§7Глаза тотема светятся оранжевым, когда рядом появляется легендарный зверь."
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.ritual_tome",
+    "expected": "Ritual Tome",
+    "replacement": "Фолиант ритуалов"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.spore_bundle.description_0",
+    "expected": "§7Одноразовый предмет §7- Держа этот предмет, после смерти выпустит инфекционные поры.",
+    "replacement": "§6Одноразовый предмет. §eЕсли держать мешок в руке, при смерти он выпустит споры, которые замедлят и ранят врагов."
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.luminous_nether.warped_mushlin_king_spawn_egg",
+    "expected": "Warped King Spawn Egg",
+    "replacement": "Яйцо призыва искажённого грибного короля"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betternether.blocks",
+    "expected": "BetterNether: Блоки",
+    "replacement": "BetterNether: New Dawn (Блоки)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betternether.items",
+    "expected": "BetterNether: Предметы",
+    "replacement": "BetterNether: New Dawn (Предметы)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betternether.nature",
+    "expected": "BetterNether: Природа",
+    "replacement": "BetterNether: New Dawn (Природа)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item_group.luminous_nether.luminousnether",
+    "expected": "Luminous Nether",
+    "replacement": "Luminous: Nether"
+  },
+  {
+    "language": "ru_ru",
+    "key": "painting.luminous_nether.executioner.title",
+    "expected": "Spiritual",
+    "replacement": "Палач"
+  },
+  {
+    "language": "ru_ru",
+    "key": "painting.luminous_nether.friendly_encounter.title",
+    "expected": "Friendly Encounter",
+    "replacement": "Дружеская встреча"
+  },
+  {
+    "language": "ru_ru",
+    "key": "painting.luminous_nether.spiritual.title",
+    "expected": "Undeadly",
+    "replacement": "Духовность"
+  },
+  {
+    "language": "ru_ru",
+    "key": "painting.luminous_nether.undeadly.title",
+    "expected": "Friendly Encounter",
+    "replacement": "Нежить"
+  },
+  {
+    "language": "ru_ru",
+    "key": "subtitles.guzzleghastcry",
+    "expected": "Крик пожирателя страха",
+    "replacement": "Крик пожирателя ужаса"
+  },
+  {
+    "language": "ru_ru",
+    "key": "subtitles.guzzleghastwail",
+    "expected": "Guzzleghast Wail",
+    "replacement": "Крик пожирателя ужаса"
   }
 ]

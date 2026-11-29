@@ -9,6 +9,10 @@
     "hybrid_aquatic:coral_hoe",
     "hybrid_aquatic:seashell_hoe",
     "overgeared:copper_hoe",
-    "overgeared:steel_hoe"
+    "overgeared:steel_hoe",
+    "betternether:cincinnasite_hoe",
+    "betternether:cincinnasite_hoe_diamond",
+    "betternether:nether_ruby_hoe",
+    "betternether:flaming_ruby_hoe"
   ]
 }

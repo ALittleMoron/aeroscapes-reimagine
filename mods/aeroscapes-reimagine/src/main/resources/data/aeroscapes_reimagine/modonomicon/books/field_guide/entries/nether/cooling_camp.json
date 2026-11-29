@@ -1,0 +1,33 @@
+{
+  "category": "nether",
+  "name": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.name",
+  "icon": {
+    "item": "legendarysurvivaloverhaul:cooler"
+  },
+  "x": 15,
+  "y": 4,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.name",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.fuel.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.fuel.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "legendarysurvivaloverhaul:cooler"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "nether/field_supplies",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.nether.cooling_camp.summary"
+}

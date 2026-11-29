@@ -390,7 +390,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "easyanvils",
               "21.1.0",
               "allurement",
-              "5.0.1",
+              "5.0.2",
               "puzzleslib",
               "21.1.66",
               "neoforge",

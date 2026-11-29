@@ -10644,5 +10644,28 @@
         }
       }
     ]
+  },
+  {
+    "id": "luminous_nether:recipe/supplementaries_reverse_ash.json",
+    "mod": "luminous_nether",
+    "source": "data/luminous_nether/recipe/supplementaries_reverse_ash.json",
+    "sha256": "f708e76ffcc460799a60a710fd4b76545e14cb5e9ebacbc8f5da58cbb37a1616",
+    "edits": [
+      {
+        "op": "remove",
+        "path": [
+          "result",
+          "item"
+        ]
+      },
+      {
+        "op": "set",
+        "path": [
+          "result",
+          "id"
+        ],
+        "value": "supplementaries:ash"
+      }
+    ]
   }
 ]

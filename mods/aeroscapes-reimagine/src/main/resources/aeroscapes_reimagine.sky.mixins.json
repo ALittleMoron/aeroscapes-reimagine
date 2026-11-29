@@ -4,7 +4,7 @@
   "package": "dev.aeroscapes.mixin.sky",
   "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["WhaleCarcassStorageMixin", "WhaleOverworldSpawningMixin", "WhaleLifecycleMixin", "WhaleVarietyMixin", "WhaleCompanionMixin"],
+  "mixins": ["WhaleCarcassStorageMixin", "WhaleSpawningMixin", "WhaleLifecycleMixin", "WhaleVarietyMixin", "WhaleCompanionMixin"],
   "client": ["WhaleVarietyModelMixin"],
   "injectors": {
     "defaultRequire": 1

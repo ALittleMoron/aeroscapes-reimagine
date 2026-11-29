@@ -9,6 +9,7 @@ import dev.aeroscapes.testship.TestShips;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.balloon.ServerBalloon;
 import dev.eriksonn.aeronautics.content.blocks.hot_air.hot_air_burner.HotAirBurnerBlockEntity;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
+import dev.ryanhcode.sable.companion.math.Pose3d;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.simulated_team.simulated.content.blocks.portable_engine.PortableEngineBlockEntity;
 import dev.simulated_team.simulated.content.blocks.steering_wheel.SteeringWheelBlockEntity;
@@ -17,6 +18,7 @@ import dev.simulated_team.simulated.content.blocks.throttle_lever.ThrottleLeverB
 import dev.simulated_team.simulated.network.packets.SteeringWheelPacket;
 import foundry.veil.api.network.handler.ServerPacketContext;
 import java.io.IOException;
+import java.util.HashSet;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -30,6 +32,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.Vec3;
@@ -83,6 +86,47 @@ public final class TestShipRegression {
         TestShipPlayerSession.create(level, OWNER, "WeatherPilot", new Vec3(8.5, 80, 8.5), saved);
     NeoForge.EVENT_BUS.addListener(fixture::tick);
     NeoForge.EVENT_BUS.addListener(fixture::stop);
+  }
+
+  static ServerSubLevel prepareFlightHull(ServerLevel level, BlockPos anchor, UUID owner)
+      throws IOException {
+    var blueprint = TestAirshipBlueprint.load(level);
+    var container = SubLevelContainer.getContainer(level);
+    var pose = new Pose3d();
+    pose.position().set(anchor.getX(), anchor.getY(), anchor.getZ());
+    var ship = (ServerSubLevel) container.allocateNewSubLevel(pose);
+    var shipTag = new CompoundTag();
+    var marker = new CompoundTag();
+    marker.putInt("schema", 2);
+    marker.putUUID("owner", owner);
+    marker.putUUID("ship", ship.getUniqueId());
+    shipTag.put(TestShips.MARKER, marker);
+    ship.setUserDataTag(shipTag);
+    var local = ship.getPlot().getCenterBlock();
+    var chunks = new HashSet<ChunkPos>();
+    blueprint
+        .blocks()
+        .keySet()
+        .forEach(relative -> chunks.add(new ChunkPos(local.offset(relative))));
+    chunks.forEach(ship.getPlot()::newEmptyChunk);
+    blueprint.place(ship);
+    Vector3d center =
+        new Vector3d(ship.getMassTracker().getCenterOfMass())
+            .sub(local.getX(), local.getY(), local.getZ())
+            .add(anchor.getX(), anchor.getY(), anchor.getZ());
+    ship.logicalPose().position().set(center);
+    container.physicsSystem().getPipeline().teleport(ship, center, pose.orientation());
+    ship.updateLastPose();
+    ship.updateBoundingBox();
+    ship.forceUpdateGlobalBounds();
+    var allocated = new HashSet<UUID>();
+    allocated.add(ship.getUniqueId());
+    TestAirshipBlueprint.initialize(ship, allocated);
+    return ship;
+  }
+
+  static void steer(ServerPlayer pilot, SteeringWheelBlockEntity wheel, float angle) {
+    new SteeringWheelPacket(false, angle, wheel.getBlockPos()).handle(packetContext(pilot));
   }
 
   private void tick(ServerTickEvent.Post event) {
@@ -226,7 +270,8 @@ public final class TestShipRegression {
     if (elapsed % 40 == 0)
       LogUtils.getLogger()
           .info(
-              "Downloaded flight phase={} tick={} position={} velocity={} prop={} gas={} lift={} wheel={} bearing={} pilot={}",
+              "Downloaded flight phase={} tick={} position={} velocity={} prop={} gas={} lift={}"
+                  + " wheel={} bearing={} pilot={}",
               phase,
               elapsed,
               ship.logicalPose().position(),
@@ -483,7 +528,10 @@ public final class TestShipRegression {
   }
 
   private ServerPacketContext context() {
-    ServerPlayer player = session.player;
+    return packetContext(session.player);
+  }
+
+  private static ServerPacketContext packetContext(ServerPlayer player) {
     return new ServerPacketContext() {
       @Override
       public ServerPlayer player() {

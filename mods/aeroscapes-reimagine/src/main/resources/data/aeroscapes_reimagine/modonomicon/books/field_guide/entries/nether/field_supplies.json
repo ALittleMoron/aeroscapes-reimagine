@@ -1,0 +1,33 @@
+{
+  "category": "nether",
+  "name": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.name",
+  "icon": {
+    "item": "legendarysurvivaloverhaul:melon_juice"
+  },
+  "x": 9,
+  "y": 4,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.loadout.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.loadout.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.mix.title",
+      "text": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.mix.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aeroscapes_reimagine:nether/pale_melon_juice"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "nether/reconnaissance",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.nether.field_supplies.summary"
+}

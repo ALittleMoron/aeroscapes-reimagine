@@ -1668,6 +1668,11 @@
   },
   "authored_resources": [
     {
+      "output": "data/minecraft/legendarysurvivaloverhaul/temperature/dimensions/the_nether.json",
+      "sha256": "06f64a80e6cad3f82aa642fe9e31211e0b7ddc05769e639a56fca8d3366a854d",
+      "reason": "Sets the local Legendary Survival Overhaul ambient baseline for Nether expeditions. The Minecraft namespace identifies the dimension."
+    },
+    {
       "output": "data/minecraft/tags/banner_pattern/no_item_required.json",
       "sha256": "985d9d1dd5047703cc460ec8185e0628290bbf2e8776df8d74338de9729dfc0a",
       "reason": "Adds four original heraldic motifs to the vanilla loom's freely selectable patterns."

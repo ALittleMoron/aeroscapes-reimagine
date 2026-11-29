@@ -1,0 +1,17 @@
+{
+  "items": [
+    "betternether:flaming_ruby_sword",
+    "betternether:flaming_ruby_pickaxe",
+    "betternether:flaming_ruby_axe",
+    "betternether:flaming_ruby_shovel",
+    "betternether:flaming_ruby_hoe",
+    "betternether:flaming_ruby_helmet",
+    "betternether:flaming_ruby_chestplate",
+    "betternether:flaming_ruby_leggings",
+    "betternether:flaming_ruby_boots"
+  ],
+  "base": [
+    "betternether:gloomsculk_crystal",
+    "betternether:gloomsculk_geode_crystal"
+  ]
+}

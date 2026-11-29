@@ -20,6 +20,7 @@ import net.minecraft.server.TickTask;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
@@ -107,6 +108,56 @@ public final class WorldgenRegression {
         || Boolean.getBoolean("aeroscapes.regression.seasonData")
         || Boolean.getBoolean("aeroscapes.regression.habitats")
         || Boolean.getBoolean("aeroscapes.regression.poisoner")) return;
+    if (Boolean.getBoolean("aeroscapes.regression.netherExpedition")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> NetherExpeditionRegression.start(event.getServer())));
+      return;
+    }
+    String netherFlight = System.getProperty("aeroscapes.regression.netherFlight");
+    if (netherFlight != null) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> NetherFlightRegression.start(event.getServer(), netherFlight)));
+      return;
+    }
+    String netherNightStorage = System.getProperty("aeroscapes.regression.netherNightStorage");
+    if (netherNightStorage != null) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> NetherRitualRegression.verifyNightStorage(level, netherNightStorage)));
+      return;
+    }
+    boolean netherHabitat = Boolean.getBoolean("aeroscapes.regression.netherHabitat");
+    boolean netherRitual = Boolean.getBoolean("aeroscapes.regression.netherRitual");
+    boolean netherWhales = Boolean.getBoolean("aeroscapes.regression.netherWhales");
+    boolean netherHeat = Boolean.getBoolean("aeroscapes.regression.netherHeat");
+    boolean netherDiscovery = Boolean.getBoolean("aeroscapes.regression.netherDiscovery");
+    if (netherHabitat || netherRitual || netherWhales || netherHeat || netherDiscovery) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> {
+                    var nether = event.getServer().getLevel(Level.NETHER);
+                    if (netherRitual) NetherRitualRegression.verify(level);
+                    if (netherHabitat) NetherHabitatRegression.verify(nether);
+                    if (netherWhales) WhaleEncounterRegression.verifyNether(nether);
+                    if (netherDiscovery) NetherDiscoveryRegression.verify(nether);
+                    if (netherHeat) NetherHeatRegression.verify(nether);
+                  }));
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.brewingProviders")) {
       event
           .getServer()
@@ -194,6 +245,11 @@ public final class WorldgenRegression {
       RecipeCompatibilityRegression.verify(level);
       SkyArtRegression.verifySpawnClearance(level);
       LOGGER.info("Recipe and decorated whale clearance regression passed");
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.overworldWhales")) {
+      WhaleEncounterRegression.verify(level);
+      LOGGER.info("Overworld whale encounter regression passed");
       return;
     }
     if (Boolean.getBoolean("aeroscapes.regression.household")) {

@@ -1,0 +1,16 @@
+{
+  "name": "book.betternether.entry.welcome",
+  "icon": "betternether:jungle_stone",
+  "category": "betternether:intro",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "book.betternether.entry.welcome.text"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Советы",
+      "text": "- Огнестойкость помогает исследовать новые биомы.\n- «Шёлковое касание» отключает автоматическую переплавку руды от зачарования «Огонь рубина».\n- Многие растения выпадают при сборе только на подходящей почве Нижнего мира.\n- Поиск по путеводителю помогает найти блоки и предметы."
+    }
+  ]
+}

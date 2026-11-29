@@ -15,14 +15,23 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = WhaleSpawner.class, remap = false)
-public abstract class WhaleOverworldSpawningMixin {
+public abstract class WhaleSpawningMixin {
   @Inject(method = "onLevelTick", at = @At("HEAD"), cancellable = true)
   @SuppressWarnings("PMD.UnusedPrivateMethod") // The native void rule also matches the End.
-  private static void aeroscapes$overworldHabitat(
+  private static void aeroscapes$encounterDimensions(
       LevelTickEvent.Post event, CallbackInfo callback) {
-    if (!event.getLevel().dimension().equals(Level.OVERWORLD)) callback.cancel();
+    var dimension = event.getLevel().dimension();
+    if (dimension != Level.OVERWORLD && dimension != Level.NETHER) callback.cancel();
+  }
+
+  @Inject(method = "isEligibleLocation", at = @At("HEAD"), cancellable = true)
+  @SuppressWarnings("PMD.UnusedPrivateMethod") // The native ocean option applies to open sky.
+  private static void aeroscapes$netherHabitat(
+      ServerLevel level, ServerPlayer player, CallbackInfoReturnable<Boolean> callback) {
+    if (level.dimension() == Level.NETHER) callback.setReturnValue(true);
   }
 
   /** The configured chance is applied per region in {@link WhaleWaters}, after the native cap. */
@@ -30,7 +39,8 @@ public abstract class WhaleOverworldSpawningMixin {
       method = "onLevelTick",
       at = @At(value = "INVOKE", target = "Ldev/dacite/skywhales/config/SWConfig;spawnChance()D"))
   @SuppressWarnings("PMD.UnusedPrivateMethod") // Invoked through the pinned native spawner.
-  private static double aeroscapes$regionalChance() {
+  private static double aeroscapes$regionalChance(LevelTickEvent.Post event) {
+    if (event.getLevel().dimension() == Level.NETHER) return SWConfig.spawnChance();
     return SWConfig.spawnEnabled() ? 1.0 : 0.0;
   }
 
@@ -40,8 +50,10 @@ public abstract class WhaleOverworldSpawningMixin {
   private static void aeroscapes$visiblePlacement(
       ServerLevel level, ServerPlayer player, RandomSource random, CallbackInfo callback) {
     callback.cancel();
-    if (!WhaleWaters.allows(level.getSeed(), player.getX(), player.getZ(), random)) return;
+    boolean overworld = level.dimension() == Level.OVERWORLD;
+    if (overworld && !WhaleWaters.allows(level.getSeed(), player.getX(), player.getZ(), random))
+      return;
     var whale = WhaleEncounters.spawnNear(level, player, random);
-    if (whale != null) WhalePods.afterNaturalEncounter(level, whale, random);
+    if (overworld && whale != null) WhalePods.afterNaturalEncounter(level, whale, random);
   }
 }

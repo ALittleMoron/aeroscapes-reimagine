@@ -1,5 +1,6 @@
 package dev.aeroscapes.regression;
 
+import com.mojang.logging.LogUtils;
 import dev.aeroscapes.sky.WhaleCompanionGoal;
 import dev.aeroscapes.sky.WhaleEncounters;
 import dev.aeroscapes.sky.WhaleHabitats;
@@ -10,21 +11,32 @@ import dev.aeroscapes.sky.WhaleVariantAccess;
 import dev.aeroscapes.sky.WhaleVariety;
 import dev.dacite.skywhales.config.SWConfig;
 import dev.dacite.skywhales.entity.SkyWhale;
+import dev.dacite.skywhales.registry.SWEntities;
 import dev.dacite.skywhales.spawn.WhaleSpawner;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import org.slf4j.Logger;
 
 /**
  * Separates placement correctness from the native probabilistic opportunity and population gate.
  */
 public final class WhaleEncounterRegression {
+  private static final Logger LOGGER = LogUtils.getLogger();
+
   private WhaleEncounterRegression() {}
 
   public static void verify(ServerLevel level) {
@@ -103,18 +115,216 @@ public final class WhaleEncounterRegression {
               "The entire rejected placement area remains unloaded");
         }
       }
-      var nether = level.getServer().getLevel(net.minecraft.world.level.Level.NETHER);
-      require(nether != null, "Native Nether exists for the dimension exclusion");
-      var visitor = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(nether);
+      var end = level.getServer().getLevel(Level.END);
+      require(end != null, "Native End exists for the dimension exclusion");
+      var visitor = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(end);
       require(
-          !WhaleEncounters.trySpawnNear(nether, visitor, RandomSource.create(42)),
-          "Whales cannot be placed in another dimension");
+          !WhaleEncounters.trySpawnNear(end, visitor, RandomSource.create(42)),
+          "Whales cannot be placed in the End");
     } finally {
       for (var entity : whales(level, center)) entity.discard();
       level.setBlockAndUpdate(floor, previous);
       level.getServer().getWorldData().overworldData().setGameTime(originalTime);
     }
   }
+
+  public static void verifyNether(ServerLevel level) {
+    require(level != null && level.dimension() == Level.NETHER, "Expected ordinary Nether level");
+    Set<BlockPos> inspected = new HashSet<>();
+    for (int location = 0; location < 12; location++) {
+      var site = findLavaSite(level, inspected);
+      inspected.add(site.shore());
+      if (verifyLavaSite(level, site)) return;
+    }
+    throw new IllegalStateException(
+        "Native scheduler did not spawn a lava whale from any of " + inspected);
+  }
+
+  private static boolean verifyLavaSite(ServerLevel level, LavaSite site) {
+    loadAround(level, site.shore(), 6);
+    var data = level.getServer().getWorldData().overworldData();
+    long originalTime = data.getGameTime();
+    try (var session =
+        TestShipPlayerSession.create(
+            level,
+            UUID.fromString("4f51d2ac-e458-4c29-8c75-9a4eb8cd3545"),
+            "NetherWhales",
+            Vec3.atBottomCenterOf(site.shore()),
+            null)) {
+      var player = session.player;
+      player.setGameMode(GameType.SURVIVAL);
+      player.setYRot(site.yaw());
+      data.setGameTime(1);
+      var event = new LevelTickEvent.Post(() -> true, level);
+      WhaleSpawner.onLevelTick(event);
+      require(whales(level, site.shore()).isEmpty(), "Nether uses the native spawn interval");
+
+      data.setGameTime(0);
+      level.getRandom().setSeed(917);
+      SkyWhale lava = null;
+      for (int opportunity = 0; opportunity < 180 && lava == null; opportunity++) {
+        WhaleSpawner.onLevelTick(event);
+        for (var whale : whales(level, site.shore())) {
+          var form = ((WhaleVariantAccess) whale).aeroscapes$variety();
+          require(
+              form == WhaleHabitats.netherAt(level, whale.blockPosition()),
+              "A natural Nether whale matches its generated habitat");
+          require(WhaleSpawnClearance.clear(level, whale), "Natural whale clears its full body");
+          require(
+              level
+                      .clip(
+                          new ClipContext(
+                              player.getEyePosition(),
+                              whale.getBoundingBox().getCenter(),
+                              ClipContext.Block.COLLIDER,
+                              ClipContext.Fluid.NONE,
+                              player))
+                      .getType()
+                  == HitResult.Type.MISS,
+              "A natural whale is visible from the shore");
+          require(
+              !whale.getPersistentData().hasUUID(WhalePods.LEADER),
+              "A Nether encounter places a single whale");
+          if (form == WhaleVariety.LAVA) lava = whale;
+          else whale.discard();
+        }
+      }
+      if (lava == null) {
+        LOGGER.info("No scheduled lava whale from shore {}", site.shore());
+        return false;
+      }
+      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleSpawner.onLevelTick(event);
+      require(
+          whales(level, site.shore()).size() == SWConfig.maxNearbyWhales(),
+          "Nether encounters respect the nearby population cap");
+
+      var restored = SWEntities.SKY_WHALE.get().create(level);
+      require(restored != null, "Native Nether whale can be restored");
+      restored.load(lava.saveWithoutId(new CompoundTag()));
+      require(
+          ((WhaleVariantAccess) restored).aeroscapes$variety() == WhaleVariety.LAVA
+              && restored.getUUID().equals(lava.getUUID())
+              && restored.position().equals(lava.position()),
+          "The scheduled encounter keeps its identity, position and form through native NBT");
+      LOGGER.info(
+          "Nether whale regression passed: seed={} shore={} heading={} whale={} form=lava",
+          level.getSeed(),
+          site.shore(),
+          site.yaw(),
+          lava.blockPosition());
+      return true;
+    } finally {
+      for (var whale : whales(level, site.shore())) whale.discard();
+      data.setGameTime(originalTime);
+    }
+  }
+
+  private static LavaSite findLavaSite(ServerLevel level, Set<BlockPos> inspected) {
+    int surface = level.getChunkSource().getGenerator().getSeaLevel() - 1;
+    var probe = SWEntities.SKY_WHALE.get().create(level);
+    require(probe != null, "Native whale geometry is available");
+    int fullLakes = 0;
+    // Read the actual finished lava surface, including provider changes.
+    for (int radius = 0; radius <= 14; radius++) {
+      for (int x = -radius; x <= radius; x++) {
+        for (int z = -radius; z <= radius; z++) {
+          if (Math.max(Math.abs(x), Math.abs(z)) != radius) continue;
+          var chunk = level.getChunk(x, z);
+          for (int dx = 2; dx < 16; dx += 4) {
+            for (int dz = 2; dz < 16; dz += 4) {
+              var lake = new BlockPos((x << 4) + dx, surface, (z << 4) + dz);
+              if (!chunk.getBlockState(lake).is(Blocks.LAVA)
+                  || !chunk.getBlockState(lake.above(12)).isAir()) continue;
+              loadAround(level, lake, 2);
+              if (!WhaleHabitats.lavaLake(level, lake)) continue;
+              fullLakes++;
+              var found = findLavaShore(level, lake, probe, inspected);
+              if (found != null) {
+                LOGGER.info(
+                    "Nether natural lake {} after checking {} finished lakes", lake, fullLakes);
+                return found;
+              }
+            }
+          }
+        }
+      }
+    }
+    throw new IllegalStateException(
+        "No usable natural lava bank for seed "
+            + level.getSeed()
+            + " at sea floor "
+            + surface
+            + " after checking "
+            + fullLakes
+            + " finished lakes");
+  }
+
+  private static LavaSite findLavaShore(
+      ServerLevel level, BlockPos lake, SkyWhale probe, Set<BlockPos> inspected) {
+    for (Direction direction : Direction.Plane.HORIZONTAL) {
+      float yaw = direction.getOpposite().toYRot();
+      for (int height : new int[] {12, 16, 20, 24}) {
+        var anchor = lake.above(height);
+        if (WhaleHabitats.netherAt(level, anchor) != WhaleVariety.LAVA) continue;
+        probe.moveTo(lake.getX() + 0.5, anchor.getY(), lake.getZ() + 0.5, yaw, 0);
+        probe.yBodyRot = yaw;
+        if (!WhaleSpawnClearance.clear(level, probe, WhaleVariety.LAVA)) continue;
+        var found = findLavaBank(level, lake, direction, probe, inspected);
+        if (found != null) return found;
+      }
+    }
+    return null;
+  }
+
+  private static LavaSite findLavaBank(
+      ServerLevel level,
+      BlockPos lake,
+      Direction direction,
+      SkyWhale probe,
+      Set<BlockPos> inspected) {
+    var yMin = Math.max(lake.getY() + 1, probe.getBlockY() - SWConfig.spawnHeightMax());
+    var yMax = probe.getBlockY() + SWConfig.spawnHeightMin();
+    for (int distance : new int[] {36, 48, 60, 68}) {
+      var bank = lake.relative(direction, distance);
+      for (int offset : new int[] {0, -8, 8, -16, 16}) {
+        var shore = bank.relative(direction.getClockWise(), offset);
+        level.getChunk(shore.getX() >> 4, shore.getZ() >> 4);
+        for (int y = yMin; y <= yMax; y++) {
+          var feet = shore.atY(y);
+          if (!inspected.contains(feet)
+              && level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP)
+              && level.getBlockState(feet).isAir()
+              && level.getBlockState(feet.above()).isAir()
+              && level
+                      .clip(
+                          new ClipContext(
+                              Vec3.atBottomCenterOf(feet).add(0, 1.62, 0),
+                              probe.getBoundingBox().getCenter(),
+                              ClipContext.Block.COLLIDER,
+                              ClipContext.Fluid.NONE,
+                              probe))
+                      .getType()
+                  == HitResult.Type.MISS) {
+            LOGGER.info("Nether lava whale geometry witness at {}", probe.blockPosition());
+            double dx = probe.getX() - feet.getX() - 0.5;
+            double dz = probe.getZ() - feet.getZ() - 0.5;
+            return new LavaSite(feet, (float) Math.toDegrees(Math.atan2(dz, dx)) - 90.0f);
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  private static void loadAround(ServerLevel level, BlockPos center, int radius) {
+    for (int x = -radius; x <= radius; x++) {
+      for (int z = -radius; z <= radius; z++) {
+        level.getChunk((center.getX() >> 4) + x, (center.getZ() >> 4) + z);
+      }
+    }
+  }
+
+  private record LavaSite(BlockPos shore, float yaw) {}
 
   private static void verifyLifecycle(
       ServerLevel level, net.minecraft.server.level.ServerPlayer player, SkyWhale whale) {

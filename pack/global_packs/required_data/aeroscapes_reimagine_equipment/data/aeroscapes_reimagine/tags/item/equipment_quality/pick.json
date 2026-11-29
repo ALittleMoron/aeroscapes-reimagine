@@ -9,6 +9,10 @@
     "hybrid_aquatic:coral_pickaxe",
     "hybrid_aquatic:seashell_pickaxe",
     "overgeared:copper_pickaxe",
-    "overgeared:steel_pickaxe"
+    "overgeared:steel_pickaxe",
+    "betternether:cincinnasite_pickaxe",
+    "betternether:cincinnasite_pickaxe_diamond",
+    "betternether:nether_ruby_pickaxe",
+    "betternether:flaming_ruby_pickaxe"
   ]
 }

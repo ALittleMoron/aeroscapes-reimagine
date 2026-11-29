@@ -694,3 +694,25 @@ https://modrinth.com/mod/patchouli/version/BIogJv2D
 Caelus API 7.0.1+1.21.1 by C4, LGPL-3.0-or-later. See Caelus-NOTICE.txt
 and the license texts in the original replaceable JAR.
 https://modrinth.com/mod/caelus/version/KsfI4QsR
+
+Nether providers in 0.12.0
+BetterNether: New Dawn 21.0.30 and BCLib: New Dawn 21.0.26: Raijin and
+the BetterX contributors. The original JARs retain MIT code notices and
+`LICENSE.ASSETS` attribution for artwork under CC BY-NC-SA 4.0.
+The exact-value Russian correction table restores 51 original BetterNether
+translation values after reversing a character encoding error. The Russian
+dictionary retains the provider's MIT terms and attribution.
+https://modrinth.com/mod/betternether-neoforge/version/yAcoDLIa
+https://www.curseforge.com/minecraft/mc-mods/betternether-neoforge/files/9306678
+https://modrinth.com/mod/bclib-neoforge/version/QkXw8Fsl
+WorldWeaver: New Dawn 21.0.25 and WunderLib: New Dawn 21.0.10: Frank Bauer
+(Quiqueck), Raijin and contributors. MIT, with upstream notices in the JARs.
+https://modrinth.com/mod/worldweaver-neoforge/version/TrReu8cF
+https://modrinth.com/mod/wunderlib-neoforge/version/5db3GZzg
+Luminous: Nether 1.3.4: RipleysMods, All Rights Reserved. It embeds the
+same official Blueprint 8.1.1 file pinned separately for Team Abnormals
+dependencies. Blueprint is by Team Abnormals under the Abnormals License.
+The pack references the original official JARs.
+https://modrinth.com/mod/luminous-nether/version/vjpgXRBu
+https://modrinth.com/mod/blueprint/version/LMGtMapI
+https://github.com/team-abnormals/blueprint/blob/main/LICENSE.txt

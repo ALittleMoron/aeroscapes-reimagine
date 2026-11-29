@@ -6,6 +6,42 @@ Exact files, hashes, sides and embedded/API license differences live in [`metada
 
 Keep original upstream JARs byte-identical, retain notices, and prefer independently authored field-level integration over distributing complete modified upstream resources. Bind each change to exact provider/platform versions, distinguish artifact descriptors from file-specific terms, and preserve the scope of those terms when changing a dependency or extending an integration. Runtime processing does not itself relicense source material. Re-evaluate new scope using the actual files and applicable terms; do not treat the current pack's arrangement as blanket permission for future versions or other projects.
 
+## Nether providers in 0.12.0
+
+[BetterNether: New Dawn 21.0.30](https://modrinth.com/mod/betternether-neoforge/version/yAcoDLIa)
+adds habitats and materials through [BCLib: New Dawn 21.0.26](https://modrinth.com/mod/bclib-neoforge/version/QkXw8Fsl),
+[WorldWeaver: New Dawn 21.0.25](https://modrinth.com/mod/worldweaver-neoforge/version/TrReu8cF)
+and [WunderLib: New Dawn 21.0.10](https://modrinth.com/mod/wunderlib-neoforge/version/5db3GZzg).
+The original files retain their MIT notices. The BetterNether and BCLib JARs
+also identify individual CC BY-NC-SA 4.0 artwork in their respective
+`LICENSE.ASSETS` files.
+
+BetterNether 21.0.30 supplies its native Patchouli guide in the current resource
+format. The definition remains in the data directory and enables resource pack
+content. The category
+and entry ship as client assets. This update keeps the existing library
+requirements and the Nether biome and climate definitions. It adds loot tables
+for the two bone doors, Gloomwood Transition Planks, Moss Cover, Soul Lily
+Saplings and the Whispering Gourd Lantern. It changes drops for Black Vine,
+Blooming Vine, Gloomsculk Vine and Hook Mushroom. The `betternether:city_avoids`
+structure tag and native placement code keep Nether Cities clear of fortresses
+and bastions. The owned language correction table reverses the encoding error
+in 51 Russian values when the installed text still matches the damaged source.
+[Exact CurseForge file](https://www.curseforge.com/minecraft/mc-mods/betternether-neoforge/files/9306678)
+
+[Luminous: Nether 1.3.4](https://modrinth.com/mod/luminous-nether/version/vjpgXRBu)
+supplies two Blueprint biome slices and the rituals. Its unchanged JAR is All
+Rights Reserved. The descriptor requires Blueprint 8.1.0 or newer and GeckoLib.
+The original JAR embeds [Blueprint 8.1.1](https://modrinth.com/mod/blueprint/version/LMGtMapI)
+byte-for-byte. The standalone Blueprint pin uses those same bytes and includes
+the upstream fix for world creation with ModernFix. Blueprint retains its
+Abnormals License. The pack's resource filter still blocks the example data
+map for the unregistered `modid:example` dimension. The Luminous slice files
+use their own namespace and registry path. The six exact Modrinth and
+CurseForge downloads match by SHA-512, SHA-1 and size.
+
+[Allurement 5.0.2](https://modrinth.com/mod/allurement/version/LPWZjZvj) supplies the three updated vanilla enchantment remolders for Blueprint 8.1.1. The dedicated-server companion skips BCLib migration when there is no primary level file and uses ScalableLux's conservative path for BCLib model providers on the dedicated server. The hook avoids public-method reflection over client-only model signatures.
+
 ## Seasons and household life in 0.11.0
 
 Ecliptic Seasons supplies the saved calendar, climate rules, greenhouse checks
@@ -337,8 +373,7 @@ Distant Horizons depth texture and the main target's terrain depth. Shaderless
 rendering already draws those objects before the terrain.
 
 [Buzzier Bees 7.0.1](https://modrinth.com/mod/buzzier-bees/version/Y12rtT96)
-uses the existing [Blueprint 8.0.8](https://modrinth.com/mod/blueprint/version/YSWV62mG)
-on both sides. Its flower placements and moobloom addition stay native. The
+uses [Blueprint](https://modrinth.com/mod/blueprint) on both sides. Its flower placements and moobloom addition stay native. The
 pack replaces the single cow-removal biome modifier and assigns its three
 prepared foods to the applicable nutrition tags. Both honey apple results
 remain in the recipe registry and use the ordinary
@@ -887,6 +922,14 @@ including this pack's format 34; Cull Leaves is optional and is not added.
 Better covers vanilla, Quark, most Nature's Spirit and Chipped leaf blockstates.
 Coconut retains its own Nature's Spirit model; Galosphere opal indirectly
 inherits the changed vanilla leaf parent. Cubic is excluded rather than stacked.
+
+Better Leaves 9.6 supplies the world models for Rubeus, ordinary and bleached
+Gloomwood from BetterNether 21.0.30, and Ash Leaves from Luminous: Nether 1.3.4.
+The three adapters use Better Leaves' untinted models with all four rotations
+of each, and compose the wider atlas sprites on reload from the installed leaf
+tiles and Better Leaves' Rubeus silhouette. The centre retains the native tile.
+Anchor tree, willow and Nether sakura keep their native layered models. The
+fallback when Better Leaves is disabled and the held-item models remain native.
 
 Ordinary Handcrafted crafts can compete with Quark vertical planks and
 Supplementaries item shelves. Polymorph selects matching ordinary crafting

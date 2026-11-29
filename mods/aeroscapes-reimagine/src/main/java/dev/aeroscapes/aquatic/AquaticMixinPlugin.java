@@ -28,7 +28,7 @@ public final class AquaticMixinPlugin implements IMixinConfigPlugin {
           case "tide" -> "2.1.1";
           case "hapi" -> "1.1.3";
           case "lithostitched" -> "1.8.1";
-          case "blueprint" -> "8.0.8";
+          case "blueprint" -> "8.1.1";
           case "modefite" -> "1.0.1+1.21.1";
           case "punchy" -> "3.0";
           default -> "1.7.4";

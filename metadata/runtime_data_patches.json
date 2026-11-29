@@ -200,6 +200,12 @@
       "version_id": "1fkB1mdT",
       "filename": "[neoforge]imst-2.2.1c.jar",
       "sha512": "b1affee3278a7e1c0dbd792e0b325513f2fa9f7253a12c41120b063d170223b861591f7e8af0b11e97525f1fa684a8697d1a2cede5984ba38f23fd382cff53db"
+    },
+    {
+      "project_id": "2CL6BDdJ",
+      "version_id": "vjpgXRBu",
+      "filename": "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar",
+      "sha512": "6f5bc44f88f5ca9d7900f052021f5b331d1160846a62d83f1f6e11b5975a9d7c4fbb1f1668986349f8d440b1dc4492f22f3abe4592d206df4c87b47cc0ef37ad"
     }
   ],
   "resources": [
@@ -4175,6 +4181,15 @@
       "source": "data/formationsoverworld/worldgen/template_pool/tiny_houses.json",
       "source_sha256": "2e390ebc2d75da9826378a077b4a1ee817394df1971525c4493f96ba0224114b",
       "result_json_sha256": "07d4e8ca5f8a976cd213e5ed472edcb87443c7154759dcc29d505d2aba8114fc"
+    },
+    {
+      "id": "luminous_nether:recipe/supplementaries_reverse_ash.json",
+      "provider": "2CL6BDdJ",
+      "version": "vjpgXRBu",
+      "source": "data/luminous_nether/recipe/supplementaries_reverse_ash.json",
+      "source_sha256": "f708e76ffcc460799a60a710fd4b76545e14cb5e9ebacbc8f5da58cbb37a1616",
+      "result_json_sha256": "c88c2864d4de95cb5fc2e6fdf3e52a63ab8603f075c85e1cd7acb6cd3fdbe1cc",
+      "reason": "Use the required 1.21.1 result ID field while preserving the native conversion of solid ash to four Supplementaries ash."
     }
   ]
 }

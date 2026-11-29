@@ -8,10 +8,15 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /** Bounded placements in the player's forward view, within existing loaded sky. */
 public final class WhaleEncounters {
+  private static final int NETHER_ATTEMPTS = 12;
+  private static final int NETHER_DISTANCE = 32;
+
   /**
    * Whale voice volume. Entity sounds reach 16 blocks times a volume of at least one, so natural
    * whales met 56-72 blocks away (and up to 24 blocks higher) stay audible; gain stays capped.
@@ -30,31 +35,62 @@ public final class WhaleEncounters {
 
   public static @Nullable SkyWhale spawnNear(
       ServerLevel level, ServerPlayer player, RandomSource random) {
-    if (level.dimension() != net.minecraft.world.level.Level.OVERWORLD || player.isSpectator())
-      return null;
-    for (int attempt = 0; attempt < 4; attempt++) {
+    boolean nether = level.dimension() == Level.NETHER;
+    if (player.isSpectator() || (!nether && level.dimension() != Level.OVERWORLD)) return null;
+    int attempts = nether ? NETHER_ATTEMPTS : 4;
+    for (int attempt = 0; attempt < attempts; attempt++) {
       double angle = angle(random.nextDouble() * Math.TAU, player.getYRot());
-      int distance = sample(random, SWConfig.spawnDistanceMin(), SWConfig.spawnDistanceMax());
-      int height = sample(random, SWConfig.spawnHeightMin(), SWConfig.spawnHeightMax());
+      int minimumDistance = SWConfig.spawnDistanceMin();
+      // Shorter sight lines are common in caverns. The full body still has to clear the terrain.
+      int distance =
+          sample(
+              random,
+              nether ? Math.min(minimumDistance, NETHER_DISTANCE) : minimumDistance,
+              SWConfig.spawnDistanceMax());
+      int minimumHeight = SWConfig.spawnHeightMin();
+      // A cavern may open down from the player's ledge as well as above it.
+      int height =
+          sample(random, nether ? -minimumHeight : minimumHeight, SWConfig.spawnHeightMax());
       double x = player.getX() + Math.cos(angle) * distance;
       double y = player.getY() + height;
       double z = player.getZ() + Math.sin(angle) * distance;
       var position = BlockPos.containing(x, y, z);
       if (!level.isLoaded(position)) continue;
+      WhaleVariety variety =
+          nether
+              ? WhaleHabitats.netherAt(level, position)
+              : WhaleHabitats.at(level, position, player.getOnPos());
+      if (variety == null) continue;
       var whale = SWEntities.SKY_WHALE.get().create(level);
       if (whale == null) return null;
       float yaw = (float) Math.toDegrees(angle) - 90.0F;
       whale.moveTo(x, y, z, yaw, 0.0F);
       whale.yBodyRot = yaw;
       whale.yBodyRotO = yaw;
-      WhaleVariety variety = WhaleHabitats.at(level, position, player.getOnPos());
       if (!WhaleSpawnClearance.clear(level, whale, variety)) continue;
+      if (nether && !visible(level, player, whale)) continue;
       whale.finalizeSpawn(
           level, level.getCurrentDifficultyAt(position), MobSpawnType.NATURAL, null);
       ((WhaleVariantAccess) whale).aeroscapes$variety(variety);
       return level.addFreshEntity(whale) ? whale : null;
     }
     return null;
+  }
+
+  private static boolean visible(ServerLevel level, ServerPlayer player, SkyWhale whale) {
+    var start = player.getEyePosition();
+    var end = whale.getBoundingBox().getCenter();
+    // BlockGetter stops at the first non-null result, including an unloaded part of the view.
+    return BlockGetter.traverseBlocks(
+        start,
+        end,
+        level,
+        (world, position) -> {
+          if (!world.isLoaded(position)) return Boolean.FALSE;
+          var shape = world.getBlockState(position).getCollisionShape(world, position);
+          return shape.clip(start, end, position) == null ? null : Boolean.FALSE;
+        },
+        world -> Boolean.TRUE);
   }
 
   private static int sample(RandomSource random, int minimum, int maximum) {

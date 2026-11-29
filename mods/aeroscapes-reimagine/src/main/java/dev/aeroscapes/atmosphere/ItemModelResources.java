@@ -79,6 +79,8 @@ public final class ItemModelResources {
 
   static List<PackResources> select(PackType type, List<PackResources> packs, boolean use3d) {
     if (type != PackType.CLIENT_RESOURCES) return packs;
+    boolean betterLeaves =
+        packs.stream().anyMatch(pack -> NetherLeafSprites.BETTER_LEAVES.equals(pack.packId()));
     return packs.stream()
         .map(
             pack ->
@@ -86,8 +88,13 @@ public final class ItemModelResources {
                   case REFINED_TOOLS ->
                       new ItemResources(pack, use3d ? Mode.REPAIR_REFINED : Mode.HIDE);
                   case REFINED_COMPAT -> use3d ? pack : new ItemResources(pack, Mode.HIDE);
-                  case "file/aeroscapes-reimagine-atmosphere" ->
-                      use3d ? pack : new ItemResources(pack, Mode.HIDE_ATMOSPHERE_MODELS);
+                  case "file/aeroscapes-reimagine-atmosphere" -> {
+                    PackResources resources =
+                        use3d ? pack : new ItemResources(pack, Mode.HIDE_ATMOSPHERE_MODELS);
+                    yield betterLeaves
+                        ? resources
+                        : new ItemResources(resources, Mode.HIDE_NETHER_LEAVES);
+                  }
                   default -> pack;
                 })
         .toList();
@@ -96,7 +103,8 @@ public final class ItemModelResources {
   private enum Mode {
     REPAIR_REFINED,
     HIDE,
-    HIDE_ATMOSPHERE_MODELS
+    HIDE_ATMOSPHERE_MODELS,
+    HIDE_NETHER_LEAVES
   }
 
   private record ItemResources(PackResources original, Mode mode) implements PackResources {
@@ -104,7 +112,9 @@ public final class ItemModelResources {
       return type == PackType.CLIENT_RESOURCES
           && (mode == Mode.HIDE
               || (mode == Mode.HIDE_ATMOSPHERE_MODELS
-                  && location.getPath().startsWith("models/item/")));
+                  && location.getPath().startsWith("models/item/"))
+              || (mode == Mode.HIDE_NETHER_LEAVES
+                  && NetherLeafSprites.isSupportedBlockstate(location)));
     }
 
     private IoSupplier<InputStream> adapt(

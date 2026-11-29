@@ -479,9 +479,9 @@
     "providers": {
       "allurement": {
         "provider_project": "eIO12l2t",
-        "provider_version": "avOuW96I",
-        "filename": "allurement-1.21.1-5.0.1.jar",
-        "origin": "allurement-1.21.1-5.0.1.jar",
+        "provider_version": "LPWZjZvj",
+        "filename": "allurement-1.21.1-5.0.2.jar",
+        "origin": "allurement-1.21.1-5.0.2.jar",
         "embedded_license": "https://github.com/team-abnormals/allurement/blob/main/LICENSE.txt",
         "metadata_license": {
           "id": "LicenseRef-Abnormals-License",
@@ -507,14 +507,14 @@
       },
       "blueprint": {
         "provider_project": "VsM5EDoI",
-        "provider_version": "YSWV62mG",
-        "filename": "blueprint-1.21.1-8.0.8.jar",
-        "origin": "blueprint-1.21.1-8.0.8.jar",
+        "provider_version": "LMGtMapI",
+        "filename": "blueprint-1.21.1-8.1.1.jar",
+        "origin": "blueprint-1.21.1-8.1.1.jar",
         "embedded_license": "https://github.com/team-abnormals/blueprint/blob/main/LICENSE.txt",
         "metadata_license": {
           "id": "LicenseRef-Abnormals-License",
           "name": "",
-          "url": "https://github.com/team-abnormals/blueprint/blob/1.20.x/LICENSE.txt"
+          "url": "https://github.com/team-abnormals/blueprint/blob/main/LICENSE.txt"
         },
         "source_url": "https://github.com/team-abnormals/blueprint",
         "authors": "Team Abnormals"
@@ -2192,5 +2192,81 @@
     "resource": "assets/eclipticseasons/lang/ru_ru.json",
     "entries": 312,
     "sha256": "0b100e3d72a06c11941f1cf9c16d5ea82b7f7c494ef0beffbcab82d2e50c8f0b"
+  },
+  "betternether_ru_0_12": {
+    "targets": {
+      "betternether": "21.0.30 / MR yAcoDLIa"
+    },
+    "source": {
+      "project": "fxX3RlL5",
+      "version": "yAcoDLIa",
+      "filename": "BetterNether-21.0.30.jar",
+      "sha512": "0f3f2ba7487b84c6968e8e1e1347e310aebf9b64d62784dbbfbaae88a6959aed4bef57bea185000d3b268c479811d776b82e82fe9d2f0aa2ebd2ae3e10f31547",
+      "jar_entry": "assets/betternether/lang/ru_ru.json",
+      "sha256": "cc35e9c28b63b0aa0d9e0151110b756c252e7692dcb60b42288f4ad0b7083b5f",
+      "entries": 902
+    },
+    "guarded_corrections": {
+      "resource": "assets/aeroscapes_reimagine/language_corrections.json",
+      "ru_ru": 51
+    },
+    "scope": "Exact-value guards repair Russian encoding damage in the provider dictionary after language merging. Other installed values are preserved.",
+    "source_comparison": "Each original value was recovered by encoding it as Windows-1251 and decoding the resulting bytes as UTF-8. Every repaired value matches BetterNether 21.0.26 / MR TTPM28HH for the same key and round-trips to the captured 21.0.30 value.",
+    "terms": "Team BetterX and Raijin. The reference Russian dictionary is covered by the MIT notice in the BetterNether JAR. The separate CC BY-NC-SA 4.0 asset list includes the German language dictionary."
+  },
+  "nether_language_0_12": {
+    "targets": {
+      "betternether": "21.0.30 / MR yAcoDLIa",
+      "luminous_nether": "1.3.4 / MR vjpgXRBu"
+    },
+    "sources": [
+      {
+        "jar_entry": "assets/betternether/lang/en_us.json",
+        "filename": "BetterNether-21.0.30.jar",
+        "sha256": "b32d3778290fa721c2ee3297b774038d43ecd9571b1e4182a81f41e87047117d"
+      },
+      {
+        "jar_entry": "assets/betternether/lang/ru_ru.json",
+        "filename": "BetterNether-21.0.30.jar",
+        "sha256": "cc35e9c28b63b0aa0d9e0151110b756c252e7692dcb60b42288f4ad0b7083b5f"
+      },
+      {
+        "jar_entry": "assets/luminous_nether/lang/en_us.json",
+        "filename": "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar",
+        "sha256": "00db091cbe3605b55ab9f8300d1dc6483ba6df8174e1e0dfe831c6e09ea66606"
+      },
+      {
+        "jar_entry": "assets/luminous_nether/lang/ru_ru.json",
+        "filename": "Luminous Nether V1.3.4 - NeoForge 1.21.1.jar",
+        "sha256": "56a45b4afbc28d095216c77e6e627d4cb863884897e564eb790646b9bdb1021d"
+      },
+      {
+        "jar_entry": "assets/betternether/patchouli_books/betternether_book/en_us/entries/intro/welcome.json",
+        "filename": "BetterNether-21.0.30.jar",
+        "sha256": "14bd9687f99975b7066cb06f55150767d5cc5324514425d89026a8046c1654db"
+      }
+    ],
+    "resources": [
+      {
+        "resource": "assets/aeroscapes_reimagine_nether_translations/lang/en_us.json",
+        "entries": 138,
+        "sha256": "c74e969ef686f739a86c638d51ee2bff8b996d79e4f837524429bf756f0085cf"
+      },
+      {
+        "resource": "assets/aeroscapes_reimagine_nether_translations/lang/ru_ru.json",
+        "entries": 148,
+        "sha256": "30c4236f6c0abfbb3d90d0123738ec79c8aa35466060d90adce9cba6d2668b34"
+      },
+      {
+        "resource": "assets/betternether/patchouli_books/betternether_book/ru_ru/entries/intro/welcome.json",
+        "entries": 2,
+        "sha256": "2453f4963d07c302d7382a58c4b94021720860d46c9aede1b1b5847af4d0f9b8"
+      },
+      "assets/aeroscapes_reimagine/language_corrections.json",
+      "aeroscapes_reimagine.luminous.mixins.json"
+    ],
+    "scope": "Original pack translations for missing names, settings, interface strings and book text, with exact-value guards for active upstream strings. The guards preserve player resource-pack replacements.",
+    "source_comparison": "Compared the exact provider dictionaries and actual registry, client screen, tooltip and Patchouli entry paths. The vanilla gamerule editor uses the registered namespaced key including its colon. Mod Menu exposes the Luminous server spec through the pinned NeoForge configuration screen. The ritual tooltip, cast feedback and tome feedback use localized components while retaining native text for any unknown value. Song titles, artist credits and intentionally empty lines retain their provider values.",
+    "terms": "BetterNether is by Team BetterX and Raijin. Its localization and guide text are covered by the JAR MIT notice. Luminous: Nether is by RipleysMods and declares All Rights Reserved. Its assets remain in the provider JAR, with original pack-authored localized display text and the exact upstream guards in the companion."
   }
 }

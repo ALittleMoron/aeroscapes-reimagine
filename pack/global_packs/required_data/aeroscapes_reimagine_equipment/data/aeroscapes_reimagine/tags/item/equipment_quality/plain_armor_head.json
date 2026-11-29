@@ -15,6 +15,10 @@
     "overgeared:copper_helmet",
     "overgeared:steel_helmet",
     "aeroscapes_reimagine:windward_helmet",
-    "aeroscapes_reimagine:duskstride_helmet"
+    "aeroscapes_reimagine:duskstride_helmet",
+    "betternether:cincinnasite_helmet",
+    "betternether:nether_ruby_helmet",
+    "betternether:flaming_ruby_helmet",
+    "luminous_nether:executioner_hood_helmet"
   ]
 }

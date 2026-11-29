@@ -33,6 +33,9 @@ config = "aeroscapes_reimagine.agriculture.mixins.json"
 config = "aeroscapes_reimagine.season_client.mixins.json"
 
 [[mixins]]
+config = "aeroscapes_reimagine.luminous.mixins.json"
+
+[[mixins]]
 config = "aeroscapes_reimagine.husbandry.mixins.json"
 
 [[mixins]]
