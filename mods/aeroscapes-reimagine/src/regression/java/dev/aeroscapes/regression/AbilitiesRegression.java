@@ -25,6 +25,7 @@ import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
 import io.redspace.ironsspellbooks.capabilities.magic.PocketDimensionManager;
 import io.redspace.ironsspellbooks.capabilities.magic.PortalManager;
 import io.redspace.ironsspellbooks.compat.Curios;
+import io.redspace.ironsspellbooks.entity.spells.firebolt.FireboltProjectile;
 import io.redspace.ironsspellbooks.entity.spells.portal.PortalData;
 import io.redspace.ironsspellbooks.entity.spells.portal.PortalEntity;
 import io.redspace.ironsspellbooks.entity.spells.portal.PortalPos;
@@ -48,12 +49,18 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -91,8 +98,13 @@ public final class AbilitiesRegression {
         "Native Iron's server-started initialization must finish before the ability fixture");
     // Native spell settings are applied at datapack sync, normally during login.
     level.getServer().getPlayerList().reloadResources();
-    verifyCatalogue();
     Vec3 origin = Vec3.atBottomCenterOf(level.getSharedSpawnPos()).add(0, 48, 0);
+    if (Boolean.getBoolean("aeroscapes.regression.pharaohScepter")) {
+      verifyPharaohScepter(level, origin);
+      LogUtils.getLogger().info("Pharaoh scepter regression passed");
+      return;
+    }
+    verifyCatalogue();
     UUID identity = UUID.randomUUID();
     CompoundTag saved;
     CompoundTag talents = new CompoundTag();
@@ -146,6 +158,7 @@ public final class AbilitiesRegression {
           PreparedAbilities.cooldownTicks(restored, spell("firebolt")) >= cooldown,
           "Relog retains the ordinary native cooldown deadline");
     }
+    verifyPharaohScepter(level, origin);
     verifyWings(level, origin);
     verifyRecallScroll(level, origin);
     verifyPortalScrollSource(level, origin);
@@ -410,6 +423,134 @@ public final class AbilitiesRegression {
     }
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     player.containerMenu = player.inventoryMenu;
+  }
+
+  private static void verifyPharaohScepter(ServerLevel level, Vec3 origin) {
+    var campPharaoh =
+        BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("minecolonies:camppharao"));
+    var pharaoh = campPharaoh.create(level);
+    require(pharaoh != null, "The native desert camp Pharaoh is registered");
+    var loot =
+        level.getServer().reloadableRegistries().getLootTable(campPharaoh.getDefaultLootTable());
+    var context =
+        new LootParams.Builder(level)
+            .withParameter(LootContextParams.THIS_ENTITY, pharaoh)
+            .withParameter(LootContextParams.ORIGIN, origin)
+            .withParameter(LootContextParams.DAMAGE_SOURCE, level.damageSources().generic())
+            .create(LootContextParamSets.ENTITY);
+    var scepterId = ResourceLocation.parse("minecolonies:pharaoscepter");
+    boolean foundScepter = false;
+    for (int sample = 1; sample <= 128 && !foundScepter; sample++) {
+      foundScepter =
+          loot.getRandomItems(context, sample * 0x9e3779b97f4a7c15L).stream()
+              .anyMatch(stack -> scepterId.equals(BuiltInRegistries.ITEM.getKey(stack.getItem())));
+    }
+    require(foundScepter, "The natural desert camp Pharaoh can drop the Scepter");
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "ScepterFixture", origin, null)) {
+      ServerPlayer player = session.player;
+      initialize(player);
+      Utils.setPlayerSpellbookStack(player, ItemStack.EMPTY);
+      var firebolt = spell("firebolt");
+      var magic = magic(player);
+      var prepared = PreparedAbilities.loadout(player);
+      var learned = SpellKnowledge.unlocked(player);
+      var scepter =
+          new ItemStack(
+              BuiltInRegistries.ITEM.get(ResourceLocation.parse("minecolonies:pharaoscepter")));
+      var arrows = new ItemStack(Items.ARROW, 8);
+      player.getInventory().setItem(9, arrows);
+      require(
+          !scepter.isEmpty()
+              && !SpellKnowledge.hasAccess(player)
+              && !SpellKnowledge.hasFocus(player)
+              && rank(player, firebolt) == 0
+              && !prepared.contains(firebolt.getSpellId()),
+          "Native Scepter exists and the player has no book, access, Firebolt or preparation");
+      require(scepter.getUseAnimation() == UseAnim.NONE, "The Scepter does not expose bow draw");
+
+      player.setItemInHand(InteractionHand.MAIN_HAND, scepter);
+      int cost = firebolt.getManaCost(1);
+      magic.setMana(cost - 1);
+      require(
+          !player
+                  .gameMode
+                  .useItem(player, level, scepter, InteractionHand.MAIN_HAND)
+                  .consumesAction()
+              && !player.isUsingItem()
+              && !magic.isCasting()
+              && magic.getMana() == cost - 1
+              && !magic.getPlayerCooldowns().isOnCooldown(firebolt),
+          "Insufficient mana neither casts nor draws the Scepter");
+      magic.setMana(100);
+      require(
+          !firebolt.attemptInitiateCast(
+                  scepter.copy(), 1, level, player, CastSource.SPELLBOOK, true, "mainhand")
+              && !firebolt.attemptInitiateCast(
+                  scepter, 2, level, player, CastSource.SPELLBOOK, true, "mainhand"),
+          "A copied Scepter and a higher Firebolt rank cannot use its casting exception");
+
+      var projectiles = player.getBoundingBox().inflate(16);
+      var cooldownAttribute = player.getAttribute(AttributeRegistry.COOLDOWN_REDUCTION);
+      cooldownAttribute.setBaseValue(1.5);
+      require(
+          player
+                  .gameMode
+                  .useItem(player, level, scepter, InteractionHand.MAIN_HAND)
+                  .consumesAction()
+              && !player.isUsingItem()
+              && magic.isCasting()
+              && magic.getCastingSpellLevel() == 1,
+          "Right-click enters rank-one native immediate casting without drawing a bow");
+      postTick(player);
+      require(magic.isCasting(), "Player tick keeps a held Scepter cast without preparation");
+      complete(player);
+      var bolts =
+          level.getEntitiesOfClass(
+              FireboltProjectile.class, projectiles, projectile -> projectile.getOwner() == player);
+      require(
+          bolts.size() == 1 && magic.getMana() == 100 - cost, "One bolt and one base mana debit");
+      int cooldown = PreparedAbilities.cooldownTicks(player, firebolt);
+      require(
+          cooldown == firebolt.getSpellCooldown(), "The Scepter uses the base Firebolt cooldown");
+      require(
+          !player
+                  .gameMode
+                  .useItem(player, level, scepter, InteractionHand.MAIN_HAND)
+                  .consumesAction()
+              && !magic.isCasting()
+              && magic.getMana() == 100 - cost,
+          "Right-click respects the shared spell cooldown");
+      bolts.forEach(Entity::discard);
+      magic.getPlayerCooldowns().clearCooldowns();
+      player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+      player.setItemInHand(InteractionHand.OFF_HAND, scepter);
+      require(
+          player.gameMode.useItem(player, level, scepter, InteractionHand.OFF_HAND).consumesAction()
+              && "offhand".equals(magic.getCastingEquipmentSlot())
+              && !player.isUsingItem(),
+          "Offhand use records its actual hand without starting bow draw");
+      player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+      postTick(player);
+      require(
+          !magic.isCasting()
+              && magic.getMana() == 100 - cost
+              && !magic.getPlayerCooldowns().isOnCooldown(firebolt),
+          "Removing the held Scepter before completion cancels the cast without payment");
+      require(
+          level.getEntitiesOfClass(FireboltProjectile.class, projectiles).isEmpty()
+              && level.getEntitiesOfClass(AbstractArrow.class, projectiles).isEmpty()
+              && player.getInventory().getItem(9) == arrows
+              && arrows.getCount() == 8
+              && scepter.getDamageValue() == 0,
+          "No arrow was fired and neither ammunition nor the Scepter lost anything");
+      require(
+          SpellKnowledge.unlocked(player).equals(learned)
+              && PreparedAbilities.loadout(player).equals(prepared)
+              && rank(player, firebolt) == 0
+              && !SpellKnowledge.hasFocus(player),
+          "Casting adds no Firebolt knowledge, preparation or equipped book");
+    }
   }
 
   private static void verifyIndependentScrolls(ServerLevel level, Vec3 origin) {

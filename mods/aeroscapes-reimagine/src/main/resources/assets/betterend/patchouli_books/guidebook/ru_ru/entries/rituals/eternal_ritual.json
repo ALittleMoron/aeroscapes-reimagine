@@ -1,0 +1,44 @@
+{
+  "name": "Ритуал вечного портала",
+  "icon": "betterend:eternal_pedestal",
+  "read_by_default": true,
+  "category": "betterend:rituals",
+  "pages": [
+    {
+      "type": "text",
+      "text": "На островах Края встречаются руины порталов в Верхний мир."
+    },
+    {
+      "type": "image",
+      "text": "Найдите раму из рунного флаволита и шесть пьедесталов вокруг неё.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/portal_structure.png"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Восстановите раму, если она разрушена."
+    },
+    {
+      "type": "image",
+      "text": "Положите по вечному кристаллу на каждый из шести пьедесталов.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/portal_frame_full.png"
+      ]
+    },
+    {
+      "type": "image",
+      "text": "Портал откроется после установки последнего кристалла.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/eternal_ritual/ritual_finished.png"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Рунный флаволит и вечные кристаллы можно получить с помощью $(l:rituals/infusion_ritual)ритуала насыщения$(/l)."
+    }
+  ]
+}

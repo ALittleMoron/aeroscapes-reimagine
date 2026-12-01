@@ -549,14 +549,20 @@ public final class PreparedAbilities {
       var spell = SpellKnowledge.spell(magic.getCastingSpellId());
       var accessory = ExceptionalAccessory.bySpell(spell);
       ItemStack castingItem = magic.getPlayerCastingItem();
-      boolean allowed =
-          accessory != null && accessory.matches(castingItem)
-              ? SpellKnowledge.hasAccess(skills)
-                  && prepared.contains(accessory.id)
-                  && accessory.equipped(player) == castingItem
-              : focus
-                  && prepared.contains(spell.getSpellId())
-                  && SpellKnowledge.knowledgeReason(player, spell, skills).isEmpty();
+      boolean allowed;
+      if (PharaohScepter.matches(castingItem)) {
+        allowed = PharaohScepter.isCasting(player, magic);
+      } else if (accessory != null && accessory.matches(castingItem)) {
+        allowed =
+            SpellKnowledge.hasAccess(skills)
+                && prepared.contains(accessory.id)
+                && accessory.equipped(player) == castingItem;
+      } else {
+        allowed =
+            focus
+                && prepared.contains(spell.getSpellId())
+                && SpellKnowledge.knowledgeReason(player, spell, skills).isEmpty();
+      }
       if (!allowed) Utils.serverSideCancelCast(player);
     }
     for (var recast : magic.getPlayerRecasts().getAllRecasts()) {
@@ -694,6 +700,7 @@ public final class PreparedAbilities {
     List<String> lines;
     if (event.getItemStack().getItem() instanceof Scroll) lines = List.of("scroll_hint");
     else if (event.getItemStack().getItem() instanceof SpellBook) lines = List.of("book_hint");
+    else if (PharaohScepter.matches(event.getItemStack())) lines = List.of("pharaoh_scepter_hint");
     else if (event.getItemStack().is(ItemRegistry.TELEPORTATION_AMULET.get()))
       lines = List.of("amulet_equip", "amulet_hint");
     else if (HexPrograms.programData(event.getItemStack()) != null)

@@ -8,7 +8,7 @@ status: partial
 
 ## Your first spell
 
-Open **Talents → Classes → Mage**. **Magic Access** lets you use a spellbook for prepared casting and activate repeatable spells from magical equipment. It opens the four directions, whose first masteries teach different groups of spells. You can also study a spell after successfully casting its scroll several times.
+Open **Talents → Classes → Mage**. **Magic Access** lets you use a spellbook for prepared casting and activate spells from equipment that requires this talent. It opens the four directions, whose first masteries teach different groups of spells. You can also study a spell after successfully casting its scroll several times.
 
 Mages start with **Magic Missile** and **Heal** at rank 1. Elementalists also start with **Icicle**, while Necromancers start with **Blood Needles**. Mages receive the Flimsy Journal at character creation. To make a copy, use two copper ingots, one string and six paper. Equip it in the spellbook accessory slot in Curios. The book is a casting focus and keeps its equipment and reforging bonuses. All books use the same personal wheels, each with eight preparation slots.
 
@@ -23,6 +23,8 @@ Tap the **middle mouse button** to cast the selected prepared spell. Hold it to 
 The selected spell appears as an icon and name at the bottom left. An empty slot shows a short message for five seconds. Casting uses the spell's normal mana, reagent, cast-time and cooldown rules. Moving or clearing a slot and changing books do not reset its cooldown.
 
 ## Abilities from equipment
+
+The **Pharaoh Scepter** from MineColonies lets any character cast **Firebolt I**. Hold it and use the item to cast for mana. The Scepter is its own casting focus and shares Firebolt's cooldown. The pharaoh in a desert camp can drop it.
 
 Rare versions of the Ring of Invisibility and Frostward Ring let you prepare **Invisibility I** and **Frostwave I** while wearing them. Learn Magic Access to cast these equipment spells. The ring supplies the focus. They cost mana and share cooldowns with their learned versions. Removing the ring takes its ability off the wheel and ends invisibility cast through the ring. Re-equipping restores the assignment if you have kept its slot.
 

@@ -6,6 +6,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.aeroscapes.atmosphere.BetterCombatThirdPerson;
 import dev.aeroscapes.atmosphere.CarryOnPresentation;
+import dev.aeroscapes.atmosphere.PharaohScepterPresentation;
 import dev.aeroscapes.atmosphere.ShortBladeAttackPresentation;
 import dev.aeroscapes.atmosphere.ThirdPersonArmPose;
 import net.minecraft.client.model.EntityModel;
@@ -55,6 +56,8 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       if (entity instanceof AbstractClientPlayer player
           && model instanceof PlayerModel<?> playerModel) {
         ThirdPersonArmPose.usedCarryPose(player, playerModel);
+        if (PharaohScepterPresentation.arm(player) != null)
+          ThirdPersonArmPose.usedNativePose(player, playerModel, false);
       }
     }
   }
@@ -76,6 +79,17 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       if (CarryOnPresentation.thirdPersonArms(player)) {
         ThirdPersonArmPose.renderCarry(
             player, () -> original.call(entity, yaw, delta, pose, buffers, light));
+        return;
+      }
+      var castArm = PharaohScepterPresentation.arm(player);
+      if (castArm != null) {
+        ThirdPersonArmPose.render(
+            player,
+            castArm,
+            0,
+            false,
+            delta,
+            () -> original.call(entity, yaw, delta, pose, buffers, light));
         return;
       }
       boolean nativeCombatAttack = BetterCombatThirdPerson.active(player, delta);

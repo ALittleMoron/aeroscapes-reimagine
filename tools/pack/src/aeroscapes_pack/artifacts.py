@@ -3,7 +3,7 @@
 import io
 import re
 import zipfile
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
@@ -17,6 +17,26 @@ from aeroscapes_pack.pack import BRIDGED_FABRIC_MODS, SourcePack
 MAX_NESTED_DEPTH = 8
 MAX_JAR_ENTRY_BYTES = 256 * 1024 * 1024
 PLATFORM_IDS = frozenset({"minecraft", "neoforge", "java"})
+ENCHANTMENT_PATH = re.compile(r"data/([^/]+)/enchantment/(.+)\.json")
+COST_PATH = re.compile(r"data/immersiveenchanting/enchantment_costs/([^/]+)/(.+)\.json")
+REQUIRED_DATA = "global_packs/required_data/"
+
+
+@dataclass(slots=True)
+class EnchantingResources:
+    enchantments: set[str] = dataclass_field(default_factory=set)
+    costs: set[str] = dataclass_field(default_factory=set)
+
+    def collect(self, names: Iterable[str]) -> None:
+        for name in names:
+            if match := ENCHANTMENT_PATH.fullmatch(name):
+                self.enchantments.add(f"{match[1]}:{match[2]}")
+            elif match := COST_PATH.fullmatch(name):
+                self.costs.add(f"{match[1]}:{match[2]}")
+
+    def merge(self, other: EnchantingResources) -> None:
+        self.enchantments.update(other.enchantments)
+        self.costs.update(other.costs)
 
 
 @dataclass(frozen=True, slots=True)
@@ -117,15 +137,23 @@ def read_entry(archive: zipfile.ZipFile, name: str) -> bytes:
 
 
 def jar_mods(
-    content: bytes, depth: int = 0, *, fabric: bool = False, fabric_environment: str = "client"
+    content: bytes,
+    depth: int = 0,
+    *,
+    fabric: bool = False,
+    fabric_environment: str = "client",
+    enchanting: EnchantingResources | None = None,
 ) -> tuple[set[str], list[JarRequirement]]:
     if depth > MAX_NESTED_DEPTH:
         raise PackError("Excessive nested JAR depth")
     identifiers: set[str] = set()
     requirements: list[JarRequirement] = []
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        names = archive.namelist()
+        if enchanting is not None:
+            enchanting.collect(names)
         manifest = "META-INF/neoforge.mods.toml"
-        if manifest in archive.namelist():
+        if manifest in names:
             data = toml_table(read_entry(archive, manifest).decode("utf-8"), manifest)
             identifiers, requirements = declared_mods(data)
         fabric_manifest = "fabric.mod.json"
@@ -163,13 +191,15 @@ def jar_mods(
                         )
                     )
         nested_metadata = "META-INF/jarjar/metadata.json"
-        if nested_metadata in archive.namelist():
+        if nested_metadata in names:
             nested = table(
                 json_value(read_entry(archive, nested_metadata), nested_metadata), nested_metadata
             )
             for item in array(nested.get("jars"), nested_metadata):
                 name = field(table(item, nested_metadata), "path", nested_metadata)
-                nested_ids, nested_requirements = jar_mods(read_entry(archive, name), depth + 1)
+                nested_ids, nested_requirements = jar_mods(
+                    read_entry(archive, name), depth + 1, enchanting=enchanting
+                )
                 identifiers.update(nested_ids)
                 requirements.extend(nested_requirements)
     return identifiers, requirements
@@ -213,6 +243,7 @@ def declared_mods(data: dict[str, object]) -> tuple[set[str], list[JarRequiremen
 class InstallationSide:
     identifiers: set[str] = dataclass_field(default_factory=lambda: set(PLATFORM_IDS))
     requirements: list[JarRequirement] = dataclass_field(default_factory=list)
+    enchanting: EnchantingResources = dataclass_field(default_factory=EnchantingResources)
 
 
 def add_jar(
@@ -223,11 +254,13 @@ def add_jar(
     *,
     fabric: bool = False,
 ) -> None:
+    enchanting = EnchantingResources()
     try:
         identifiers, requirements = jar_mods(
             content,
             fabric=fabric,
             fabric_environment="*" if side == "both" else "client",
+            enchanting=enchanting,
         )
     except (PackError, zipfile.BadZipFile, UnicodeError) as error:
         raise PackError(f"Invalid JAR {name}: {error}") from error
@@ -235,6 +268,17 @@ def add_jar(
         if side in {installed_side, "both"}:
             installed.identifiers.update(identifiers)
             installed.requirements.extend(requirements)
+            installed.enchanting.merge(enchanting)
+
+
+def collect_datapack_enchanting(path: str, content: bytes) -> EnchantingResources:
+    enchanting = EnchantingResources()
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            enchanting.collect(archive.namelist())
+    except zipfile.BadZipFile as error:
+        raise PackError(f"Invalid required datapack {path}: {error}") from error
+    return enchanting
 
 
 def audit_jars(
@@ -243,6 +287,7 @@ def audit_jars(
     overrides: Mapping[str, bytes],
     *,
     manifest: Manifest,
+    required_datapacks: frozenset[str] = frozenset(),
 ) -> dict[str, int]:
     installations = {side: InstallationSide() for side in ("client", "server")}
     for artifact in artifacts:
@@ -251,6 +296,11 @@ def audit_jars(
             path = safe_path(directory, artifact.sha512 + "/" + artifact.filename)
         if digest(path, "sha512") != artifact.sha512:
             raise PackError(f"Artifact SHA-512 mismatch: {path}")
+        if artifact.kind == "datapack" and artifact.filename in required_datapacks:
+            enchanting = collect_datapack_enchanting(str(path), path.read_bytes())
+            for side, installed in installations.items():
+                if artifact.side in {side, "both"}:
+                    installed.enchanting.merge(enchanting)
         if artifact.kind != "mod":
             continue
         fabric = "neoforge" not in artifact.loaders and "fabric" in artifact.loaders
@@ -268,10 +318,24 @@ def audit_jars(
             fabric=fabric,
         )
     # Owned mods ship as packwiz overrides; their bytes are pinned by the pack index.
+    required_enchanting = EnchantingResources()
     for name, content in overrides.items():
         if name.startswith("mods/") and name.endswith(".jar"):
             add_jar(content, name, "both", installations)
+        if name.startswith(REQUIRED_DATA):
+            pack, _, resource = name.removeprefix(REQUIRED_DATA).partition("/")
+            if resource:
+                required_enchanting.collect((resource,))
+            elif pack.endswith(".zip"):
+                required_enchanting.merge(collect_datapack_enchanting(name, content))
     for side, installed in installations.items():
+        if "immersiveenchanting" in installed.identifiers:
+            installed.enchanting.merge(required_enchanting)
+            unregistered = installed.enchanting.enchantments - installed.enchanting.costs
+            if unregistered:
+                raise PackError(
+                    f"Missing Immersive Enchanting costs on {side}: {sorted(unregistered)}"
+                )
         if "connector" in installed.identifiers:
             installed.identifiers.add("fabricloader")
         missing = [

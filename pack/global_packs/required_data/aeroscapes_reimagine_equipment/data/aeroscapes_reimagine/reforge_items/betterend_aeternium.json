@@ -1,0 +1,16 @@
+{
+  "items": [
+    "betterend:aeternium_pickaxe",
+    "betterend:aeternium_axe",
+    "betterend:aeternium_shovel",
+    "betterend:aeternium_hoe",
+    "betterend:aeternium_sword",
+    "betterend:aeternium_helmet",
+    "betterend:aeternium_chestplate",
+    "betterend:aeternium_leggings",
+    "betterend:aeternium_boots"
+  ],
+  "base": [
+    "betterend:aeternium_ingot"
+  ]
+}

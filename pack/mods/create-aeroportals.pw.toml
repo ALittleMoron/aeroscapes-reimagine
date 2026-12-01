@@ -1,0 +1,12 @@
+name = "Create: AeroPortals"
+filename = "aeroportals-1.21.1-1.3.6.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9281/419/aeroportals-1.21.1-1.3.6.jar"
+hash-format = "sha512"
+hash = "c82ff67fa99fd35305de77de64dd4593a4bd6267a047dd8f144f64e6e47122f8856a4ad4e092f8310f151067a3635e115e0ed7aad4bb9d100db5f74e56babbdd"
+
+[update.curseforge]
+project-id = 1549100
+file-id = 9281419

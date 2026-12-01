@@ -1,0 +1,6 @@
+{
+  "name": "Покров Края",
+  "description": "Под этим эффектом можно смотреть в глаза странникам Края.",
+  "icon": "betterend:textures/mob_effect/end_veil.png",
+  "sortnum": 3
+}

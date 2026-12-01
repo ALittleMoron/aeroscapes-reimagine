@@ -1,0 +1,7 @@
+{
+  "type": "aeroscapes_reimagine:end_discovery",
+  "biomes": "#aeroscapes_reimagine:has_structure/end_field_shelter",
+  "step": "top_layer_modification",
+  "spawn_overrides": {},
+  "template": "aeroscapes_reimagine:end_field_shelter"
+}

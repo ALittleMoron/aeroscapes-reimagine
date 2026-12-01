@@ -74,7 +74,8 @@ public final class WhaleSpawnClearance {
         }
       }
     }
-    return level.noCollision(bounds) && (!nether || !level.containsAnyLiquid(bounds));
+    boolean avoidLiquids = nether || level.dimension() == Level.END;
+    return level.noCollision(bounds) && (!avoidLiquids || !level.containsAnyLiquid(bounds));
   }
 
   private record PartOffset(double forward, double side, double bottom) {}

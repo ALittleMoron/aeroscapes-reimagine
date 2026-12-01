@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 110
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecolonies:pharaoscepter",
+          "weight": 3,
+          "quality": 1
+        }
+      ]
+    }
+  ],
+  "random_sequence": "aeroscapes_reimagine:entities/camp_pharaoh"
+}

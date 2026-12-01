@@ -19,6 +19,7 @@
     "ForgingAnvilMixin",
     "ForgePlayerAccess",
     "ForgeStrikeMixin",
+    "tools.BetterEndHammerReforgeMixin",
     "tools.WorkshopTongsReforgeMixin"
   ],
   "client": [

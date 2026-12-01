@@ -3,16 +3,12 @@ package dev.aeroscapes.enchanting;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import me.alfie.immersiveenchanting.datapack.enchantment_cost.CostRegistry;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -69,20 +65,8 @@ public final class LibraryLoot extends LootModifier {
       else result.add(stack);
     }
     if (context.getRandom().nextFloat() < chance) {
-      List<Discovery> pool = new ArrayList<>();
-      costs.getAllEnabledEnchantmentHolders().stream()
-          .filter(LibraryBooks::playerEffect)
-          .sorted(java.util.Comparator.comparing(Holder::getRegisteredName))
-          .forEach(
-              effect -> {
-                for (int level = 1; level <= effect.value().getMaxLevel(); level++) {
-                  if (LibraryBooks.advanced(effect, level)) pool.add(new Discovery(effect, level));
-                }
-              });
-      if (!pool.isEmpty()) {
-        Discovery book = pool.get(context.getRandom().nextInt(pool.size()));
-        result.add(LibraryBooks.ancient(book.effect(), book.level()));
-      }
+      ItemStack book = LibraryBooks.rollAdvancedBook(context.getRandom(), costs);
+      if (!book.isEmpty()) result.add(book);
     }
     return result;
   }
@@ -116,6 +100,4 @@ public final class LibraryLoot extends LootModifier {
       result.add(book);
     }
   }
-
-  private record Discovery(Holder<Enchantment> effect, int level) {}
 }

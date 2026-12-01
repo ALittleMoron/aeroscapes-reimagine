@@ -13,6 +13,9 @@
     "betternether:cincinnasite_pickaxe",
     "betternether:cincinnasite_pickaxe_diamond",
     "betternether:nether_ruby_pickaxe",
-    "betternether:flaming_ruby_pickaxe"
+    "betternether:flaming_ruby_pickaxe",
+    "betterend:thallasium_pickaxe",
+    "betterend:terminite_pickaxe",
+    "betterend:aeternium_pickaxe"
   ]
 }

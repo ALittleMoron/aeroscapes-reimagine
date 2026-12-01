@@ -6,11 +6,11 @@ import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 
-from aeroscapes_pack.artifacts import audit_jars, fetch_artifacts
+from aeroscapes_pack.artifacts import REQUIRED_DATA, audit_jars, fetch_artifacts
 from aeroscapes_pack.data import PackError
 from aeroscapes_pack.errors import EXPECTED_ERRORS, error_message
 from aeroscapes_pack.files import digest
-from aeroscapes_pack.models import Project, load_artifacts
+from aeroscapes_pack.models import Artifact, Project, load_artifacts
 from aeroscapes_pack.pack import SourcePack, check_project, verify_mrpack
 from aeroscapes_pack.release import archive_fingerprint
 from aeroscapes_pack.runtime import install_server, packwiz, run_packwiz
@@ -59,7 +59,7 @@ def build(project: Project, source: SourcePack) -> None:
     output.parent.mkdir(exist_ok=True)
     artifacts = load_artifacts(project)
     directory = fetch_artifacts(project, source)
-    audit_jars(directory, artifacts, source.overrides, manifest=source.manifest)
+    audit_installations(directory, artifacts, source)
     checksum_path = output.with_suffix(".mrpack.sha256")
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".build-") as scratch:
         candidate = Path(scratch) / output.name
@@ -111,17 +111,32 @@ def execute(options: Options, project: Project) -> None:
             )
 
 
+def audit_installations(
+    directory: Path, artifacts: tuple[Artifact, ...], source: SourcePack
+) -> dict[str, int]:
+    return audit_jars(
+        directory,
+        artifacts,
+        source.overrides,
+        manifest=source.manifest,
+        required_datapacks=frozenset(
+            dependency.filename
+            for path, dependency in source.dependencies.items()
+            if path.startswith(REQUIRED_DATA)
+        ),
+    )
+
+
 def audit(project: Project, source: SourcePack, options: Options) -> None:
     directory = fetch_artifacts(project, source) if options.fetch else options.directory
     if directory is None:
         raise PackError("Choose --directory or --fetch")
     artifacts = load_artifacts(project)
-    for side, count in audit_jars(
-        directory, artifacts, source.overrides, manifest=source.manifest
-    ).items():
+    for side, count in audit_installations(directory, artifacts, source).items():
         print(f"OK: {side}: {count} declared mod IDs including bundled libraries")
     print(
-        "Artifact hashes, required dependency presence and required NeoForge ranges verified; "
+        "Verified artifact hashes, required dependencies, NeoForge ranges and "
+        "Immersive Enchanting cost coverage. "
         "other version ranges remain launch checks."
     )
 

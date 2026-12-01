@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "betterend:painted_mountains",
+  "features": "aeroscapes_reimagine:end_painted_mountain_blooms",
+  "step": "vegetal_decoration"
+}

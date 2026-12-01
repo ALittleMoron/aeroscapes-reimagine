@@ -25,6 +25,13 @@ public final class WorkshopQuality {
     finish(player, result, false);
   }
 
+  public static void finishBetterEndSmithing(Player player, ItemStack result, ItemStack base) {
+    if (!result.is(base.getItem())
+        && BuiltInRegistries.ITEM.getKey(result.getItem()).getNamespace().equals("betterend")) {
+      finish(player, result);
+    }
+  }
+
   public static void finishQuickMove(Player player, ItemStack result) {
     finish(player, result, true);
   }

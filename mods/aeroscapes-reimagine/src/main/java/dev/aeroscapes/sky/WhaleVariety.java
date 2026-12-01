@@ -16,7 +16,9 @@ public enum WhaleVariety {
   SANDSTONE,
   REEF,
   SNOW,
-  CLOUD;
+  CLOUD,
+  END_CRYSTAL,
+  END_FUNGAL;
 
   public String id() {
     return name().toLowerCase(java.util.Locale.ROOT);
@@ -36,11 +38,15 @@ public enum WhaleVariety {
     String family =
         switch (this) {
           case CLOUD, SNOW -> "cloud";
-          case REEF, MOSS, ROOTED, FUNGAL -> "reef";
+          case REEF, MOSS, ROOTED, FUNGAL, END_FUNGAL -> "reef";
           default -> "mineral";
         };
     return ResourceLocation.fromNamespaceAndPath(
         "aeroscapes_reimagine", "animations/whales/" + family + ".animation.json");
+  }
+
+  public boolean isEndForm() {
+    return this == END_CRYSTAL || this == END_FUNGAL;
   }
 
   public static WhaleVariety fromIndex(int index) {

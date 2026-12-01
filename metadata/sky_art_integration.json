@@ -167,32 +167,36 @@
         "sandstone",
         "reef",
         "snow",
-        "cloud"
+        "cloud",
+        "end_crystal",
+        "end_fungal"
       ],
-      "selection": "WhaleHabitats uses loaded terrain/biomes with lava-lake priority, upper snow/cloud bands and a safe stone fallback. Nether and End forms are selected future work only.",
+      "selection": "Overworld forms use loaded terrain and biome information, with lava-lake priority, upper snow and cloud bands and a stone fallback. The Nether keeps basalt and lava habitats. In the End, a candidate uses the island surface below it, or the observer’s island over open void. Only BetterEnd Crystal Mountains and Foggy Mushroomland yield End forms.",
       "persistence": "String ID saved through native entity NBT and integer field synchronized through native SynchedEntityData; movement never rerolls a form.",
       "materials": "Recognizable installed block materials at16texels/world block; schema2 explicitly assigns every cube and optional face override a role or slot, with full-sprite sampling for plants. WhaleTextureComposer uses cube-local world phase and pinned GeckoLib4.9.3 face orientation; relative authored eye anchors use the integrated stencil without a donor patch.",
-      "runtime": "WhaleBlockTextures prepares all13CPU images on reload workers and registers replacements on apply; render-time lookup performs no decode/composition. FML4.0.43 runtime and4.0.45 compile consumer both infer MOD routing from IModBusEvent; Dist.CLIENT isolates registration. Only exactSky0.1.9 enables this listener.",
+      "runtime": "WhaleBlockTextures prepares all CPU images on reload workers and registers replacements on apply; render-time lookup performs no decode/composition. FML4.0.43 runtime and4.0.45 compile consumer both infer MOD routing from IModBusEvent; Dist.CLIENT isolates registration. Only exactSky0.1.9 enables this listener.",
       "animation": "Three owned mineral/cloud/reef idle swimming families are selected through the existing typed model adapter. Native controllers and exact native attack clip remain; strokes, delayed flukes, bounded glides, independent fins/tips, head gestures, blink and entity-backed wrapped yaw banking are authored. Cruising and pod travel use vertical tail strokes. A speed-responsive gait and bounded steering let an escort match the measured velocity of a Sable vessel. Block materials such as lava/magma/prismarine still sample their first square frame.",
       "distributed_assets": {
         "layout": {
           "path": "mods/aeroscapes-reimagine/src/main/resources/assets/aeroscapes_reimagine/whales/material_layout.json",
-          "sha256": "72e6bdc366c2bf277bf2bffcddaf96f1ee89dea510cabde6dd7fe79db236b163"
+          "sha256": "814bd0c22375276d995bb62546f7cc1753bd9292b6be8ba3a61433ae66034b73"
         },
         "geometry_sha256": {
-          "basalt.geo.json": "c989e465131a7f2ac628f5cb4d378a052abd81225eac101d3f8859438a632252",
-          "chalk.geo.json": "ae897dd879624342da8e0abf1f591d87438f1ad6827cca6d942b7760dabc71ad",
-          "cloud.geo.json": "51909a914df27229beceada19e9d97e9938e9818812f6d70030d6ec5fd16e932",
-          "dripstone.geo.json": "971848640d823315d8519baa3fba9e4719a0041f368c94015c52fbc3d54f25b5",
-          "fungal.geo.json": "0985678d6349dc908bb9755a4d5a98ecb05c85be694b3b54215b6a34659f173b",
-          "granite.geo.json": "733aa91d070c4f7eed7f3de48d28f640185397187bcd98201ed11c9da8fb0c54",
-          "lava.geo.json": "d677f1cc25d96ec933c8a9d4b1ba5cd67b15432c1c8cd7149adae26699f0fc3e",
-          "moss.geo.json": "28cdb7639c7332c1e3de5bdd9932d4624b677a07402345f337cbb191f6f56f51",
-          "reef.geo.json": "c4862776329a1943ed4084b8362bfdb3b62090e3a9043c6ae2833cccc6f220f9",
-          "rooted.geo.json": "2ce9d0d4ce1fb85308fcd18dd902295b71fee2f2eff8504f715adb7fc407f776",
-          "sandstone.geo.json": "8e80908d2f2963d987a1797fd5af1878ec158e4479c5b630c2b5cf829ed57381",
-          "snow.geo.json": "6495d0a9a2b31728c38966de91f0a88770e3b343037ff2823ee029addcad0990",
-          "stone.geo.json": "49f725ff4303d5f56aa2b4b75418799592da403a4f118f189595b58e3d619ece"
+          "basalt.geo.json": "c9e0737474c29d0e2d3f5ae180c0c12fa90a705f1d9950ef06d2e28b3e19da1e",
+          "chalk.geo.json": "206c89484c8a11340efa9ecbb9616b489dd7b139da3ad4d9a1d3e92b822dd61b",
+          "cloud.geo.json": "7ee43fa0fab20961c822be08d70580599f58713dc1d1470b2fdeb4ca529c25f6",
+          "dripstone.geo.json": "3bb59764bd57732f059170fb5c66b95b4c6504a24c574c2c27223cbd4aa1e473",
+          "fungal.geo.json": "7b70c50175f1b34c13963f8c9f57372c523906cc00951551bc0a05de2e5aa731",
+          "granite.geo.json": "b266f698f3897999fe312cc2ee570fd8a24a019d259adae188f364d197980be1",
+          "lava.geo.json": "80cf446e165e1c58c3a1e3c42c7374a3dc93ac8a7b7f165e959630a003aa69f7",
+          "moss.geo.json": "aa0302f4e7cbd1355ad64de0d369d14b974ecb1855ceaf86cf98d255c02cb586",
+          "reef.geo.json": "e3b1e349fe2469f16c1a04ad7106138c63534ad89d2533d9338ff345216a8b36",
+          "rooted.geo.json": "3c7de08be2e033c6858d4d8d7615474d3bb22b29e53fbfad41904620f5da0623",
+          "sandstone.geo.json": "7bd63f5d474efdf3de6dc398c6220edcb4dcaea3eb63538a14b44192c319d9ba",
+          "snow.geo.json": "8ac48490d6b5928f7e1f777890082f84c7efb451b46bc3381dfa059238693b09",
+          "stone.geo.json": "a6ccacf39b93a4c8bcc28fcb0bcfbe5d921ff9fa2d1945296f95105dcefdaa86",
+          "end_crystal.geo.json": "ea92eef9a8f994cad46a5c1a2125f5066d0c7b66b2ee43f3ee75551ec7ac81e3",
+          "end_fungal.geo.json": "58820a0bbaddb1aa4b3cdb21bf2e56dad3b4c6c5d38dac1c59cf48bc9b4959a0"
         },
         "animation_sha256": {
           "cloud.animation.json": "335da77fd7d30cd840e8284c957320113a83c5d10e6752f3e4f9d73e687b106a",
@@ -200,9 +204,9 @@
           "reef.animation.json": "a18f40d742e53fb528cdd14dd68a28dd1d61f52810ea5dee1963f1c6619eb72a"
         }
       },
-      "game_texture_distribution": "No Minecraft or Nature’s Spirit whale-atlas PNG derivatives are distributed. Surfaces are composed locally from the player’s installed resources; generated proof atlases remain private technical evidence.",
+      "game_texture_distribution": "Whale atlases are composed from the player’s installed resources. The pack distributes authored geometry and layout references rather than atlas PNGs derived from Minecraft, Nature’s Spirit or BetterEnd textures.",
       "geometry": "Each form has independent authored body proportions, pectoral/fluke shapes and biome habitat assemblies. Native combat bones/pivots remain compatible; common eyelids, fin tips and flora bones extend the rig. Full-atlas face packing replaces native UV/body immutability. Generated per-bone hierarchical rotation/scale envelopes supplement natural-spawn clearance; native collision parts remain unchanged. Entity culling unions the complete animated envelope with the native box at the current yaw, preventing larger fins and habitats from disappearing at the screen edge.",
-      "preview": "Permission2 Overworld command /aeroscapes_whales show <variety> creates one stationary protected owned preview32blocks ahead8above the player; next cycles13forms at the same position, replacing the preview without death when changing animation family to reset GeckoLib's cached clip, clear discards it without death/carcass. Loaded clearance and owner reference checks prevent forced chunks or removal of natural/other-player whales. Previews retain native ambient calls and unmute older saved previews; only marked preview entities use volume3 for a48-block native event range, while natural whales retain volume1. NoAI does not suppress the native ambient timer; Friendly Creatures controls playback.",
+      "preview": "Permission2 Overworld command /aeroscapes_whales show <variety> creates one stationary protected owned preview32blocks ahead8above the player; next cycles all forms at the same position, replacing the preview without death when changing animation family to reset GeckoLib's cached clip, clear discards it without death/carcass. Loaded clearance and owner reference checks prevent forced chunks or removal of natural/other-player whales. Previews retain native ambient calls and unmute older saved previews; only marked preview entities use volume3 for a48-block native event range, while natural whales retain volume1. NoAI does not suppress the native ambient timer; Friendly Creatures controls playback.",
       "motion_references": [
         "https://oceantoday.noaa.gov/whaleanatomy/",
         "https://stellwagen.noaa.gov/visit/whalewatching/whale-behaviors.html"
@@ -212,6 +216,12 @@
         "project": "https://modrinth.com/mod/quark/version/qcDWHGnS",
         "version": "4.1-477",
         "reference": "Inspected assets/quark/models/block/hollow_log.json and hollow_log_horizontal.json: outer16x16x16,2-unit walls,12-unit aperture. Independently authored geometry uses these block dimensions and installed Minecraft oak_log/oak_log_top/stripped_oak_log textures; no Quark model or artwork copied."
+      },
+      "end_habitat_art": {
+        "provider": "BetterEnd: New Dawn 21.0.39",
+        "version": "https://modrinth.com/mod/betterend-neoforge/version/j1z79Nh7",
+        "model_design": "New authored arrangements on the retained native combat rig. The narrow crystal form carries an asymmetric mineral ridge. The wider fungal form carries layered shelves with exposed gills and small caps.",
+        "textures": "Installed BetterEnd aurora crystal, crystal moss, violecite, flavolite, mossy glowshroom and End moss textures, plus vanilla end stone. The original provider models and game textures remain in their original JARs."
       }
     }
   },
@@ -260,7 +270,7 @@
   },
   "focused_regression": "SkyArtRegression.verify(ServerLevel) exercises actual recipes/components/entities, physical native whale death with a protected chest, native Sable serialization and lifetime bookkeeping. Run status belongs to the final task evidence, not this static audit.",
   "owner_acceptance_pending": [
-    "Observe rare natural whales during eligible Overworld travel and confirm varied Overworld habitats and no automatic whales in other dimensions",
+    "Observe rare natural whales during eligible Overworld travel, Nether basalt and lava encounters, and the two local forms over the End’s Crystal Mountains and Foggy Mushroomland.",
     "Observe reactive sonic telegraph/attack near a moving ship, native mob-griefing setting, captions, shaders and comfort",
     "Hunt, harvest and process native meat/bones through food/nutrition and both lift routes",
     "Paint/sign/copy each chosen canvas type, place it on wall/floor/ceiling and easel, then save/rejoin",

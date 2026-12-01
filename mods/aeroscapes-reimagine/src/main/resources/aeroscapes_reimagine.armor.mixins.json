@@ -13,6 +13,8 @@
     "ArmorSpellSelectionMixin",
     "ArmorTurtleMixin",
     "BacktankTrainingMixin",
+    "CrystalitePieceTrainingMixin",
+    "CrystaliteSetTrainingMixin",
     "DivingBootsTrainingMixin",
     "DivingHelmetTrainingMixin",
     "SterlingBootsTrainingMixin"

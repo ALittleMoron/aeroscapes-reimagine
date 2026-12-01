@@ -50,6 +50,9 @@ The main development stages are:
 | `0.14.0`  | New places, encounters and discoveries in the End.                                                                          |
 | `0.15.0`  | Resident errands, rescue calls, airship freight, a personal quest journal and landing-post keepers.                         |
 | `0.16.0`  | Open Nether islands and cooled airship cabins.                                                                              |
+| `0.17.0`  | Workshop crafting for equipment from across the pack, with tailoring for cloth and leather gear.                            |
+| `0.18.0`  | Shared stamina for movement, general talents for stamina and health, and a Poisoner bow option.                             |
+| `0.19.0`  | Wired power for pumps and positioning drives, subject to compatibility.                                                     |
 | `1.0.0`   | The pack's core systems work together.                                                                                      |
 
 Character creation offers four races, four classes and four professions. Magic should offer worthwhile activities in both combat and daily life.

@@ -140,6 +140,21 @@
       "verification": "Official CurseForge CDN and Modrinth downloads match by SHA-512, SHA-1 and size."
     },
     {
+      "slug": "betterend-new-dawn",
+      "primary_project_id": "IcERKldh",
+      "primary_sha512": "41cbcc3e104269ac9330747018a4e6a130647d4df598d59307f33520764f22146dfafdfcd3971cefb344d610e71f832f345c01370658374a553568af53a32257",
+      "status": "hosted",
+      "project_id": 1422294,
+      "file_id": 9306604,
+      "filename": "BetterEnd-21.0.39.jar",
+      "sha512": "41cbcc3e104269ac9330747018a4e6a130647d4df598d59307f33520764f22146dfafdfcd3971cefb344d610e71f832f345c01370658374a553568af53a32257",
+      "sha1": "be8e2a2177db15fc83c96acd7d2be2eb1c62614c",
+      "file_size": 97734709,
+      "parity": "exact",
+      "review": {},
+      "verification": "The official CurseForge CDN download matches the Modrinth file metadata by SHA-512, SHA-1 and size."
+    },
+    {
       "slug": "betternether-new-dawn",
       "primary_project_id": "fxX3RlL5",
       "primary_sha512": "0f3f2ba7487b84c6968e8e1e1347e310aebf9b64d62784dbbfbaae88a6959aed4bef57bea185000d3b268c479811d776b82e82fe9d2f0aa2ebd2ae3e10f31547",
@@ -468,6 +483,21 @@
       "parity": "exact",
       "review": {},
       "verification": "Native pinned packwiz fingerprint match and official Core API SHA-1 match the locally rehashed SHA-512-bound primary artifact; CF download was not separately repeated."
+    },
+    {
+      "slug": "create-aeroportals",
+      "primary_project_id": "curseforge:1549100",
+      "primary_sha512": "c82ff67fa99fd35305de77de64dd4593a4bd6267a047dd8f144f64e6e47122f8856a4ad4e092f8310f151067a3635e115e0ed7aad4bb9d100db5f74e56babbdd",
+      "status": "hosted",
+      "project_id": 1549100,
+      "file_id": 9281419,
+      "filename": "aeroportals-1.21.1-1.3.6.jar",
+      "sha512": "c82ff67fa99fd35305de77de64dd4593a4bd6267a047dd8f144f64e6e47122f8856a4ad4e092f8310f151067a3635e115e0ed7aad4bb9d100db5f74e56babbdd",
+      "sha1": "0638ae05d712b3d0bbbb5c3a1ea39553b526ffa0",
+      "file_size": 551114,
+      "parity": "exact",
+      "review": {},
+      "verification": "The CurseForge CDN download matches the retained 1.3.6 trial file byte-for-byte."
     },
     {
       "slug": "create-aeronautics-compatability",

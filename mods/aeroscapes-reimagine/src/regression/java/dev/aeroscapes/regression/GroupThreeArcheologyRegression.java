@@ -248,10 +248,7 @@ public final class GroupThreeArcheologyRegression {
       }
       require(
           offered.equals(
-              Set.of(
-                  "betterarcheology:penetrating_strike",
-                  "betterarcheology:soaring_winds",
-                  "betterarcheology:tunneling")),
+              Set.of("betterarcheology:penetrating_strike", "betterarcheology:tunneling")),
           "Native identifying recipe selection changed");
       for (int tick = 0; tick < 80; tick++)
         ArcheologyTableBlockEntity.tick(level, position, level.getBlockState(position), table);
@@ -264,7 +261,7 @@ public final class GroupThreeArcheologyRegression {
       JsonObject result = new JsonObject();
       JsonArray rewards = new JsonArray();
       offered.stream().sorted().forEach(rewards::add);
-      result.add("three_native_outputs", rewards);
+      result.add("identifying_outputs", rewards);
       result.addProperty("consumed_artifacts", 1);
       result.addProperty("brush_damage", brush.getDamageValue());
       table.clearContent();
@@ -407,9 +404,16 @@ public final class GroupThreeArcheologyRegression {
     elytra.enchant(enchantment, 1);
     player.setItemSlot(EquipmentSlot.CHEST, elytra);
     player.setDeltaMovement(Vec3.ZERO);
-    player.startFallFlying();
-    require(player.getDeltaMovement().y > 0, "Native enchanted elytra startup boost did not run");
-    player.stopFallFlying();
+    require(
+        !player.tryToStartFallFlying() && player.getDeltaMovement().lengthSqr() == 0,
+        "Legacy Soaring Winds elytra started physical flight");
+    require(
+        player
+                .getItemBySlot(EquipmentSlot.CHEST)
+                .get(DataComponents.ENCHANTMENTS)
+                .getLevel(enchantment)
+            == 1,
+        "Legacy Soaring Winds enchantment was removed");
     player.setItemSlot(EquipmentSlot.CHEST, ItemStack.EMPTY);
     JsonObject result = new JsonObject();
     result.addProperty("active_gliding_blocks_offhand_totem", true);
@@ -419,7 +423,7 @@ public final class GroupThreeArcheologyRegression {
     result.addProperty("native_upward_impulse_y", impulse.y);
     result.addProperty("totem_uses", totem.getMaxDamage());
     result.addProperty("cooldown_rejects_second_use", true);
-    result.addProperty("soaring_winds_affects_elytra_only", true);
+    result.addProperty("legacy_soaring_winds_elytra_keeps_enchantment_without_flight", true);
     result.addProperty("trajectory_and_client_controls_pending", true);
     return result;
   }

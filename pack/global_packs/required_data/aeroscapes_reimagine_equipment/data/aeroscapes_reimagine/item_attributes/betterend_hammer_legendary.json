@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:betterend_hammer_legendary",
+  "verifiers": [
+    {
+      "tag": "aeroscapes_reimagine:equipment_quality/betterend_hammer"
+    }
+  ],
+  "weight": 0,
+  "style": {
+    "color": "gold"
+  },
+  "attributes": []
+}

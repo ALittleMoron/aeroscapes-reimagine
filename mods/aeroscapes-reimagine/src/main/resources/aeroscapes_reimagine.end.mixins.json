@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.end",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "EndCityShipRewardMixin",
+    "ItemFlightMixin",
+    "BclItemFlightMixin",
+    "AeroPortalsFeedbackMixin",
+    "AeroPortalsMassMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -30266,5 +30266,2261 @@
         316.59509629238534
       ]
     }
+  },
+  "end_crystal": {
+    "variety": "end_crystal",
+    "retain_vines": false,
+    "skin": {
+      "side": "betterend:block/violecite",
+      "top": "betterend:block/violecite",
+      "bottom": "betterend:block/violecite"
+    },
+    "coat": {
+      "side": "betterend:block/crystal_moss_side",
+      "top": "betterend:block/crystal_moss_top",
+      "bottom": "minecraft:block/end_stone"
+    },
+    "edge": {
+      "side": "betterend:block/flavolite",
+      "top": "betterend:block/flavolite",
+      "bottom": "betterend:block/flavolite"
+    },
+    "growth": {
+      "side": "betterend:block/aurora_crystal",
+      "top": "betterend:block/aurora_crystal",
+      "bottom": "betterend:block/aurora_crystal"
+    },
+    "slots": [
+      {
+        "side": "betterend:block/violecite",
+        "top": "betterend:block/violecite",
+        "bottom": "betterend:block/violecite"
+      },
+      {
+        "side": "betterend:block/aurora_crystal",
+        "top": "betterend:block/aurora_crystal",
+        "bottom": "betterend:block/aurora_crystal"
+      },
+      {
+        "side": "betterend:block/crystal_moss_side",
+        "top": "betterend:block/crystal_moss_top",
+        "bottom": "minecraft:block/end_stone"
+      },
+      {
+        "side": "betterend:block/violecite",
+        "top": "betterend:block/violecite",
+        "bottom": "betterend:block/violecite"
+      },
+      {
+        "side": "betterend:block/violecite",
+        "top": "betterend:block/violecite",
+        "bottom": "betterend:block/violecite"
+      },
+      {
+        "side": "betterend:block/violecite",
+        "top": "betterend:block/violecite",
+        "bottom": "betterend:block/violecite"
+      },
+      {
+        "side": "betterend:block/flavolite",
+        "top": "betterend:block/flavolite",
+        "bottom": "betterend:block/flavolite"
+      }
+    ],
+    "schema": 2,
+    "decorations": [
+      {
+        "bone": "body",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 1,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 4,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 5,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 6,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 8,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 9,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 10,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 11,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 13,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 14,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 15,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 16,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 17,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 18,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 19,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 20,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 21,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 22,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 23,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 24,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 25,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 26,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 27,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 28,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 29,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 30,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 31,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 32,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 33,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 34,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 35,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 36,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 1,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 4,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 5,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 6,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 8,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 9,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 10,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 11,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 13,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 14,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 15,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 16,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 17,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 18,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 19,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 20,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 21,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 22,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 23,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 24,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 25,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 26,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 27,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 28,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 29,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 30,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 31,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 32,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 33,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 34,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 35,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 36,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 37,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 38,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 39,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 40,
+        "slot": 2
+      },
+      {
+        "bone": "head",
+        "cube": 41,
+        "slot": 2
+      },
+      {
+        "bone": "head",
+        "cube": 42,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 43,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 44,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 45,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 46,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 47,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 48,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 49,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 50,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 51,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 52,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 53,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 4,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 5,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 6,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 8,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 9,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 10,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 11,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 13,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 14,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 15,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 16,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 17,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 18,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 19,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 20,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 21,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 22,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 23,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 24,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 25,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 26,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 27,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 28,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 29,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 30,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 31,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 32,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 33,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 34,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 35,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 36,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 37,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 38,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 39,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 40,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 41,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 42,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 43,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 44,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 45,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 46,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 47,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 48,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 49,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 50,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 51,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 52,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 53,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 54,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 55,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 56,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 57,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 58,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 59,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 60,
+        "role": "skin"
+      },
+      {
+        "bone": "tail",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "tail",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 2,
+        "role": "coat"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 4,
+        "role": "skin"
+      },
+      {
+        "bone": "pectoral_fin_left",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "pectoral_fin_right",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "flipper_tip_left",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "flipper_tip_right",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "eyelid_left",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "eyelid_right",
+        "cube": 0,
+        "role": "skin"
+      }
+    ],
+    "eyes": [
+      {
+        "bone": "head",
+        "cube": 52,
+        "face": "east",
+        "u": 4,
+        "v": 2,
+        "mirror": false
+      },
+      {
+        "bone": "head",
+        "cube": 53,
+        "face": "west",
+        "u": 4,
+        "v": 2,
+        "mirror": true
+      }
+    ],
+    "spawn_clearance": [
+      {
+        "min": [
+          -64.5003526284737,
+          10.75267784909623,
+          -75.45102502702126
+        ],
+        "max": [
+          64.5003526284737,
+          190.31719055258986,
+          85.437320374567
+        ]
+      },
+      {
+        "min": [
+          -92.82857729932158,
+          -49.929077112125206,
+          -285.8852367473808
+        ],
+        "max": [
+          92.82857729932158,
+          241.50316686035708,
+          -23.157413842676487
+        ]
+      },
+      {
+        "min": [
+          -83.75135133145974,
+          -153.06700408586997,
+          -289.0563431892466
+        ],
+        "max": [
+          83.75135133145974,
+          217.0822894468151,
+          -3.5526321209048444
+        ]
+      },
+      {
+        "min": [
+          -53.485260829409675,
+          -0.015032406583081581,
+          59.16161113352062
+        ],
+        "max": [
+          53.485260829409675,
+          112.94430472023885,
+          148.21601814655259
+        ]
+      },
+      {
+        "min": [
+          -173.03079039107197,
+          -61.841999170150345,
+          24.264238410862458
+        ],
+        "max": [
+          173.03079039107197,
+          161.83197355140686,
+          265.2275346290828
+        ]
+      },
+      {
+        "min": [
+          -117.61092036379192,
+          -20.365391291040787,
+          -60.937004859379364
+        ],
+        "max": [
+          -20.811418421988535,
+          110.74195600060132,
+          -0.25554264240616087
+        ]
+      },
+      {
+        "min": [
+          21.430205726997748,
+          -17.082127805769574,
+          -60.76324529518093
+        ],
+        "max": [
+          117.14948777302403,
+          107.01748939858456,
+          -0.42930220660459684
+        ]
+      },
+      {
+        "min": [
+          -156.92781689263754,
+          -52.36877227354566,
+          -43.752513360572294
+        ],
+        "max": [
+          -60.578635336138376,
+          142.0010559460652,
+          17.208698208222234
+        ]
+      },
+      {
+        "min": [
+          65.48836449419882,
+          -47.075244811604634,
+          -43.472364956709626
+        ],
+        "max": [
+          156.1838601246163,
+          136.20971667490937,
+          16.92854980435956
+        ]
+      },
+      {
+        "min": [
+          -55.49402937170618,
+          7.15002323617604,
+          -204.02578694867452
+        ],
+        "max": [
+          -8.58939592679795,
+          129.35670812724214,
+          -172.81344462236933
+        ]
+      },
+      {
+        "min": [
+          8.58939592679795,
+          7.15002323617604,
+          -204.02578694867452
+        ],
+        "max": [
+          55.49402937170618,
+          129.35670812724214,
+          -172.81344462236933
+        ]
+      }
+    ],
+    "model_bounds": {
+      "min": [
+        -173.03079039107197,
+        -153.06700408586997,
+        -289.0563431892466
+      ],
+      "max": [
+        173.03079039107197,
+        241.50316686035708,
+        265.2275346290828
+      ]
+    }
+  },
+  "end_fungal": {
+    "variety": "end_fungal",
+    "retain_vines": true,
+    "skin": {
+      "side": "betterend:block/mossy_glowshroom_log_side",
+      "top": "betterend:block/mossy_glowshroom_log_top",
+      "bottom": "betterend:block/mossy_glowshroom_log_top"
+    },
+    "coat": {
+      "side": "betterend:block/end_moss_top",
+      "top": "betterend:block/end_moss_top",
+      "bottom": "betterend:block/end_moss_top"
+    },
+    "edge": {
+      "side": "minecraft:block/end_stone",
+      "top": "minecraft:block/end_stone",
+      "bottom": "minecraft:block/end_stone"
+    },
+    "growth": {
+      "side": "betterend:block/mossy_glowshroom_cap_transition",
+      "top": "betterend:block/mossy_glowshroom_cap",
+      "bottom": "betterend:block/mossy_glowshroom_hymenophore_1"
+    },
+    "slots": [
+      {
+        "side": "betterend:block/mossy_glowshroom_log_side",
+        "top": "betterend:block/mossy_glowshroom_log_top",
+        "bottom": "betterend:block/mossy_glowshroom_log_top"
+      },
+      {
+        "side": "betterend:block/mossy_glowshroom_cap_transition",
+        "top": "betterend:block/mossy_glowshroom_cap",
+        "bottom": "betterend:block/mossy_glowshroom_hymenophore_1"
+      },
+      {
+        "side": "betterend:block/mossy_glowshroom_hymenophore_1",
+        "top": "betterend:block/mossy_glowshroom_hymenophore_1",
+        "bottom": "betterend:block/mossy_glowshroom_hymenophore_1"
+      },
+      {
+        "side": "betterend:block/mossy_glowshroom_log_side",
+        "top": "betterend:block/mossy_glowshroom_log_top",
+        "bottom": "betterend:block/mossy_glowshroom_log_top"
+      },
+      {
+        "side": "betterend:block/mossy_glowshroom_log_side",
+        "top": "betterend:block/mossy_glowshroom_log_top",
+        "bottom": "betterend:block/mossy_glowshroom_log_top"
+      },
+      {
+        "side": "betterend:block/mossy_glowshroom_log_side",
+        "top": "betterend:block/mossy_glowshroom_log_top",
+        "bottom": "betterend:block/mossy_glowshroom_log_top"
+      },
+      {
+        "side": "betterend:block/end_moss_top",
+        "top": "betterend:block/end_moss_top",
+        "bottom": "betterend:block/end_moss_top"
+      }
+    ],
+    "schema": 2,
+    "decorations": [
+      {
+        "bone": "body",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 1,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 4,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 5,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 6,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 8,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 9,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 10,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 11,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 13,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 14,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 15,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 16,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 17,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 18,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 19,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 20,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 21,
+        "role": "edge"
+      },
+      {
+        "bone": "body",
+        "cube": 22,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 23,
+        "role": "skin"
+      },
+      {
+        "bone": "body",
+        "cube": 24,
+        "role": "coat"
+      },
+      {
+        "bone": "body",
+        "cube": 25,
+        "slot": 6
+      },
+      {
+        "bone": "body",
+        "cube": 26,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 27,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 28,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 29,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 30,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 31,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 32,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 33,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 34,
+        "slot": 1
+      },
+      {
+        "bone": "body",
+        "cube": 35,
+        "slot": 0
+      },
+      {
+        "bone": "body",
+        "cube": 36,
+        "slot": 2
+      },
+      {
+        "bone": "body",
+        "cube": 37,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 1,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 4,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 5,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 6,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 8,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 9,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 10,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 11,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 13,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 14,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 15,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 16,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 17,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 18,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 19,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 20,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 21,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 22,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 23,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 24,
+        "role": "edge"
+      },
+      {
+        "bone": "head",
+        "cube": 25,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 26,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 27,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 28,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 29,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 30,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 31,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 32,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 33,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 34,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 35,
+        "role": "coat"
+      },
+      {
+        "bone": "head",
+        "cube": 36,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 37,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 38,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 39,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 40,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 41,
+        "slot": 6
+      },
+      {
+        "bone": "head",
+        "cube": 42,
+        "slot": 2
+      },
+      {
+        "bone": "head",
+        "cube": 43,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 44,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 45,
+        "slot": 2
+      },
+      {
+        "bone": "head",
+        "cube": 46,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 47,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 48,
+        "slot": 0
+      },
+      {
+        "bone": "head",
+        "cube": 49,
+        "slot": 2
+      },
+      {
+        "bone": "head",
+        "cube": 50,
+        "slot": 1
+      },
+      {
+        "bone": "head",
+        "cube": 51,
+        "role": "skin"
+      },
+      {
+        "bone": "head",
+        "cube": 52,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 0,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 2,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 4,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 5,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 6,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 7,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 8,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 9,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 10,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 11,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 12,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 13,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 14,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 15,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 16,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 17,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 18,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 19,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 20,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 21,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 22,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 23,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 24,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 25,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 26,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 27,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 28,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 29,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 30,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 31,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 32,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 33,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 34,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 35,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 36,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 37,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 38,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 39,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 40,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 41,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 42,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 43,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 44,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 45,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 46,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 47,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 48,
+        "role": "edge"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 49,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 50,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 51,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 52,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 53,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 54,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 55,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 56,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 57,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 58,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 59,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 60,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 61,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 62,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 63,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 64,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 65,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 66,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 67,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 68,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 69,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 70,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 71,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 72,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 73,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 74,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 75,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 76,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 77,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 78,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 79,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 80,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 81,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 82,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 83,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 84,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 85,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 86,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 87,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 88,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 89,
+        "role": "skin"
+      },
+      {
+        "bone": "lower_jaw",
+        "cube": 90,
+        "role": "skin"
+      },
+      {
+        "bone": "tail",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "tail",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 1,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 2,
+        "role": "coat"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 3,
+        "role": "skin"
+      },
+      {
+        "bone": "tail_flukes",
+        "cube": 4,
+        "role": "skin"
+      },
+      {
+        "bone": "pectoral_fin_left",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "pectoral_fin_right",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "flipper_tip_left",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "flipper_tip_right",
+        "cube": 0,
+        "role": "coat"
+      },
+      {
+        "bone": "eyelid_left",
+        "cube": 0,
+        "role": "skin"
+      },
+      {
+        "bone": "eyelid_right",
+        "cube": 0,
+        "role": "skin"
+      }
+    ],
+    "eyes": [
+      {
+        "bone": "head",
+        "cube": 51,
+        "face": "east",
+        "u": 4,
+        "v": 2,
+        "mirror": false
+      },
+      {
+        "bone": "head",
+        "cube": 52,
+        "face": "west",
+        "u": 4,
+        "v": 2,
+        "mirror": true
+      }
+    ],
+    "spawn_clearance": [
+      {
+        "min": [
+          -68.52873416557348,
+          0.6068917834108518,
+          -73.98202565363115
+        ],
+        "max": [
+          97.24650815907901,
+          167.7610318404623,
+          84.96695053593146
+        ]
+      },
+      {
+        "min": [
+          -118.58349254303498,
+          -56.0775617115862,
+          -267.05310633286865
+        ],
+        "max": [
+          96.89371782661819,
+          217.0910244384226,
+          -29.655330059078057
+        ]
+      },
+      {
+        "min": [
+          -92.44956462816259,
+          -148.5646348194543,
+          -276.6844649210804
+        ],
+        "max": [
+          92.44956462816259,
+          205.0132877522143,
+          5.8480309707528715
+        ]
+      },
+      {
+        "min": [
+          -57.889385675292836,
+          -0.7193101432329456,
+          56.856032119478265
+        ],
+        "max": [
+          57.889385675292836,
+          113.6485824568887,
+          149.8931138746637
+        ]
+      },
+      {
+        "min": [
+          -172.85957413104478,
+          -59.1966458161678,
+          16.49947711664624
+        ],
+        "max": [
+          172.85957413104478,
+          166.43276014992043,
+          262.68309493196205
+        ]
+      },
+      {
+        "min": [
+          -108.93912001152566,
+          -14.620519180022995,
+          -59.997947256022016
+        ],
+        "max": [
+          -19.41045617778883,
+          107.1724064788801,
+          15.647973845353942
+        ]
+      },
+      {
+        "min": [
+          19.985801976108544,
+          -12.017122654058767,
+          -59.86016816889831
+        ],
+        "max": [
+          108.57323649070534,
+          104.2932580049499,
+          15.510194758230234
+        ]
+      },
+      {
+        "min": [
+          -143.39376451493266,
+          -43.11606736177263,
+          -54.47048338108643
+        ],
+        "max": [
+          -53.120038387407995,
+          134.9045001163133,
+          20.968408499370263
+        ]
+      },
+      {
+        "min": [
+          57.36223273523677,
+          -38.74017750108536,
+          -54.23889894731061
+        ],
+        "max": [
+          142.77877330134595,
+          130.19479131231475,
+          20.736824065594437
+        ]
+      },
+      {
+        "min": [
+          -78.65130040998119,
+          -5.092158220850415,
+          -209.19663586651234
+        ],
+        "max": [
+          -32.75526972434136,
+          128.4029573116588,
+          -176.85584253507542
+        ]
+      },
+      {
+        "min": [
+          32.75526972434136,
+          -5.092158220850415,
+          -209.19663586651234
+        ],
+        "max": [
+          78.65130040998119,
+          128.4029573116588,
+          -176.85584253507542
+        ]
+      }
+    ],
+    "model_bounds": {
+      "min": [
+        -172.85957413104478,
+        -148.5646348194543,
+        -276.6844649210804
+      ],
+      "max": [
+        172.85957413104478,
+        217.0910244384226,
+        262.68309493196205
+      ]
+    }
   }
 }

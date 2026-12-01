@@ -33,6 +33,9 @@
     {
       "id": "mca:scythe",
       "required": false
-    }
+    },
+    "betterend:thallasium_sword",
+    "betterend:terminite_sword",
+    "betterend:aeternium_sword"
   ]
 }

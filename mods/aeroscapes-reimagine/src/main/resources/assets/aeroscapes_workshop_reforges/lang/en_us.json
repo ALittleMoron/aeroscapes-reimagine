@@ -22,5 +22,17 @@
   "aeroscapes_reimagine:smithing_tongs_epic.label": "Epic",
   "aeroscapes_reimagine.equipment.smithing_tongs_epic.description": "30% chance to avoid wear while handling hot metal.",
   "aeroscapes_reimagine:smithing_tongs_legendary.label": "Legendary",
-  "aeroscapes_reimagine.equipment.smithing_tongs_legendary.description": "40% chance to avoid wear while handling hot metal."
+  "aeroscapes_reimagine.equipment.smithing_tongs_legendary.description": "40% chance to avoid wear while handling hot metal.",
+  "aeroscapes_reimagine:betterend_hammer_poor.label": "Poor",
+  "aeroscapes_reimagine.equipment.betterend_hammer_poor.description": "Standard wear when taking a forged result.",
+  "aeroscapes_reimagine:betterend_hammer_ordinary.label": "Ordinary",
+  "aeroscapes_reimagine.equipment.betterend_hammer_ordinary.description": "Standard wear when taking a forged result.",
+  "aeroscapes_reimagine:betterend_hammer_fine.label": "Fine",
+  "aeroscapes_reimagine.equipment.betterend_hammer_fine.description": "10% chance to save one durability point when taking a forged result.",
+  "aeroscapes_reimagine:betterend_hammer_exceptional.label": "Exceptional",
+  "aeroscapes_reimagine.equipment.betterend_hammer_exceptional.description": "15% chance to save one durability point when taking a forged result.",
+  "aeroscapes_reimagine:betterend_hammer_epic.label": "Epic",
+  "aeroscapes_reimagine.equipment.betterend_hammer_epic.description": "20% chance to save one durability point when taking a forged result.",
+  "aeroscapes_reimagine:betterend_hammer_legendary.label": "Legendary",
+  "aeroscapes_reimagine.equipment.betterend_hammer_legendary.description": "25% chance to save one durability point when taking a forged result."
 }

@@ -1,6 +1,9 @@
 package dev.aeroscapes.enchanting;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import me.alfie.immersiveenchanting.config.ServerConfig;
@@ -12,6 +15,7 @@ import net.minecraft.core.SectionPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EnchantmentTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -85,6 +89,22 @@ public final class LibraryBooks {
     return book;
   }
 
+  public static ItemStack rollAdvancedBook(RandomSource random, CostRegistry costs) {
+    List<Discovery> pool = new ArrayList<>();
+    costs.getAllEnabledEnchantmentHolders().stream()
+        .filter(LibraryBooks::playerEffect)
+        .sorted(Comparator.comparing(Holder::getRegisteredName))
+        .forEach(
+            effect -> {
+              for (int level = 1; level <= effect.value().getMaxLevel(); level++) {
+                if (advanced(effect, level)) pool.add(new Discovery(effect, level));
+              }
+            });
+    if (pool.isEmpty()) return ItemStack.EMPTY;
+    Discovery book = pool.get(random.nextInt(pool.size()));
+    return ancient(book.effect(), book.level());
+  }
+
   static boolean carriesKnowledge(Player player, Holder<Enchantment> effect, int level) {
     var inventory = player.getInventory();
     for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
@@ -137,4 +157,6 @@ public final class LibraryBooks {
   public static boolean available(CostRegistry costs, Holder<Enchantment> effect) {
     return playerEffect(effect) && costs.isRegistered(effect) && costs.get(effect).enabled();
   }
+
+  private record Discovery(Holder<Enchantment> effect, int level) {}
 }

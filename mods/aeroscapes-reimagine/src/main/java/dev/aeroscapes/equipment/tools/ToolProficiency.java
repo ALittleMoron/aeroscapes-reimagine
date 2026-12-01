@@ -72,6 +72,11 @@ public final class ToolProficiency {
       if (id.getPath().startsWith("copper_")) return "copper";
       if (id.getPath().startsWith("steel_")) return "steel";
     }
+    if (id.getNamespace().equals("betterend")) {
+      if (id.getPath().startsWith("thallasium_")) return "iron";
+      if (id.getPath().startsWith("terminite_")) return "diamond";
+      if (id.getPath().startsWith("aeternium_")) return "netherite";
+    }
     if (id.getNamespace().equals("hybrid_aquatic")) {
       if (id.getPath().startsWith("seashell_")) return "copper";
       if (id.getPath().startsWith("coral_")) return "iron";

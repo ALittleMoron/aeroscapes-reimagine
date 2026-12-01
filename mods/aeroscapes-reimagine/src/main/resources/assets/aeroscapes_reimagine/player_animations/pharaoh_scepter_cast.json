@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "name": "pharaoh_scepter_cast",
+  "emote": {
+    "beginTick": 0,
+    "endTick": 8,
+    "stopTick": 10,
+    "isLoop": false,
+    "returnTick": 0,
+    "degrees": true,
+    "moves": [
+      { "tick": 0, "easing": "INOUTSINE", "rightArm": { "pitch": -32, "yaw": 5, "roll": 6 } },
+      { "tick": 2, "easing": "OUTSINE", "rightArm": { "pitch": -85, "yaw": 2, "roll": 9 } },
+      { "tick": 3, "easing": "OUTSINE", "rightArm": { "pitch": -97, "yaw": 0, "roll": 7 } },
+      { "tick": 5, "easing": "INOUTSINE", "rightArm": { "pitch": -63, "yaw": 2, "roll": 5 } },
+      { "tick": 8, "easing": "INOUTSINE", "rightArm": { "pitch": 0, "yaw": 0, "roll": 0 } }
+    ]
+  }
+}

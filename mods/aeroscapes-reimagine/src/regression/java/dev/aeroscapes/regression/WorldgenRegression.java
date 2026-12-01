@@ -137,6 +137,15 @@ public final class WorldgenRegression {
                   () -> NetherRitualRegression.verifyNightStorage(level, netherNightStorage)));
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.endWhales")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> WhaleEncounterRegression.verifyEnd(event.getServer().getLevel(Level.END))));
+      return;
+    }
     boolean netherHabitat = Boolean.getBoolean("aeroscapes.regression.netherHabitat");
     boolean netherRitual = Boolean.getBoolean("aeroscapes.regression.netherRitual");
     boolean netherWhales = Boolean.getBoolean("aeroscapes.regression.netherWhales");

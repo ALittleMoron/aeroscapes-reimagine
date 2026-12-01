@@ -569,6 +569,16 @@
   },
   {
     "targets": {
+      "ba5MV2CF": "oKmXJIL5",
+      "Gj6Yce3v": "uGTq42kW",
+      "T9PomCSv": "fg9dTRz9",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Veil 4.3.2 bundled by Sable 2.0.6 rewrites Interactive Foliage 2.2.1's legacy vertex shader and loses parentheses around its wind-direction ternary. The client hook puts the direction into a vector before Veil parses that single shader. SWAY 2.4.5 handles contact for the added foliage, with common roots for tall BetterEnd moss, End lilies and same-family aquatic columns. Interactive Foliage supplies quiet ambient movement without extra storm wind. MakeUp and Complementary disable their own foliage waves. The pinned defaults keep the GPU renderer available for Sable sublevels."
+  },
+  {
+    "targets": {
       "8aoMKplv": "83nCNSX4",
       "4I1XuqiY": "197m3VoU",
       "BVzZfTc1": "lwNx1nD1",
@@ -758,6 +768,16 @@
     },
     "files": [],
     "reason": "MakeUp Ultra Fast 9.6 skips its Nether background fog fill whenever Distant Horizons is active, exposing the outlines of fogged terrain where its color meets the background. The Iris include adapter applies the same fog tint only where both vanilla and distant depth are empty. It matches common/deferred_fragment.glsl SHA-256 6d6dbf4e7ca8a1818776a25fcc6bd0fc9597d0724e933642741f7cdd705ca5ac. The provider archive and shader options remain intact."
+  },
+  {
+    "targets": {
+      "IcERKldh": "j1z79Nh7",
+      "izsIPI7a": "t4YRxQug",
+      "YL57xq9U": "KduFYu4t",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "In the End, MakeUp Ultra Fast 9.6 replaces BetterEnd's textured sky and untextured stars with flat colors. The pinned Iris include adapter preserves each layer's original color and alpha. The native shader pipeline remains active in the End."
   },
   {
     "targets": {

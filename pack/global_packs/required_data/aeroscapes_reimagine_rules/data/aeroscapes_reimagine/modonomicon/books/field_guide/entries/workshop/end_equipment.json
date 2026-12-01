@@ -1,0 +1,27 @@
+{
+  "category": "workshop",
+  "name": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.name",
+  "description": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.summary",
+  "icon": {
+    "item": "betterend:thallasium_pickaxe"
+  },
+  "x": 29,
+  "y": 9,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.find_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.find_text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.finish_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.finish_text"
+    }
+  ]
+}

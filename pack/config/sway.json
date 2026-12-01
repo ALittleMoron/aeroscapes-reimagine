@@ -1,0 +1,6 @@
+{
+  "enabled": true,
+  "intensity": 0.65,
+  "maxDistance": 16.0,
+  "influenceRadius": 1.2
+}

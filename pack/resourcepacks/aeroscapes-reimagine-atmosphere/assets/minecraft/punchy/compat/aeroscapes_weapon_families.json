@@ -1,0 +1,108 @@
+{
+  "itemSpecific": {
+    "minecolonies:spear": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_spear_v2",
+          "attack_2": "attack_spear_v2",
+          "attack_3": "attack_spear_v2",
+          "attack_4": "attack_spear_v2",
+          "attack_5": "attack_spear_v2",
+          "attack_6": "attack_spear_v2"
+        }
+      ]
+    },
+    "betterend:iron_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:golden_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:diamond_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:netherite_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:thallasium_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:terminite_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    },
+    "betterend:aeternium_hammer": {
+      "betterCombat": [
+        {
+          "type": "melee_combo",
+          "attack_1": "attack_mace",
+          "attack_2": "attack_mace",
+          "attack_3": "attack_mace",
+          "attack_4": "attack_mace",
+          "attack_5": "attack_mace",
+          "attack_6": "attack_mace"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "category": "flight",
+  "name": "book.aeroscapes_reimagine.field_guide.flight.end.name",
+  "description": "book.aeroscapes_reimagine.field_guide.flight.end.summary",
+  "icon": {
+    "item": "minecraft:end_stone"
+  },
+  "x": 16,
+  "y": 21,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.end.name",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.end.travel"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.end.cache_title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.end.cache"
+    }
+  ]
+}

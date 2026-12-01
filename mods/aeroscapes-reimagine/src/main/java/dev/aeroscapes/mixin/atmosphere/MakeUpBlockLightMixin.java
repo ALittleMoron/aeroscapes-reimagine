@@ -13,10 +13,6 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(targets = "net.irisshaders.iris.shaderpack.include.IncludeGraph", remap = false)
 public abstract class MakeUpBlockLightMixin {
   private static final String MAKEUP_ARCHIVE = "/MakeUp-UltraFast-9.6.zip!/shaders/";
-  private static final String LIGHT_HASH =
-      "1e3a5340d9abd96a384716f5673913fffcb4b49251a6ec9a4eb62f212d9924ff";
-  private static final String DEFERRED_HASH =
-      "6d6dbf4e7ca8a1818776a25fcc6bd0fc9597d0724e933642741f7cdd705ca5ac";
 
   @ModifyReturnValue(
       method = "readFile(Ljava/nio/file/Path;)Ljava/lang/String;",
@@ -25,12 +21,37 @@ public abstract class MakeUpBlockLightMixin {
   private static String aeroscapes$repairMakeUpIncludes(String source, Path file) {
     if (!"jar".equals(file.getFileSystem().provider().getScheme())) return source;
     String path = file.toUri().getSchemeSpecificPart();
-    if (path.endsWith(MAKEUP_ARCHIVE + "common/deferred_fragment.glsl")
-        && DEFERRED_HASH.equals(Hashing.sha256().hashString(source, UTF_8).toString())) {
-      return aeroscapes$netherFog(source);
-    }
-    if (!path.endsWith(MAKEUP_ARCHIVE + "src/light_vertex.glsl")
-        || !LIGHT_HASH.equals(Hashing.sha256().hashString(source, UTF_8).toString())) return source;
+    int shaderRoot = path.lastIndexOf(MAKEUP_ARCHIVE);
+    if (shaderRoot < 0) return source;
+    String include = path.substring(shaderRoot + MAKEUP_ARCHIVE.length());
+    String expectedHash =
+        switch (include) {
+          case "src/light_vertex.glsl" ->
+              "1e3a5340d9abd96a384716f5673913fffcb4b49251a6ec9a4eb62f212d9924ff";
+          case "common/deferred_fragment.glsl" ->
+              "6d6dbf4e7ca8a1818776a25fcc6bd0fc9597d0724e933642741f7cdd705ca5ac";
+          case "common/skytextured_fragment.glsl" ->
+              "66f84f433232b5f59417e5395a096fb73e43cbe7df3de678eea7ed9179c08f05";
+          case "common/skybasic_vertex.glsl" ->
+              "a28921c7cc223ed5bf1232d1dc88806193dbb95d3fbd1b4f0a18dee4df53ee19";
+          case "common/skybasic_fragment.glsl" ->
+              "cc2311318ee03f3b8fb220b6f9b9adea711c64b92186dbe5b14e135985f8b58c";
+          default -> null;
+        };
+    if (expectedHash == null
+        || !expectedHash.equals(Hashing.sha256().hashString(source, UTF_8).toString()))
+      return source;
+    return switch (include) {
+      case "src/light_vertex.glsl" -> aeroscapes$weakBlockLight(source);
+      case "common/deferred_fragment.glsl" -> aeroscapes$netherFog(source);
+      case "common/skytextured_fragment.glsl" -> aeroscapes$endSkyTextures(source);
+      case "common/skybasic_vertex.glsl" -> aeroscapes$endStarTint(source);
+      case "common/skybasic_fragment.glsl" -> aeroscapes$endStars(source);
+      default -> source;
+    };
+  }
+
+  private static String aeroscapes$weakBlockLight(String source) {
     return source.replace(
         "#ifdef DYN_HAND_LIGHT",
         """
@@ -40,6 +61,45 @@ public abstract class MakeUpBlockLightMixin {
 
         #ifdef DYN_HAND_LIGHT\
         """);
+  }
+
+  private static String aeroscapes$endSkyTextures(String source) {
+    return source.replace(
+        "        #else\n            vec4 blockColor = vec4(ZENITH_DAY_COLOR, 1.0);",
+        """
+                #elif MC_VERSION == 12101
+                    vec4 blockColor = texture2D(tex, texcoord) * tintColor;
+                #else
+                    vec4 blockColor = vec4(ZENITH_DAY_COLOR, 1.0);\
+        """);
+  }
+
+  private static String aeroscapes$endStarTint(String source) {
+    return source.replace(
+        "    #else\n        star_data = vec4(0.0);",
+        """
+            #elif MC_VERSION == 12101
+                star_data = gl_Color;
+            #else
+                star_data = vec4(0.0);\
+        """);
+  }
+
+  private static String aeroscapes$endStars(String source) {
+    return source
+        .replace(
+            "        vec4 blockColor = vec4(0.0, 0.0, 0.0, 1.0);",
+            """
+                    #if MC_VERSION == 12101
+                        vec4 blockColor = star_data;
+                    #else
+                        vec4 blockColor = vec4(0.0, 0.0, 0.0, 1.0);
+                    #endif\
+            """)
+        .replace(
+            "    #if MC_VERSION >= 11604\n        blockColor.rgba =",
+            "    #if MC_VERSION >= 11604 && !(defined THE_END && MC_VERSION == 12101)\n"
+                + "        blockColor.rgba =");
   }
 
   private static String aeroscapes$netherFog(String source) {

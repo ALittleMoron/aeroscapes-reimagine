@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "aeroscapes_reimagine:end_observation_post",
+      "weight": 1
+    },
+    {
+      "structure": "aeroscapes_reimagine:end_field_shelter",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 10,
+    "salt": 73170472,
+    "locate_offset": [
+      8,
+      0,
+      8
+    ]
+  }
+}

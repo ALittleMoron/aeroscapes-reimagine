@@ -1,0 +1,16 @@
+{
+  "items": [
+    "betterend:thallasium_pickaxe",
+    "betterend:thallasium_axe",
+    "betterend:thallasium_shovel",
+    "betterend:thallasium_hoe",
+    "betterend:thallasium_sword",
+    "betterend:thallasium_helmet",
+    "betterend:thallasium_chestplate",
+    "betterend:thallasium_leggings",
+    "betterend:thallasium_boots"
+  ],
+  "base": [
+    "betterend:thallasium_ingot"
+  ]
+}

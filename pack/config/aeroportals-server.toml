@@ -1,0 +1,23 @@
+[teleport]
+match_player_portal_size = false
+clear_destination_blocks = false
+onboard_portal_jumps = false
+
+[safety]
+catch_falling_ships = false
+
+[travel_methods]
+disabled = [
+  "nether",
+  "aether",
+  "ars_nouveau",
+  "draconic",
+  "deeper_darker",
+  "create_teleporters",
+  "ender_gateway",
+  "pina_colada",
+  "telepastries",
+  "ae2_spatial",
+  "dimension_stack",
+  "kubejs",
+]

@@ -16,6 +16,7 @@ import org.jetbrains.annotations.Nullable;
 public final class WhaleEncounters {
   private static final int NETHER_ATTEMPTS = 12;
   private static final int NETHER_DISTANCE = 32;
+  private static final int END_ATTEMPTS = 8;
 
   /**
    * Whale voice volume. Entity sounds reach 16 blocks times a volume of at least one, so natural
@@ -36,8 +37,10 @@ public final class WhaleEncounters {
   public static @Nullable SkyWhale spawnNear(
       ServerLevel level, ServerPlayer player, RandomSource random) {
     boolean nether = level.dimension() == Level.NETHER;
-    if (player.isSpectator() || (!nether && level.dimension() != Level.OVERWORLD)) return null;
-    int attempts = nether ? NETHER_ATTEMPTS : 4;
+    boolean end = level.dimension() == Level.END;
+    if (player.isSpectator() || (!end && !nether && level.dimension() != Level.OVERWORLD))
+      return null;
+    int attempts = nether ? NETHER_ATTEMPTS : end ? END_ATTEMPTS : 4;
     for (int attempt = 0; attempt < attempts; attempt++) {
       double angle = angle(random.nextDouble() * Math.TAU, player.getYRot());
       int minimumDistance = SWConfig.spawnDistanceMin();
@@ -56,10 +59,10 @@ public final class WhaleEncounters {
       double z = player.getZ() + Math.sin(angle) * distance;
       var position = BlockPos.containing(x, y, z);
       if (!level.isLoaded(position)) continue;
-      WhaleVariety variety =
-          nether
-              ? WhaleHabitats.netherAt(level, position)
-              : WhaleHabitats.at(level, position, player.getOnPos());
+      WhaleVariety variety;
+      if (end) variety = WhaleHabitats.endAt(level, position, player.blockPosition());
+      else if (nether) variety = WhaleHabitats.netherAt(level, position);
+      else variety = WhaleHabitats.at(level, position, player.getOnPos());
       if (variety == null) continue;
       var whale = SWEntities.SKY_WHALE.get().create(level);
       if (whale == null) return null;
@@ -68,7 +71,7 @@ public final class WhaleEncounters {
       whale.yBodyRot = yaw;
       whale.yBodyRotO = yaw;
       if (!WhaleSpawnClearance.clear(level, whale, variety)) continue;
-      if (nether && !visible(level, player, whale)) continue;
+      if ((nether || end) && !visible(level, player, whale)) continue;
       whale.finalizeSpawn(
           level, level.getCurrentDifficultyAt(position), MobSpawnType.NATURAL, null);
       ((WhaleVariantAccess) whale).aeroscapes$variety(variety);

@@ -1,0 +1,16 @@
+{
+  "items": [
+    "betterend:terminite_pickaxe",
+    "betterend:terminite_axe",
+    "betterend:terminite_shovel",
+    "betterend:terminite_hoe",
+    "betterend:terminite_sword",
+    "betterend:terminite_helmet",
+    "betterend:terminite_chestplate",
+    "betterend:terminite_leggings",
+    "betterend:terminite_boots"
+  ],
+  "base": [
+    "betterend:terminite_ingot"
+  ]
+}

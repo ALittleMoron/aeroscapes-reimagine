@@ -6,6 +6,40 @@ Exact files, hashes, sides and embedded/API license differences live in [`metada
 
 Keep original upstream JARs byte-identical, retain notices, and prefer independently authored field-level integration over distributing complete modified upstream resources. Bind each change to exact provider/platform versions, distinguish artifact descriptors from file-specific terms, and preserve the scope of those terms when changing a dependency or extending an integration. Runtime processing does not itself relicense source material. Re-evaluate new scope using the actual files and applicable terms; do not treat the current pack's arrangement as blanket permission for future versions or other projects.
 
+[Interactive Foliage 2.2.1](https://modrinth.com/mod/mc2-interactive-foliage/version/oKmXJIL5)
+and [SWAY API 2.4.5](https://modrinth.com/mod/sway/version/uGTq42kW) are client-only
+NeoForge 1.21.1 files. Their declared required relationship is pinned. The
+pack links to the unchanged upstream artifacts. Interactive Foliage's project
+listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
+The companion uses SWAY's public block registration to extend the existing
+plant behavior to BetterNether, Luminous: Nether and BetterEnd.
+
+## End habitats in 0.14.0
+
+[BetterEnd: New Dawn 21.0.39](https://modrinth.com/mod/betterend-neoforge/version/j1z79Nh7) adds End
+biomes, wildlife and workshop materials. Its Minecraft 1.21.1 NeoForge JAR
+requires BCLib 21.0.14+, WorldWeaver 21.0.16+ and WunderLib 21.0.9+ on both sides.
+The existing library pins meet these declared minimums.
+
+The original JAR carries the MIT code notice. Its `LICENSE.ASSETS` credits
+Team BetterX for the infusion interface texture, updater icon and German
+language file under CC BY-NC-SA 4.0. The pack references the unchanged
+provider download. The [CurseForge file](https://www.curseforge.com/minecraft/mc-mods/betterend-neoforge/files/9306604)
+matches the Modrinth file metadata by SHA-512, SHA-1 and size.
+
+[Create: AeroPortals 1.3.6](https://www.curseforge.com/minecraft/mc-mods/create-aeroportals/files/9281419) supplies the
+Sable ship transfer handler for standard End portals. It runs on both sides and
+requires Sable 2.0.3 or newer within the 2.x series. The existing Sable 2.0.6
+and Create Aeronautics 1.3.2 pins provide the baseline. The pack enables its
+ordinary End route and keeps the existing behavior of Nether portals and
+falling ships. The transfer resolver targets the End obsidian platform going
+in and the Overworld shared spawn on the way back.
+
+The official CurseForge download matches the retained trial JAR byte-for-byte.
+The original JAR's descriptor and license file require both PolyForm Shield
+1.0.0 and PolyForm Perimeter 1.0.0. The CurseForge project page lists MIT.
+The pack uses the unchanged publisher download and retains its required notice.
+
 ## Settlement providers in 0.13.0
 
 [MCA Reborn 7.7.36](https://modrinth.com/mod/minecraft-comes-alive-reborn/version/S2Ln2tIn)

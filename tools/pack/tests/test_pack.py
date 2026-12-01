@@ -271,10 +271,14 @@ def export(tmp_path: Path, source: SourcePack, artifact: Artifact) -> ExportFixt
     return ExportFixture(tmp_path / "fixture.mrpack", source, artifact)
 
 
-def make_jar(manifest: str, *, bundled: bytes | None = None) -> bytes:
+def make_jar(
+    manifest: str, *, bundled: bytes | None = None, resources: dict[str, bytes] | None = None
+) -> bytes:
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w") as archive:
         archive.writestr("META-INF/neoforge.mods.toml", dedent(manifest))
+        for name, data in (resources or {}).items():
+            archive.writestr(name, data)
         if bundled is not None:
             archive.writestr("META-INF/jarjar/library.jar", bundled)
             archive.writestr(
@@ -677,6 +681,32 @@ def test_actual_jar_dependencies_are_checked_on_the_installed_side(
 
     with pytest.raises(PackError, match="client.*kotlinforforge"):
         audit_jars(tmp_path, (actual,), {}, manifest=source.manifest)
+
+
+def test_enchantment_from_a_bundled_mod_needs_an_immersive_enchanting_cost(
+    tmp_path: Path, artifact: Artifact, source: SourcePack
+) -> None:
+    path = tmp_path / artifact.filename
+    library = make_jar(
+        '[[mods]]\nmodId = "equipment"\n',
+        resources={"data/equipment/enchantment/raids/axe.json": b"{}"},
+    )
+    path.write_bytes(make_jar('[[mods]]\nmodId = "immersiveenchanting"\n', bundled=library))
+    installed = replace(artifact, sha512=digest(path, "sha512"))
+
+    with pytest.raises(PackError, match="Missing Immersive Enchanting costs.*equipment:raids/axe"):
+        audit_jars(tmp_path, (installed,), {}, manifest=source.manifest)
+
+    cost = (
+        "global_packs/required_data/rules/data/immersiveenchanting/"
+        "enchantment_costs/equipment/raids/axe.json"
+    )
+    audit_jars(
+        tmp_path,
+        (installed,),
+        {cost: b'{"enabled": false}'},
+        manifest=source.manifest,
+    )
 
 
 def test_fabric_mod_requires_bridge_and_api_on_client(

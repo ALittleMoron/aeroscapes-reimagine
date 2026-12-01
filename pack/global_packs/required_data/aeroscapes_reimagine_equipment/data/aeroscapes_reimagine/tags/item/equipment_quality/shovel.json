@@ -13,6 +13,9 @@
     "betternether:cincinnasite_shovel",
     "betternether:cincinnasite_shovel_diamond",
     "betternether:nether_ruby_shovel",
-    "betternether:flaming_ruby_shovel"
+    "betternether:flaming_ruby_shovel",
+    "betterend:thallasium_shovel",
+    "betterend:terminite_shovel",
+    "betterend:aeternium_shovel"
   ]
 }

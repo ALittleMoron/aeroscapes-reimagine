@@ -22,5 +22,17 @@
   "aeroscapes_reimagine:smithing_tongs_epic.label": "Эпическое",
   "aeroscapes_reimagine.equipment.smithing_tongs_epic.description": "При работе с горячим металлом с вероятностью 30% сохраняет прочность.",
   "aeroscapes_reimagine:smithing_tongs_legendary.label": "Легендарное",
-  "aeroscapes_reimagine.equipment.smithing_tongs_legendary.description": "При работе с горячим металлом с вероятностью 40% сохраняет прочность."
+  "aeroscapes_reimagine.equipment.smithing_tongs_legendary.description": "При работе с горячим металлом с вероятностью 40% сохраняет прочность.",
+  "aeroscapes_reimagine:betterend_hammer_poor.label": "Плохое",
+  "aeroscapes_reimagine.equipment.betterend_hammer_poor.description": "Обычный расход прочности при получении результата ковки.",
+  "aeroscapes_reimagine:betterend_hammer_ordinary.label": "Обычное",
+  "aeroscapes_reimagine.equipment.betterend_hammer_ordinary.description": "Обычный расход прочности при получении результата ковки.",
+  "aeroscapes_reimagine:betterend_hammer_fine.label": "Хорошее",
+  "aeroscapes_reimagine.equipment.betterend_hammer_fine.description": "При получении результата ковки с вероятностью 10% сохраняется одна единица прочности.",
+  "aeroscapes_reimagine:betterend_hammer_exceptional.label": "Отличное",
+  "aeroscapes_reimagine.equipment.betterend_hammer_exceptional.description": "При получении результата ковки с вероятностью 15% сохраняется одна единица прочности.",
+  "aeroscapes_reimagine:betterend_hammer_epic.label": "Эпическое",
+  "aeroscapes_reimagine.equipment.betterend_hammer_epic.description": "При получении результата ковки с вероятностью 20% сохраняется одна единица прочности.",
+  "aeroscapes_reimagine:betterend_hammer_legendary.label": "Легендарное",
+  "aeroscapes_reimagine.equipment.betterend_hammer_legendary.description": "При получении результата ковки с вероятностью 25% сохраняется одна единица прочности."
 }

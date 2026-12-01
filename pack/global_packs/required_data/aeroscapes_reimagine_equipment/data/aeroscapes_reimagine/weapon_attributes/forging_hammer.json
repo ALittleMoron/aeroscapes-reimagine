@@ -1,0 +1,12 @@
+{
+  "parent": "bettercombat:hammer",
+  "attributes": {
+    "pose": "",
+    "two_handed": false,
+    "attacks": [
+      {
+        "animation": "bettercombat:one_handed_slam"
+      }
+    ]
+  }
+}

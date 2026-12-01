@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
@@ -18,6 +19,11 @@ public final class WhaleHabitats {
   private static final int NETHER_HABITAT_DEPTH = 32;
   private static final ResourceKey<Biome> FLOODED_DELTAS =
       ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betternether:flooded_deltas"));
+
+  private static final ResourceKey<Biome> CRYSTAL_MOUNTAINS =
+      ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betterend:crystal_mountains"));
+  private static final ResourceKey<Biome> FOGGY_MUSHROOMLAND =
+      ResourceKey.create(Registries.BIOME, ResourceLocation.parse("betterend:foggy_mushroomland"));
 
   private WhaleHabitats() {}
 
@@ -30,6 +36,10 @@ public final class WhaleHabitats {
    * the ground the encountering player stands on supplies the habitat instead of the void biome.
    */
   public static WhaleVariety at(ServerLevel level, BlockPos position, BlockPos fallbackGround) {
+    if (level.dimension() == Level.END) {
+      var form = endAt(level, position, null);
+      return form == null ? WhaleVariety.STONE : form;
+    }
     if (!level.isLoaded(position)) return WhaleVariety.STONE;
     var surface = surfaceBelow(level, position);
     if (surface == null && fallbackGround != null && level.isLoaded(fallbackGround)) {
@@ -61,6 +71,23 @@ public final class WhaleHabitats {
     if (position.getY() < 32 || biomeId.contains("lush")) return WhaleVariety.MOSS;
     if (biome.is(BiomeTags.IS_FOREST) || biome.is(BiomeTags.IS_JUNGLE)) return WhaleVariety.ROOTED;
     return WhaleVariety.STONE;
+  }
+
+  /** An outer island supplies its habitat even when a candidate is over its open edge. */
+  public static @Nullable WhaleVariety endAt(
+      ServerLevel level, BlockPos position, @Nullable BlockPos observer) {
+    if (!level.isLoaded(position)) return null;
+    var surface = surfaceBelow(level, position);
+    if (surface == null && observer != null) {
+      var ground = observer.below();
+      if (!level.isLoaded(ground)) return null;
+      surface = level.getBlockState(ground).canOcclude() ? ground : surfaceBelow(level, observer);
+    }
+    if (surface == null) return null;
+    var biome = level.getBiome(surface);
+    if (biome.is(CRYSTAL_MOUNTAINS)) return WhaleVariety.END_CRYSTAL;
+    if (biome.is(FOGGY_MUSHROOMLAND)) return WhaleVariety.END_FUNGAL;
+    return null;
   }
 
   /** The uninterrupted air column connects a Nether encounter to the habitat below it. */

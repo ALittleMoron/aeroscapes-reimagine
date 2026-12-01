@@ -4,6 +4,26 @@ description: Version history.
 status: available
 ---
 
+## 0.14.0
+
+- Explore BetterEnd habitats across the outer islands and find two kinds of sky whale.
+- Land at observation posts and field shelters for supplies. Use Explorer’s Compass to search for them.
+- Forge and reforge thallasium equipment. Reforged BetterEnd hammers can save wear while forging.
+- Recover expedition caches from End ships and End Castle vaults. Elytra keep their names and enchantments as keepsakes, with item flight disabled.
+- Take a loaded airship and its pilot through the ordinary End portals.
+- Find built airships farther apart in newly generated terrain.
+- Grass, leaves and underwater plants sway gently, even in storms. More grasses, vines, mosses and water plants bend when brushed, and the linked parts of tall moss and kelp move together.
+- Fixed trade previews accessing the client world’s random generator off-thread.
+- Add handheld 3D models for eleven MineColonies tools and weapons. The MineColonies spear has a single point in the hand and in flight.
+- Add Better Combat attacks for 31 modded melee weapons and tools, including the MineColonies spear and BetterEnd hammers. The cardboard sword uses a combat animation and keeps its single-target knockback.
+- MakeUp Ultra Fast 9.6 stays active in the End and draws BetterEnd’s sky layers.
+- Fixed an Immersive Enchanting warning about MineColonies’ Raider Damage enchantment. Pack builds now check for missing costs for modded enchantments.
+- Fixed a server crash on reopening a single-player world when MCA Reborn still had villagers queued from the previous world.
+- Cast Firebolt for mana with the Pharaoh Scepter as soon as you find it. It uses a short staff motion, and the desert camp pharaoh can drop it.
+- Find flowering shrubs on newly generated small outer islands, End barrens, Dust Wastelands and the rocky surfaces of Painted Mountains.
+- Add held models for the MineColonies clipboard, quest log and colony atlas, plus work motions for the forest tool, hive tool and scan analyzer.
+- Restore the slingshot’s native first-person draw.
+
 ## 0.13.0
 
 - Meet MCA Reborn residents in island villages and isolated dwellings. Talk, trade and develop relationships.

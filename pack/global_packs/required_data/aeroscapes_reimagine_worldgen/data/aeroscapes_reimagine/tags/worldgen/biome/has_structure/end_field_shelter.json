@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "betterend:umbrella_jungle",
+      "required": false
+    },
+    {
+      "id": "betterend:shadow_forest",
+      "required": false
+    },
+    {
+      "id": "betterend:lantern_woods",
+      "required": false
+    },
+    {
+      "id": "betterend:neon_oasis",
+      "required": false
+    },
+    {
+      "id": "betterend:foggy_mushroomland",
+      "required": false
+    }
+  ]
+}

@@ -18,13 +18,18 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -115,17 +120,106 @@ public final class WhaleEncounterRegression {
               "The entire rejected placement area remains unloaded");
         }
       }
-      var end = level.getServer().getLevel(Level.END);
-      require(end != null, "Native End exists for the dimension exclusion");
-      var visitor = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(end);
-      require(
-          !WhaleEncounters.trySpawnNear(end, visitor, RandomSource.create(42)),
-          "Whales cannot be placed in the End");
     } finally {
       for (var entity : whales(level, center)) entity.discard();
       level.setBlockAndUpdate(floor, previous);
       level.getServer().getWorldData().overworldData().setGameTime(originalTime);
     }
+  }
+
+  public static void verifyEnd(ServerLevel level) {
+    require(level != null && level.dimension() == Level.END, "Expected the native End");
+    verifyEndHabitat(level, "betterend:crystal_mountains", WhaleVariety.END_CRYSTAL);
+    verifyEndHabitat(level, "betterend:foggy_mushroomland", WhaleVariety.END_FUNGAL);
+    LOGGER.info("End whale regression passed: seed={}", level.getSeed());
+  }
+
+  private static void verifyEndHabitat(ServerLevel level, String id, WhaleVariety expected) {
+    var habitat = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(id));
+    var origin = findEndObserver(level, habitat, expected);
+    loadAround(level, origin, 6);
+    var data = level.getServer().getWorldData().overworldData();
+    long originalTime = data.getGameTime();
+    try (var session =
+        TestShipPlayerSession.create(
+            level,
+            UUID.fromString("cf9b8dd1-19e8-4d99-99bd-574b171c24d1"),
+            "EndWhales",
+            Vec3.atBottomCenterOf(origin),
+            null)) {
+      var player = session.player;
+      player.setGameMode(GameType.SURVIVAL);
+      var event = new LevelTickEvent.Post(() -> true, level);
+      data.setGameTime(1);
+      WhaleSpawner.onLevelTick(event);
+      require(whales(level, origin).isEmpty(), "End uses the native spawn interval");
+
+      data.setGameTime(0);
+      level.getRandom().setSeed(917);
+      SkyWhale target = null;
+      for (int opportunity = 0; opportunity < 180 && target == null; opportunity++) {
+        player.setYRot(opportunity * 137 % 360);
+        WhaleSpawner.onLevelTick(event);
+        for (var whale : whales(level, origin)) {
+          var form = ((WhaleVariantAccess) whale).aeroscapes$variety();
+          require(
+              form == WhaleHabitats.endAt(level, whale.blockPosition(), player.blockPosition()),
+              "A natural End whale matches the loaded island habitat");
+          require(WhaleSpawnClearance.clear(level, whale), "End whale clears its whole body");
+          require(
+              !whale.getPersistentData().hasUUID(WhalePods.LEADER),
+              "An End encounter places a single whale");
+          if (form == expected) target = whale;
+          else whale.discard();
+        }
+      }
+      require(target != null, "Native scheduler did not place " + expected + " near " + origin);
+      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleSpawner.onLevelTick(event);
+      require(
+          whales(level, origin).size() == SWConfig.maxNearbyWhales(),
+          "End encounters respect the native nearby population cap");
+
+      var restored = SWEntities.SKY_WHALE.get().create(level);
+      require(restored != null, "Native End whale can be restored");
+      restored.load(target.saveWithoutId(new CompoundTag()));
+      require(
+          ((WhaleVariantAccess) restored).aeroscapes$variety() == expected
+              && restored.getUUID().equals(target.getUUID())
+              && restored.position().equals(target.position()),
+          "End encounter keeps form, identity and position through native NBT");
+      LOGGER.info(
+          "End whale encounter: seed={} habitat={} observer={} whale={} form={}",
+          level.getSeed(),
+          id,
+          origin,
+          target.blockPosition(),
+          expected.id());
+    } finally {
+      for (var whale : whales(level, origin)) whale.discard();
+      data.setGameTime(originalTime);
+    }
+  }
+
+  private static BlockPos findEndObserver(
+      ServerLevel level, ResourceKey<Biome> habitat, WhaleVariety expected) {
+    var located =
+        level.findClosestBiome3d(
+            holder -> holder.is(habitat), new BlockPos(1536, 64, 0), 4800, 64, 16);
+    require(located != null, "Missing native End habitat " + habitat.location());
+    var center = located.getFirst();
+    for (BlockPos column :
+        BlockPos.betweenClosed(center.offset(-48, 0, -48), center.offset(48, 0, 48))) {
+      if ((column.getX() & 7) != 0 || (column.getZ() & 7) != 0) continue;
+      level.getChunk(column);
+      int surface =
+          level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, column.getX(), column.getZ());
+      if (surface <= level.getMinBuildHeight() || surface + 70 >= level.getMaxBuildHeight())
+        continue;
+      var observer = column.atY(surface + 27);
+      if (WhaleHabitats.endAt(level, observer, null) == expected) return observer;
+    }
+    throw new IllegalStateException(
+        "Missing finished ground for " + habitat.location() + " near " + center);
   }
 
   public static void verifyNether(ServerLevel level) {

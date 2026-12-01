@@ -1,0 +1,8 @@
+{
+  "items": [
+    "betterend:iron_hammer"
+  ],
+  "base": [
+    "minecraft:iron_ingot"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.end",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BetterEndSpikesMixin",
+    "BetterEndBookMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

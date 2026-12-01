@@ -17,6 +17,7 @@
     "minecraft:white_candle",
     "minecraft:light_gray_candle",
     "paraglider:paraglider",
-    "paraglider:deku_leaf"
+    "paraglider:deku_leaf",
+    "supplementaries:slingshot"
   ]
 }

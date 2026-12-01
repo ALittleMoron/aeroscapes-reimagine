@@ -14,4 +14,10 @@ status: available
 
 Полные соответствующие исходники собственного мода и инструкции сборки поставляются в `licenses/aeroscapes-reimagine-source.zip`; `SOURCE-MANIFEST.json` указывает соответствующий бинарный файл. Оригинальные сторонние JAR сохраняют свои лицензии. Для адаптированных данных Nature’s Spirit авторство Team Hibiscus и полный текст MIT сохранены в `licenses/Natures-Spirit-data-MIT.txt`.
 
+[BetterEnd: New Dawn](https://modrinth.com/mod/betterend-neoforge/version/j1z79Nh7) от Raijin и участников BetterX добавляет биомы Края. Автор материалов, перечисленных в оригинальном JAR под лицензией CC BY-NC-SA 4.0, указан там как Team BetterX.
+
+[Create: AeroPortals](https://www.curseforge.com/minecraft/mc-mods/create-aeroportals/files/9281419) от breakinblocks обеспечивает перенос дирижаблей через порталы Края. В оригинальном файле правообладателем указана Saymayhem LLC и приложены обе лицензии PolyForm.
+
+[Interactive Foliage](https://modrinth.com/mod/mc2-interactive-foliage) от KartO и [SWAY API](https://modrinth.com/mod/sway) от RazorPlay01 оживляют растения, когда игроки проходят мимо.
+
 Русская локализация дополнена выбранными переводами [BMP Translations / BMProjects](https://github.com/BMProjects-Development/BMP-Translations) под CC BY-SA 4.0, [Create: Food](https://modrinth.com/mod/create-food) от AverageAnime и соавторов под GPL-3.0-only, [Item Descriptions](https://modrinth.com/mod/item-descriptions) от cassiancc и соавторов под MIT и [Jade](https://modrinth.com/mod/jade) от Snownee и соавторов под CC BY-NC-SA 4.0. Переводы настроек на основе [Quark](https://modrinth.com/mod/quark) и [Zeta](https://modrinth.com/mod/zeta) сохраняют CC BY-NC-SA 3.0. Остальные дополнения перевода подготовлены для Reimagine. В уведомлениях собственного мода указаны выбранные источники, изменения и отдельные тексты лицензий.

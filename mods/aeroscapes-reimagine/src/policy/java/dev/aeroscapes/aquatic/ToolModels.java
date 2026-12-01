@@ -52,6 +52,7 @@ final class ToolModels {
     CannonWormModels.addResources(assets, output);
     FarmingEquipmentModels.addResources(assets, output);
     PaintingEquipmentModels.addResources(assets, output);
+    MineColoniesEquipmentModels.addResources(assets, output);
     brushScale(assets, output);
     ArchaeologyBrushModels.addPalettes(assets, output, generated.textures());
     EquipmentModels.text(

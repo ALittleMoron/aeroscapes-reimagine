@@ -39,12 +39,15 @@ public final class SkyWhaleArtwork {
           "sandstone",
           "reef",
           "snow",
-          "cloud");
+          "cloud",
+          "end_crystal",
+          "end_fungal");
   private static final String SOURCE = "assets/skywhales/";
   private static final String SOURCE_SHA512 =
       "ebecabc1ddb97acce6742ea62730e59dcd878fb68997086c766df7b50cba790216b22fac4b675ae7e1251af4092fde9f1bccb302b302489c3ec51584c09e9342";
   private static final String OWNED = "assets/aeroscapes_reimagine/";
-  private static final Set<String> ORGANIC = Set.of("moss", "rooted", "fungal", "reef");
+  private static final Set<String> ORGANIC =
+      Set.of("moss", "rooted", "fungal", "reef", "end_fungal");
   private static final List<String> FACES = List.of("north", "south", "east", "west", "up", "down");
 
   private SkyWhaleArtwork() {}
@@ -69,7 +72,7 @@ public final class SkyWhaleArtwork {
     Files.writeString(
         resources.resolve(OWNED + "whales/material_layout.json"), json.toJson(layouts) + "\n");
     System.out.println(
-        "Generated thirteen biome whale anatomies and explicit installed-material layouts");
+        "Generated " + VARIANTS.size() + " biome whale anatomies and installed-material layouts");
   }
 
   static NativeArt nativeArt() throws IOException {
@@ -346,6 +349,36 @@ public final class SkyWhaleArtwork {
         slots[1] = coat;
         slots[4] = surface("minecraft:block/ice");
       }
+      case "end_crystal" -> {
+        skin = surface("betterend:block/violecite");
+        coat =
+            surface(
+                "betterend:block/crystal_moss_side",
+                "betterend:block/crystal_moss_top",
+                "minecraft:block/end_stone");
+        edge = surface("betterend:block/flavolite");
+        growth = surface("betterend:block/aurora_crystal");
+        slots = repeated(skin);
+        slots[1] = growth;
+        slots[2] = coat;
+      }
+      case "end_fungal" -> {
+        skin =
+            surface(
+                "betterend:block/mossy_glowshroom_log_side",
+                "betterend:block/mossy_glowshroom_log_top",
+                "betterend:block/mossy_glowshroom_log_top");
+        coat = surface("betterend:block/end_moss_top");
+        edge = surface("minecraft:block/end_stone");
+        growth =
+            surface(
+                "betterend:block/mossy_glowshroom_cap_transition",
+                "betterend:block/mossy_glowshroom_cap",
+                "betterend:block/mossy_glowshroom_hymenophore_1");
+        slots = repeated(skin);
+        slots[1] = growth;
+        slots[2] = surface("betterend:block/mossy_glowshroom_hymenophore_1");
+      }
       case "cloud" -> {
         skin = surface("minecraft:block/powder_snow");
         coat = surface("minecraft:block/calcite");
@@ -460,6 +493,8 @@ public final class SkyWhaleArtwork {
           case "reef" -> "minecraft:block/clay";
           case "snow" -> "minecraft:block/blue_ice";
           case "cloud" -> "minecraft:block/diorite";
+          case "end_crystal" -> "betterend:block/flavolite";
+          case "end_fungal" -> "betterend:block/end_moss_top";
           default -> throw new IllegalArgumentException("Unknown whale variety " + variant);
         });
   }
@@ -829,6 +864,52 @@ public final class SkyWhaleArtwork {
         rig.eyeY = 56;
         rig.eyeZ = -205;
       }
+      case "end_crystal" -> {
+        sections(
+            rig,
+            "head",
+            new int[][] {
+              {-250, 42, 19, 46, 82},
+              {-208, 44, 31, 38, 105},
+              {-164, 48, 39, 36, 123},
+              {-116, 47, 45, 30, 127}
+            });
+        sections(
+            rig,
+            "body",
+            new int[][] {{-69, 44, 47, 21, 127}, {-25, 45, 40, 22, 112}, {20, 59, 28, 27, 93}});
+        jaw(
+            rig,
+            new int[][] {{-242, 39, 17, 31, 44}, {-203, 54, 27, 24, 38}, {-149, 75, 31, 19, 34}});
+        fins(rig, 102, 45, 8, 22);
+        tail(rig, 20, 91, 9, 4);
+        rig.eyeHalfWidth = 31;
+        rig.eyeY = 64;
+        rig.eyeZ = -202;
+      }
+      case "end_fungal" -> {
+        sections(
+            rig,
+            "head",
+            new int[][] {
+              {-237, 25, 42, 44, 87},
+              {-212, 42, 55, 31, 104},
+              {-170, 54, 53, 26, 122},
+              {-116, 47, 48, 24, 128}
+            });
+        sections(
+            rig,
+            "body",
+            new int[][] {{-69, 41, 55, 16, 136}, {-28, 49, 50, 21, 131}, {21, 59, 40, 26, 109}});
+        jaw(
+            rig,
+            new int[][] {{-227, 37, 29, 27, 43}, {-190, 60, 42, 16, 31}, {-130, 62, 35, 13, 26}});
+        fins(rig, 88, 62, 11, 10);
+        tail(rig, 25, 95, 17, -6);
+        rig.eyeHalfWidth = 55;
+        rig.eyeY = 57;
+        rig.eyeZ = -206;
+      }
       case "cloud" -> {
         sections(
             rig,
@@ -1114,8 +1195,67 @@ public final class SkyWhaleArtwork {
       case "sandstone" -> sandstone(rig);
       case "reef" -> reef(rig);
       case "cloud" -> cloud(rig);
+      case "end_crystal" -> endCrystal(rig);
+      case "end_fungal" -> endFungal(rig);
       default -> throw new IllegalArgumentException("Unknown whale " + variant);
     }
+  }
+
+  private static void endCrystal(Rig rig) {
+    // Exposed seams leave a long, rising spine and two broken clusters on the shoulders.
+    block(rig, "head", -11, 116, -153, 28, 8, 37, 2);
+    block(rig, "head", -16, 122, -111, 35, 7, 39, 2);
+    block(rig, "body", -19, 122, -66, 37, 9, 34, 2);
+    block(rig, "body", -15, 107, -25, 32, 8, 29, 2);
+    auroraShard(rig, "head", 1, 120, -145, 12, 24, -13);
+    auroraShard(rig, "head", -8, 123, -121, 13, 36, 11);
+    auroraShard(rig, "head", 12, 127, -99, 15, 40, -16);
+    auroraShard(rig, "body", -5, 127, -56, 16, 54, 8);
+    auroraShard(rig, "body", 13, 126, -42, 12, 32, -22);
+    auroraShard(rig, "body", -8, 112, -17, 13, 36, 15);
+    auroraShard(rig, "body", 5, 111, -2, 10, 20, -12);
+    // Two mineral veins are partly visible from below the flight line.
+    sideInlay(rig, "head", -1, 39, 68, -154, 11, 26, 1);
+    sideInlay(rig, "body", 1, 47, 71, -60, 10, 25, 1);
+  }
+
+  private static void auroraShard(
+      Rig rig, String bone, int x, int y, int z, int width, int height, int tilt) {
+    int shoulder = height * 3 / 4;
+    int[][] tiers = {
+      {width, -3, shoulder + 3},
+      {width - 4, shoulder, height - shoulder - 3},
+      {width - 8, height - 3, 3}
+    };
+    for (int[] tier : tiers) {
+      int size = tier[0];
+      var piece = block(rig, bone, x - size / 2, y + tier[1], z - size / 2, size, tier[2], size, 1);
+      piece.add("pivot", numbers(x, y, z));
+      piece.add("rotation", numbers(0, tilt / 2, tilt));
+    }
+  }
+
+  private static void endFungal(Rig rig) {
+    // Basal gills extend under the cap and remain visible below the whale.
+    endShelf(rig, "head", -41, 89, -140, 42, 35, -1);
+    endShelf(rig, "head", -39, 72, -113, 35, 27, -1);
+    endShelf(rig, "body", 43, 95, -49, 46, 37, 1);
+    endShelf(rig, "body", 39, 77, -23, 35, 31, 1);
+    endShelf(rig, "body", 32, 61, 10, 26, 24, 1);
+    block(rig, "head", -23, 117, -163, 13, 13, 15, 0);
+    block(rig, "head", -32, 128, -170, 33, 6, 29, 2);
+    block(rig, "head", -28, 134, -168, 25, 6, 24, 1);
+    block(rig, "body", 2, 129, -25, 14, 16, 14, 0);
+    block(rig, "body", -3, 143, -32, 30, 5, 27, 2);
+    block(rig, "body", 0, 148, -30, 24, 5, 23, 1);
+  }
+
+  private static void endShelf(
+      Rig rig, String bone, int rootX, int y, int z, int width, int depth, int side) {
+    int front = side < 0 ? rootX - width + 5 : rootX - 5;
+    block(rig, bone, front + 3, y, z - depth / 2 + 3, width - 6, 4, depth - 6, 2);
+    block(rig, bone, front, y + 4, z - depth / 2, width, 6, depth, 1);
+    block(rig, bone, front + 4, y + 10, z - depth / 2 + 4, width - 8, 3, depth - 8, 1);
   }
 
   private static void stone(Rig rig) {

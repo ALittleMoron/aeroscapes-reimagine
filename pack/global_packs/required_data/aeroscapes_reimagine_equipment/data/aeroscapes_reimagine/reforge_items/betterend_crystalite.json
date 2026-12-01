@@ -1,0 +1,11 @@
+{
+  "items": [
+    "betterend:crystalite_helmet",
+    "betterend:crystalite_chestplate",
+    "betterend:crystalite_leggings",
+    "betterend:crystalite_boots"
+  ],
+  "base": [
+    "betterend:terminite_ingot"
+  ]
+}

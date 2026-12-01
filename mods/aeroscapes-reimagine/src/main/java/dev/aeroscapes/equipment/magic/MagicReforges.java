@@ -3,6 +3,7 @@ package dev.aeroscapes.equipment.magic;
 import dev.aeroscapes.equipment.ReforgeProfiles;
 import dev.aeroscapes.equipment.armor.ArmorProficiency;
 import dev.aeroscapes.equipment.combat.ArmorSpecialties;
+import dev.aeroscapes.magic.PharaohScepter;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
 import io.redspace.ironsspellbooks.api.events.SpellPreCastEvent;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
@@ -162,11 +163,14 @@ public final class MagicReforges {
     }
 
     int now = player.tickCount;
-    applyStaffDiscount(event, player, state, prepared, now);
+    boolean scepter = PharaohScepter.isCasting(player, magic);
+    if (!scepter) applyStaffDiscount(event, player, state, prepared, now);
     String bookSlot = magic.getCastingEquipmentSlot();
     var book = castBook(player, bookSlot);
     ItemStack matchedStaff =
-        player.getMainHandItem() == prepared.mainHand() ? prepared.mainHand() : ItemStack.EMPTY;
+        !scepter && player.getMainHandItem() == prepared.mainHand()
+            ? prepared.mainHand()
+            : ItemStack.EMPTY;
     ItemStack matchedBook = book == prepared.bookAt(bookSlot) ? book : ItemStack.EMPTY;
     MagicSpecialties.paidCast(event, player, matchedStaff, matchedBook, bookSlot);
     if (ReforgeProfiles.has(book, BOOK) && book == prepared.bookAt(bookSlot)) {

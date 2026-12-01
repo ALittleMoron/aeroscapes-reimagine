@@ -97,6 +97,7 @@ public final class AeroscapesReimagine {
     CrystalResonance.register(modBus);
     CliffHabitats.register(modBus);
     IslandStopStructure.register(modBus);
+    EndDiscoveryStructure.register(modBus);
     AirborneExpeditionStructure.register(modBus);
     dev.aeroscapes.sky.cargo.LostCargoBalloon.register(modBus);
     WildlifeReactions.register();

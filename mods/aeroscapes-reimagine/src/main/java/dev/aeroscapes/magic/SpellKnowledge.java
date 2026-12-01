@@ -143,7 +143,12 @@ public final class SpellKnowledge {
     String reason;
     if (!player.isAlive() || player.isSpectator()) reason = "state";
     else if (!spell.isEnabled()) reason = "disabled";
-    else if (source != CastSource.SCROLL && !hasAccess(skills)) reason = "magic_access";
+    else if (PharaohScepter.matches(item)) {
+      reason =
+          PharaohScepter.allows(player, item, spell.getSpellId(), level, source)
+              ? ""
+              : "equipment_required";
+    } else if (source != CastSource.SCROLL && !hasAccess(skills)) reason = "magic_access";
     else if (source == CastSource.SPELLBOOK && accessory != null && accessory.matches(item)) {
       if (accessory.equipped(player) != item) reason = "equipment_required";
       else if (!PreparedAbilities.loadout(player).contains(accessory.id)) reason = "unprepared";
@@ -182,6 +187,8 @@ public final class SpellKnowledge {
     return magic.isCasting()
         && spell.getSpellId().equals(magic.getCastingSpellId())
         && source == magic.getCastSource()
+        && (!PharaohScepter.matches(magic.getPlayerCastingItem())
+            || PharaohScepter.isCasting(player, magic))
         && canStart(spell, player, magic.getPlayerCastingItem(), level, source, true);
   }
 

@@ -279,8 +279,8 @@ public final class SkyLifeContractTest {
     JsonObject all = read(directory.resolve("all_whales.json"));
     Set<String> forms = all.getAsJsonObject("criteria").keySet();
     Set<String> expected = new HashSet<>();
-    for (var variety : WhaleVariety.values()) expected.add(variety.id());
-    require(forms.equals(expected), "The challenge covers every whale form");
+    for (var variety : WhaleVariety.values()) if (!variety.isEndForm()) expected.add(variety.id());
+    require(forms.equals(expected), "The existing challenge retains its original whale forms");
     for (var variety : WhaleVariety.values()) {
       JsonObject advancement = read(directory.resolve("whale_" + variety.id() + ".json"));
       JsonArray conditions =
@@ -296,6 +296,8 @@ public final class SkyLifeContractTest {
           text.contains("AeroscapesWhaleVariety:\\\"" + variety.id() + "\\\""),
           "Journal entry reads the saved form: " + variety.id());
       require(text.contains(WhalePreviewCommands.PREVIEW_TAG), "Previews are excluded");
+      if (variety.isEndForm())
+        require(text.contains("minecraft:the_end"), "New whale captures happen in the End");
     }
     Path languages =
         root.resolve(

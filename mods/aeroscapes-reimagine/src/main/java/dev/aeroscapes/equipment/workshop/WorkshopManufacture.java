@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 
 public final class WorkshopManufacture {
@@ -16,6 +17,7 @@ public final class WorkshopManufacture {
   private static final Set<String> ARMS =
       Set.of("sword", "sword_blade", "helmet", "chestplate", "leggings", "boots");
   private static final Set<String> STARTER_TOOLS = Set.of("stone", "copper");
+  private static final Set<String> END_METALS = Set.of("thallasium", "terminite", "aeternium");
 
   private WorkshopManufacture() {}
 
@@ -38,10 +40,16 @@ public final class WorkshopManufacture {
     if (requiredTalent(id, false) != null) return !id.getPath().endsWith("_blade");
     String path = id.getPath();
     int separator = path.indexOf('_');
-    if (separator < 0 || !STARTER_TOOLS.contains(path.substring(0, separator))) return false;
-    if (!WORKSHOP.equals(id.getNamespace()) && !"minecraft".equals(id.getNamespace())) return false;
+    if (separator < 0) return false;
+    String material = path.substring(0, separator);
     String kind = path.substring(separator + 1);
-    return TOOLS.contains(kind) || (ARMS.contains(kind) && !kind.endsWith("_blade"));
+    if (!TOOLS.contains(kind) && (!ARMS.contains(kind) || kind.endsWith("_blade"))) return false;
+    if ("betterend".equals(id.getNamespace())) {
+      return END_METALS.contains(material)
+          || ("crystalite".equals(material) && stack.getItem() instanceof ArmorItem);
+    }
+    return STARTER_TOOLS.contains(material)
+        && (WORKSHOP.equals(id.getNamespace()) || "minecraft".equals(id.getNamespace()));
   }
 
   static String requiredTalent(ResourceLocation item, boolean forge) {

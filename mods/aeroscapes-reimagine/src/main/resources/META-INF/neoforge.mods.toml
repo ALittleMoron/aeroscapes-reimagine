@@ -149,6 +149,12 @@ config = "aeroscapes_reimagine.hex.mixins.json"
 [[mixins]]
 config = "aeroscapes_reimagine.hex_quality.mixins.json"
 
+[[mixins]]
+config = "aeroscapes_reimagine.end.mixins.json"
+
+[[mixins]]
+config = "aeroscapes_reimagine.betterend.mixins.json"
+
 [[dependencies.aeroscapes_reimagine]]
 modId = "neoforge"
 type = "required"
@@ -190,3 +196,6 @@ type = "required"
 versionRange = "[4.1.0.8]"
 ordering = "AFTER"
 side = "BOTH"
+
+[[mixins]]
+config = "aeroscapes_reimagine.minecolonies.mixins.json"

@@ -1,0 +1,64 @@
+{
+  "name": "Ритуал насыщения",
+  "icon": "betterend:infusion_pedestal",
+  "read_by_default": true,
+  "category": "betterend:rituals",
+  "pages": [
+    {
+      "type": "text",
+      "text": "Используйте ритуал, чтобы насытить предметы силой стихий."
+    },
+    {
+      "type": "crafting",
+      "title": "Расстановка пьедесталов",
+      "text": "Сделайте пьедестал насыщения и восемь обычных пьедесталов любого вида.",
+      "recipe": "betterend:infusion_pedestal"
+    },
+    {
+      "type": "image",
+      "text": "Поставьте пьедестал насыщения в центре, а остальные расположите вокруг него.",
+      "border": true,
+      "images": [
+        "betterend:textures/images/infusion_ritual/infusion_ritual_start.png",
+        "betterend:textures/images/infusion_ritual/infusion_ritual_full.png"
+      ]
+    },
+    {
+      "type": "image",
+      "title": "Насыщение",
+      "text": "После установки пьедесталов можно разместить ингредиенты.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/infusion_ritual/ritual_structure.png"
+      ]
+    },
+    {
+      "type": "image",
+      "text": "Положите основной ингредиент в центр, а катализаторы разложите на остальных пьедесталах.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/infusion_ritual/ritual_ready.png"
+      ]
+    },
+    {
+      "type": "text",
+      "text": "Рецепты видны в EMI. Чтобы начать, положите основной ингредиент последним или нажмите на центральный пьедестал правой кнопкой мыши."
+    },
+    {
+      "type": "image",
+      "text": "Дождитесь завершения ритуала.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/infusion_ritual/ritual_started.png"
+      ]
+    },
+    {
+      "type": "image",
+      "text": "Заберите готовый предмет с центрального пьедестала.",
+      "border": false,
+      "images": [
+        "betterend:textures/images/infusion_ritual/ritual_finished.png"
+      ]
+    }
+  ]
+}

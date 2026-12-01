@@ -1,0 +1,21 @@
+{
+  "parent": "bettercombat:pickaxe",
+  "attributes": {
+    "category": "throwing_tool",
+    "range_bonus": 0,
+    "two_handed": false,
+    "pose": "",
+    "attacks": [
+      {
+        "hitbox": "FORWARD_BOX",
+        "damage_multiplier": 1,
+        "angle": 60,
+        "upswing": 0.5,
+        "animation": "bettercombat:one_handed_slash_horizontal_right",
+        "swing_sound": {
+          "id": "bettercombat:pickaxe_swing"
+        }
+      }
+    ]
+  }
+}

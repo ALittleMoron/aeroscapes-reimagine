@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "betterend:amber_land",
+      "required": false
+    },
+    {
+      "id": "betterend:glowing_grasslands",
+      "required": false
+    },
+    {
+      "id": "betterend:chorus_forest",
+      "required": false
+    },
+    {
+      "id": "betterend:dry_shrubland",
+      "required": false
+    }
+  ]
+}

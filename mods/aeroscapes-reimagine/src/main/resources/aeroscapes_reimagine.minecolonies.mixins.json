@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.minecolonies",
+  "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PharaohScepterCastMixin",
+    "MineColoniesForestToolUseMixin",
+    "MineColoniesHiveToolUseMixin",
+    "MineColoniesScanAnalyzerUseMixin"
+  ],
+  "client": [
+    "MineColoniesSpearModelAccess",
+    "MineColoniesSpearItemRendererMixin",
+    "MineColoniesSpearProjectileRendererMixin",
+    "MineColoniesPunchyWorkFallbackMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

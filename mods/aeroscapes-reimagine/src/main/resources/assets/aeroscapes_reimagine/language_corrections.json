@@ -20179,5 +20179,137 @@
     "key": "subtitles.guzzleghastwail",
     "expected": "Guzzleghast Wail",
     "replacement": "Крик пожирателя ужаса"
+  },
+  {
+    "language": "en_us",
+    "key": "advancements.betterend.all_the_biomes.description",
+    "expected": "Visit all BetterEnd Biomes",
+    "replacement": "Visit all BetterEnd: New Dawn biomes"
+  },
+  {
+    "language": "en_us",
+    "key": "advancements.betterend.enter_end.description",
+    "expected": "Discover the BetterEnd",
+    "replacement": "Visit the End with BetterEnd: New Dawn"
+  },
+  {
+    "language": "en_us",
+    "key": "advancements.betterend.root.description",
+    "expected": "Enter a world that has a better End",
+    "replacement": "Discover the End biomes of BetterEnd: New Dawn"
+  },
+  {
+    "language": "en_us",
+    "key": "advancements.betterend.root.title",
+    "expected": "BetterEnd",
+    "replacement": "BetterEnd: New Dawn"
+  },
+  {
+    "language": "en_us",
+    "key": "be_config",
+    "expected": "BetterEnd Settings",
+    "replacement": "BetterEnd: New Dawn settings"
+  },
+  {
+    "language": "en_us",
+    "key": "config.jade.plugin_betterend.plant_growth",
+    "expected": "BetterEnd Plants",
+    "replacement": "BetterEnd: New Dawn plants"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betterend.blocks",
+    "expected": "BetterEnd: Blocks",
+    "replacement": "BetterEnd: New Dawn (Blocks)"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betterend.items",
+    "expected": "BetterEnd: Items",
+    "replacement": "BetterEnd: New Dawn (Items)"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.betterend.nature",
+    "expected": "BetterEnd: Plants",
+    "replacement": "BetterEnd: New Dawn (Plants)"
+  },
+  {
+    "language": "en_us",
+    "key": "title.config.betterend.generator.structure.replace_pillars",
+    "expected": "Use BetterEnd-Style Pillars",
+    "replacement": "Use BetterEnd: New Dawn pillars"
+  },
+  {
+    "language": "en_us",
+    "key": "title.config.betterend.generator.structure.replace_portal",
+    "expected": "Use BetterEnd-Style Portal",
+    "replacement": "Use the BetterEnd: New Dawn portal"
+  },
+  {
+    "language": "ru_ru",
+    "key": "be_config",
+    "expected": "Настройки Улучшенного Края",
+    "replacement": "Настройки BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.betterend.all_the_biomes.description",
+    "expected": "Посетите все биомы Улучшенного Края",
+    "replacement": "Посетите все биомы BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.betterend.enter_end.description",
+    "expected": "Откройте Улучшенный Край",
+    "replacement": "Посетите Край с BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.betterend.root.description",
+    "expected": "Войдите в мир с улучшенным Краем",
+    "replacement": "Откройте биомы Края из BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "advancements.betterend.root.title",
+    "expected": "Улучшенный Край",
+    "replacement": "BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "config.jade.plugin_betterend.plant_growth",
+    "expected": "Растения BetterEnd",
+    "replacement": "Растения BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betterend.blocks",
+    "expected": "Улучшенный Край: Блоки",
+    "replacement": "BetterEnd: New Dawn (Блоки)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betterend.items",
+    "expected": "Улучшенный Край: Предметы",
+    "replacement": "BetterEnd: New Dawn (Предметы)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.betterend.nature",
+    "expected": "Улучшенный Край: Растения",
+    "replacement": "BetterEnd: New Dawn (Растения)"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betterend.generator.structure.replace_pillars",
+    "expected": "Использовать столбы в стиле BetterEnd",
+    "replacement": "Использовать столбы BetterEnd: New Dawn"
+  },
+  {
+    "language": "ru_ru",
+    "key": "title.config.betterend.generator.structure.replace_portal",
+    "expected": "Использовать портал в стиле BetterEnd",
+    "replacement": "Использовать портал BetterEnd: New Dawn"
   }
 ]

@@ -75,11 +75,16 @@ public final class WeaponProficiency {
       return "combat_axe_handling";
     }
     return switch (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()) {
-      case "minecraft:golden_sword", "minecraft:iron_sword", "overgeared:copper_sword" ->
+      case "minecraft:golden_sword",
+          "minecraft:iron_sword",
+          "overgeared:copper_sword",
+          "betterend:thallasium_sword" ->
           "sword_handling";
       case "minecraft:diamond_sword",
           "minecraft:netherite_sword",
           "overgeared:steel_sword",
+          "betterend:terminite_sword",
+          "betterend:aeternium_sword",
           "hybrid_aquatic:coral_blade",
           "irons_spellbooks:magehunter",
           "tide:blazing_swordfish" ->

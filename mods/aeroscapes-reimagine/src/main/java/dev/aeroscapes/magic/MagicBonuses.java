@@ -4,6 +4,7 @@ import dev.aeroscapes.magic.travel.TravelMagicPolicy;
 import io.redspace.ironsspellbooks.api.events.SpellCooldownAddedEvent;
 import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
 import io.redspace.ironsspellbooks.api.events.SpellOnCastEvent;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import io.redspace.ironsspellbooks.api.spells.CastType;
@@ -45,7 +46,9 @@ public final class MagicBonuses {
 
   public static int manaCost(
       AbstractSpell spell, int level, Player caster, CastSource source, int raw) {
-    if (level < 1 || !source.consumesMana()) return raw;
+    if (level < 1
+        || !source.consumesMana()
+        || PharaohScepter.usesBaseMana(caster, spell.getSpellId(), level, source)) return raw;
     return reduced(raw, bonus(spell, caster, "mana"));
   }
 
@@ -94,20 +97,28 @@ public final class MagicBonuses {
 
   private static void discountMana(SpellOnCastEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
-      event.setManaCost(
-          manaCost(
-              SpellKnowledge.spell(event.getSpellId()),
-              event.getSpellLevel(),
-              player,
-              event.getCastSource(),
-              event.getManaCost()));
+      var spell = SpellKnowledge.spell(event.getSpellId());
+      if (PharaohScepter.SPELL.equals(event.getSpellId())
+          && PharaohScepter.isCasting(player, MagicData.getPlayerMagicData(player))) {
+        event.setManaCost(spell.getManaCost(PharaohScepter.LEVEL));
+      } else {
+        event.setManaCost(
+            manaCost(
+                spell, event.getSpellLevel(), player, event.getCastSource(), event.getManaCost()));
+      }
     }
   }
 
   private static void discountCooldown(SpellCooldownAddedEvent.Pre event) {
     if (event.getEntity() instanceof ServerPlayer player
         && event.getCastSource() != CastSource.SCROLL) {
-      event.setEffectiveCooldown(cooldown(event.getSpell(), player, event.getEffectiveCooldown()));
+      var spell = event.getSpell();
+      if (PharaohScepter.SPELL.equals(spell.getSpellId())
+          && PharaohScepter.isCasting(player, MagicData.getPlayerMagicData(player))) {
+        event.setEffectiveCooldown(spell.getSpellCooldown());
+      } else {
+        event.setEffectiveCooldown(cooldown(spell, player, event.getEffectiveCooldown()));
+      }
     }
   }
 
