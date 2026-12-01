@@ -1,0 +1,27 @@
+{
+  "category": "island",
+  "name": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.name",
+  "icon": {
+    "item": "minecraft:red_banner"
+  },
+  "x": 15,
+  "y": 5,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.signal.title",
+      "text": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.signal.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.supplies.title",
+      "text": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.supplies.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.return.title",
+      "text": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.return.text"
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.summary"
+}

@@ -97,6 +97,13 @@ public final class AeroscapesReimagine {
     CrystalResonance.register(modBus);
     CliffHabitats.register(modBus);
     IslandStopStructure.register(modBus);
+    dev.aeroscapes.quests.rescue.RescueCamps.register(modBus);
+    dev.aeroscapes.quests.keepers.LandingKeepers.register(modBus);
+
+    if (ModList.get().isLoaded("mcaquests"))
+      dev.aeroscapes.quests.errands.ResidentQuests.register();
+    if (ModList.get().isLoaded("aeronautics_delivery_quests"))
+      dev.aeroscapes.quests.freight.FreightCargoLifecycle.register();
     EndDiscoveryStructure.register(modBus);
     AirborneExpeditionStructure.register(modBus);
     dev.aeroscapes.sky.cargo.LostCargoBalloon.register(modBus);

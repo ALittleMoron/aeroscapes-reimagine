@@ -99,10 +99,12 @@ def executable(name: str) -> str:
     return resolved
 
 
-def java_binary(value: str | None, major: int) -> str:
+def java_binary(
+    value: str | None, major: int, *, environment: Mapping[str, str] | None = None
+) -> str:
     requested = str(Path(value).expanduser()) if value is not None else "java"
     binary = str(Path(executable(requested)).resolve())
-    result = run_command([binary, "-version"], timeout_seconds=15)
+    result = run_command([binary, "-version"], environment=environment, timeout_seconds=15)
     if not re.search(rf'version "{major}[.\"]', result.stdout + result.stderr):
         raise PackError(f"Use Java {major} for this pack")
     return binary

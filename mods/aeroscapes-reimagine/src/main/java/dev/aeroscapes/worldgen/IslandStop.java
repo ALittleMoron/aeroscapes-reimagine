@@ -1,5 +1,6 @@
 package dev.aeroscapes.worldgen;
 
+import dev.aeroscapes.quests.rescue.RescueResident;
 import java.util.ArrayList;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,10 +20,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.FaceAttachedHorizontalDirectionalBlock;
 import net.minecraft.world.level.block.FallingBlock;
 import net.minecraft.world.level.block.FarmBlock;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.PointedDripstoneBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBannerBlock;
+import net.minecraft.world.level.block.state.properties.AttachFace;
 import net.minecraft.world.level.levelgen.feature.featuresize.FeatureSize;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -30,6 +36,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 record IslandStop(WorldGenLevel level, Site site) {
   static final int FOUNDATION_DEPTH = 6;
   static final int LANDING_APPROACH_END = 9;
+  private static final int RESCUE_APPROACH_END = 4;
+  private static final int RESCUE_MAST_HEIGHT = 7;
   private static final ResourceKey<LootTable> SURVEY_SUPPLIES =
       ResourceKey.create(
           Registries.LOOT_TABLE,
@@ -52,9 +60,16 @@ record IslandStop(WorldGenLevel level, Site site) {
     }
 
     BoundingBox bounds(IslandStopStructure.Kind kind) {
-      return kind == IslandStopStructure.Kind.LANDING
-          ? BoundingBox.fromCorners(pos(-4, -FOUNDATION_DEPTH, -6), pos(4, 8, LANDING_APPROACH_END))
-          : BoundingBox.fromCorners(pos(-2, -FOUNDATION_DEPTH, -2), pos(2, 3, 2));
+      return switch (kind) {
+        case LANDING ->
+            BoundingBox.fromCorners(
+                pos(-4, -FOUNDATION_DEPTH, -6), pos(4, 8, LANDING_APPROACH_END));
+        case RESCUE ->
+            BoundingBox.fromCorners(
+                pos(-2, -FOUNDATION_DEPTH, -2),
+                pos(2, RESCUE_MAST_HEIGHT, RESCUE_APPROACH_END + 1));
+        default -> BoundingBox.fromCorners(pos(-2, -FOUNDATION_DEPTH, -2), pos(2, 3, 2));
+      };
     }
 
     boolean treeIntersectsLanding(BlockPos origin, int height, FeatureSize size) {
@@ -79,6 +94,30 @@ record IslandStop(WorldGenLevel level, Site site) {
           && z <= LANDING_APPROACH_END
           && y >= landingClearanceBottom(z)
           && y <= 8;
+    }
+
+    boolean treeIntersectsRescue(BlockPos origin, int height, FeatureSize size) {
+      return treeIntersects(rescueApproachAir(), origin, height, size)
+          || treeIntersects(rescueShelterAir(), origin, height, size)
+          || treeIntersects(rescueMastAir(), origin, height, size);
+    }
+
+    boolean containsRescueAir(BlockPos point) {
+      return rescueApproachAir().isInside(point)
+          || rescueShelterAir().isInside(point)
+          || rescueMastAir().isInside(point);
+    }
+
+    private BoundingBox rescueApproachAir() {
+      return BoundingBox.fromCorners(pos(-1, 1, 2), pos(1, 3, RESCUE_APPROACH_END + 1));
+    }
+
+    private BoundingBox rescueShelterAir() {
+      return BoundingBox.fromCorners(pos(-1, 1, -2), pos(2, 4, 1));
+    }
+
+    private BoundingBox rescueMastAir() {
+      return BoundingBox.fromCorners(pos(-2, 1, -2), pos(0, RESCUE_MAST_HEIGHT + 2, -1));
     }
 
     private static boolean treeIntersects(
@@ -107,9 +146,32 @@ record IslandStop(WorldGenLevel level, Site site) {
       return switch (kind) {
         case GARDEN -> gardenFits(raw);
         case DEN -> denFits(raw);
+        case RESCUE -> rescueFits(raw, chunk);
         case SURVEY -> true;
         case LANDING -> throw new IllegalStateException();
       };
+    }
+
+    private boolean rescueFits(NativeTerrainVolume raw, ChunkPos chunk) {
+      if (!chunk.equals(new ChunkPos(pos(-2, 0, -2)))
+          || !chunk.equals(new ChunkPos(pos(2, 0, RESCUE_APPROACH_END)))) return false;
+      for (int z = 3; z <= RESCUE_APPROACH_END; z++) {
+        for (int x = -1; x <= 1; x++) {
+          if (!supported(raw, x, z, 1) || !air(raw, x, z, 1, 3)) return false;
+        }
+      }
+      for (int x = -2; x <= 0; x++) {
+        if (!air(raw, x, -2, 4, RESCUE_MAST_HEIGHT + 2)) return false;
+      }
+      if (!air(raw, -2, -1, RESCUE_MAST_HEIGHT, RESCUE_MAST_HEIGHT + 2)) return false;
+      for (int x = -1; x <= 2; x++) {
+        for (int z = 0; z <= 1; z++) {
+          if (!air(raw, x, z, 4, 4)) return false;
+        }
+      }
+      return chunk.equals(new ChunkPos(pos(0, 0, RESCUE_APPROACH_END + 1)))
+          && supported(raw, 0, RESCUE_APPROACH_END + 1, 1)
+          && air(raw, 0, RESCUE_APPROACH_END + 1, 1, 2);
     }
 
     private boolean gardenFits(NativeTerrainVolume raw) {
@@ -171,9 +233,9 @@ record IslandStop(WorldGenLevel level, Site site) {
     }
   }
 
-  void build(IslandStopStructure.Kind kind, RandomSource random) {
+  void build(IslandStopStructure.Kind kind, LandingScene scene, RandomSource random) {
     if (kind == IslandStopStructure.Kind.LANDING) {
-      if (!hasLanding()) layLanding();
+      prepareLanding(scene);
       connectLandingRails();
       return;
     }
@@ -193,7 +255,86 @@ record IslandStop(WorldGenLevel level, Site site) {
       case SURVEY -> survey(random);
       case GARDEN -> garden();
       case DEN -> den();
+      case RESCUE -> rescue();
       case LANDING -> throw new IllegalStateException();
+    }
+  }
+
+  private void rescue() {
+    for (int z = -2; z <= 1; z++) {
+      for (int x = -1; x <= 2; x++) put(x, 0, z, Blocks.SPRUCE_PLANKS);
+    }
+    var roofSlope =
+        Blocks.DEEPSLATE_TILE_STAIRS
+            .defaultBlockState()
+            .setValue(StairBlock.FACING, site.forward());
+    for (int x = -1; x <= 2; x++) {
+      put(x, 3, -2, Blocks.DEEPSLATE_TILE_SLAB);
+      level.setBlock(pos(x, 3, -1), roofSlope, 3);
+      for (int z = 0; z <= 1; z++) put(x, 4, z, Blocks.DEEPSLATE_TILE_SLAB);
+    }
+    for (int x : new int[] {-1, 2}) {
+      for (int z : new int[] {-2, 1}) {
+        put(x, 0, z, Blocks.COBBLESTONE);
+        for (int y = 1; y <= (z == 1 ? 3 : 2); y++) put(x, y, z, Blocks.STRIPPED_SPRUCE_LOG);
+      }
+    }
+    for (int x = 0; x <= 1; x++) {
+      put(x, 1, -2, Blocks.SPRUCE_PLANKS);
+      put(x, 2, -2, Blocks.SPRUCE_PLANKS);
+    }
+    put(-1, 1, -1, Blocks.BARREL);
+    put(-1, 2, -1, Blocks.SPRUCE_PLANKS);
+    put(2, 1, 0, Blocks.CHEST);
+    put(2, 1, -1, Blocks.BROWN_CARPET);
+    put(-1, 1, 0, Blocks.COBBLESTONE);
+    put(-1, 2, 0, Blocks.SPRUCE_PLANKS);
+    level.setBlock(
+        pos(1, 3, 1), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), 3);
+    for (int z = 2; z <= RESCUE_APPROACH_END; z++) {
+      for (int x = -1; x <= 1; x++) put(x, 0, z, Blocks.COARSE_DIRT);
+    }
+    put(-2, 0, -2, Blocks.COBBLESTONE);
+    for (int y = 1; y <= RESCUE_MAST_HEIGHT; y++) put(-2, y, -2, Blocks.STRIPPED_SPRUCE_LOG);
+    var signal = pos(-2, RESCUE_MAST_HEIGHT, -1);
+    level.setBlock(
+        signal,
+        Blocks.RED_WALL_BANNER.defaultBlockState().setValue(WallBannerBlock.FACING, site.forward()),
+        3);
+    RescueResident.spawn(level, site.anchor(), pos(1, 1, -1), signal, site.forward());
+  }
+
+  boolean hasRescue() {
+    return (level.getBlockState(pos(-2, RESCUE_MAST_HEIGHT, -1)).is(Blocks.RED_WALL_BANNER)
+            || level.getBlockState(pos(-2, RESCUE_MAST_HEIGHT, -2)).is(Blocks.RED_WOOL))
+        && level.getBlockState(pos(-1, 1, -1)).is(Blocks.BARREL);
+  }
+
+  void clearRescueApproach() {
+    for (int z = 2; z <= RESCUE_APPROACH_END; z++) {
+      for (int x = -1; x <= 1; x++) {
+        if (!level.getBlockState(pos(x, 0, z)).is(Blocks.COARSE_DIRT))
+          put(x, 0, z, Blocks.COARSE_DIRT);
+        for (int y = 1; y <= 2; y++) clearRescueDecoration(pos(x, y, z));
+      }
+    }
+    var exit = pos(0, 0, RESCUE_APPROACH_END + 1);
+    boolean levelExit = rescueFooting(exit);
+    if (!levelExit && !rescueFooting(exit.below()) && rescueFooting(exit.below(2))) {
+      put(0, -1, RESCUE_APPROACH_END + 1, Blocks.COARSE_DIRT);
+    }
+    for (int y = levelExit ? 1 : 0; y <= 2; y++) clearRescueDecoration(exit.above(y));
+  }
+
+  private boolean rescueFooting(BlockPos point) {
+    return ground(point) && level.getFluidState(point).isEmpty();
+  }
+
+  private void clearRescueDecoration(BlockPos point) {
+    if (level.getBlockState(point).is(Blocks.POINTED_DRIPSTONE)) {
+      level.setBlock(point, Blocks.AIR.defaultBlockState(), 3);
+    } else {
+      clearDecoration(point, true);
     }
   }
 
@@ -325,7 +466,15 @@ record IslandStop(WorldGenLevel level, Site site) {
         && level.getBlockState(pos(4, 2, -5)).is(Blocks.LANTERN);
   }
 
-  void layLanding() {
+  void prepareLanding(LandingScene scene) {
+    if (!hasLanding()) layLanding();
+    if (scene == LandingScene.PLAIN
+        && !level.getBlockState(pos(-3, 3, -4)).is(Blocks.DEEPSLATE_TILE_SLAB)) {
+      addDockShelter();
+    }
+  }
+
+  private void layLanding() {
     for (int x = -4; x <= 4; x++) {
       for (int z = -5; z <= 4; z++) {
         if (post(x, z)) landingPost(x, z);
@@ -344,6 +493,42 @@ record IslandStop(WorldGenLevel level, Site site) {
     put(1, 0, 0, Blocks.YELLOW_TERRACOTTA);
     put(0, 0, -1, Blocks.YELLOW_TERRACOTTA);
     put(0, 0, 1, Blocks.YELLOW_TERRACOTTA);
+  }
+
+  private void addDockShelter() {
+    var beam =
+        Blocks.STRIPPED_SPRUCE_LOG
+            .defaultBlockState()
+            .setValue(RotatedPillarBlock.AXIS, site.forward().getAxis());
+    var brace =
+        Blocks.SPRUCE_STAIRS.defaultBlockState().setValue(StairBlock.FACING, site.forward());
+    var cleat =
+        Blocks.POLISHED_BLACKSTONE_BUTTON
+            .defaultBlockState()
+            .setValue(FaceAttachedHorizontalDirectionalBlock.FACE, AttachFace.FLOOR)
+            .setValue(FaceAttachedHorizontalDirectionalBlock.FACING, site.forward());
+    for (int x : new int[] {-4, 4}) {
+      for (int z = -5; z <= 4; z++) {
+        var fascia = pos(x, -1, z);
+        if (level.getBlockState(fascia).isAir()) level.setBlock(fascia, beam, 3);
+      }
+      for (int z = -1; z <= 0; z++) {
+        var support = pos(x, z - 2, z);
+        if (level.getBlockState(support).isAir()) level.setBlock(support, brace, 3);
+      }
+      level.setBlock(pos(x, 1, 2), cleat, 3);
+    }
+    for (int x : new int[] {-3, -2}) {
+      for (int z : new int[] {-5, -3}) {
+        for (int y = 1; y <= 2; y++) put(x, y, z, Blocks.STRIPPED_SPRUCE_LOG);
+      }
+    }
+    for (int x = -4; x <= -2; x++) {
+      for (int z = -5; z <= -3; z++) put(x, 3, z, Blocks.DEEPSLATE_TILE_SLAB);
+    }
+    put(-3, 1, -4, Blocks.BARREL);
+    level.setBlock(
+        pos(-4, 2, -4), Blocks.LANTERN.defaultBlockState().setValue(LanternBlock.HANGING, true), 3);
   }
 
   private void connectLandingRails() {

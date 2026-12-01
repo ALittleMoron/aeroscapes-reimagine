@@ -1,0 +1,11 @@
+{
+  "values": [
+    "#minecraft:village",
+    { "id": "skyvillages:skyvillage", "required": false },
+    "aeroscapes_reimagine:landing_deck",
+    "aeroscapes_reimagine:landing_freight_stage",
+    "aeroscapes_reimagine:landing_repair_bay",
+    "aeroscapes_reimagine:landing_water_stop",
+    "aeroscapes_reimagine:landing_cartography_shelter"
+  ]
+}

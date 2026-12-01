@@ -4,6 +4,18 @@ description: Version history.
 status: available
 ---
 
+## 0.15.0
+
+- Take errands from village residents and follow progress in the character sheet journal.
+- Find working landing sites with keepers, flight supplies and personal waypoint directions.
+- Follow red distress signals to stranded residents and bring emergency supplies.
+- Rescue camps have sloped shelters and red pennants. Basic landing docks have shore-side shelters, braces and mooring fittings.
+- Carry physical freight on airships between named island stops.
+- Defend established MineColonies colonies against raids that can break wooden doors and leave ordinary blocks intact.
+- Use the Journal to review objectives and recent outcomes or abandon eligible work.
+- Keeper dialogue text stays sharp when menu background blur is enabled.
+- Added optional automated journeys for rescue, resident errands, keeper waypoints and freight in an isolated Minecraft client.
+
 ## 0.14.0
 
 - Explore BetterEnd habitats across the outer islands and find two kinds of sky whale.

@@ -2,7 +2,13 @@ package dev.aeroscapes.regression;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.mojang.logging.LogUtils;
+import dev.aeroscapes.quests.errands.ResidentErrandJournal;
+import dev.aeroscapes.quests.freight.FreightVillageAccess;
+import dev.otectus.mcaquests.quest.OfferSessionService;
+import dev.otectus.mcaquests.quest.QuestManager;
+import dev.otectus.mcaquests.state.QuestCapabilities;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -13,20 +19,26 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.RandomizableContainer;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.BedBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.PipeBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -39,6 +51,10 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Saved terrain witnesses for island stops and Ribbits villages. */
 final class IslandStopsRegression {
@@ -117,6 +133,10 @@ final class IslandStopsRegression {
     try {
       var located = new JsonObject();
       report.add("located", located);
+      var keeperOrigins = System.getProperty("aeroscapes.regression.keeperSiteOrigins");
+      if (keeperOrigins != null) {
+        loadKeeperSites(level, located, Path.of(keeperOrigins));
+      }
       if (Boolean.getBoolean("aeroscapes.regression.islandStopsLocate")) {
         for (String kind : KINDS) locate(level, located, kind, level.getSharedSpawnPos(), 40);
       }
@@ -138,7 +158,212 @@ final class IslandStopsRegression {
         throw new IllegalStateException("No naturally generated " + kind + " in " + output);
       }
     }
+    if (Boolean.getBoolean("aeroscapes.regression.keepers")) {
+      var sites = new LinkedHashMap<String, BlockPos>();
+      var located = report.getAsJsonObject("located");
+      for (var kind : SCENES) addKeeperSite(located, sites, kind);
+      addKeeperSite(located, sites, "landing");
+      new KeeperWitnesses(level, sites).start();
+    }
     LogUtils.getLogger().info("Island stops regression complete: {}", output);
+  }
+
+  private static void loadKeeperSites(ServerLevel level, JsonObject located, Path origins) {
+    try (var reader = Files.newBufferedReader(origins)) {
+      var report = JsonParser.parseReader(reader).getAsJsonObject();
+      require(
+          report.get("seed").getAsLong() == level.getSeed(),
+          level.getSharedSpawnPos(),
+          "Keeper site origins belong to a different seed");
+      var previous = report.getAsJsonObject("located");
+      for (var kind : SCENES) {
+        var origin = previous.getAsJsonObject(id(kind).toString());
+        locate(level, located, kind, readPosition(origin), 0, false);
+      }
+      var plain = previous.getAsJsonObject(id("landing").toString());
+      locate(
+          level,
+          located,
+          "landing",
+          plain == null ? level.getSharedSpawnPos() : readPosition(plain),
+          plain == null ? 40 : 0,
+          false);
+    } catch (IOException failure) {
+      throw new UncheckedIOException("Could not read keeper site origins", failure);
+    }
+  }
+
+  private static BlockPos readPosition(JsonObject position) {
+    return new BlockPos(
+        position.get("x").getAsInt(), position.get("y").getAsInt(), position.get("z").getAsInt());
+  }
+
+  private static void addKeeperSite(JsonObject located, Map<String, BlockPos> sites, String kind) {
+    var witness = located.getAsJsonObject(id(kind).toString());
+    if (witness == null || !witness.get("verified").getAsBoolean()) {
+      throw new IllegalStateException("Missing natural keeper site " + id(kind));
+    }
+    var site = witness.getAsJsonObject("site");
+    sites.put(kind, readPosition(site));
+  }
+
+  private static final class KeeperWitnesses {
+    private static final String SCENE = "aeroscapes_keeper_scene";
+    private final ServerLevel level;
+    private final Map<String, BlockPos> sites;
+    private final List<ChunkPos> forced = new ArrayList<>();
+    private final java.util.function.Consumer<ServerTickEvent.Post> tick = this::tick;
+    private int remaining = 100;
+
+    private KeeperWitnesses(ServerLevel level, Map<String, BlockPos> sites) {
+      this.level = level;
+      this.sites = sites;
+    }
+
+    private void start() {
+      for (var site : sites.values()) {
+        var chunk = new ChunkPos(site);
+        if (level.setChunkForced(chunk.x, chunk.z, true)) forced.add(chunk);
+      }
+      NeoForge.EVENT_BUS.addListener(tick);
+    }
+
+    private void verifyRepairOrder(Villager keeper) {
+      var id = ResourceLocation.parse("aeroscapes_reimagine:keeper_repair_supplies");
+      var feet = keeper.blockPosition();
+      var place = Vec3.atBottomCenterOf(feet).add(1, 0, 0);
+      var stock = keeper.getOffers().getFirst();
+      require(stock.getResult().is(Items.SPRUCE_PLANKS), feet, "Missing repair stock");
+      if (Boolean.getBoolean("aeroscapes.regression.keeperStockWasDepleted")) {
+        require(stock.isOutOfStock(), feet, "Repair shortage did not survive reload");
+        stock.resetUses();
+      }
+      try (var buyer =
+              TestShipPlayerSession.create(
+                  level,
+                  UUID.fromString("703786ab-96a8-40a6-b685-4233397d3193"),
+                  "KeeperBuyer",
+                  place,
+                  null);
+          var other =
+              TestShipPlayerSession.create(
+                  level,
+                  UUID.fromString("276e2907-5b10-43e5-b81a-aa2418976fbf"),
+                  "KeeperOther",
+                  place,
+                  null);
+          var visitor =
+              TestShipPlayerSession.create(
+                  level,
+                  UUID.fromString("e89003d0-615a-47d3-bc48-9ad98c726c63"),
+                  "KeeperVisitor",
+                  place,
+                  null)) {
+        require(
+            !hasOffer(visitor.player, keeper, id),
+            feet,
+            "In-stock repair bay offered a work order");
+        for (int sold = stock.getUses(); sold < stock.getMaxUses(); sold++) {
+          stock.increaseUses();
+        }
+        require(
+            hasOffer(buyer.player, keeper, id)
+                && hasOffer(other.player, keeper, id)
+                && QuestManager.accept(buyer.player, keeper, id)
+                && QuestManager.accept(other.player, keeper, id),
+            feet,
+            "Real stock shortage did not offer a personal work order");
+        var order = ResidentErrandJournal.active(buyer.player).getFirst();
+        require(
+            order.location().filter(known -> known.pos().equals(feet)).isPresent(),
+            feet,
+            "Journal omitted the keeper's known location while supplies were outstanding");
+        buyer.player.getInventory().setItem(0, new ItemStack(Items.SPRUCE_PLANKS, 8));
+        other.player.getInventory().setItem(0, new ItemStack(Items.SPRUCE_PLANKS, 8));
+        require(
+            QuestManager.turnIn(buyer.player, keeper, id),
+            feet,
+            "Repair keeper refused a valid supply delivery");
+        require(
+            stock.getUses() == 0
+                && buyer.player.getInventory().countItem(Items.EMERALD) == 3
+                && buyer.player.getInventory().countItem(Items.SPRUCE_PLANKS) == 0,
+            feet,
+            "One supply delivery did not refill the stock and pay once");
+        var paused = ResidentErrandJournal.active(other.player).getFirst();
+        require(
+            paused
+                    .status()
+                    .equals(Component.translatable("aeroscapes_reimagine.journal.status.on_hold"))
+                && paused.nextStep().equals(Component.empty())
+                && paused
+                    .unavailableReason()
+                    .equals(Component.translatable("aeroscapes_reimagine.keeper.restocked")),
+            feet,
+            "Journal did not report the competing restock once");
+        require(
+            !QuestManager.turnIn(other.player, keeper, id)
+                && other.player.getInventory().countItem(Items.EMERALD) == 0
+                && other.player.getInventory().countItem(Items.SPRUCE_PLANKS) == 8,
+            feet,
+            "Stale work order consumed goods or paid out again");
+      }
+    }
+
+    private static boolean hasOffer(ServerPlayer player, Villager keeper, ResourceLocation id) {
+      var data = QuestCapabilities.get(player).orElseThrow();
+      var offers = OfferSessionService.currentOffers(player, keeper, data);
+      return offers.stream().anyMatch(offer -> offer.definition().id().equals(id));
+    }
+
+    private void tick(ServerTickEvent.Post event) {
+      if (event.getServer() != level.getServer()) return;
+      if (--remaining > 0) return;
+      NeoForge.EVENT_BUS.unregister(tick);
+      try {
+        for (var site : sites.entrySet()) {
+          var kind = site.getKey();
+          var pos = site.getValue();
+          var keepers =
+              level.getEntitiesOfClass(
+                  Villager.class,
+                  new AABB(pos).inflate(7),
+                  villager -> villager.getPersistentData().contains(SCENE));
+          if (kind.equals("abandoned_depot")) {
+            require(keepers.isEmpty(), pos, "Abandoned depot unexpectedly has a keeper");
+            continue;
+          }
+          require(keepers.size() == 1, pos, "Expected one working landing keeper for " + kind);
+          var keeper = keepers.getFirst();
+          var expected = kind.equals("landing") ? "plain" : kind;
+          require(
+              expected.equals(keeper.getPersistentData().getString(SCENE)),
+              pos,
+              "Unexpected keeper role");
+          require(keeper.isNoAi(), pos, "Keeper lost its stationary state");
+          require(!keeper.isBaby(), pos, "Keeper is not an adult");
+          require(keeper.getOffers().size() == 2, pos, "Missing flight supplies");
+          require(
+              keeper.getOffers().getLast().getResult().is(Items.LEAD),
+              pos,
+              "Missing common flight supply");
+          var feet = keeper.blockPosition();
+          require(
+              level.getBlockState(feet.below()).isFaceSturdy(level, feet.below(), Direction.UP),
+              feet,
+              "Keeper has no standing surface");
+          require(
+              FreightVillageAccess.hasWalk(level, pos.above(), feet),
+              feet,
+              "Keeper has no walk from the landing deck");
+          if (kind.equals("repair_bay")) verifyRepairOrder(keeper);
+          LogUtils.getLogger().info("Landing keeper {} {} at {}", kind, keeper.getUUID(), feet);
+        }
+        LogUtils.getLogger().info("Landing keeper roster regression passed");
+      } finally {
+        for (var chunk : forced) level.setChunkForced(chunk.x, chunk.z, false);
+      }
+    }
   }
 
   private static ResourceLocation id(String kind) {
@@ -279,6 +504,16 @@ final class IslandStopsRegression {
 
   private static BlockPos locate(
       ServerLevel level, JsonObject located, String kind, BlockPos origin, int radius) {
+    return locate(level, located, kind, origin, radius, true);
+  }
+
+  private static BlockPos locate(
+      ServerLevel level,
+      JsonObject located,
+      String kind,
+      BlockPos origin,
+      int radius,
+      boolean verifyStructure) {
     var serialization = StructurePieceSerializationContext.fromLevel(level);
     var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
     var generator = level.getChunkSource().getGenerator();
@@ -303,8 +538,10 @@ final class IslandStopsRegression {
     witness.add("site", anchor);
     witness.addProperty("verified", false);
     located.add(id.toString(), witness);
-    verifySite(level, kind, site);
-    if (kind.equals("survey")) openSupplies(level, site);
+    if (verifyStructure) {
+      verifySite(level, kind, site);
+      if (kind.equals("survey")) openSupplies(level, site);
+    }
     witness.addProperty("verified", true);
     return site.anchor();
   }
@@ -452,6 +689,21 @@ final class IslandStopsRegression {
     require(
         site.state(level, 0, 0, 0).is(Blocks.YELLOW_TERRACOTTA), site.anchor(), "Missing landing");
     var forward = site.forward();
+    boolean plain = site.scene().isBlank();
+    if (plain) {
+      var lantern = site.state(level, -4, 2, -4);
+      require(
+          lantern.is(Blocks.LANTERN)
+              && lantern.getValue(LanternBlock.HANGING)
+              && lantern.canSurvive(level, site.pos(-4, 2, -4)),
+          site.pos(-4, 2, -4),
+          "Dock lantern is missing or detached");
+      require(
+          site.state(level, -3, 1, -4).is(Blocks.BARREL)
+              && site.state(level, -3, 3, -4).is(Blocks.DEEPSLATE_TILE_SLAB),
+          site.pos(-3, 1, -4),
+          "Dock storage is missing or exposed");
+    }
     for (int x : new int[] {-4, 4}) {
       require(
           site.state(level, x, 2, -5).is(Blocks.LANTERN),
@@ -472,6 +724,8 @@ final class IslandStopsRegression {
         int bottom = z >= 5 ? -2 : 1;
         for (int y = bottom; y <= 8; y++) {
           if (Math.abs(x) == 4 && z >= -5 && z <= -2 && y <= 2) continue;
+          if (plain && x <= -2 && z <= -3 && y >= 1 && y <= 3) continue;
+          if (plain && Math.abs(x) == 4 && z == 2 && y == 1) continue;
           require(
               site.state(level, x, y, z).isAir(), site.pos(x, y, z), "Deck approach obstructed");
         }

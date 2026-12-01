@@ -1,0 +1,73 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:village_message",
+  "weight": 18,
+  "category": "social",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.village_message.title"
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "repeat": {
+    "type": "cooldown",
+    "scope": "global",
+    "cooldown_ticks": 48000
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 120000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_action",
+      "action": "local_message"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:bread",
+      "count": 2
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 2
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.village_message.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.village_message.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.village_message.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.village_message.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.village_message.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.village_message.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "local_message"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

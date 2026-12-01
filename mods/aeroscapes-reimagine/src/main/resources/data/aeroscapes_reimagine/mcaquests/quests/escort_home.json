@@ -1,0 +1,81 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:escort_home",
+  "weight": 7,
+  "category": "social",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.escort_home.title"
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "repeat": {
+    "type": "cooldown",
+    "scope": "giver",
+    "cooldown_ticks": 48000
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 72000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "mcaquests:escort_entity",
+      "villager": {
+        "mode": "self"
+      },
+      "destination": {
+        "anchor": "bed"
+      },
+      "radius": 3,
+      "follow": true,
+      "min_journey": 5
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:bread",
+      "count": 2
+    },
+    {
+      "type": "mcaquests:hearts",
+      "amount": 4
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.escort_home.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "escort"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

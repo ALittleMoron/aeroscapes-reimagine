@@ -1,0 +1,17 @@
+{
+  "type": "lithostitched:add_template_pool_elements",
+  "template_pools": [
+    "ctov:village/plains/house"
+  ],
+  "elements": [
+    {
+      "weight": 4,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "aeroscapes_reimagine:residents/damaged_kitchen",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

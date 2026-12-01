@@ -13303,6 +13303,100 @@
     "dependency_note": "Unchanged native API 5.1.9 serves client-only Traveler’s Titles and both-side Ribbits. No cross-loader bridge."
   },
   {
+    "slug": "aeronautics-delivery-quests",
+    "name": "Aeronautics Delivery Quests",
+    "project_id": "tEL1KmWB",
+    "version_id": "GBzcF6Il",
+    "version": "1.1.1",
+    "filename": "aeronautics_delivery_quests-1.1.1.jar",
+    "sha512": "c306dc046c3245a10a7a9eb8a888b1a33f7fdb5f64a277bde1df862ce1113b62f28145124b5e161b07759f9e0b4df9a1047ed74c1de974c2727a4a2472bee61d",
+    "sha1": "6e5dc125bb40cc25e7ffc4b572ac1abdd37d3376",
+    "file_size": 117173,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/TheSandemon/aeronautics_delivery_quests",
+    "dependencies": [
+      {
+        "project_id": "oWaK0Q19",
+        "version_id": "44pLdPGg",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "LNytGWDc",
+        "version_id": "UjX6dr61",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "T9PomCSv",
+        "version_id": "fg9dTRz9",
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "0.15.0 physical freight between settlements",
+    "distribution": "download",
+    "distribution_note": "Use the original Modrinth-hosted JAR unmodified. The Modrinth project declares All Rights Reserved; the JAR descriptor says MIT."
+  },
+  {
+    "slug": "mca-quests",
+    "name": "MCA: Quests",
+    "project_id": "curseforge:1579993",
+    "version_id": "9650433",
+    "version": "1.9.0",
+    "filename": "mcaquests-1.9.0.jar",
+    "sha512": "198a50cece8303aa90741e0513d76b2b9b79a37f2d3568604b7c4293bd69e42e2ab13531e9b7b19c211ecea48bc39f0be8f0c48f9eb7866ba4f70d00fe1b98ef",
+    "sha1": "0c84db4f91199a13adf9255c18e29b853d2272c1",
+    "file_size": 3657199,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GNU General Public License version 3 only",
+      "url": "https://github.com/otectus/MCAQuests/blob/main/LICENSE.md"
+    },
+    "source_url": "https://github.com/otectus/MCAQuests",
+    "dependencies": [
+      {
+        "project_id": "1W98a849",
+        "version_id": "S2Ln2tIn",
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "A4ZpjU2k",
+        "version_id": "UeECuHLT",
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "0.15.0 resident quest integration",
+    "distribution": "download",
+    "source": {
+      "type": "curseforge",
+      "project_id": 1579993,
+      "file_id": 9650433,
+      "url": "https://edge.forgecdn.net/files/9650/433/mcaquests-1.9.0.jar"
+    }
+  },
+  {
     "slug": "zeta",
     "name": "Zeta",
     "project_id": "MVARlG2f",

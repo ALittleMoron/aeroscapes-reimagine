@@ -1,0 +1,14 @@
+{
+  "structures": [{ "structure": "aeroscapes_reimagine:rescue_camp", "weight": 1 }],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 26,
+    "separation": 19,
+    "salt": 73170463,
+    "locate_offset": [8, 0, 8],
+    "exclusion_zone": {
+      "other_set": "aeroscapes_reimagine:landing_decks",
+      "chunk_count": 1
+    }
+  }
+}

@@ -1,2 +1,4 @@
 [combat]
-enablecolonyraids = false
+enablecolonyraids = true
+raidersbreakblocks = false
+raidersbreakdoors = true

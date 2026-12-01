@@ -40,6 +40,20 @@ The original JAR's descriptor and license file require both PolyForm Shield
 1.0.0 and PolyForm Perimeter 1.0.0. The CurseForge project page lists MIT.
 The pack uses the unchanged publisher download and retains its required notice.
 
+## Quest providers in 0.15.0
+
+[MCA: Quests 1.9.0](https://www.curseforge.com/minecraft/mc-mods/mca-quests/files/9650433)
+supplies resident quest offers, native dialogue entry and objective progress.
+The CurseForge release and Curse Maven build input match byte for byte. The
+exact NeoForge file requires MCA Reborn and supports Townstead 0.7.6 through
+its optional integration. The pack authors its quest set as datapack content.
+
+[Aeronautics Delivery Quests 1.1.1](https://modrinth.com/mod/aeronautics-delivery-quests/version/GBzcF6Il)
+provides the freight board, compass and physical cargo. It runs with the
+pinned Create Aeronautics and Sable. The project page declares All Rights
+Reserved and the JAR descriptor says MIT. The pack references the original
+Modrinth download under its modpack permissions.
+
 ## Settlement providers in 0.13.0
 
 [MCA Reborn 7.7.36](https://modrinth.com/mod/minecraft-comes-alive-reborn/version/S2Ln2tIn)

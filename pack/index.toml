@@ -13,6 +13,10 @@ file = "config/advancementplaques.toml"
 hash = "1475da889ccfd41387bcbb59782a92bde3d9014b7dced5ff75f0a0f3a3853ac9"
 
 [[files]]
+file = "config/aeronautics_delivery_quests.toml"
+hash = "d39bc81f3d85615fe8fb3b87f477467bf26c762762d45bddfa58091846a7c5b5"
+
+[[files]]
 file = "config/aeroportals-server.toml"
 hash = "f1b8cb37c97af7f0aee831fe4348d79cb3e4dbaa0b5288c2848cad26f5893946"
 
@@ -197,6 +201,10 @@ file = "config/mca.json"
 hash = "e3e1731bc7e5aa5e7ac8a148a1c03f6714ae9d0d132667b81a09753213001a03"
 
 [[files]]
+file = "config/mcaquests-common.toml"
+hash = "f28f67610df81f830d0a3589a2d0f99c41e8e11c29000d416f7863349218ea7a"
+
+[[files]]
 file = "config/modernfix-mixins.properties"
 hash = "8683b1a02d760ca7bcef7ac3a6a1954ec3287dba5eb76e2a41d1fdb72831e027"
 
@@ -362,7 +370,7 @@ hash = "57b6ee87fec23218b6885acb9a9bc9e9cce775a03a25989aee42317ba968cbf5"
 
 [[files]]
 file = "defaultconfigs/minecolonies-server.toml"
-hash = "cdaff200cd5e7f746fddba3c693558d042c1bb17c587671b6b0a3d82c2852600"
+hash = "097a7a308c9b8dd16278574478913865d0b2b19780d5fe5d80483b2085c8874e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/NOTICE.txt"
@@ -6315,7 +6323,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "7d219a131f32e6c3a9ac27e10845994ac7be76cea6c3fdccb247ca91edf6a320"
+hash = "519e3fab843638d4a86694fb3808f53377f3106f664fe5908e045a7f0bae56b8"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -6331,7 +6339,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "7a4383255f1b2d52e0a0fbeb02bd56e4dc877075e7c0ce5c49264bc520c07b0f"
+hash = "cb9a7008df6f7138bc26f26c27135f547e458cb14d98a7a87784ed0b6ee39bc2"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -6379,13 +6387,18 @@ hash = "37bee8733a462bc7a7a6281f0ebbce166e3ac7b3085ed4d9a711d0b8cccdabbe"
 metafile = true
 
 [[files]]
+file = "mods/aeronautics-delivery-quests.pw.toml"
+hash = "c6a4fc23238cea68933e5ee564a4ac38179dba8560eb31b7ea4edd39e53a939c"
+metafile = true
+
+[[files]]
 file = "mods/aeronautics-wind-sound.pw.toml"
 hash = "89db20e635e16d5916ffe7bc18faa8690811ee8ae7af77e339d8b42ceaa06dd0"
 metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "10f3a8558ce859cfe942a93ce90dff9f1f93e0defa5703e0a61f25fbb4883756"
+hash = "8ff9eb8d40d257692cdf76bd14510191c7b8d1cd09972fb79924d5464f949798"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"
@@ -7235,6 +7248,11 @@ metafile = true
 [[files]]
 file = "mods/mc2-interactive-foliage.pw.toml"
 hash = "b1fbfcc39729f14bc9278922d7ee3f76b15bf4366a0d1fe50d536c80724daa10"
+metafile = true
+
+[[files]]
+file = "mods/mca-quests.pw.toml"
+hash = "f1c787e00aea4d2486d1948c89530ec741d918b8db40b8cc3fd8602954ed423b"
 metafile = true
 
 [[files]]

@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:repair_well",
+  "weight": 25,
+  "category": "building",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.repair_well.title"
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "repeat": {
+    "type": "once",
+    "scope": "giver"
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 240000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_action",
+      "action": "well"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:emerald",
+      "count": 2
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 5
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.repair_well.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "well"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

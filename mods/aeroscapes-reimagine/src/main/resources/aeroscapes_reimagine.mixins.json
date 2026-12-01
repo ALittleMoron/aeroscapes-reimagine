@@ -9,6 +9,7 @@
     "McaVillagerCureMixin",
     "McaSpawnQueueMixin",
     "TownsteadDedicatedServerMixin",
+    "LandingKeeperMobMixin",
     "StaffOfLifeReforgeMixin",
     "ScarfItemEquipMixin",
     "ScarfPlayerEquipMixin",

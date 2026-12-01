@@ -1,0 +1,19 @@
+[general]
+questCreationInterval = 2
+maxActiveQuestsPerBoard = 6
+minDeliveryDistance = 450
+maxDeliveryDistance = 4500
+questTimeLimit = 60
+questExpirationTime = 60
+minPlayerRadius = 1600
+minStartDistance = 0
+rewardReductionScale = 1.0
+enableCargoInvulnerability = false
+
+[announcements]
+announceAccept = false
+announceSecure = false
+announceComplete = false
+announceCancel = false
+announceFail = false
+announceGenFail = false

@@ -79,6 +79,8 @@ The download implementation uses standard streamed copying, socket timeout, HTTP
 
 Use the separate [`src/regression/`](mods/aeroscapes-reimagine/src/regression/) mod for repeatable server cases. Its Gradle `worldgenRegressionJar` output never belongs in `pack/` or `.mrpack`. The fixture entry point owns its seed selections and completion markers. Install the diagnostic JAR only in a disposable server matching the current pack, with the selected seed in `server.properties`. The [ship smoke guide](tools/pack/README.md#repeatable-ship-progression-smoke-check) provides a complete supported scenario. Tests that continue after `Done` require `aeroscapes-smoke --ready-marker` so commands/save/stop cannot preempt them.
 
+Run the [client integration suite](tools/pack/README.md#client-integration-tests) with the affected release or with `all` for a major milestone. Its separate `clientRegressionJar` runs only in disposable installations. `make verify` checks its code without launching the client.
+
 Keep diagnostic classes in `dev.aeroscapes.regression` or its children, separate from production packages. The pinned NeoForge loader places the two JARs in separate Java modules: a shared package fails at boot despite successful compilation. Read a production classpath resource through a class from its owning module; the fixture's own `Class.getResourceAsStream` searches the diagnostic module.
 
 Keep only Mixins in the Mixin config's declared package and descendants. Place `@Mod` entry points and ordinary helpers in a neighboring package. Mixin rejects direct loads from its reserved package with `IllegalClassLoadError`; successful javac does not catch this, so a fixture needs a strict dedicated boot.
@@ -213,6 +215,7 @@ Use the ordinary right-click interaction on the levers and steering wheel. Facin
 
 The whole downloaded construction, including its native steering-bearing child and honey glue, is retained. Players may add blocks, containers and machinery. Connect additions to the hull; Sable treats detached components as separate vessels. More payload can require lift adjustment or additional envelopes. The engine, native radio channels, control settings, balloon gas, steering joint and added blocks save normally. Each created ship receives private native radio-frequency pairs before joining a network.
 
+- `/aeroscapes_test_ship freight` creates the owner-local freighter variant. Take a Rope Coupling from the stern barrel, connect the stern winch to the crate connector, and use the hand crank to adjust line length. Raise the lift lever once the rope takes the cargo weight. Accept and complete the contract at the normal table and compass locations.
 - `/aeroscapes_test_ship board` returns to the original pilot seat. Restore a Create seat at its original location if it was removed.
 - `/aeroscapes_test_ship leave` stops propulsion and returns to the saved safe starting point.
 - `/aeroscapes_test_ship remove` returns the owner and deletes their tagged vessel and its tracked swivel-bearing parts, including additions and inventories. Other players on any tracked part block deletion. Load the complete vessel at its last location before removing it.

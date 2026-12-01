@@ -15,6 +15,7 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.Connection;
 import net.minecraft.network.ConnectionProtocol;
@@ -83,6 +84,13 @@ final class TestShipPlayerSession implements AutoCloseable {
   ClientboundLevelParticlesPacket takeSmokeParticles() {
     var packet = connection.smokeParticles;
     connection.smokeParticles = null;
+    return packet;
+  }
+
+  @Nullable
+  ClientboundLevelParticlesPacket takeRescueFlare() {
+    var packet = connection.rescueFlare;
+    connection.rescueFlare = null;
     return packet;
   }
 
@@ -315,6 +323,7 @@ final class TestShipPlayerSession implements AutoCloseable {
     private int volleyLaunchPackets;
     private int volleyTrailPackets;
     @Nullable private ClientboundLevelParticlesPacket smokeParticles;
+    @Nullable private ClientboundLevelParticlesPacket rescueFlare;
     @Nullable private CustomPacketPayload lastPayload;
     private final Map<Holder<MobEffect>, Packet<?>> effectChanges = new HashMap<>();
     @Nullable private AbilityNetwork.Snapshot abilities;
@@ -347,6 +356,8 @@ final class TestShipPlayerSession implements AutoCloseable {
         if (particles.getParticle() == ParticleTypes.CRIT && particles.getCount() == 3)
           volleyTrailPackets++;
         if (particles.getParticle() == ParticleTypes.LARGE_SMOKE) smokeParticles = particles;
+        if (particles.getParticle() instanceof DustParticleOptions && particles.getCount() == 14)
+          rescueFlare = particles;
       }
       if (packet instanceof ClientboundSystemChatPacket chat
           && chat.content().getContents() instanceof TranslatableContents text

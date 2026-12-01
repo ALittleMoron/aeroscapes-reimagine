@@ -1,0 +1,78 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:guard_hunt",
+  "weight": 7,
+  "category": "combat",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.guard_hunt.title"
+  },
+  "giver": {
+    "adult_only": true,
+    "professions": [
+      "mca:guard",
+      "mca:archer"
+    ]
+  },
+  "repeat": {
+    "type": "cooldown",
+    "scope": "global",
+    "cooldown_ticks": 48000
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 120000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "mcaquests:kill_entity",
+      "entity": "minecraft:zombie",
+      "count": 1
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:emerald",
+      "count": 1
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 5
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.guard_hunt.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "hunt"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

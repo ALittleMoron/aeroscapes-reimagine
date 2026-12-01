@@ -32,19 +32,24 @@ import java.util.Set;
 import java.util.UUID;
 import net.createmod.catnip.levelWrappers.SchematicLevel;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
 import net.minecraft.world.level.block.Rotation;
+import net.minecraft.world.level.block.entity.BarrelBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
@@ -64,6 +69,9 @@ public final class TestAirshipBlueprint {
   public static final BlockPos REAR_PROPELLER = new BlockPos(0, 6, 6);
   public static final BlockPos WHEEL = new BlockPos(0, 1, 4);
   public static final BlockPos BEARING = new BlockPos(0, 0, -3);
+  private static final BlockPos FREIGHT_WINCH = new BlockPos(0, 0, 7);
+  private static final BlockPos FREIGHT_TOOLS = new BlockPos(1, 1, 6);
+  private static final double STANDARD_CARGO_MASS = 30.0;
   private static final BlockPos OFFSET = new BlockPos(-2, -1, -4);
   private final SchematicLevel schematic;
   private final Map<BlockPos, BlockState> blocks;
@@ -74,6 +82,10 @@ public final class TestAirshipBlueprint {
   }
 
   public static TestAirshipBlueprint load(ServerLevel level) throws IOException {
+    return load(level, false);
+  }
+
+  public static TestAirshipBlueprint load(ServerLevel level, boolean freight) throws IOException {
     Map.of("aeronautics", "1.3.2", "simulated", "1.3.2", "create", "6.0.10", "sable", "2.0.6")
         .forEach(
             (id, expected) -> {
@@ -121,7 +133,48 @@ public final class TestAirshipBlueprint {
       if (!state.isAir()) blocks.put(position.offset(OFFSET).immutable(), state);
     }
     if (blocks.size() != 166) throw new IOException("Incomplete test-airship palette");
+    if (freight) fitFreight(blocks);
     return new TestAirshipBlueprint(schematic, blocks);
+  }
+
+  private static void fitFreight(Map<BlockPos, BlockState> blocks) {
+    var envelope = nativeBlock("aeronautics", "white_envelope");
+    // Widen the gas cells symmetrically and close the new sides around the original drive shaft.
+    for (int side : new int[] {-1, 1}) {
+      for (int y = 5; y <= 7; y++) {
+        blocks.put(new BlockPos(2 * side, y, -3), envelope);
+        blocks.put(new BlockPos(2 * side, y, 5), envelope);
+        for (int z = -2; z <= 4; z++) {
+          blocks.remove(new BlockPos(2 * side, y, z));
+          blocks.put(new BlockPos(3 * side, y, z), envelope);
+          blocks.put(new BlockPos(2 * side, 4, z), envelope);
+          blocks.put(new BlockPos(2 * side, 8, z), envelope);
+        }
+      }
+    }
+    blocks.put(
+        FREIGHT_WINCH,
+        nativeBlock("simulated", "rope_winch")
+            .setValue(
+                com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock.FACING,
+                Direction.DOWN)
+            .setValue(
+                com.simibubi.create.content.kinetics.base.DirectionalAxisKineticBlock
+                    .AXIS_ALONG_FIRST_COORDINATE,
+                true));
+    blocks.put(
+        FREIGHT_WINCH.east(),
+        nativeBlock("create", "hand_crank")
+            .setValue(net.minecraft.world.level.block.DirectionalBlock.FACING, Direction.EAST));
+    blocks.put(FREIGHT_TOOLS.below(), Blocks.SPRUCE_PLANKS.defaultBlockState());
+    blocks.put(FREIGHT_TOOLS, Blocks.BARREL.defaultBlockState());
+  }
+
+  private static BlockState nativeBlock(String namespace, String path) {
+    return BuiltInRegistries.BLOCK
+        .getOptional(ResourceLocation.fromNamespaceAndPath(namespace, path))
+        .orElseThrow()
+        .defaultBlockState();
   }
 
   public Map<BlockPos, BlockState> blocks() {
@@ -177,6 +230,10 @@ public final class TestAirshipBlueprint {
   }
 
   public static void initialize(ServerSubLevel ship, Set<UUID> allocated) {
+    initialize(ship, allocated, false);
+  }
+
+  public static void initialize(ServerSubLevel ship, Set<UUID> allocated, boolean freight) {
     ServerLevel level = ship.getLevel();
     var container = SubLevelContainer.getContainer(level);
     for (BlockPos relative :
@@ -225,7 +282,8 @@ public final class TestAirshipBlueprint {
     double pressure = DimensionPhysicsData.getAirPressure(level, world),
         strength = burner.getLiftingGasType().getLiftStrength();
     double mass = ship.getMassTracker().getMass() + child.getMassTracker().getMass();
-    if (balloon.getCapacity() * strength * pressure < mass * 1.02)
+    double loadedMass = mass + (freight ? STANDARD_CARGO_MASS : 0);
+    if (balloon.getCapacity() * strength * pressure < loadedMass * 1.02)
       throw new IllegalStateException(
           "Not enough native lift at this altitude; create the test airship lower");
     ScrollValueBehaviour amount = burner.getBehaviour(ScrollValueBehaviour.TYPE);
@@ -246,10 +304,21 @@ public final class TestAirshipBlueprint {
                 new LiftingGasHolder(
                     burner.getLiftingGasType(), new LiftingGasData(gas, gas, 0)))));
     balloon.tick();
+    if (freight) {
+      if (Math.min(balloon.getCapacity(), amount.value) * strength * pressure < loadedMass * 1.02)
+        throw new IllegalStateException("The test freighter cannot trim for its standard crate");
+      var tools = entity(ship, FREIGHT_TOOLS, BarrelBlockEntity.class);
+      var coupling =
+          BuiltInRegistries.ITEM
+              .getOptional(ResourceLocation.fromNamespaceAndPath("simulated", "rope_coupling"))
+              .orElseThrow();
+      tools.setItem(0, new ItemStack(coupling, 2));
+    }
     BalloonMap.MAP.get(level).markDirty();
     com.mojang.logging.LogUtils.getLogger()
         .info(
-            "Downloaded airship initialized: mass={} pressure={} capacity={} filled={} lift={} burner={}",
+            "Downloaded airship initialized: mass={} pressure={} capacity={} filled={} lift={}"
+                + " burner={}",
             mass,
             pressure,
             balloon.getCapacity(),

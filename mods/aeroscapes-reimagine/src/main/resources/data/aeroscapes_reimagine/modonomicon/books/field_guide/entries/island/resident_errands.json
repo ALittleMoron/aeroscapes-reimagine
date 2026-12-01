@@ -1,0 +1,17 @@
+{
+  "category": "island",
+  "name": "book.aeroscapes_reimagine.field_guide.island.resident_errands.name",
+  "icon": {
+    "item": "minecraft:written_book"
+  },
+  "x": 20,
+  "y": 5,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.resident_errands.0.title",
+      "text": "book.aeroscapes_reimagine.field_guide.island.resident_errands.0.text"
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.island.resident_errands.summary"
+}

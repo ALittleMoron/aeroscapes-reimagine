@@ -37,6 +37,11 @@ public final class TestShips {
   private TestShips() {}
 
   public static ServerSubLevel spawn(ServerPlayer player) throws CommandSyntaxException {
+    return spawn(player, false);
+  }
+
+  public static ServerSubLevel spawn(ServerPlayer player, boolean freight)
+      throws CommandSyntaxException {
     ServerLevel level = player.serverLevel();
     require(level.dimension() == Level.OVERWORLD, "overworld");
     clearRemovedReference(player);
@@ -56,7 +61,7 @@ public final class TestShips {
     preflight(level, clearance);
     TestAirshipBlueprint blueprint;
     try {
-      blueprint = TestAirshipBlueprint.load(level);
+      blueprint = TestAirshipBlueprint.load(level, freight);
     } catch (IOException failure) {
       LogUtils.getLogger().error("Cannot load downloaded test-airship schematic", failure);
       throw ERROR.create(
@@ -92,7 +97,7 @@ public final class TestShips {
       ship.updateLastPose();
       ship.updateBoundingBox();
       ship.forceUpdateGlobalBounds();
-      TestAirshipBlueprint.initialize(ship, allocated);
+      TestAirshipBlueprint.initialize(ship, allocated, freight);
       CompoundTag saved = new CompoundTag();
       saved.putUUID("ship", ship.getUniqueId());
       saved.putDouble("homeX", home.x);

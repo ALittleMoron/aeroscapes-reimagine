@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.quests",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ResidentDialogueMixin", "ResidentDialogueMixin$Gift", "ResidentDialogueMixin$Cook"],
+  "injectors": { "defaultRequire": 1 }
+}

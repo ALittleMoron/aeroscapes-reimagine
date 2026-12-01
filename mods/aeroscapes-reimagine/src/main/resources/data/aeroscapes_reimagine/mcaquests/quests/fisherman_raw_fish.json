@@ -1,0 +1,69 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:fisherman_raw_fish",
+  "weight": 18,
+  "category": "gathering",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.title"
+  },
+  "giver": {
+    "adult_only": true,
+    "professions": [
+      "minecraft:fisherman"
+    ]
+  },
+  "repeat": {
+    "type": "cooldown",
+    "scope": "global",
+    "cooldown_ticks": 48000
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 120000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_supplies",
+      "item": "minecraft:cod",
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:emerald",
+      "count": 1
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 3
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.fisherman_raw_fish.complete"
+    }
+  },
+  "conditions": {
+    "type": "mcaquests:village_member"
+  }
+}

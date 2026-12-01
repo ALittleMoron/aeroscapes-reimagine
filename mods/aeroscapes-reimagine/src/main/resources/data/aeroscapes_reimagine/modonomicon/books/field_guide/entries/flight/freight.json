@@ -1,0 +1,37 @@
+{
+  "category": "flight",
+  "name": "book.aeroscapes_reimagine.field_guide.flight.freight.name",
+  "icon": {
+    "item": "minecraft:barrel"
+  },
+  "x": 24,
+  "y": 14,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.freight.contract.title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.freight.contract.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.freight.rig.title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.freight.rig.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.freight.lift.title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.freight.lift.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.freight.deliver.title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.freight.deliver.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.flight.freight.fixture.title",
+      "text": "book.aeroscapes_reimagine.field_guide.flight.freight.fixture.text"
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.flight.freight.summary"
+}

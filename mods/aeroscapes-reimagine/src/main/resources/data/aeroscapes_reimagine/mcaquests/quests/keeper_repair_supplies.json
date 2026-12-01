@@ -1,0 +1,58 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:keeper_repair_supplies",
+  "category": "delivery",
+  "weight": 100,
+  "repeat": {
+    "type": "cooldown",
+    "cooldown_ticks": 1200
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "title": {
+    "translate": "aeroscapes_reimagine.keeper.quest_title"
+  },
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.keeper.quest_offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.keeper.quest_accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.keeper.quest_decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.keeper.quest_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.keeper.quest_ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.keeper.quest_complete"
+    },
+    "failed": {
+      "translate": "aeroscapes_reimagine.keeper.quest_failed"
+    }
+  },
+  "conditions": {
+    "type": "aeroscapes_reimagine:keeper_stock_low"
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:keeper_restock"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:emerald",
+      "count": 3
+    }
+  ],
+  "failure": {
+    "deadline_ticks": 48000,
+    "fail_on_giver_death": true
+  }
+}

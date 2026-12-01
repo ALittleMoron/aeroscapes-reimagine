@@ -195,6 +195,76 @@ preflight is not a completed unattended CurseForge publisher. It consumes no
 CurseForge token and cannot affect GitHub, Modrinth or Pages. Its optional workflow
 requires `CURSEFORGE_PROJECT_ID` only when explicitly enabled.
 
+## Client integration tests
+
+The client test mod runs the actual Minecraft client. It selects live widgets
+by translation key, uses the game's interaction handlers, and checks the
+screen and server responses at each step. Build the separate diagnostic JAR
+from the repository root with the JDKs in [CONTRIBUTING.md](../../CONTRIBUTING.md).
+
+```sh
+GRADLE_USER_HOME="$PWD/.cache/gradle" mods/aeroscapes-reimagine/gradlew \
+  -p mods/aeroscapes-reimagine clientRegressionJar
+```
+
+Keep a prepared client template under `.runtime/`. It needs the resolved pack
+mods and overrides, local Minecraft and NeoForge assets and libraries, and
+`launcher.args` with one JSON-quoted JVM or game argument per line. Use the
+offline name `AeroscapesProbe`, access token `0`, and the template directory for
+`--gameDir`. Keep its test worlds in `saves/` and map fixture names to their
+folder names with `<fixture>.world` entries in `fixtures.properties`. Scenario
+classes own the remaining properties and their expectations. Use a bootstrapped
+character with survival inventory and command permission in each save. Keep a
+pristine template for repeat runs.
+
+```sh
+uv run --locked --project tools/pack aeroscapes-client-test \
+  --template .runtime/client-fixture --instance .runtime/client-015-run \
+  --archive dist/aeroscapes-reimagine-0.15.0.mrpack --suite 0.15.0 --timeout 1800
+```
+
+Use `--case` to repeat named cases and `--suite all` for a major milestone.
+Linux runs require Xvfb, `xvfb-run`, `xauth` and GNU `timeout`. Pass
+`--xvfb-run /absolute/path/to/xvfb-run` for a local installation with Xvfb in
+the same directory. The client renders on a separate X server with software
+OpenGL and OpenAL Soft's null output. It has its own input, window and audio
+output, independent of the desktop and Minecraft sound settings. The launcher
+gives the process group a hard deadline and shuts it down on interruption.
+For a background run with an independent stop command, prefix the launcher
+command with `systemd-run --user --collect --unit=aeroscapes-client-integration
+--property=RuntimeMaxSec=1900 --property=TimeoutStopSec=15`. Stop that run with
+`systemctl --user stop aeroscapes-client-integration`.
+The runner checks installed mod bytes before launching, copies the diagnostic
+JAR into the test instance, and exits nonzero on an incomplete or failed run.
+`client-report.json` records startup, scenario and step durations, and
+`suite-report.json` summarizes all completed phases and repeated error
+messages by thread and logger. It retains the full log next to the report,
+including early loader output. Review error counts against the same pack
+and fixture; they are diagnostic and do not decide scenario results. Failures
+include the failed step and a screenshot in the test instance. For comparable
+timings, use the same saves, launcher cache, renderer and hardware. Set
+`--language ru_ru` or `--language en_us` when reproducing a locale-specific UI
+issue. Software rendering is suitable for UI and resource loading checks.
+Measure GPU performance and driver-specific behavior on the affected graphics
+stack.
+
+The 0.15.0 suite uses one client for four independent journeys: accepting and
+resolving a rescue, completing an MCA resident errand, adding a waypoint to
+Xaero through the keeper's dialogue, and handling freight through the board,
+compass and journal. Each journey opens its own save and uses real controls for the
+actions under test. The milestone suite adds keeper trading and, after a
+successful waypoint case, two replays for restart persistence and isolation
+from a clean client directory. Named cases can be selected directly with the
+appropriate fixture. The waypoint fixture uses a walkable deck in a real
+village. Natural flight and foot approaches need independent world checks.
+
+Use a client journey when a regression can break a player action or observation
+at a screen, keybinding, packet, loaded resource or client-only mod boundary.
+Exercise a few related actions and check the resulting state after each
+meaningful transition. A dedicated server can verify terrain, physics, raids,
+payout rules and persistence. Use static checks for ordinary translation text
+and data. Manual player acceptance covers appearance, controls and feel.
+
 ## Repeatable ship progression smoke check
 
 Run from the repository root with the build JDKs configured as described in the

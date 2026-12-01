@@ -755,3 +755,11 @@ The pack references the original official download.
 SWAY API 2.4.5 by RazorPlay01, with KartO, declares CC BY-NC-SA 4.0.
 https://modrinth.com/mod/sway/version/uGTq42kW
 https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+MCA: Quests 1.9.0: Otectus. GPL-3.0-only; unchanged CurseForge download.
+https://www.curseforge.com/minecraft/mc-mods/mca-quests/files/9650433
+https://github.com/otectus/MCAQuests
+
+Aeronautics Delivery Quests 1.1.1: ladderstar.
+Original Modrinth-hosted download under the platform's modpack permissions.
+https://modrinth.com/mod/aeronautics-delivery-quests/version/GBzcF6Il

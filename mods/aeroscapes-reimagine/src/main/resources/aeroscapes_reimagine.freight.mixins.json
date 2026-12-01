@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.quests",
+  "plugin": "dev.aeroscapes.quests.freight.FreightMixinPlugin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "FreightCargoAssemblerMixin",
+    "FreightDeliveryTrackerMixin",
+    "FreightEventHandlerMixin",
+    "FreightMarkerMixin",
+    "FreightQuestBoardMixin",
+    "FreightQuestManagerMixin",
+    "FreightSableCargoMixin"
+  ],
+  "client": ["FreightFlightManualMixin", "FreightQuestBoardScreenMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

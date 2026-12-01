@@ -24,6 +24,7 @@ public final class TestShipCommands {
                 .requires(source -> source.hasPermission(2))
                 .executes(TestShipCommands::spawn)
                 .then(Commands.literal("spawn").executes(TestShipCommands::spawn))
+                .then(Commands.literal("freight").executes(TestShipCommands::spawnFreighter))
                 .then(Commands.literal("board").executes(context -> run(context, "board")))
                 .then(Commands.literal("leave").executes(context -> run(context, "leave")))
                 .then(Commands.literal("remove").executes(context -> run(context, "remove"))));
@@ -38,6 +39,13 @@ public final class TestShipCommands {
       throws CommandSyntaxException {
     TestShips.spawn(context.getSource().getPlayerOrException());
     feedback(context, "spawned");
+    return 1;
+  }
+
+  private static int spawnFreighter(CommandContext<CommandSourceStack> context)
+      throws CommandSyntaxException {
+    TestShips.spawn(context.getSource().getPlayerOrException(), true);
+    feedback(context, "freight_spawned");
     return 1;
   }
 

@@ -1,0 +1,72 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:repair_kitchen",
+  "weight": 25,
+  "category": "building",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.repair_kitchen.title"
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "repeat": {
+    "type": "once",
+    "scope": "giver"
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 240000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_action",
+      "action": "kitchen"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:emerald",
+      "count": 3
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 8
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.repair_kitchen.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "kitchen"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

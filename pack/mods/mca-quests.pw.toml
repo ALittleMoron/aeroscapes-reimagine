@@ -1,0 +1,12 @@
+name = "MCA: Quests"
+filename = "mcaquests-1.9.0.jar"
+side = "both"
+
+[download]
+url = "https://edge.forgecdn.net/files/9650/433/mcaquests-1.9.0.jar"
+hash-format = "sha512"
+hash = "198a50cece8303aa90741e0513d76b2b9b79a37f2d3568604b7c4293bd69e42e2ab13531e9b7b19c211ecea48bc39f0be8f0c48f9eb7866ba4f70d00fe1b98ef"
+
+[update.curseforge]
+project-id = 1579993
+file-id = 9650433

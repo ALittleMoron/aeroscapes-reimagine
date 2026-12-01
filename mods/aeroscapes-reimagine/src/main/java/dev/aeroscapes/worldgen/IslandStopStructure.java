@@ -12,6 +12,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.QuartPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
@@ -36,6 +37,7 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
+import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.Tags;
@@ -65,6 +67,8 @@ public final class IslandStopStructure extends Structure {
       TYPES.register("island_stop", () -> () -> CODEC);
   private static final DeferredHolder<StructurePieceType, StructurePieceType> PIECE =
       PIECES.register("island_stop", () -> (context, tag) -> new Piece(tag));
+  private static final ResourceLocation ISLAND_STOPS =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "island_stops");
 
   private static final int[][] CENTERS = {
     {7, 7}, {4, 4}, {11, 4}, {4, 11}, {11, 11}, {7, 4}, {11, 7}, {4, 7}, {7, 11}
@@ -75,12 +79,13 @@ public final class IslandStopStructure extends Structure {
     {6, 11}, {9, 11}, {11, 6}, {11, 9}
   };
   private static final ThreadLocal<LandingSearch> LANDING_SEARCH = new ThreadLocal<>();
-  private static final ThreadLocal<TreeLandingChunk> TREE_LANDING = new ThreadLocal<>();
+  private static final ThreadLocal<TreeClearanceChunk> TREE_CLEARANCE = new ThreadLocal<>();
 
   enum Kind implements StringRepresentable {
     SURVEY,
     GARDEN,
     DEN,
+    RESCUE,
     LANDING;
 
     @Override
@@ -123,7 +128,7 @@ public final class IslandStopStructure extends Structure {
           && chunk.getPos().equals(new ChunkPos(piece.site.anchor()))) {
         // Adjacent decoration can write here as soon as this chunk finishes carving.
         var landing = new IslandStop(level, piece.site);
-        if (!landing.hasLanding()) landing.layLanding();
+        landing.prepareLanding(piece.scene);
         if (piece.terrace != null) piece.terrace.prepare(level, piece.scene);
       }
     }
@@ -137,41 +142,54 @@ public final class IslandStopStructure extends Structure {
     }
     for (int x = (origin.getX() - radius) >> 4; x <= (origin.getX() + radius) >> 4; x++) {
       for (int z = (origin.getZ() - radius) >> 4; z <= (origin.getZ() + radius) >> 4; z++) {
-        var site = preparedLanding(level, x, z);
-        if (site != null && site.treeIntersectsLanding(origin, height, size)) return true;
+        var clearance = treeClearance(level, x, z);
+        if (clearance != null && clearance.intersectsTree(origin, height, size)) return true;
       }
     }
     return false;
   }
 
   public static boolean reservedLandingTreeCell(WorldGenRegion level, BlockPos point) {
-    var site = preparedLanding(level, point.getX() >> 4, point.getZ() >> 4);
-    return site != null && site.containsLandingAir(point);
+    var clearance = treeClearance(level, point.getX() >> 4, point.getZ() >> 4);
+    return clearance != null && clearance.contains(point);
   }
 
-  private static IslandStop.Site preparedLanding(WorldGenRegion level, int x, int z) {
+  private static TreeClearance treeClearance(WorldGenRegion level, int x, int z) {
     long position = ChunkPos.asLong(x, z);
-    var cached = TREE_LANDING.get();
+    var cached = TREE_CLEARANCE.get();
     if (cached != null && cached.region().get() == level && cached.position() == position)
-      return cached.site();
+      return cached.clearance();
     var chunk = level.getChunk(x, z, ChunkStatus.CARVERS, false);
     if (chunk == null) return null;
-    IslandStop.Site site = null;
+    TreeClearance clearance = null;
     for (var start : chunk.getAllStarts().values()) {
       if (start.isValid()
           && start.getPieces().getFirst() instanceof Piece piece
-          && piece.kind == Kind.LANDING
-          && new IslandStop(level, piece.site).hasLanding()) {
-        site = piece.site;
+          && (piece.kind == Kind.RESCUE
+              || piece.kind == Kind.LANDING && new IslandStop(level, piece.site).hasLanding())) {
+        // A neighboring tree can run before the rescue mast has been placed.
+        clearance = new TreeClearance(piece.site, piece.kind);
         break;
       }
     }
-    TREE_LANDING.set(new TreeLandingChunk(new WeakReference<>(level), position, site));
-    return site;
+    TREE_CLEARANCE.set(new TreeClearanceChunk(new WeakReference<>(level), position, clearance));
+    return clearance;
   }
 
-  private record TreeLandingChunk(
-      WeakReference<WorldGenRegion> region, long position, IslandStop.Site site) {}
+  private record TreeClearanceChunk(
+      WeakReference<WorldGenRegion> region, long position, TreeClearance clearance) {}
+
+  private record TreeClearance(IslandStop.Site site, Kind kind) {
+    boolean intersectsTree(BlockPos origin, int height, FeatureSize size) {
+      return kind == Kind.RESCUE
+          ? site.treeIntersectsRescue(origin, height, size)
+          : site.treeIntersectsLanding(origin, height, size);
+    }
+
+    boolean contains(BlockPos point) {
+      return kind == Kind.RESCUE ? site.containsRescueAir(point) : site.containsLandingAir(point);
+    }
+  }
 
   public static void finishStopPlants(WorldGenRegion level, ChunkAccess center) {
     ChunkPos.rangeClosed(center.getPos(), 1)
@@ -192,6 +210,7 @@ public final class IslandStopStructure extends Structure {
                     }
                   }
                   if (piece.kind == Kind.DEN && stop.hasDen()) stop.clearDenOpening();
+                  if (piece.kind == Kind.RESCUE && stop.hasRescue()) stop.clearRescueApproach();
                 }
               }
             });
@@ -207,6 +226,7 @@ public final class IslandStopStructure extends Structure {
     var height = context.heightAccessor();
     int bottom = height.getMinBuildHeight() + IslandStop.FOUNDATION_DEPTH + 1;
     if (kind == Kind.LANDING) return findLanding(context, terrain, generator, bottom);
+    if (kind == Kind.RESCUE && sharesIslandStopCandidate(context)) return Optional.empty();
     var raw = sample(context, generator, bottom);
     if (raw == null) return Optional.empty();
     int first = context.random().nextInt(CENTERS.length);
@@ -226,6 +246,14 @@ public final class IslandStopStructure extends Structure {
       }
     }
     return Optional.empty();
+  }
+
+  private static boolean sharesIslandStopCandidate(GenerationContext context) {
+    var set = context.registryAccess().registryOrThrow(Registries.STRUCTURE_SET).get(ISLAND_STOPS);
+    var chunk = context.chunkPos();
+    return set != null
+        && set.placement() instanceof RandomSpreadStructurePlacement placement
+        && placement.getPotentialStructureChunk(context.seed(), chunk.x, chunk.z).equals(chunk);
   }
 
   private Optional<GenerationStub> findLanding(
@@ -354,7 +382,7 @@ public final class IslandStopStructure extends Structure {
                   || biome.is(BiomeTags.IS_TAIGA)
                   || biome.value().hasPrecipitation()
                       && biome.value().getBaseTemperature() <= 0.9F);
-      case LANDING -> !marineShore;
+      case LANDING, RESCUE -> !marineShore;
       case SURVEY -> !biome.is(BiomeTags.IS_OCEAN);
     };
   }
@@ -460,8 +488,12 @@ public final class IslandStopStructure extends Structure {
         ChunkPos chunk,
         BlockPos pivot) {
       if (!chunk.equals(new ChunkPos(site.anchor()))) return;
-      new IslandStop(level, site).build(kind, random);
+      new IslandStop(level, site).build(kind, scene, random);
       if (terrace != null) scene.build(level, terrace, random);
+      if (kind == Kind.LANDING) {
+        dev.aeroscapes.quests.keepers.LandingKeepers.place(
+            level, site.pos(3, 1, -2), site.forward(), scene.getSerializedName());
+      }
     }
   }
 }

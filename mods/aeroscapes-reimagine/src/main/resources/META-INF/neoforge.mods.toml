@@ -141,6 +141,9 @@ config = "aeroscapes_reimagine.progression.mixins.json"
 config = "aeroscapes_reimagine.workshop.mixins.json"
 
 [[mixins]]
+config = "aeroscapes_reimagine.freight.mixins.json"
+
+[[mixins]]
 config = "aeroscapes_reimagine.magic.mixins.json"
 
 [[mixins]]
@@ -199,3 +202,20 @@ side = "BOTH"
 
 [[mixins]]
 config = "aeroscapes_reimagine.minecolonies.mixins.json"
+
+[[dependencies.aeroscapes_reimagine]]
+modId = "mcaquests"
+type = "optional"
+versionRange = "[1.9.0]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aeroscapes_reimagine]]
+modId = "aeronautics_delivery_quests"
+type = "optional"
+versionRange = "[1.1.1]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[mixins]]
+config = "aeroscapes_reimagine.residents.mixins.json"

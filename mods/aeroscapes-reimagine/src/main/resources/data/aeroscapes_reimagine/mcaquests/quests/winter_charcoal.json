@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:winter_charcoal",
+  "weight": 14,
+  "category": "gathering",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.winter_charcoal.title"
+  },
+  "giver": {
+    "adult_only": true,
+    "professions": [
+      "minecraft:armorer",
+      "minecraft:toolsmith",
+      "minecraft:weaponsmith"
+    ]
+  },
+  "repeat": {
+    "type": "cooldown",
+    "scope": "global",
+    "cooldown_ticks": 48000
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 120000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_supplies",
+      "item": "minecraft:charcoal",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:item",
+      "item": "minecraft:iron_ingot",
+      "count": 2
+    },
+    {
+      "type": "mcaquests:xp",
+      "amount": 3
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.winter_charcoal.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "winter"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

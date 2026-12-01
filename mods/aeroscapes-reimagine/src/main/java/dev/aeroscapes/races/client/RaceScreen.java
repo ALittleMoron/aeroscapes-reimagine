@@ -6,6 +6,7 @@ import com.mojang.realmsclient.RealmsMainScreen;
 import dev.aeroscapes.magic.client.AbilitiesScreen;
 import dev.aeroscapes.progression.client.SkillsScreen;
 import dev.aeroscapes.progression.client.TalentScreen;
+import dev.aeroscapes.quests.client.QuestJournalScreen;
 import dev.aeroscapes.races.AppearanceChoices;
 import dev.aeroscapes.races.AppearanceChoices.Part;
 import dev.aeroscapes.races.ChangeNetwork;
@@ -82,6 +83,7 @@ final class RaceScreen extends Screen implements ChangeView {
   private boolean expanded;
   private boolean appearance;
   private boolean showAnimals;
+  private boolean showJournal;
   private int animalsRequestTicks;
   private int waiting;
   private boolean retry;
@@ -304,12 +306,12 @@ final class RaceScreen extends Screen implements ChangeView {
           case SUMMARY -> top + 32;
         };
     if (sheet) {
+      showJournal = QuestJournalScreen.available();
+      showAnimals = BeastmasterScreen.hasAnimals();
       addSheetControls(x, contentY, panelWidth - 20);
       contentY += 26;
-      showAnimals = BeastmasterScreen.hasAnimals();
-      if (showAnimals) {
-        button(
-            text("animals"), right, contentY, rightWidth, 18, () -> BeastmasterScreen.open(this));
+      if (showJournal || showAnimals) {
+        addSecondarySheetControls(right, contentY, rightWidth);
         contentY += 23;
       }
     } else if (hasTintControl()) {
@@ -319,8 +321,7 @@ final class RaceScreen extends Screen implements ChangeView {
     if (comparingSubclasses()) {
       subclassCards(x, contentY, panelWidth - 20, bottom);
     } else if (summaryPanel()) {
-      int panelTop = sheet ? top + 58 : top + 34;
-      if (showAnimals) panelTop += 23;
+      int panelTop = sheet ? contentY : top + 34;
       addRenderableWidget(
           new CharacterSheetPanel(
               font,
@@ -471,13 +472,29 @@ final class RaceScreen extends Screen implements ChangeView {
         width,
         2,
         () -> minecraft.setScreen(new AbilitiesScreen(this, "")));
-    sheetControl(
-        Component.translatable("aeroscapes_reimagine.progression.skills_button"),
-        x,
-        y,
-        width,
-        3,
-        () -> minecraft.setScreen(new SkillsScreen(this)));
+    if (showJournal)
+      sheetControl(QuestJournalScreen.label(), x, y, width, 3, () -> QuestJournalScreen.open(this));
+    else sheetControl(skillsLabel(), x, y, width, 3, this::openSkills);
+  }
+
+  private void addSecondarySheetControls(int x, int y, int width) {
+    int skillsWidth = showAnimals ? (width - 4) / 2 : width;
+    if (showJournal)
+      button(skillsLabel(), x, y, skillsWidth, 18, this::openSkills)
+          .setTooltip(Tooltip.create(skillsLabel()));
+    if (showAnimals) {
+      int offset = showJournal ? skillsWidth + 4 : 0;
+      button(text("animals"), x + offset, y, width - offset, 18, () -> BeastmasterScreen.open(this))
+          .setTooltip(Tooltip.create(text("animals")));
+    }
+  }
+
+  private static Component skillsLabel() {
+    return Component.translatable("aeroscapes_reimagine.progression.skills_button");
+  }
+
+  private void openSkills() {
+    minecraft.setScreen(new SkillsScreen(this));
   }
 
   private void sheetControl(Component label, int x, int y, int width, int column, Runnable action) {
@@ -964,7 +981,7 @@ final class RaceScreen extends Screen implements ChangeView {
     int previewBottom = bottom - (editingAppearance ? 56 : 76);
     if (summaryPanel() && !appearance) {
       previewY = sheet ? top + 58 : top + 34;
-      if (showAnimals) previewY += 23;
+      if (showJournal || showAnimals) previewY += 23;
       previewBottom = bottom - 88;
       CharacterSheetPanel.vitals(
           graphics,

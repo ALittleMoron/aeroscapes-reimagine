@@ -10,6 +10,7 @@ classifiers = ["Private :: Do Not Upload"]
 [project.scripts]
 aeroscapes-pack = "aeroscapes_pack.cli:main"
 aeroscapes-smoke = "aeroscapes_pack.smoke:main"
+aeroscapes-client-test = "aeroscapes_pack.client_test:main"
 
 [build-system]
 requires = ["uv_build==0.13.7"]

@@ -1,0 +1,71 @@
+{
+  "format_version": 1,
+  "id": "aeroscapes_reimagine:family_keepsake",
+  "weight": 7,
+  "category": "social",
+  "title": {
+    "translate": "aeroscapes_reimagine.resident.family_keepsake.title"
+  },
+  "giver": {
+    "adult_only": true
+  },
+  "repeat": {
+    "type": "once",
+    "scope": "giver"
+  },
+  "turn_in": {
+    "mode": "original_giver"
+  },
+  "failure": {
+    "deadline_ticks": 120000,
+    "fail_on_giver_death": true,
+    "retry_after": 24000
+  },
+  "objectives": [
+    {
+      "type": "aeroscapes_reimagine:resident_action",
+      "action": "keepsake"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "mcaquests:hearts",
+      "amount": 10
+    }
+  ],
+  "dialogue": {
+    "offer": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.offer"
+    },
+    "accept": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.accept"
+    },
+    "decline": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.decline"
+    },
+    "in_progress": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.in_progress"
+    },
+    "ready": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.ready"
+    },
+    "complete": {
+      "translate": "aeroscapes_reimagine.resident.family_keepsake.complete"
+    }
+  },
+  "conditions": {
+    "all_of": [
+      {
+        "type": "mcaquests:hearts",
+        "min": 25
+      },
+      {
+        "type": "aeroscapes_reimagine:resident_need",
+        "need": "keepsake"
+      },
+      {
+        "type": "mcaquests:village_member"
+      }
+    ]
+  }
+}

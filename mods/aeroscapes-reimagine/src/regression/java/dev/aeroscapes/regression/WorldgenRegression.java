@@ -197,7 +197,29 @@ public final class WorldgenRegression {
       SurveyNotesRegression.verify(level, Path.of(surveyNotesReport));
       return;
     }
+    String rescueMode = System.getProperty("aeroscapes.regression.rescue");
     String islandStops = System.getProperty("aeroscapes.regression.islandStops");
+    if (rescueMode != null) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> {
+                    if (islandStops != null)
+                      IslandStopsRegression.verify(level, Path.of(islandStops));
+                    RescueRegression.start(level, rescueMode);
+                  }));
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.freight")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(), () -> QuestReleaseRegression.start(level)));
+      return;
+    }
     if (islandStops != null) {
       IslandStopsRegression.verify(level, Path.of(islandStops));
       return;

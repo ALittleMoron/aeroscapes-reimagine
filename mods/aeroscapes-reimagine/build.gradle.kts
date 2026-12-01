@@ -75,6 +75,7 @@ repositories {
       includeModule("maven.modrinth", "better-clouds")
       includeModule("maven.modrinth", "invmove")
       includeModule("maven.modrinth", "modonomicon")
+      includeModule("maven.modrinth", "aeronautics-delivery-quests")
       includeModule("maven.modrinth", "mafglib")
       includeModule("maven.modrinth", "cloth-config")
       includeModule("maven.modrinth", "sophisticated-core")
@@ -223,6 +224,8 @@ val extractSableApi =
 
 dependencies {
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
+  compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
+  compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }
   compileOnly("maven.modrinth:immersive-enchanting:1axWAPS7") { isTransitive = false }
   compileOnly("maven.modrinth:toil-and-trouble:cweMFXSb") { isTransitive = false }
   compileOnly("maven.modrinth:aspect-alchemy:MVAFcYOT") { isTransitive = false }
@@ -368,6 +371,11 @@ val regression =
     runtimeClasspath = output + compileClasspath
   }
 
+val clientRegression =
+  sourceSets.create("clientRegression") {
+    compileClasspath = sourceSets.main.get().compileClasspath + sourceSets.main.get().output
+  }
+
 spotless {
   java {
     target("src/**/*.java")
@@ -440,6 +448,14 @@ val worldgenRegressionJar =
     dependsOn(tasks.named(regression.classesTaskName))
     from(regression.output)
     archiveBaseName = "aeroscapes-worldgen-regression"
+  }
+
+val clientRegressionJar =
+  tasks.register<Jar>("clientRegressionJar") {
+    group = "verification"
+    description = "Builds the client integration test mod for disposable instances."
+    from(clientRegression.output)
+    archiveBaseName = "aeroscapes-client-regression"
   }
 
 val islandLayoutTest =
@@ -1231,5 +1247,6 @@ tasks.check {
     managedBackupArchiveTest,
     distantHorizonsBackupPolicyTest,
     worldgenRegressionJar,
+    clientRegressionJar,
   )
 }

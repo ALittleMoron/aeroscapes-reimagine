@@ -1,0 +1,17 @@
+{
+  "type": "lithostitched:add_template_pool_elements",
+  "template_pools": [
+    "ctov:village/plains/deco"
+  ],
+  "elements": [
+    {
+      "weight": 2,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "projection": "rigid",
+        "location": "aeroscapes_reimagine:residents/dry_well",
+        "processors": "minecraft:empty"
+      }
+    }
+  ]
+}

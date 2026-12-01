@@ -203,6 +203,12 @@ Build the floor and wall where marked `#`. Leave opening **1** one block high an
 
 For a crew emblem, put a banner and dye in a loom and choose a wind rose, stone arch, rope knot or star leaf. All four motifs are available to everyone. Craft the finished banner together with a plain shield to carry the same colors.
 
+### Personal quest journal
+
+Open **Journal** from the character sheet. **All** shows accepted errands, freight and rescues. Choose **Residents**, **Freight** or **Rescues** to focus on one activity. An entry shows the next action and any known destination. The recent list records completions and closures.
+
+Accept work, hand in items and collect payments at the source. You can abandon eligible tasks in the journal after confirming. Abandoning freight recalls its cargo and gives no payment.
+
 ### Starting classes
 
 | Class   | Permanent trait                         | Starting ability                                                                                                                                                                                                           |

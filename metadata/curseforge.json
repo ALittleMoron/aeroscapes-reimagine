@@ -3007,6 +3007,29 @@
       "verification": "The official CurseForge CDN download matched the exact Modrinth file byte for byte."
     },
     {
+      "slug": "aeronautics-delivery-quests",
+      "primary_project_id": "tEL1KmWB",
+      "primary_sha512": "c306dc046c3245a10a7a9eb8a888b1a33f7fdb5f64a277bde1df862ce1113b62f28145124b5e161b07759f9e0b4df9a1047ed74c1de974c2727a4a2472bee61d",
+      "status": "blocked",
+      "reason": "CurseForge hosts 1.1.0. The exact 1.1.1 file is hosted on Modrinth under an All Rights Reserved project declaration and is not approved for bundling.",
+      "policy_url": "https://support.curseforge.com/support/solutions/articles/9000197908"
+    },
+    {
+      "slug": "mca-quests",
+      "primary_project_id": "curseforge:1579993",
+      "primary_sha512": "198a50cece8303aa90741e0513d76b2b9b79a37f2d3568604b7c4293bd69e42e2ab13531e9b7b19c211ecea48bc39f0be8f0c48f9eb7866ba4f70d00fe1b98ef",
+      "status": "hosted",
+      "project_id": 1579993,
+      "file_id": 9650433,
+      "filename": "mcaquests-1.9.0.jar",
+      "sha512": "198a50cece8303aa90741e0513d76b2b9b79a37f2d3568604b7c4293bd69e42e2ab13531e9b7b19c211ecea48bc39f0be8f0c48f9eb7866ba4f70d00fe1b98ef",
+      "sha1": "0c84db4f91199a13adf9255c18e29b853d2272c1",
+      "file_size": 3657199,
+      "parity": "exact",
+      "review": {},
+      "verification": "Official CurseForge CDN file downloaded, rehashed and matched against the exact Curse Maven artifact."
+    },
+    {
       "slug": "moogs-voyager-structures",
       "primary_project_id": "OQAgZMH1",
       "primary_sha512": "80e9e4a6543e8fc7d24d7e1fb4d4245d1d30f9aaf02ae2ba1098956106bea411a4502ce1d4b8fa97b935c9421a0eebf42226a46c8172cbbf621cc8ca16a50457",
