@@ -1,0 +1,22 @@
+{
+  "key": {
+    "l": {
+      "item": "minecraft:leather"
+    },
+    "n": {
+      "item": "aeroscapes_reimagine:forged_netherite_scrap"
+    }
+  },
+  "pattern": [
+    " n ",
+    "l l",
+    "lll"
+  ],
+  "result": {
+    "id": "legendarysurvivaloverhaul:large_canteen",
+    "count": 1
+  },
+  "group": "healing",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

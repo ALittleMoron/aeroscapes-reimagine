@@ -156,9 +156,9 @@ public final class ProgressionViewTest {
         "Warrior, Ranger and Mage each open their own provider balance");
     var professions = Arrays.stream(ProfessionDiscipline.values()).toList();
     require(
-        professions.stream().filter(tree -> !tree.toolHandling()).count() == 7
+        professions.stream().filter(tree -> !tree.toolHandling()).count() == 8
             && professions.stream().filter(ProfessionDiscipline::toolHandling).count() == 5,
-        "The overview accounts for seven professions and five independent tool banks");
+        "The overview accounts for eight professions and five independent tool banks");
     require(
         professions.stream().map(ProfessionDiscipline::category).distinct().count()
             == professions.size(),

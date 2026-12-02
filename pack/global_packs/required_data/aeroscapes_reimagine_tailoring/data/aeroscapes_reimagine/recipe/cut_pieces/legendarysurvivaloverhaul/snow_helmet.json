@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "tag": "minecraft:wool"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_leather",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "legendarysurvivaloverhaul/snow_helmet"
+      }
+    }
+  }
+}

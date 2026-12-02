@@ -1,0 +1,12 @@
+{
+  "type": "bclib:smithing",
+  "allowedTools": "betterend:anvil_tool/iron",
+  "anvilLevel": 2,
+  "damage": 2,
+  "input": {
+    "item": "aeroscapes_reimagine:worked_thallasium"
+  },
+  "result": {
+    "item": "betterend:thallasium_shovel_head"
+  }
+}

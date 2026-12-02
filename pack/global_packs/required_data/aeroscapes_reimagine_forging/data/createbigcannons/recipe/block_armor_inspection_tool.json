@@ -1,0 +1,24 @@
+{
+  "key": {
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "item": "aeroscapes_reimagine:forged_iron_bars"
+    },
+    "S": {
+      "item": "createbigcannons:recoil_spring"
+    }
+  },
+  "pattern": [
+    "M",
+    "S",
+    "P"
+  ],
+  "result": {
+    "id": "createbigcannons:block_armor_inspection_tool",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

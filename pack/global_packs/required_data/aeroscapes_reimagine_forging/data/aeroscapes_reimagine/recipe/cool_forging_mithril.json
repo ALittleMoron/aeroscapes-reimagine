@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_mithril"
+  },
+  "output": {
+    "id": "irons_spellbooks:mithril_ingot",
+    "count": 1
+  }
+}

@@ -4,8 +4,8 @@
   "icon": {
     "item": "overgeared:diamond_upgrade_smithing_template"
   },
-  "x": 20,
-  "y": 14,
+  "x": 16,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",

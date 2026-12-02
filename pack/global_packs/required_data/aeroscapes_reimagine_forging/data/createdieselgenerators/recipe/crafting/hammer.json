@@ -1,0 +1,24 @@
+{
+  "key": {
+    "S": {
+      "tag": "c:rods/wooden"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  },
+  "pattern": [
+    "AIA",
+    "ISI",
+    "SIA"
+  ],
+  "result": {
+    "id": "createdieselgenerators:hammer",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

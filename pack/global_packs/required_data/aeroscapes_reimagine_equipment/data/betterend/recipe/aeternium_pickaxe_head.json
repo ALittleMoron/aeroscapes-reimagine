@@ -1,0 +1,12 @@
+{
+  "type": "bclib:smithing",
+  "allowedTools": "betterend:anvil_tool/netherite",
+  "anvilLevel": 5,
+  "damage": 6,
+  "input": {
+    "item": "aeroscapes_reimagine:worked_aeternium"
+  },
+  "result": {
+    "item": "betterend:aeternium_pickaxe_head"
+  }
+}

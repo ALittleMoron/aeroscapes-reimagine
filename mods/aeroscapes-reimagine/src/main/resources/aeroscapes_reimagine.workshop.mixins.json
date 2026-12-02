@@ -23,6 +23,7 @@
     "tools.WorkshopTongsReforgeMixin"
   ],
   "client": [
+    "ForgingEmiLayoutMixin",
     "OvergearedConfigEntryLanguageMixin",
     "OvergearedConfigScreenLanguageMixin",
     "OvergearedBlacklistScreenLanguageMixin",

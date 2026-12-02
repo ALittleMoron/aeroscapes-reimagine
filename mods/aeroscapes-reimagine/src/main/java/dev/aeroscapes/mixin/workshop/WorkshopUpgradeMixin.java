@@ -24,9 +24,9 @@ abstract class WorkshopUpgradeMixin extends ItemCombinerMenu {
 
   @Inject(method = "onTake", at = @At("HEAD"))
   @SuppressWarnings("PMD.UnusedPrivateMethod")
-  private void aeroscapes$finishBetterEndSmithing(
+  private void aeroscapes$finishForeignSmithing(
       Player player, ItemStack result, CallbackInfo callback) {
-    WorkshopQuality.finishBetterEndSmithing(
+    WorkshopQuality.finishForeignSmithing(
         player, result, inputSlots.getItem(SmithingMenu.BASE_SLOT));
   }
 

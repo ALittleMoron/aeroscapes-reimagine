@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aeroscapes_reimagine:item/end_nether_workshop/nether_ruby_pickaxe_head"
+  }
+}

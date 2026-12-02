@@ -10,6 +10,8 @@ Fill glass bottles with water in the Overworld and heat them in a furnace to pur
 
 The Nether keeps its cavern terrain. BetterNether: New Dawn adds new caverns, forests and ruins, and Luminous: Nether adds the Ash Forest and Fungal Plains. Look for loot vases and small camps, or use Explorer’s Compass to find registered sites such as `nova_structures:piglin_camp`. Fortresses are a route to blaze rods and Nether wart. The caverns also contain quartz, ancient debris and Create: Metallurgy wolframite.
 
+Smelt cincinnasite ore for metal. Forge cincinnasite and Nether ruby tool heads at an Overgeared anvil, then fit them onto Nether reeds at a crafting table. Shape the armor at the anvil. Cincinnasite uses the iron manufacture talents, and Nether ruby uses the diamond talents. Apply the found upgrade templates at a smithing table. EMI shows the recipes.
+
 ## Supplies and ground camps
 
 For a longer visit, take desert armor or apply cooling coats to your gear at a sewing table. Carry purified water and a cooling drink. Look up at the hanging driprot vines in the Ash Forest for pale melons. Mix three slices with a bottle of purified water in a crafting grid. EMI shows the pale-melon recipe under Melon Juice.

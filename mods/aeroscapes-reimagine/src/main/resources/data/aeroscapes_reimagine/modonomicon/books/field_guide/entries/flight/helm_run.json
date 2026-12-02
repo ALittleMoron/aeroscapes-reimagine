@@ -4,8 +4,8 @@
   "icon": {
     "item": "simulated:steering_wheel"
   },
-  "x": 23,
-  "y": 10,
+  "x": 20,
+  "y": 8,
   "pages": [
     {
       "type": "modonomicon:text",

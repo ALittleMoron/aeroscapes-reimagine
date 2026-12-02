@@ -1,0 +1,24 @@
+{
+  "key": {
+    "A": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "pattern": [
+    "A A",
+    " A "
+  ],
+  "result": {
+    "id": "yo_hooks:diamond_hook_head",
+    "count": 1
+  },
+  "category": "TOOL_HEADS",
+  "type": "overgeared:forging",
+  "hammering": 4,
+  "has_quality": false,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "show_notification": false,
+  "tier": "iron"
+}

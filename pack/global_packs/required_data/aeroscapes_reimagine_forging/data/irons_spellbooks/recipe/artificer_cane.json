@@ -1,0 +1,24 @@
+{
+  "key": {
+    "C": {
+      "item": "minecraft:crimson_planks"
+    },
+    "G": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    },
+    "A": {
+      "tag": "c:gems/amethyst"
+    }
+  },
+  "pattern": [
+    " AC",
+    " CG",
+    "CG "
+  ],
+  "result": {
+    "id": "irons_spellbooks:artificer_cane",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

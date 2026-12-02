@@ -37,7 +37,8 @@ public final class WorkshopManufacture {
 
   public static boolean finishedEquipment(ItemStack stack) {
     var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-    if (requiredTalent(id, false) != null) return !id.getPath().endsWith("_blade");
+    if (foreignEquipment(id)) return true;
+    if (vanillaRequiredTalent(id, false) != null) return !id.getPath().endsWith("_blade");
     String path = id.getPath();
     int separator = path.indexOf('_');
     if (separator < 0) return false;
@@ -52,7 +53,19 @@ public final class WorkshopManufacture {
         && (WORKSHOP.equals(id.getNamespace()) || "minecraft".equals(id.getNamespace()));
   }
 
+  static boolean foreignEquipment(ResourceLocation item) {
+    return EndNetherWorkshopMaterials.finishedEquipment(item)
+        || WorkshopEquipmentMaterials.finishedEquipment(item);
+  }
+
   static String requiredTalent(ResourceLocation item, boolean forge) {
+    String talent = vanillaRequiredTalent(item, forge);
+    if (talent == null) talent = EndNetherWorkshopMaterials.requiredTalent(item);
+    if (talent == null) talent = WorkshopEquipmentMaterials.requiredTalent(item);
+    return talent;
+  }
+
+  private static String vanillaRequiredTalent(ResourceLocation item, boolean forge) {
     String namespace = item.getNamespace();
     String path = item.getPath();
     if (forge && WORKSHOP.equals(namespace) && TEMPLATE.equals(path))

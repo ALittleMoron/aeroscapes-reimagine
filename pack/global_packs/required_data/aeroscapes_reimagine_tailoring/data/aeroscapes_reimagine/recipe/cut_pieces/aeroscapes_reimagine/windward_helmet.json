@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:leather_helmet"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_leather",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "aeroscapes_reimagine/windward_helmet"
+      }
+    }
+  }
+}

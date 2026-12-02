@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:blue_ice"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  },
+  "pattern": [
+    "  #",
+    "I I",
+    " I "
+  ],
+  "result": {
+    "id": "tide:permafrost_hook",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,30 @@
+{
+  "key": {
+    "G": {
+      "item": "minecraft:glass_pane"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    },
+    "T": {
+      "item": "structurize:sceptergold"
+    }
+  },
+  "pattern": [
+    "NIN",
+    "GTG",
+    "L L"
+  ],
+  "result": {
+    "id": "minecolonies:build_goggles",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

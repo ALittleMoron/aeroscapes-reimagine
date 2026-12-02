@@ -670,5 +670,18 @@
   "puffish_skills.aeroscapes_reimagine.brewing.brewing_experiments.description": "Смешивайте ингредиенты с общим аспектом в нагретом алхимическом котле.",
   "aeroscapes_reimagine.progression.ranger_practice_level": "Практика рейнджера · ур. %s",
   "aeroscapes_reimagine.progression.ranger_practice_next": "Следующее очко · ур. %s",
-  "aeroscapes_reimagine.progression.ranger_practice_max": "Все очки практики получены"
+  "aeroscapes_reimagine.progression.ranger_practice_max": "Все очки практики получены",
+  "puffish_skills.aeroscapes_reimagine.tailoring.title": "Пошив",
+  "puffish_skills.aeroscapes_reimagine.tailoring.description": "Практика работы с тканью и кожей.",
+  "pmmo.tailoring": "Пошив",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_basic_quick.title": "Быстрое шитьё I",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_basic_quick.description": "Шейте простую выкройку быстро после первой ручной работы.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced.title": "Усиленные выкройки",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced.description": "Шейте усиленное кожаное и специальное тканевое снаряжение.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced_quick.title": "Быстрое шитьё II",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced_quick.description": "Шейте усиленную выкройку быстро после первой ручной работы.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.title": "Мастерские выкройки",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.description": "Шейте сложные мантии и самое требовательное специальное снаряжение.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.title": "Быстрое шитьё III",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Шейте мастерскую выкройку быстро после первой ручной работы."
 }

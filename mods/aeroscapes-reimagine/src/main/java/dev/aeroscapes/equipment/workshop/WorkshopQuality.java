@@ -25,9 +25,9 @@ public final class WorkshopQuality {
     finish(player, result, false);
   }
 
-  public static void finishBetterEndSmithing(Player player, ItemStack result, ItemStack base) {
+  public static void finishForeignSmithing(Player player, ItemStack result, ItemStack base) {
     if (!result.is(base.getItem())
-        && BuiltInRegistries.ITEM.getKey(result.getItem()).getNamespace().equals("betterend")) {
+        && WorkshopManufacture.foreignEquipment(BuiltInRegistries.ITEM.getKey(result.getItem()))) {
       finish(player, result);
     }
   }
@@ -49,6 +49,23 @@ public final class WorkshopQuality {
     var id =
         ReforgeProfiles.rollCrafted(
             result.getItem(), Math.clamp(level, 0, 50) / 10 + score(workmanship));
+    if (id != null) {
+      var attribute = TieredNeoAPI.getTierAttribute(id);
+      if (attribute != null) ModifierUtils.applyTierToStack(result, id, attribute);
+    }
+  }
+
+  public static void finishTailoring(
+      ServerPlayer player, ItemStack result, int score, boolean quick) {
+    if (!PracticeActions.personal(player)
+        || result.is(TieredItemTags.MODIFIER_RESTRICTED)
+        || result.has(TieredNeoAPI.tierComponentType())) return;
+    long level = APIUtils.getAllLevels(player).getOrDefault("tailoring", 0L);
+    var id =
+        quick || score == 0
+            ? ReforgeProfiles.initialSewingGrade(result.getItem(), !quick)
+            : ReforgeProfiles.rollCrafted(
+                result.getItem(), Math.clamp(level, 0, 50) / 10 + Math.min(score, 4));
     if (id != null) {
       var attribute = TieredNeoAPI.getTierAttribute(id);
       if (attribute != null) ModifierUtils.applyTierToStack(result, id, attribute);

@@ -4,8 +4,8 @@
   "icon": {
     "item": "overgeared:heated_steel_ingot"
   },
-  "x": 5,
-  "y": 14,
+  "x": 4,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",

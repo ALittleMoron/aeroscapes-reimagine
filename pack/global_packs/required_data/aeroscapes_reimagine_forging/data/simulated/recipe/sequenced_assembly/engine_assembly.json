@@ -1,0 +1,68 @@
+{
+  "sequence": [
+    {
+      "ingredients": [
+        [
+          {
+            "item": "simulated:incomplete_engine_assembly"
+          },
+          {
+            "tag": "c:plates/iron"
+          }
+        ]
+      ],
+      "results": [
+        {
+          "id": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "type": "create:cutting"
+    },
+    {
+      "ingredients": [
+        {
+          "item": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "results": [
+        {
+          "id": "simulated:incomplete_engine_assembly"
+        }
+      ],
+      "type": "create:pressing"
+    }
+  ],
+  "results": [
+    {
+      "id": "simulated:engine_assembly",
+      "chance": 50.0
+    },
+    {
+      "id": "create:iron_sheet",
+      "chance": 16.0
+    },
+    {
+      "id": "minecraft:iron_nugget",
+      "chance": 15.0
+    },
+    {
+      "id": "create:industrial_iron_block",
+      "chance": 10.0
+    },
+    {
+      "id": "minecraft:iron_bars",
+      "chance": 8.0
+    },
+    {
+      "id": "minecraft:iron_ingot"
+    }
+  ],
+  "loops": 8,
+  "ingredient": {
+    "tag": "c:plates/iron"
+  },
+  "transitional_item": {
+    "id": "simulated:incomplete_engine_assembly"
+  },
+  "type": "create:sequenced_assembly"
+}

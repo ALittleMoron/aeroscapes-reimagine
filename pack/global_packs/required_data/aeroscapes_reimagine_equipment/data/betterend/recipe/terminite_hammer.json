@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:stick"
+  },
+  "base": {
+    "item": "aeroscapes_reimagine:worked_terminite_hammer_head"
+  },
+  "result": {
+    "count": 1,
+    "id": "betterend:terminite_hammer"
+  },
+  "template": {
+    "item": "betterend:handle_attachment_smithing_template"
+  }
+}

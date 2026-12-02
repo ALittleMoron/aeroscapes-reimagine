@@ -349,6 +349,10 @@ file = "config/waystones-common.toml"
 hash = "a2397acae1af827c1bb7af83eabeff28e7be2d9a3ae98967d243a8d982dce032"
 
 [[files]]
+file = "config/weaversparadise-common.toml"
+hash = "24e89fde704a1cb4b8a72fc78c4f1b22f3e7c796dad29fa6ede5941ead250040"
+
+[[files]]
 file = "config/wetland_whimsy-common.toml"
 hash = "28a747017140e8c28508f1fe94c31aac0274a4c71425ecc6945b3b6f45727353"
 
@@ -3445,6 +3449,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "84591f59641983875f305ee496a9a17699a90f6657eab4729d4e9db94cedabf5"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/tailored_headwear_ordinary.json"
+hash = "3abecf0eb15944376188def0e09b872315c5bde40ea41730f67eeb6b02823406"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/tailored_headwear_poor.json"
+hash = "55e6fac765b36dafb644ce53977e5cf31407e3a46e5ef9f1f843c65a6a2495b6"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/item_attributes/tool_exceptional.json"
 hash = "7f43a6ff729bedcf51fe7692df6add0e0227b46923025d99a3bacd367898a781"
 
@@ -3675,6 +3687,86 @@ hash = "be93c584d38947cb1e540ca1eb200c9a0aec0f59a04bd9f61e87571b7fd3c3d7"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/loot_table/chests/legendary_frost_sword.json"
 hash = "93f0b46d44d168eb64c31fb2560adcc7d25c22cc1127743e5f2770a0977bf20c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/cincinnasite_axe_head.json"
+hash = "65852d1fe038b6304d2361f515f8deff3cf2194ddabfb6b5cfa239a910382d97"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/cincinnasite_hoe_head.json"
+hash = "cb024794865da1b1a51b9cf595e38aeeabc2a1885fba40020839200b96c2c44d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/cincinnasite_pickaxe_head.json"
+hash = "96cbfcdf7d963b841f22b114c783782d40ee879a3f778cad4d38832e6713d4a3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/cincinnasite_sword_blade.json"
+hash = "8825c7036a27fa261cc4623d6f0a1eba15ccbffe878921593c350fcac1f74853"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/end_diamond_hammer_head.json"
+hash = "ce87c78f0d0b41cd47053790b0eb17fb0cc568e75669e907d6fc6909d3c291bd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/end_golden_hammer_head.json"
+hash = "9776b4e1c2be6cc708067fff4320f0672703e11b17a70897826d9a82273e568c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/end_iron_hammer_head.json"
+hash = "a4877657d606b984113300c9eedfd16f42881b62f3f14028205aae68939f6be5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/end_netherite_hammer_fitting.json"
+hash = "ac6ad23eec6b053648cb46597aedee9374c2ce965342af549e18b118c9b6c477"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/nether_ruby_axe_head.json"
+hash = "cf79b7836af081ea8f54a3d5423917e99b6d8255b582245b1a2b8f23f4cf3ff6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/nether_ruby_hoe_head.json"
+hash = "d54c868b4016f6ce63dd844ecfe6f09065866eee5462d8ec101444bed7de8214"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/nether_ruby_pickaxe_head.json"
+hash = "24143c382a857a99c793f4c3c5026212e3edd738380884fd453a884a358eaf21"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/nether_ruby_shovel_head.json"
+hash = "4d73195e53afe40ebee865b8f90240f523529db0e36a99d8ec7f86573a15246e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/nether_ruby_sword_blade.json"
+hash = "aa1b9289bc43d04204f26fe8de11f6cea87df0c093a9f82aad1b88f7fd55477c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_aeternium.json"
+hash = "20d5bc03c49f9dbb093c1e4582bb3189d4fbe677b4bce75b764b858ca61241c0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_cincinnasite.json"
+hash = "183d7f70c5703b0e0eb2661c8ef6c878015397d3f7ed8fe61e62a46ecf325531"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_terminite.json"
+hash = "9413733a79b965ce5d70b6311d6fef4f2e4db53964eec1f246a32535e9065fc5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_terminite_hammer_head.json"
+hash = "4308131b76da986c3af4430190c6df07c3354d8bcdfbb413afee05d44b47e36b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_thallasium.json"
+hash = "25acea796555190e5f212dc473e488ed7035774b6b24bf94a63aeea3f93bee5f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_thallasium_hammer_head.json"
+hash = "1f738deedcdb3b0a307090df3b82d3182daf254a68627e08b4e7adb63d17b207"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/aeronautics_aviators_goggles.json"
+hash = "a40d399f06b6325077278ba6429a02b8642c04070e2dc431613695d3bf25ac71"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/animalhusbandry_angora_hood.json"
@@ -4225,6 +4317,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "ce198175f3b0af9a036e1eac29901a5f59bd15b612c12d4271fcfd2fbb4ee05f"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/spawn_blue_footed_boots.json"
+hash = "717ea6c8e9286e58d3fd87c0747ed51d255855d0763bbf96fd3341de0f1578dc"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/spawn_casting_net.json"
 hash = "fc9e80f42717688c01d336342385f859ca05b0659713880c1790c6f49af18a55"
 
@@ -4550,11 +4646,11 @@ hash = "b79bf097c3f1a7d734be66dc6d9f34f648a4f8e254fd72728075d9e0890f8977"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/plain_armor_feet.json"
-hash = "aedd436a4bcd9676b43138d7f5e816c481f839fe55745b870d43ab8d219ca74a"
+hash = "7f57e3564b0ad675200eb61aaf1d905138d56469a6e3b53e4f2e1cc61335b977"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/plain_armor_head.json"
-hash = "7fbc260a34f0e2f68e2b62d802054582a630527335dd91e03ca552c48bb06c77"
+hash = "3f33f7527b9ce825d76930578444c6789ff9f99451478b60e1dafc0ad6e1abab"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/plain_armor_legs.json"
@@ -4669,6 +4765,118 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "81958cac02cfb7fb361d53cc3156044d8a7defda20725baa1e07be6b6bffbfc3"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_axe_head.json"
+hash = "82dc8c097e2abf20a74345c80f525a15b2d74a3c8a6fc2566c134144cf96e472"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_forged_plate.json"
+hash = "5bfe8d130089968c38accc181ba00c60b68165bc1625fabf2c4fe2718a102f63"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_hammer_head.json"
+hash = "da9d3b3038aa1a5e0d83adda5ee4fb014b1fd090a5d92e012aa6f0bb2ffc2230"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_hoe_head.json"
+hash = "bbd01e7d32e56357ee6ce9646b9e276dee4493c50751e8f0693a8e99d763fd4b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_pickaxe_head.json"
+hash = "fe153fcecef0aa460a43dbc4cc70e13b197f1ce63cb3a573f9432223273e6643"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_shovel_head.json"
+hash = "ce228f6de42c8e976040e41c6be8f7e020711744cb83c42b04356768b158ee2c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_sword_blade.json"
+hash = "4e9de57a571895073f313a879078cda61e70cd481757d4dd8a772f45f2e75372"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/aeternium_sword_handle.json"
+hash = "d04db1395595ee2d52c8a312a98677a76ed88f34426c284e10bc7744dc503bd9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/diamond_hammer.json"
+hash = "af31bbcf885accb0fb285f59a8642bcb3eef5ba291273b560022bd003115985e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/golden_hammer.json"
+hash = "a8d3f344fc8d96aa758482d5854d3c97a7c8731ad86865dee1a4b4964c76323c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/iron_hammer.json"
+hash = "df030d6deb4becb35e8c90136a802772345ca89b059e0b65c23011d335a9678e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/netherite_hammer.json"
+hash = "e34887bad8a7088ad3c023193f546c5bed05d44246cb9ef15cd22d421bf542f4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_axe_head.json"
+hash = "eebcddacdcd8804e74fb8cf67a3eb76360f80496e41edb27026f8f3da32ca849"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_forged_plate.json"
+hash = "c63f52926f5cbf630e270beb7f0692b7bcaf8cc381b85bc63d5cf34698df09cf"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_hammer.json"
+hash = "6d920e8bb2c0ea45c575e031cca791137fb78069b553882f5ad91b5a42374562"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_hoe_head.json"
+hash = "93c87060f8b40b8917266b3737cd595eeabfc87d573742e1d8e6737192cb5bc8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_pickaxe_head.json"
+hash = "7752ed4762eb46a8f85f94ef2c49c9f068d19fde1d7d0dd55b6ed25f96b5d825"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_shovel_head.json"
+hash = "5a008c577571ae936df17c044d7b45d372ab2750cd19add85f5cb8e64df6d08c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_sword_blade.json"
+hash = "92d81e178984a2883dd23ef9149a4c7869d29f3bc311872e1fcfd88defbc1332"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_sword_handle.json"
+hash = "4224b4f00368e3e3171e62dcfd86072175d385c053646ac0d3db21113772ce9e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_axe_head.json"
+hash = "afb277aca3dfa71cd35698e33f6a5021b1a47d807f8a07267d6efc3a3c6c3274"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_forged_plate.json"
+hash = "e5691068b453c1ee418d4a03d866982f53669f45b214ab082d8215ef9f77a377"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_hammer.json"
+hash = "ab5ee30ad024d2a052297c2e6ec1ba661c51c54c24b89922c3558650827b8121"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_hoe_head.json"
+hash = "5108f9df9e07058cbcd8a19436890d981af7b42727f726d546d2a88db51c2b9b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_pickaxe_head.json"
+hash = "7b678d51be82ee8bce8ef7e959f16b8083e03414491ee081242c99d267c56704"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_shovel_head.json"
+hash = "91472e21105373c8b2aa8b1c8f3fcc60421dcdaa65c33588b92946e9972f7ddd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_sword_blade.json"
+hash = "8673e21158efce35433457717b580f7e8e5b766aaa00f6f4766530d7519ebc84"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_sword_handle.json"
+hash = "88b3140f083aa95a3dd40646ed9cf3f11c6483865b48274a8f5e02e44764cb0b"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/weapon_attributes/aeternium_axe.json"
 hash = "8e6a603562bb5fef30edaba6031f3e1ea6523b939bbc64fbaf6cdc1e436cfa8b"
 
@@ -4719,6 +4927,82 @@ hash = "2bfd15353f97abe080ede332b563fe71c180df6ccd7de8ebb9fbe8cb8f7ba52f"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/weapon_attributes/thallasium_sword.json"
 hash = "b86ad53f7f73ab97153cff9ac5474da9271695c194e5314fbe06df029e09bc2e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_axe.json"
+hash = "74818c29cfbab9c76988285169b089ca8735ad5ca2774b0e7d02fce0feb0e1b9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_boots.json"
+hash = "d877bfd42eed8823c387cf09f85b788d211494327857483f1b1046f86d9c6b51"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_chestplate.json"
+hash = "04ac5557e5afd2919ed454f4651ccce0887bcb1901e4da88fd5b3445a455c6c6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_helmet.json"
+hash = "0777dc816e8d6ed00468215901d029b480506016b1152160fd523fea50805913"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_hoe.json"
+hash = "0b1ecdc089440a99ab68cc2004987c2087491eaf7e274bb10ed11c058f9d164e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_leggings.json"
+hash = "9eba99ea6522c8fe546cd35acdb949229a855f6e65b2f3cf8f183e5bd8577cbe"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_pickaxe.json"
+hash = "4d72bfd9fc4e3a42d3f3681097406de1898cfbae0fcc0de1455af57d8ea61e84"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_shears.json"
+hash = "5f7e2ea8f29a7b07b01cb15ac6a72c0d388ec9992bb4d7866fa0979408b5e306"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_shovel.json"
+hash = "fdda18c9504be079fa7f2259cb4feb5dc7d86439a0fa6f0c88569cfe7f7cf5be"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/cincinnasite_sword.json"
+hash = "ef7d85bd9217b8f25a6f3a71be3b41531227449a7904fcb1ed5a92713266499d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_axe.json"
+hash = "d69472954c6754bc51d7e7b5215c683d5a04006714114e239624fa454f17d03b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_boots.json"
+hash = "ae7c4e27d264e045ca4e393e8ec2e549df79a3895cbe31598ce686f417b01e55"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_chestplate.json"
+hash = "9f8e5479a312c93bc79261151b461c70dac81ecf10926374264cbd157f6a61d1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_helmet.json"
+hash = "b8c3e708f3ae5a71f54c96136333d8825f1873d83f756f9b478fc0a33b81a669"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_hoe.json"
+hash = "679bf9eb295b4e10fc88a45dd9f1ecdef3bb994b9f4dd96fab0e952e167a8043"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_leggings.json"
+hash = "dd73683536314aec8d7d1d12248bb40e64f2d8f00a887ce9b4348fbcff16d0fc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_pickaxe.json"
+hash = "07029cac1370630b47103a51a6cfad07e6ad33e155cce793d7256fddb1889435"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_shovel.json"
+hash = "9363fe3a5212ac4bb66101670f439ca7890e3d1ee118403452aab5efcc14e9b6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/recipe/nether_ruby_sword.json"
+hash = "d4280d37809518815724101106e366e83a4563fe5c006e25da51260392634603"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betternether/weapon_attributes/cincinnasite_axe.json"
@@ -4901,6 +5185,622 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/pack.mcmeta"
 hash = "197dc6b2fc622d34a77cfd8a09e424679e8f40402701a7a397ef43d518427f2f"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_andesite_alloy.json"
+hash = "7b1c25f3fd05a8e6efe7e87ea6c5eb8d061fbe5a791ddd01f2aba82a8db53d09"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_arcane.json"
+hash = "c2885889bb539d79c3a9e43529d7b81fe9c1680415dfb005b90d71c4a74e35ab"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_brass.json"
+hash = "cb489026a2066a6da7698eb503574aadaaad2eae6e6098b05f7df3a200c05aaa"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_gold.json"
+hash = "b992724b9bfabcf8a333f473d757b780d4fdc8f75ba56f1a1ccdc8577aba79d5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_iron_chain.json"
+hash = "ee2071992cbb4dab5631494f9bc3c6b5326bcbc7075a2e363fe76ee5166a9d14"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_mithril.json"
+hash = "8646693439003a4068467fc454ad349df35bbef2c7f81f27bc5bbe7c0c012f91"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_mithril_scrap.json"
+hash = "b13fba0357c7d948c81ac8b3cbd6610653ade0722034c68ac77b69733a814269"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_netherite.json"
+hash = "a4a92829f74c4cfa38af1bee020238993ded2f594f04c0c3d4839a280ec11952"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_netherite_scrap.json"
+hash = "a28061409394afd2f91f7a293bdb1c8b16a6e24017a8f51ef0ee0ed740d24534"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_palladium.json"
+hash = "f44545adda2f3a2a842920608276425e21953d69065d52a6a52d5644f5c4a193"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/cool_forging_pyrium.json"
+hash = "36e5f51e7e93e9d5e5d3d1c2e74d02d07ff0352ddd5b055ac4ce1f674fe87120"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_andesite_alloy.json"
+hash = "0043f32f7917a4594eea9446f47b82dd567ef0bda86f55494a0b81faf04224f4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_arcane.json"
+hash = "ca6dee2f1207844dbb08465b97bbfb8fd6040b62ce60cee14ceb522e76b5271b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_brass.json"
+hash = "7f5147143622a62b8220e41de84a833ccbf458347b2e5c895e1725c575f940cb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_copper.json"
+hash = "e341bb6f227c8b4181f1d063177255bebecba0fa827c47918b02713298f31ee3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_copper_block.json"
+hash = "1670155282ff1d12e3eff4a70b60ecd2ad7c1f1d87d169e3fc2b0b1ec45acd3b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_gold.json"
+hash = "69c70bfdd638e75707fd9205aa8d8bcf386bdfdf17a44c6a0e42dba771aba0e0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_gold_fastener.json"
+hash = "68af15dbeea2afb6728ba080f6a1539b89f96f6502ef3ebfc34e982d6feedf01"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_iron.json"
+hash = "262f64246fbdde868a424ef503367b93537bf1dc72bf5a2bc626fce82ec5376d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_iron_bars.json"
+hash = "39e9207f01d0795a51a133d5d7a5eb01c1f9e61eef630983a0d7457ff7004a85"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_iron_chain.json"
+hash = "44c09cf4f103c3a5a4f7a742d36ea45c65190f8ced562657ba0b710c0f8d0f6a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_iron_fastener.json"
+hash = "f065fa400d393f10240f02fdfd0e70147582450141c134f987c56e719cb17af3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_mithril.json"
+hash = "65dc7245a4efc0dcf024f1fc46849489bc45609a09216742189c4bbd2bd5519a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_mithril_scrap.json"
+hash = "5533c4e5e42f33de7688399b626de64593547bd7e4738b784378edfec49926c3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_netherite.json"
+hash = "7e62b66bbd51ac629bc4d52514677a1f28eea166fcb343ebf66bfa524973d209"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_netherite_scrap.json"
+hash = "b3723c82ac8a534a3396161c1a5f0f037f1d45a9b3ca6f43c0538ce3942564c5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_palladium.json"
+hash = "2ef4ade5e148b1823727f9412b2890b70722d2481a78c95a61772ca695cc60d6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_pyrium.json"
+hash = "5b2fcb323b3233f0a5ae29591de289ed45347b8e7e2982612518b59bb5db70b1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_steel.json"
+hash = "56fb8455cf533692a9a2e55690ad8f4817198e87e1f98649cafec7737d2e87ca"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_andesite_alloy.json"
+hash = "4374633371ae8990bd5ea2d8eb56b2a9cc79ed048761323b56ce70a9568c4aa0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_arcane.json"
+hash = "ef876dcbaca92341a75fc1f02900e9f8f539e7a7ac8f0fe4bd12e95a0f474245"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_brass.json"
+hash = "f6a3e062dc4e3093ac51cb2cdfeee7aef30abd1c49282b1696515cc952a618d8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_gold.json"
+hash = "d1f0cf98a069284fa3d6740f5605d9dca8ef9048dae02497d4dc75f6c97b1b40"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_iron_chain.json"
+hash = "e8b61b2f717f90a12378d0db3326583c4dc48d3136bcb043505b5b3fcc18915c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_mithril.json"
+hash = "a4c599daaf4e7b429878784ec7dcc3d36ed0927d5bf5c25bd5c26c317e282a15"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_mithril_scrap.json"
+hash = "492f6de45cabc66ebddd2c83bcec18bc58879e6db5e76544a7981a27239b944d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_netherite.json"
+hash = "923791256710e8dd67058759bacf44b501eda68601258fe5a3843a983a7663b9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_netherite_scrap.json"
+hash = "728d943633bf70c515c9748d7c092aa45f3dc0685c0a08b2658364dc30f7aeee"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_palladium.json"
+hash = "224607b1cb42e1da72e6770a98b38eba428e251f590aeeebd9b6ff59c1288a45"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/heat_forging_pyrium.json"
+hash = "0d8cbdf7d282c2e613bbc0a2416799d508464beef8d9fa8af2ca1cd9d78dda9e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/pyrium_staff_blank.json"
+hash = "85ad417d96de20673111b52b23fe90a86db7df8751de20254740dea4c29d2643"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/bclib/recipe/tag_compass.json"
+hash = "d2c5c08c2bfefc6960dd8c23629541f90bbe9c29a878b78c6a209eba16e84a4d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/bclib/recipe/tag_shield.json"
+hash = "61e035cf8e0b99a9b42ddd14371f272cb3600b4e21e66fe497bddcc2be31c378"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/betterarcheology/recipe/iron_brush.json"
+hash = "c5d82f7e2e0950ab284b2c5a4589e687738a82241e47cb2fcee2579297bc9043"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/betternether/recipe/shield.json"
+hash = "a80d7051164f6ebb81f759f9908c0b1206491dbfb85baf4420cb906d1b743d43"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/chipped/recipe/chisel.json"
+hash = "dfc7abe951b29f496caf7c708d49bab3f6302c3d073507c143d4cc44ecbcaf9b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/copper_backtank.json"
+hash = "07246da854c7b6142ef20174a42888cab990224c548b61a447eacc890711d1a5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/copper_diving_boots.json"
+hash = "61f08e6c0dff0a45d65acb4d788587428f51fe346868cc215aab54a70bff6eba"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/copper_diving_helmet.json"
+hash = "1c9368c35b4dd44f9e039bfbbfad20161a0b5e45ce136bb802c710b3129f9bae"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/netherite_backtank.json"
+hash = "54815404e20eaaf1e20c0ef6f5810ff15f86d6736d235e6418ad1465ebf26b8a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/netherite_diving_boots.json"
+hash = "99284bcdb089bdbabbe412de069c800fa29ec4ba34f0666f741e47ebd5f97bcf"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/appliances/netherite_diving_helmet.json"
+hash = "71c24d46fde07f58a5698b704cc4f30a570473326a8fb7bd24ce990007504953"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/kinetics/goggles.json"
+hash = "e8e5851eb929b6e09ed87f5452a2a4b7845ff696b477f9591c4037722d4af338"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/crafting/kinetics/wrench.json"
+hash = "4076425956d9e5592eabfb3ba43fbf02cd51c01aa884c7dd4f1b1db1ca1468f1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/mechanical_crafting/extendo_grip.json"
+hash = "4700c4263d8c81acb31618a6e5514c94fe937e9fa84add0164983451efedf557"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/mechanical_crafting/potato_cannon.json"
+hash = "45532198b7632750648ad738507f26e8a912159bf44c47575ea842d39d0d5f96"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create/recipe/mechanical_crafting/wand_of_symmetry.json"
+hash = "132e61ab90e7ba13a7a7e14f5b56f844e94292efde84838058f05f1838a6d1de"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/create_aeronautics_throwable_rope_connector/recipe/rope_connector_launcher.json"
+hash = "f45973c8491d44ea0f0cc430ef0f0ea9556623cd340883ed89e72df2d29dec7c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createbigcannons/recipe/block_armor_inspection_tool.json"
+hash = "b99a2e7dacd29b7521d81759b42ac1d1d2d6acdf7d406a29191887ab6545d1ea"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createbigcannons/recipe/cannon_welder.json"
+hash = "7076a6cf9b76b5a2f4e48861ac9486b9a95d98c7e96e49c7e0cbaec7ca4d154f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createdieselgenerators/recipe/crafting/hammer.json"
+hash = "d460fe6e8f53bbf494fe69bfc1b7a16d77bb9d8ac00210ef618af0ea3fccae7d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createdieselgenerators/recipe/crafting/oil_scanner.json"
+hash = "e78b4c6a765621174f68f40edf165467c4ce99bfe8b61f0230e4ddb79a0ed105"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createdieselgenerators/recipe/crafting/wire_cutters.json"
+hash = "e240d695235ad193558bd7c9a31865f892b709602d08eaad0cc13800aaf566fb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createdieselgenerators/recipe/mechanical_crafting/chemcial_sprayer.json"
+hash = "2c28be63da97a7e0ef9ac813217f93c0bb808d6ee05dc824152223d63fa33432"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/createmetallurgy/recipe/sequenced_assembly/ladle.json"
+hash = "ecc00f308ffa142cf9914efadfb1625902828381df608a651a27941ca53831e4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/crittersandcompanions/recipe/gold_dragonfly_armor.json"
+hash = "f0b7961bfebcd53ee0eb4c4096aefddbd021ad24e3fe859ef3591d1d4c91f8d4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/crittersandcompanions/recipe/iron_dragonfly_armor.json"
+hash = "371d1482879a61f5ecfd3c280d69167df33601193c631f88fda64eb2df6de891"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/crittersandcompanions/recipe/netherite_dragonfly_armor_smithing.json"
+hash = "22bdfb99ac90b3fdf38195fb3ac674b9b1a49c01e44892ae48b1e72991931c30"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/eclipticseasons/recipe/salt_wand.json"
+hash = "3d773d31f4cfdc41f9eb92b1131dca2721fa83f60ed94879eeb556415eba3c23"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/exposure/recipe/camera.json"
+hash = "d7fda0c74f8214c58c099e09fae3db7e7e2e6980659d2d6e10bd49e8f06ddd31"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/farmersdelight/recipe/golden_knife.json"
+hash = "30cb9b59363d206432f67a3747f0fc4acd38fe9789e7d4c27a78fe35c7c310be"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/farmersdelight/recipe/iron_knife.json"
+hash = "c63383b1c6031d6f16e08b0b83dbd39aa55476c0448326e14bde3515af1e1916"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/farmersdelight/recipe/netherite_knife_smithing.json"
+hash = "85f0d834dc753ebc29a4306cb88221dc5b12352e6c61148f2a483ccf41272d76"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/farmersdelight/recipe/skillet.json"
+hash = "5ac8bc5688f698db538c8fca3c72175034051e7425d253a54d88f84df7d712a3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/fluidlogistics/recipe/mechanical_crafting/hand_pointer.json"
+hash = "b94d76f217b23d317d8fa169f804454313ec250354a3b534fc2a8c3f7cd98cd9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/handcrafted/recipe/hammer.json"
+hash = "4972e16970d203344c09ca0fd6bf9aa978f4e3986fd2e550acf063d0da92da65"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hexcasting/recipe/artifact.json"
+hash = "460422d32f698144bc654763d7b7e627c21a6186a75029b958aec054291999d1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hexcasting/recipe/cypher.json"
+hash = "831a08bc72d652a5f8d1d32e859ee2a5b96c69647b42872d9da15f91bd545fe2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hexcasting/recipe/jeweler_hammer.json"
+hash = "053e82f2b9c8d84b70367e1590fd16480e290518472f3013e68b03bcac7fecff"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hexcasting/recipe/trinket.json"
+hash = "f507026034af31798c1ac8927346419ee8f3f05db43d89155136bfcd8a930caf"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/barbed_hook.json"
+hash = "9b570e4256daba519c2e3ed38eccf29e0ddf4b440b10115899357eaaabb529e6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/diving_boots.json"
+hash = "58e4b8263d2c46253a921edb6fa0a413c9db3824383404b0bb016467a8205e2e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/diving_helmet.json"
+hash = "85b57246b3cf2eef4ec8a8fdb82382fae953ade31441fd89aca3951766de3a52"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/diving_leggings.json"
+hash = "36c65a29d96555347e4d35b3cf726be796806279dcb1b98801d4e1497983c764"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/diving_suit.json"
+hash = "f7e94830c81f4022a73d458754ab865fa71dd2ee9e30c3c8b5746a3a283d4c54"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/hybrid_aquatic/recipe/magnetic_hook.json"
+hash = "10ead7878f3b8c3a8dbb684c4470a9951a429d51364c336880326071abc822ea"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/artificer_cane.json"
+hash = "6312d04e305c4f923ca6a9869d064bd8018257ef14a0688fb027454137d871a6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/boreal_blade.json"
+hash = "0b2a2633444d276e92ea95a8e57466065472f657d76e6f4deccd5617df3e4d6c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/copper_spell_book.json"
+hash = "9bf568cf1eae88ae12f954a44d6e31deee2fbbe00ae5410a4d45c28d42cce285"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/cursed_doll_spell_book.json"
+hash = "924957d96865ff967e0ead795146af5ff054e728f72c7faf8d88827351e3a968"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/decrepit_scythe_repair.json"
+hash = "e1cdf4923971835a35391b46ec8c0917e12d32ac8722ed2ad9d23e417027b777"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/gold_spell_book.json"
+hash = "699faf82c5eea55daba953da8318a1adb98bc9089d0db05bd324f812fa5f684a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/graybeard_staff.json"
+hash = "166dde9e5bca8267a77c85c823913ff612eda89428a0abc833da8f35d58a8932"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/ice_spell_book.json"
+hash = "3f200eb544c966876b490a90174cd814f11ce2bdb7d65c2cfd647ab2eb1487cf"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/infernal_sorcerer_chestplate.json"
+hash = "80072fc18c1fe323f468b9ee5adba6ffdc3d6c3e96846bf3ac617d063682c41a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/iron_spell_book.json"
+hash = "dc2cf72cc4e3fc9e3377d0e709cd6b32435bab68fff14d3393c4b6b22dc5bfda"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/legionnaire_flamberge_repair.json"
+hash = "50979c584064345ff41172db8ab88555de2a4aa4ccd203a895edf01b33df08b1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/mana_ring.json"
+hash = "5c490c18199629c000a15cc7a071c31fa6dfb5e1a5a77b01fdd687b1bee9e1eb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/mithril_weave.json"
+hash = "5fc897d1c74936d49a28b6feea221eac84ccb89f006bf3b0eb7044670579b230"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/netherite_mage_boots.json"
+hash = "21f2bfa6febde41c4a76891a413efb18eb318d4221c95407665613d19259041e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/netherite_mage_chestplate.json"
+hash = "ab2604d442f3dd1ad71d5818be16cd49a771403081ba678a7205efbed02c6afd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/netherite_mage_helmet.json"
+hash = "fbd9306789ef3252bd53a65ded472cf4d303dbbe7b4cd89bb5d29254f7f2e0b4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/netherite_mage_leggings.json"
+hash = "9cdb93f6e4dd554629601c1adb28f36692ab3a7a536bd53e07f5aa0ede522a8e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/netherite_spell_book.json"
+hash = "1ecb77d992486f29146c6fbbd2945c2f00e81181e4cd4c5649f7a398198ac375"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/paladin_chestplate.json"
+hash = "11143f62200ac081323a25f161d01268e78e4882e344ff0f0c95fdd9c73e7e3f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/pyrium_staff.json"
+hash = "7e8c7443de344bbf24046e287604e98be89de949f7ee599d325f0384808b4bfa"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/spellbreaker.json"
+hash = "1c97e4cfee7a8c3b708057628202f743df6814dde781ea5db1ee25441b7ebb45"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/twilight_gale.json"
+hash = "1bd7552583a26192ab0e25a67c5d564679c066bd8907f5defe24211ba8b8919c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/irons_spellbooks/recipe/weapon_parts.json"
+hash = "ade91ce57de37e856e824c0d582133b12af6338e6ef975a0032b7fd6c36c216e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/legendarysurvivaloverhaul/recipe/canteen.json"
+hash = "4c2cb4e9f0cb26c772f4df2a18cbc7d993d327ed4b1d3ee891c8692a23ebb76c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/legendarysurvivaloverhaul/recipe/large_canteen.json"
+hash = "a07f6d7a44a16ce762ebf7b8e1e624a89098f31bac29d5d106469e1227ede7cd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/littletiles/recipe/chisel.json"
+hash = "c761de731348b51de3828a02b50bdd8fc6830e3cf58b2966bbbecc52b7c331d1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/littletiles/recipe/hammer.json"
+hash = "a0396581e64c56acc3f0349bc0411b792f31b828b1426a3a9cb4af2bd2d029f2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/littletiles/recipe/wrench.json"
+hash = "fc60b30e5d2426304dc0fa5a594f2232226da393b699c9b5f8e55fae127bb87b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/mca/recipe/comb.json"
+hash = "ed0672c3b485cf86b8b3127f4d3a9ae576059c42dec46383c48e13e99189f011"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/mca/recipe/needle_and_thread.json"
+hash = "1f1cb4366b73b3165d31afde1b28e1432b44cf635f058647418d9305ad9b9055"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/assistanthammer_gold.json"
+hash = "e74c5ff38b1d557053decc04767663ac6bb395b53a0d8d2b1975b6acfb99cc9c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/build_goggles.json"
+hash = "1f042465f48f8072515b46ada23b3044bf132551b507e136aa6c4c38db057172"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/chainmailboots.json"
+hash = "223f031ee8db082db96dc37e4c5ac4dd5af1e43f63bed69963f1891ae2e4d952"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/chainmailchestplate.json"
+hash = "6d37230792bcf9817bef123c7e7d0d44a8bf9eb8d65d01addce66b00bf5d430b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/chainmailhelmet.json"
+hash = "88db0a757c4be04f2f210578819f083b72c2d6983f8206a5ab4f5e044654d22f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/chainmailleggings.json"
+hash = "abd343d1962570263e4716947864f6b5687e6b52af3fe133b256b664b25e711d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecolonies/recipe/spear.json"
+hash = "6e72f176165cae70bbb907c0a93224ffc00033bfda06abf3a9301d854332d301"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/cannon_welder_mirrored.json"
+hash = "298e55d67a749c22b6223067ffbf4a5b82fa1fe1cbbaa43a04d18c4fbf891653"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/compass.json"
+hash = "386f9e5b271fbf3fe3c4dd643d68aa12b17b10e8eb5d8e7c3f461898f480d656"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/crossbow.json"
+hash = "c24f9bfbae5a5c6df47f8f1be506baa1a28c7198acb8465709e28b993bfcfa7f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/flint_and_steel.json"
+hash = "65e0f5e5de2bba1c147d0c8a2a5c99cb5c655cd0892ec9deaa6aafd5e69bdb94"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/netherite_brush_smithing.json"
+hash = "a9703102f30e4be068feb386472b6c919cd63648e68b8b4394712a83094ebf85"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/shield.json"
+hash = "a8fc67a7763797b3e132373814e4ff2cb8111744b6094ea71638a89ee5139d96"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/minecraft/recipe/spyglass.json"
+hash = "b087c9f312c34ad288a9173857546d42a4a78499ce84cbc1a5322cb9e6be4f66"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/overgeared/tags/item/heated_metals.json"
+hash = "53f6ac2018e9755ba013ebc2304254a84a4504fe825aa0f7274850d1b6e0ee4a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/quark/recipe/tools/crafting/trowel.json"
+hash = "c7298cb359103645a6ed1805dc54e11e440d20864fc6714fbdc552e753b73f0e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/quark/recipe/tools/smithing/flamerang_smithing.json"
+hash = "34ce45d4892f1625d6b0bd0d70a587f18b7a4e5597298453556169194c1b3503"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/simulated/recipe/mechanical_crafting/plunger_launcher.json"
+hash = "b9b8717dbef357ce2e5ae7003dbcef149b69fa393f14b195874ded6338d198bc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/simulated/recipe/sequenced_assembly/engine_assembly.json"
+hash = "4078c41a1860c7fe8a3af7686920b0f4b03a7ae456b1ead4f57c34578dd07365"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/sophisticatedstorage/recipe/storage_tool.json"
+hash = "7a445a97b8f0753e9e65a38fd402d9583a735bea2f5fc1e394869054fff8fd93"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/supplementaries/recipe/bubble_blower.json"
+hash = "af2fa19e1ec97800e0368b0ac76224e7c533ab8a5453fce50f38718eea9e2910"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/supplementaries/recipe/wrench.json"
+hash = "ac5b90b03caf536900d58ce2c130af6883fec0acb70028f9ae9ce887fd2df19c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/theurgy/recipe/crafting/shaped/divination_rod_t2.json"
+hash = "474b9dfdde86fe8234df8e32e7a9e1960ae7a69bb7b242451d4f20aa16876005"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/theurgy/recipe/crafting/shaped/divination_rod_t4.json"
+hash = "4e48b7a2486be35980a37800f11d8f815b4774c38b721ef52ebf9c17114cb23e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/theurgy/recipe/crafting/shaped/mercurial_wand.json"
+hash = "cc23124e518159ed4e6d8f4255042668e8829e28decd422cb69c1e11ca1f94d4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/fiery_hook.json"
+hash = "4f208a1bed5124228bffea059691e7f6435577d3b6c887ee346879003ff2fbdc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/gold_rod_smithing.json"
+hash = "69f55d909471176235f494eb05923a68d91e5ea10660c3b7c7ab90d6b7ede7c0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/iron_rod_smithing.json"
+hash = "91fbf96dd18b7922623e798dc79aa968487ffbe061f88f2a14127fcdc29317d2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/lavaproof_hook.json"
+hash = "d5d59eafac23a9f1508ceadb513f955e93f0eedc8f2827dd2b47fb624608bc39"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/netherite_rod_smithing.json"
+hash = "f79caff7be25cd2d09f72b7f945d267ae401acc7a6de5777e28c2fe7592531f0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/permafrost_hook.json"
+hash = "71b4501cd66c30b23b72b1bb73a0c5dd7a19c7539d21858ba2932613abfe8b49"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/tide/recipe/twilight_hook.json"
+hash = "9b042988c2049d36048d7a4286878b57e2787b6095be7d3413f3ada063f02742"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/yo_hooks/recipe/diamond_hook_head.json"
+hash = "6f07b0ce6d980bfd3fdbb892518260d02c247f191fb9c52acc82c054ef1ae1dd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/yo_hooks/recipe/gold_hook_head.json"
+hash = "ffe0ef98b4be4706d783c3e106d32efba3ee71a3cdc28f767eb36e5fd22c1f59"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/yo_hooks/recipe/iron_hook_head.json"
+hash = "ddebe19b4a1ec4501716d3014d62e9e70dda70d84b96d457297f336e609c9bdc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/yo_hooks/recipe/netherite_grappling_hook.json"
+hash = "d6a2680fba59238c64ffb66b61c2e76ae14ba2966016bc99cc1aa7aceadddb70"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/yo_hooks/recipe/netherite_hook_head.json"
+hash = "9259708767756ed814762e8ce1821a70fd9bda8d0f3ba506dc061add46ef9bf9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/pack.mcmeta"
+hash = "2972493dff8101ef3958e55aa744b647de306412fa483d6e85e8bb76e7ca2853"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/advancement/recipes/tools/steel_wool.json"
 hash = "0d0566e0c6b8d67b8b9ed0ee688f8c838b9ed32322aa385e3087af72f020464a"
 
@@ -4938,23 +5838,23 @@ hash = "05d72a6b0d1c76b898009168dff70f3254208e6e3ae24d65eebb7d351e1d2c4b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/flight/end.json"
-hash = "342929cf9040f1103cd6c595407f0a7202e2db0e1d8032d89b04311c6a45d079"
+hash = "2ced7318b0ef740824cde22a665f7970f0e5950b2f7a5ba5b3d3b840887aea3b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/brewing.json"
-hash = "7db3850da4dcd1f8ced25c637863508107099ac66ca413807b7c133d798b7385"
+hash = "08cc93df2beca4cee1716fdfd8f3dcfb3017d11f8d617d06ac1c78b955ecf644"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/end_equipment.json"
-hash = "6e81a44c1ade9eb73a44c9f7142a4630836ace4229196bfb51544fc4ca292280"
+hash = "3e6c2531a02e1854e2e6ead981858c3e65d0c1776c0610030200b57fcc3a8d0e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/household.json"
-hash = "54e221bc3ab7489639d21f795117d03a1a59a6af12d12e368ea62655c382e286"
+hash = "417fc5e5afcee0274275ff15177dd54bd6073312ea9c0d0031e7cd248f97d8b0"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/poisoner.json"
-hash = "dd9c591d539b4aaf353f04615fd06bea96fd420694fe739be5c98e134c1122fd"
+hash = "400ba7d84edf9968d6c4a987feedd1bb54ca93730fc1173e4c1d0eb264acec8e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/dwarf.json"
@@ -5257,8 +6157,24 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_re
 hash = "4f3216dd2149fdcbff33dcd005ae69b8db9916920289cfcdc816a7d0c08e06ec"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/category.json"
+hash = "662832cb66036fbfa8892ca55474637cf2e3b58cae567f17800eed8143d71a1a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/connections.json"
+hash = "722e51504e63d3b6ea49a8aa9aab8e187799d9540e7798776bd29416f876c6b2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/definitions.json"
+hash = "219f7af56e2152571df696e64b254a0bb3bf0e160336e2e6703285576f475803"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/skills.json"
+hash = "ec69ebf4f786d4df5ec8c3ebdb8cb57c1a6bb1dba89fba86079b8235e24472d8"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/config.json"
-hash = "6334420f03c10480e9e13b568a683bd85ca895ca60bcea26df454d322eedaf2f"
+hash = "840d2ca72203864195a0c1c5366feb8e74999114370f4f45fde7aca9b889ea30"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/forge_diamond_upgrade_template.json"
@@ -5830,7 +6746,7 @@ hash = "c7c28c4858b5d91131d8917fec8895f75c9479d92fda98c51e8f7ad81485f1f1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/skills.json"
-hash = "5b9d1a15fd4a38a81398b6a66e709ee2acb48fca794e992efb10c6deebe2b93e"
+hash = "e282dbcf10ab3061c19c971204c02b2b88e6306c5fba707de9fa983bb3088808"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/quark/recipe/tweaks/crafting/elytra_duplication.json"
@@ -6051,6 +6967,1274 @@ hash = "7a0b5264ae1b582f34fe6375ffd88ab9a93f6eda6d8da27d896378deb6603cc0"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_structures/pack.mcmeta"
 hash = "085c0208eb7e3211f3c5024eab34f98ea4656838f4d2080c3d032f9023123469"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeronautics/recipe/aviators_goggles.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeronautics/aviators_goggles.json"
+hash = "d068f664a24ed9bfcf541ffa3e4ef89df828eb5097a321f2a84c37efe107d07c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/duskstride_boots.json"
+hash = "13c2e20b84449d53954e391eb74e7a5b214ff9406986f0a33eac2344343a4d63"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/duskstride_chestplate.json"
+hash = "2a3c9b22fb89fb93d405e35fe7f53abca9dd39dd1f142d7c988eec7b63eab1d9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/duskstride_helmet.json"
+hash = "44539425e8946372fa7e5546c53d893cd038055470e021685e5a9d61f8afaccb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/duskstride_leggings.json"
+hash = "701382dbc212b372c249605dc85731ac077933ec8928c17e46b4eb69217aafb5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_boots.json"
+hash = "e2b01866670017cd11e53c7a362cffb05d0113c7fdab513c810c482a9620588a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_chestplate.json"
+hash = "16766d19aecb1d31343b785a5f73c808db08f764997e5c8d50437b788cceaebe"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_helmet.json"
+hash = "20c8145442e39b851289c05ab75c08c97b949073d12f215397c0a74466895d1e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_leggings.json"
+hash = "64736aa69f0ea9a9ae031043da05e70b0585ec3c67885dc19b4fd4a377b0d738"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/animalhusbandry/angora_hood.json"
+hash = "3aaa4732ec31c50fdfa98ef5f756aa440176c0ffdc7e36b45ad964ba0657704d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/animalhusbandry/angora_leg_warmers.json"
+hash = "4c489c9fb73daa56564e57d3d26231da9bf39aa646dc0a1e176c2def834b765d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/animalhusbandry/angora_slippers.json"
+hash = "f801478c2b31e082b038aa14640951905887a68fa129d9fea7b0931b2477bc7a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/animalhusbandry/angora_sweater.json"
+hash = "b98d502a37372e37cb2d7b7449d7078c1ca9f11a513d678c7f75a7599e5f6e58"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/create/cardboard_boots.json"
+hash = "1a10ae300b4812b429fefb3d675f13b31454ec2c7c2e3cac4b348d6f5b52838a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/create/cardboard_chestplate.json"
+hash = "8fd32fd1469050b6673df0af14cc55890a8597d66a0e2f99acc95f1d9890b1e0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/create/cardboard_helmet.json"
+hash = "b32b0ef6a329fd8b92a0040c94e772bd1e8ffc50d4d918417c678b5134a4cecd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/create/cardboard_leggings.json"
+hash = "f377763767cd5c19c173467f3636250165255e40ae126fc79ee183aa616c5a4e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/createbigcannons/gas_mask.json"
+hash = "7d2aa98ec27667708b1b3f1fac6215b486b41700b22c01ead54bced8c0dc0182"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/createbigcannons/gas_mask_woven.json"
+hash = "4bca228d3807d3ff5d31ffbbbae7efc5d62995568a662b4dc3b3d143bba54e28"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/galosphere/sterling_boots.json"
+hash = "4f5fff983bad47c36e492c9b0a41bc58e79b9cd57286558a7d29c2bd3df098cd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/galosphere/sterling_chestplate.json"
+hash = "db33b61bc9c10c7deef765bc71f157a1b6d90c33648aa49a07db3d4b68a20fd3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/galosphere/sterling_helmet.json"
+hash = "4ac0e044d4221c13692c73f6c5bfc4fa05135c8317f27c8da8a67880b3e5a4e4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/galosphere/sterling_leggings.json"
+hash = "9fde9cd2b68c0a726aac8582bba6ad3a74821ec4f0221584b1b9b9e4ba2dfc56"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/hybrid_aquatic/nautilus_helmet.json"
+hash = "2ae5979e036f123d3155dec977d5b274e549e4f4b688ad3d7d5a2fd870670342"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/hybrid_aquatic/nautilus_pauldrons.json"
+hash = "da49b76451a14b1ded85e5404d6bd0410552fa81271f5b1273b42947ef3d138b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/hybrid_aquatic/turtle_chestplate.json"
+hash = "509281a4a7ba8047d3e09255ba71a7c22e7f56db36c6d2b830183b85f3bdee09"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/archevoker_boots.json"
+hash = "201c110d33004c2c83fda3e3f262fe4e390b0cefda3189730098b47cda2aafa8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/archevoker_chestplate.json"
+hash = "a3fce2ef98aa1476b28069def6ad6441c67beebcd9781bbf9613a393b6c20468"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/archevoker_helmet.json"
+hash = "179dfdd058c59fb629f7574ecd4fafc7cb4e18f8c206538f048480fa818d4904"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/archevoker_leggings.json"
+hash = "ed235fed721aedad027af5c821d4e7330adb98cd38fa9e6291b0193c0a151718"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cryomancer_boots.json"
+hash = "712d9fa4885950d43735a4a72d2afec1abbcf1f42b26c25d2c5a4819e4058262"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cryomancer_chestplate.json"
+hash = "58e7547b5a1f41f38ac20c1bfd7d531592c8b9774bc20094870e50491c2283ed"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cryomancer_helmet.json"
+hash = "1caf6c6e5bf4552da431b65d63a26f91b4727c9927ba4cc1190ebbe81f4160a5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cryomancer_leggings.json"
+hash = "0a33f418df4829cb82d7b09bdcf09d8bd882f6874c675d31ba8e0fd90cde3460"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cultist_boots.json"
+hash = "a8a49c1ce38402d132fb228308ff4e3e0fc6f83910da97adb1b2f068bd40ad5c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cultist_chestplate.json"
+hash = "fd4528dbbc81f97ac37952c351d5c096bf36f86529015ce2a94fe71aefd7ac0e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cultist_helmet.json"
+hash = "9bde26a11a4c23886a842169c978b80d66bee540ba7da7836628424508a9e565"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/cultist_leggings.json"
+hash = "ec042f6e8883151f6ca7b55995acd92251a70a3a932bc65b9b1f9a95822d2b3c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/electromancer_boots.json"
+hash = "5c5c8a115f0763cfc06362ffab93825e5131bd7769d7cb465a2845f979fa302b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/electromancer_chestplate.json"
+hash = "b9511714e4bab0acb34906ea019455078a1b825b6bc6de50ac85c4cb84a85fcb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/electromancer_helmet.json"
+hash = "ec4f458736f62af4f06cd0c04ee45e9d8f036e6b994c2d1993461a7e5f832df7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/electromancer_leggings.json"
+hash = "dcb5a4eafe34fe4b1b6adaab050c774dd36b82c3d97dc467a79a22a2f3fdbe65"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/plagued_boots.json"
+hash = "804840eef5dc278296acc6228dd3ea2b6ec979742a854e07e059d7287f26c829"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/plagued_chestplate.json"
+hash = "ffd1346eb29f6da32bd9d2ab6345247a005db557c95c1c32dc74a06c1c368c97"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/plagued_helmet.json"
+hash = "0fd2748245023c920b9e337968170a6aa9685149b3e9084edd8a17ef29eb1acc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/plagued_leggings.json"
+hash = "81de597516bb8766d720c923326e2b288264941d52d2dfb6eb33f4077498540f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/priest_boots.json"
+hash = "73264b5c20f3da8b92c2ca3f0599f40a6548524b12476edfb620a40c01ef96b1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/priest_chestplate.json"
+hash = "da680dd9878b108492c29d7a5e19582d7ef3541599b5cc5c5ec522ec27b2dc97"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/priest_helmet.json"
+hash = "26627857532b67f6335bf2494b2c192bbdf2a37ffb803e8b8d0048a720fafda4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/priest_leggings.json"
+hash = "aeb6127f47da8029207fafbec19b649d510d07edabd6060ef37eea70e922ed3a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pumpkin_boots.json"
+hash = "12d2f06f4c0797cdb0a213594518393703d8ab5b03275d6c1c70005931b7b4f4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pumpkin_chestplate.json"
+hash = "8205fe9a7fc51092f98b5536f545d44ce876dab1ae5f987831f64ec88288200e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pumpkin_helmet.json"
+hash = "402e01d58b81da15e9e9d9fc1d543ce7bfea9d221808c07e75fd32c990299796"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pumpkin_leggings.json"
+hash = "fd4fe23d9ecedef375bad98786a215423ffd26a216ca47163b698aaf052ad29d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pyromancer_boots.json"
+hash = "8a3da6a89f9e66cbe490e69fe417a54ce610ccd37819002692207d058142c0d9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pyromancer_chestplate.json"
+hash = "002d7daaff57cf53d4c31f6a0a7be4abab41915b47df0043f3338c101bad0cc7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pyromancer_helmet.json"
+hash = "bbacddb8d9a7eb27dc0d72012cf079d225305ef0aaeabeebdc9246473dc0b91a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/pyromancer_leggings.json"
+hash = "1a1d14121755bf1b84dcc30f851e7111240cacfcea8d8c6580b27421e0670ed1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/shadowwalker_boots.json"
+hash = "1ebfe8dbb68b957b40726742a91c766f894e6724798127bb02b52a540d520ff6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/shadowwalker_chestplate.json"
+hash = "ed83243c8493c962072e37f54810f71a9d76b960b1a9f11eab75b46aacfc2dd3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/shadowwalker_helmet.json"
+hash = "35595c0a6b6fa582e4004412f28e4e79d46a62f13a02cd2ee7253f36e2dc5678"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/shadowwalker_leggings.json"
+hash = "38c5ffb5b5388ec031561e9be73d9ed0d2cd490108ac02f518d4e7cd3286f447"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/speed_boots.json"
+hash = "3384e5c3e53d7cf48299abe9207a29df0ad701c3d5146ecd213e013144881f45"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wandering_magician_boots.json"
+hash = "144d821645fbcbc7d90d48ecd0a499ae016561756cf8037d28dd8ce295178178"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wandering_magician_chestplate.json"
+hash = "3633571407de2310eb0d700d57cf34a618b9b0d2f0b690101de9b52b7ebf1d7b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wandering_magician_helmet.json"
+hash = "994cad56259f4ee8a85ec9ca449cb3c1b3a3a0e93a1a4a04350134aee0586758"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wandering_magician_leggings.json"
+hash = "bcd74e160db19d50f0302a70af25bf31314495bd42e326b1f872026196efc3ce"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wizard_boots.json"
+hash = "d904d4914affb706b5841f7fc36c818efb8d69501aedb61a8773c0774d33f617"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wizard_chestplate.json"
+hash = "128bcf7f5ed0d5bd112bef13aea76493e2cab1213c2c6bbfbb7061072edfe199"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wizard_hat.json"
+hash = "b7a1d4987a610e7838ff814f0ad2c280216f94624a3d2817687c6d7871ecfe3c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wizard_helmet.json"
+hash = "c040ebfb27d38dd5861fbd8fc5a88a1a11326ad7920ac47fb2440a2e8efa79c1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/irons_spellbooks/wizard_leggings.json"
+hash = "707cf67d98efcbf9fcc09292fba1b4fd6d5df6e3847895f37c87af1f021fa849"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/desert_boots.json"
+hash = "d25327593ccbe48bdb2f8a0884f45948259673b494e6374f5a6abbad9b3462f7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/desert_chestplate.json"
+hash = "a54166ba4e65267141cf523d5d834f0bca59da2eacafa38f7fef4afd94835164"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/desert_helmet.json"
+hash = "ff8b4fd792940b1a3bfab994d4c3cc2e78cd32a530440f1c97ac1597960c47b1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/desert_leggings.json"
+hash = "40e92ac0424b9463fdc0b0d29ea6f2af0d550a25cce3ee38dbe486a47f1d7f64"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_boots.json"
+hash = "84e9a828357ca78577db045d78a2d5accab431700816aa8c56429f26d7c39032"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_boots_woven.json"
+hash = "cf15a47b9d273fab2dee4d2c2e7e5110a6d9e32e206698c3ae72d6d5631e981a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_chestplate.json"
+hash = "6639e7d0e50610c1fce67c962a1dcf4bb55952e72e6bb61d4501311026fca679"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_chestplate_woven.json"
+hash = "76e6ad7da4995e0133dcf3130c55ea487339704fa613327a391febf4875ec767"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_helmet.json"
+hash = "798d341dee3423fdb077c9c5b2b7be651fc8412a1f2079a11a09ab9a4528e897"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_helmet_woven.json"
+hash = "326e40276882b043b4a5d2b75610b80642dd89a0addd109686897e52342fb4c5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_leggings.json"
+hash = "d81cd1e9eba0c7763ac1cbdf8c43c5865faa02141deff9e5e5f9e8206c5781ed"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/legendarysurvivaloverhaul/snow_leggings_woven.json"
+hash = "b7704c807a489831c2690a839e4df77a6e16c6c9893e635ed46b9f71c3221d3b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/leather_boots.json"
+hash = "b9ed13ab0706daff0d98360e9a148d74329a1c4e2d0617bb6825e2d91510b0d3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/leather_chestplate.json"
+hash = "b5a45d70230192ac994187bc30214627bac0ff85f372980f4c70b9f32cb9899c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/leather_helmet.json"
+hash = "b55e8b82cf3b5b4e50e950a4993b9615198e81a8ea5882068829e1fa594cef47"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/leather_horse_armor.json"
+hash = "ffd187f58c47c0019aaec4c922488573d427486f14ae8206fd7c171f5beb3f29"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/leather_leggings.json"
+hash = "2f9b081e20ccd4947e82d204752e7be8228c6efb1d0b687a61cc33d788380398"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/turtle_helmet.json"
+hash = "ba4081eb679cbe3e0ce648db871708e8de4498eb66f43982119fe6a6c0362fe3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/minecraft/wolf_armor.json"
+hash = "7e55d23b0f81c46c44bf95d32933807346a04489a33fd911ff1f1080fa6fe080"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/ratatouille/chef_hat_with_goggles.json"
+hash = "17fab607904fdcc308ea9da8ce8e6c8240ac1efc0890a7c7c385c7ef66723bcc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/spawn/blue_footed_boots.json"
+hash = "f187e15df118a9710e86d0e3b45e0bee75a70855cc907888ee973f2f0762f88d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/townstead/scarf.json"
+hash = "149d403b090cbef48a6993c1f193e08923f9c16f04ff4369c8bd3f7b877f51c4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/townstead/scarf_woven.json"
+hash = "84f736f91c9d2ee15ca770237d86f807f98e7ac4155bde4b54acac9c7a909b85"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/duskstride_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/duskstride_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/duskstride_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/duskstride_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/animalhusbandry/angora_hood.json"
+hash = "933ec911dadbc1d2d9901382617666470111239f479524338a696702c4dc322f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/animalhusbandry/angora_leg_warmers.json"
+hash = "39d56085e5a65eb04e0de0b0faf442cbedab5d3348efac1fa6c6b4de98c699bc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/animalhusbandry/angora_slippers.json"
+hash = "20af7e9e43652e9ce4c9020631c4d80694da6027ac31444f15279973f0b75f42"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/animalhusbandry/angora_sweater.json"
+hash = "e8d84e3ff63022385e4c886e489885b02cc1edd95f575e4b7464d1073b0e38df"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/create/cardboard_boots.json"
+hash = "0ef4867784dfd7125564d58c7c8e675fbd49d437da0712afdbe02adac3b4c15d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/create/cardboard_chestplate.json"
+hash = "c06c231664d00406c6ec996d15a7db97962020d934f4801cb19988067c85e4b1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/create/cardboard_helmet.json"
+hash = "1fe8e3c0994ffb1a353b2ef9d631b2bdeb5479db103c02144c5314677d9adb0c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/create/cardboard_leggings.json"
+hash = "95f1b4d9d785d7efa1ffbf1829857d4557f891eaf087919959fd0e9d163d6f8d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/irons_spellbooks/wandering_magician_boots.json"
+hash = "950ef2f4b381a9f0ab4a107576cd55552e0f1cf401a3ae838682b979e5576efe"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/irons_spellbooks/wandering_magician_chestplate.json"
+hash = "82c22125f8f04c4ea77327b907a3219d39bf744d174e50258608a51e09232702"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/irons_spellbooks/wandering_magician_helmet.json"
+hash = "f3b899b8ebbeb27c43651b9effe87fd90838abdca2b9d414f616853d25039a40"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/irons_spellbooks/wandering_magician_leggings.json"
+hash = "c0125e70f7374dfb2d00daa3dac7150270a5436667abcd61fd509943a9760f87"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/minecraft/leather_boots.json"
+hash = "4dc77b770730a96831a2b7b5b09f31b2b3a82107a8948a60ff86bf2fd85a94a2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/minecraft/leather_chestplate.json"
+hash = "09c54ca0edcf4d8013cf29d28c8620432a84300a685d3fe71ef63ddb38ea836f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/minecraft/leather_helmet.json"
+hash = "1a82c7c5a2e383e7ad8f42a5aeb149a8e5e57d34c2edd7ff9ef211b700c128c8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/minecraft/leather_horse_armor.json"
+hash = "c2589c94d6e4ce2275b9e4f453d7d3d9fd531675640fb18c4ae767f359ae98b3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/minecraft/leather_leggings.json"
+hash = "e5d9a9d582b1777f3b98255a63705b787180e22e826b4a55f02e167959bee406"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/townstead/scarf.json"
+hash = "160828984d4a79ce612bf69c975f1770e9f0e907b8e261300e2ecf93ae5f7016"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/archevoker_boots.json"
+hash = "c5a0c810a7954ecd250f8ab599300da0f4526e6dc7397177918251375f3dd082"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/archevoker_chestplate.json"
+hash = "dbcfe015f19f9f38fadd6c41c4cda24247ad8936642a30ef64cc939d9837062a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/archevoker_helmet.json"
+hash = "7b70a87b5a5550a90d9328a8b6caaa805e6b8bf5beb0a353e35680271a50fc90"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/archevoker_leggings.json"
+hash = "e82f8b57ddc47bc73ed41d880859953d4800d5d40edb4241969c97774c425fd7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cryomancer_boots.json"
+hash = "4adf11592ffba86c668c81cb54fe563c5db2140fbea9def412811e26e5cf1e05"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cryomancer_chestplate.json"
+hash = "d410c6a8e028c3e3b11856739a3e53a153614256491f2803cd947fa6eded9ed9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cryomancer_helmet.json"
+hash = "c1c61d5b77b62af88a874cb5d547f64aec14c11ae36aa6cbb71b2815c2d8e057"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cryomancer_leggings.json"
+hash = "8223af4f5090ef485dedf53c2b7b46173691378c782e0ad771eb0980207ce72d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cultist_boots.json"
+hash = "010657c2cc8b3fbedc1b57851f6135d965024b870ce3ff9fb841c0c16cad6954"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cultist_chestplate.json"
+hash = "0f056f7a642dd1b839cd3883d0276eec1cf52c2a586093a0d4d4d514259999bd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cultist_helmet.json"
+hash = "d415db1d4dcea51877a40bdf4b73b50fe1c2d42027989534af67650926a9439c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/cultist_leggings.json"
+hash = "2b45ec22f84b45c61ff668d18fea930ac74041a73efaefaad5792d7f978bcbb3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/electromancer_boots.json"
+hash = "2f2d3f3f43f25d03c9a3ce570eca68d5e4b22af0f573ad43eab438247994ffd8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/electromancer_chestplate.json"
+hash = "1a7c9a60d600a52507df608066946c14801e8c397acf0d54f0e2e9a30772b0a2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/electromancer_helmet.json"
+hash = "7ded7ffcd1c07830c80bf8b80669562307d440f7d34e4c128a81d8901ff08078"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/electromancer_leggings.json"
+hash = "86edd706ac3f1e6a04bd6acba700de6c0348f5cee4b80b0bafa047ec214f9a3f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/plagued_boots.json"
+hash = "d0b6d156803bcb208f3f20ae52c8aa9c1f64e07432d0b48239cd1e1e844aaa56"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/plagued_chestplate.json"
+hash = "3f7e5f9aa01777652231480a1f0336334cd4d831f2864666115ddc29329bbd6c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/plagued_helmet.json"
+hash = "2e0a5b019753a9477fef995e3eb249f85dfbf47cccd1b7d256b40f47cb0a3599"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/plagued_leggings.json"
+hash = "e46aa1623f292dd795eb6151ce218dbe169c97f3e5e0f8bf24e32edfb61929b2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/priest_boots.json"
+hash = "838b2edd3c4c370e517b156cd65a2029e84b1e2fa4480ce25b054c0efe11dd02"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/priest_chestplate.json"
+hash = "62c7a035aecc4a8c757fdade33485beba563791e93fc8c42af99b37d8fc4a7d0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/priest_helmet.json"
+hash = "35b22b773d58ef9fa160d05b003b2c828504d3c452e6212a61c0fe3ae22d05b9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/priest_leggings.json"
+hash = "ea442bbe0c0f88aecd715281e8e605c6a2eb71233cda8cbad8395f3469dba9a5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/pyromancer_boots.json"
+hash = "25d784b9cf3c2ba3bd8b8169909ea869ef52c183b5100f9d4967a40b0ca452c6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/pyromancer_chestplate.json"
+hash = "9db8cec74c723a8a19a35db6fb6a5ad1e5e7bda68cf76e3eb29721fca65930b7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/pyromancer_helmet.json"
+hash = "a4c4a5f4e0fe1e77998b52a3ad5a71f8490e734b072446f533e64b860c9b6e98"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/pyromancer_leggings.json"
+hash = "4c67a310f65861fba9e4152034193c77f0273c966577b1bfde786c2c9d09cdf3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/shadowwalker_boots.json"
+hash = "ec04cb6ae3ec68b304655f091543c438e6f257262d798d176e01b1af55513f14"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/shadowwalker_chestplate.json"
+hash = "67c5de8ed60d27b427100f4f43dca74bb803b01aae25fb8017876b96f1587c50"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/shadowwalker_helmet.json"
+hash = "8db59c53ead52e178b1a60e591c94e0baf39c0d42ec582aadb5da496e68b56b5"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/shadowwalker_leggings.json"
+hash = "3728225dc304dd97d3a0b2dff19f39750994cbd0384499d5d1b98a99001808c0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/master/irons_spellbooks/speed_boots.json"
+hash = "133f6ea37998bc60a19b03ffa04821eb211489debb63117c902539e8425174c8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeronautics/aviators_goggles.json"
+hash = "87c20e5b41aa35d16b0987d29ee260baf1d3fa4cdc290cb96cb916fab2721b9f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/duskstride_boots.json"
+hash = "c2cd88c0c30a429b292ec68c0a79c10699a27e1bfbde7f63b668683b4f64cc7d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/duskstride_chestplate.json"
+hash = "0c65eb084d1535b6bcb2fd8830f09f2e3da2cf2d5c8ab6d2697f749cd5d2f6bc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/duskstride_helmet.json"
+hash = "8432aeeac1cf73654b9408711d068b547e401d0d7d1a29cc40865ac2efbb1dc3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/duskstride_leggings.json"
+hash = "4d2c8603d6033493e1b3d21ab7377610f72bed959e0c219a079e363086a0a01e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/windward_boots.json"
+hash = "409fdd038672e93eb523cd5b6da948b5c2fa9406ecadb495de22dd279556cdc9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/windward_chestplate.json"
+hash = "37e42cd227caa87dbb231cd4430d526419b2f0ad5319557080908fe326646439"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/windward_helmet.json"
+hash = "b8ecfa17293ab41143276a5cf63a7f1874b378033041d10acf7e57cff444929f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/windward_leggings.json"
+hash = "ec2d1bfadf2d4ba048712fbfc1f265887a2a6808c3055ff06c920593141af2a3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/createbigcannons/gas_mask.json"
+hash = "74d0f033bedb7a57610733ac992e6f31876c54de3b77cf033954f3f323a3344e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/galosphere/sterling_boots.json"
+hash = "bddace0110eb8cfd36ee76a94b203f89e85f567d8978c7c2abd4e574f08d5ef9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/galosphere/sterling_chestplate.json"
+hash = "fabaa10ae54118ffc9cc92376c467ba38a0ac3f7363ebde1948d0a24eff72c57"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/galosphere/sterling_helmet.json"
+hash = "c666e0fa0dacaebd3dcc03ff3ce78270b7f258f98caf6a57874db72cb5abaa43"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/galosphere/sterling_leggings.json"
+hash = "e53189ae59a0f9a90d24612d460c098edb3f543b938b13f2614123e03fa112d9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/hybrid_aquatic/nautilus_helmet.json"
+hash = "cb050b8bd80800b57e7ab38b31ab851a68532a251e457d512918e3779c8279a2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/hybrid_aquatic/nautilus_pauldrons.json"
+hash = "588dfbdc60736368e74fb6a5345d458512c147e411ff36d4b7ce4d82db7c59f6"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/hybrid_aquatic/turtle_chestplate.json"
+hash = "6cab54016591ea6b14b754de63871a5f006f91d3aef91712f9254a5dc3e35a09"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/pumpkin_boots.json"
+hash = "70298649be9f6bc8d1dad93d5713b5d40dca15dd53120f01c3013ff70522ef26"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/pumpkin_chestplate.json"
+hash = "571525b9406acccbf914da0232de45337d4f38cbb91822e21db035550897e042"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/pumpkin_helmet.json"
+hash = "d9d8bea36b763a37d9fd94fadcef4eb27dcaa4d7072366a69dc5dd330d009047"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/pumpkin_leggings.json"
+hash = "f3b4ed73ffc5b5a378fb90c1dc6ef564f82e634d60b28968e33730f6678db890"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/wizard_boots.json"
+hash = "f862281fe18783bc131179bc29cd4ac2f479db8fb62da68a95632e74da51bc1b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/wizard_chestplate.json"
+hash = "9654db32e32fee8beab72e37735c8a893fab5bbd732d0d6280760196b76ac550"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/wizard_hat.json"
+hash = "d66fc1291099b9eb7c81e501b50f939b4c71e96f8fdf1f350604e5d9c3747fb7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/wizard_helmet.json"
+hash = "0c29f6e0831741f22c3c13350c19f2d308fe990058f80b19f6af23343a34d707"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/irons_spellbooks/wizard_leggings.json"
+hash = "13f0bb27a786b3633d236837e108282573630e6a2f7f00a58552b30d913d1cc1"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/desert_boots.json"
+hash = "4ce672fa0913654e5161d9f66ba341e8858c5558a5cc223e638f654cd70226fd"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/desert_chestplate.json"
+hash = "36e9c735e65ce0dd0a238c994de21d3635f95653a403f340d800dda94252791d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/desert_helmet.json"
+hash = "79f15a87ad65be86534424b9f7624d7593c62de40d79cf7473b688f1887e62a8"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/desert_leggings.json"
+hash = "a06225bafc610ef50b28e5f55181dd326f453937f8f6a0fe7cb8e7a4bb52b29f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/snow_boots.json"
+hash = "e5bcffd0387a9e0fde889862f4edc15ce6337928aa8570c8cdaf1552c68428cc"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/snow_chestplate.json"
+hash = "48e81f7065364156fafaa82e74e4b60e0215e5c2a9c777f8b0e33e5da487b735"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/snow_helmet.json"
+hash = "7887a6eae0762588fcc64ee040a95edb3721250ff9f06ada5e559ee5161e673c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/legendarysurvivaloverhaul/snow_leggings.json"
+hash = "09dab7d6d1ed2535d05b1f1ed9d66f2a3d7784c6633fcffcfe0d1f0ef56bedac"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/minecraft/turtle_helmet.json"
+hash = "8343886ffdfc7729a45de7bc9d58f8a67431b550efe373706587c8438eec53e9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/minecraft/wolf_armor.json"
+hash = "2d6860c67827e292f5078db23a5921ed9ced35b2d83b97d1a9bc3587e7dd82e4"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/ratatouille/chef_hat_with_goggles.json"
+hash = "d2c8956b50c88ef3e778f926f22a794b454f6f4deb5a6e020a33387b513a4b21"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/spawn/blue_footed_boots.json"
+hash = "df1de8d68968fa773b3a8739c78cca2d4f5347fa1ba9e3e14c8a48e08fed6966"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/windward_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/windward_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/windward_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/windward_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/animalhusbandry/recipe/angora_hood.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/animalhusbandry/recipe/angora_leg_warmers.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/animalhusbandry/recipe/angora_slippers.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/animalhusbandry/recipe/angora_sweater.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/create/recipe/crafting/appliances/cardboard_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/create/recipe/crafting/appliances/cardboard_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/create/recipe/crafting/appliances/cardboard_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/create/recipe/crafting/appliances/cardboard_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/createbigcannons/recipe/gas_mask.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/galosphere/recipe/sterling_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/galosphere/recipe/sterling_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/galosphere/recipe/sterling_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/galosphere/recipe/sterling_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/hybrid_aquatic/recipe/nautilus_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/hybrid_aquatic/recipe/nautilus_pauldrons.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/hybrid_aquatic/recipe/turtle_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/breathing_exercise.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/graceful.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/soft_and_cozy.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/sound_muffler.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/tough_as_nails.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/vampirism.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/immersiveenchanting/enchantment_costs/weaversparadise/water_strider.json"
+hash = "b074839d29e43085cfe550b162940df8486fa719fc24983e12d7abc5a7ec0b5b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/archevoker_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cryomancer_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/cultist_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/electromancer_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/plagued_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/priest_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pumpkin_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pumpkin_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pumpkin_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pumpkin_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/pyromancer_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_boots_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_boots_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_chestplate_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_chestplate_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_helmet_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_helmet_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_leggings_crafting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/shadowwalker_leggings_smithing.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/speed_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wandering_magician_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wandering_magician_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wandering_magician_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wandering_magician_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wizard_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wizard_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wizard_helmet_hat.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wizard_helmet_hood.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/irons_spellbooks/recipe/wizard_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/desert_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/desert_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/desert_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/desert_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/snow_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/snow_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/snow_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/legendarysurvivaloverhaul/recipe/snow_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/leather_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/leather_chestplate.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/leather_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/leather_horse_armor.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/leather_leggings.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/turtle_helmet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/recipe/wolf_armor.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/minecraft/tags/enchantment/in_enchanting_table.json"
+hash = "3004e0944f9ab0b9bc2b973ce6eddd451da097fef5331a01aa59c194e5626b9d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/ratatouille/recipe/crafting/chef_hat_with_goggles.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/spawn/recipe/blue_footed_boots.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/townstead/recipe/scarf.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/weaversparadise/loot_modifiers/armor_lootbox_modifier.json"
+hash = "a4ceae836dc931b8187134588545644f03cab2216714d2f50a1a15fed74adece"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/weaversparadise/loot_modifiers/plushie_loot_modifier.json"
+hash = "5518ce3308ec94e72b7048896c1906df5ea86006874393cb37fca76fbfd3c718"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/weaversparadise/tags/item/full_spools.json"
+hash = "5cdf84551fc7e1bcb5937024c0d84bd66a6514135e1e54972a03b1647a8e9b3f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/pack.mcmeta"
+hash = "725620ea1219c7fb41298c5d1120e516a3cdfa6c18322db7e850fe8aa1a5146b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_worldgen/ATTRIBUTION.txt"
@@ -6323,7 +8507,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "519e3fab843638d4a86694fb3808f53377f3106f664fe5908e045a7f0bae56b8"
+hash = "7e8bda0ca6503c3f5aa8a920b1f948d0f3807674d8d59f2565095e0383fef2bd"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -6339,7 +8523,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "cb9a7008df6f7138bc26f26c27135f547e458cb14d98a7a87784ed0b6ee39bc2"
+hash = "f1f5eb81bf5a3aa7fd0d8bd08fb1e231cf683d38d8901699c7e5c4cbcb8321ed"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -6398,7 +8582,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "8ff9eb8d40d257692cdf76bd14510191c7b8d1cd09972fb79924d5464f949798"
+hash = "cce660306e18cd3c99add70dfee6d99851fc9c967c77ed4ca4fd5fbc787a119b"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"
@@ -7756,6 +9940,11 @@ hash = "68f9fa4a3299e7bff3dc4ef962d568d819ba8f14a5bfaeb2d1487e42fb16de8d"
 metafile = true
 
 [[files]]
+file = "mods/vortylib.pw.toml"
+hash = "ac55343e80c2f9f86be34235d22b441c018fbc2fed1f89aa6a21e1ababa033ca"
+metafile = true
+
+[[files]]
 file = "mods/wakes-reforged.pw.toml"
 hash = "7d349fdee6f3482b8f15a913603a9a6fcdcb782c8927abb2061957ef77523b8d"
 metafile = true
@@ -7768,6 +9957,11 @@ metafile = true
 [[files]]
 file = "mods/waystones.pw.toml"
 hash = "149e5a8efddd4dcd06437f87da74bbaafd684550148e131814f4d8c99af64716"
+metafile = true
+
+[[files]]
+file = "mods/weavers-paradise.pw.toml"
+hash = "650fb55bc3408158bdd9087c9448474afb07d3760e197a22c59dc1358d6397f6"
 metafile = true
 
 [[files]]
@@ -11320,6 +13514,10 @@ hash = "9e4acfd5a26a4e5964c79a92b1bbee1dc10d8f596189287263dd66a6125c2734"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/engineering_buckets/materials.png"
 hash = "859a0ea82d5eacfcb7f04bd08f7b5e4754e0defb0dd3861e5390c3fd69b1e3b0"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/equipment/pyrium_staff_shaft.png"
+hash = "8eff17cf8d8348a3b68151c62c20cdcfba1e8571f59df07d182b45406647c7e5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/knives/diamond.png"
@@ -16576,6 +18774,10 @@ hash = "7dbc6a8da269820ea40d3409d639ffc1668e7814fe10dbe216734b9f4ad59f63"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/irons_spellbooks/models/item/equipment/held/netherward_tincture.json"
 hash = "5f575fd13795b958070e1965748092ac51edadcdd41591559f2a1fb045cfa8b1"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/irons_spellbooks/models/item/equipment/held/pyrium_staff_shaft.json"
+hash = "454cd4c8bcd477466bc3cfc26753c192ecc7e7a51ac135aab52bd7488c75d47a"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/irons_spellbooks/models/item/equipment/held/ruined_book.json"

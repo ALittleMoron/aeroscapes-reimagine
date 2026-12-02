@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    },
+    {
+      "item": "create:cardboard"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "create/cardboard_helmet"
+      }
+    }
+  }
+}

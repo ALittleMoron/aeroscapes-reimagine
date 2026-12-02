@@ -4,8 +4,8 @@
   "icon": {
     "item": "legendarysurvivaloverhaul:purified_water_bottle"
   },
-  "x": 3,
-  "y": 5,
+  "x": 0,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -13,5 +13,12 @@
       "text": "book.aeroscapes_reimagine.field_guide.island.clean_water.text"
     }
   ],
-  "description": "book.aeroscapes_reimagine.field_guide.island.clean_water.summary"
+  "description": "book.aeroscapes_reimagine.field_guide.island.clean_water.summary",
+  "parents": [
+    {
+      "entry": "island/rock",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
 }

@@ -1,0 +1,35 @@
+{
+  "key": {
+    "A": {
+      "item": "irons_spellbooks:priest_chestplate"
+    },
+    "D": {
+      "item": "irons_spellbooks:divine_soulshard"
+    },
+    "W": {
+      "item": "irons_spellbooks:mithril_weave"
+    },
+    "G": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    }
+  },
+  "pattern": [
+    "GDG",
+    "WAW",
+    "GWG"
+  ],
+  "result": {
+    "id": "irons_spellbooks:paladin_chestplate",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": true,
+        "data": [],
+        "maxSpells": 1,
+        "spellWheel": true
+      }
+    }
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,22 @@
+{
+  "type": "overgeared:forging",
+  "tier": "iron",
+  "hammering": 4,
+  "has_quality": false,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "x": {
+      "item": "aeroscapes_reimagine:heated_arcane"
+    }
+  },
+  "pattern": [
+    "x"
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:forged_arcane",
+    "count": 1
+  }
+}

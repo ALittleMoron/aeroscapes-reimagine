@@ -1,0 +1,21 @@
+{
+  "key": {
+    "M": {
+      "item": "aeroscapes_reimagine:forged_mithril"
+    },
+    "C": {
+      "item": "minecraft:chain"
+    }
+  },
+  "pattern": [
+    "MCM",
+    "CMC",
+    "MCM"
+  ],
+  "result": {
+    "id": "irons_spellbooks:mithril_weave",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

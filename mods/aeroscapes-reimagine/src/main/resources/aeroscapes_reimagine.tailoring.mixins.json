@@ -1,0 +1,20 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.aeroscapes.mixin.tailoring",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ClothcraftingStationDataMixin",
+    "ClothcraftingStationDropsMixin",
+    "ClothcraftingPacketMixin",
+    "ClothcraftingMenuMixin"
+  ],
+  "client": [
+    "ClothcraftingScreenMixin",
+    "ClothcraftingEmiMixin",
+    "WeaversManualRecipesMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

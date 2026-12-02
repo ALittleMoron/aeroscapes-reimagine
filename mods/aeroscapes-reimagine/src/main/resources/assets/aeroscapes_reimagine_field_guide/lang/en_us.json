@@ -322,6 +322,17 @@
   "book.aeroscapes_reimagine.field_guide.magic.study_ranks.summary": "Use a stronger physical scroll to raise a known spell within your current mastery limit.",
   "book.aeroscapes_reimagine.field_guide.workshop.field_repair.name": "Field repair",
   "book.aeroscapes_reimagine.field_guide.workshop.field_repair.text": "Learn Field Repair after Sound Mend in Smithing. Hold a kit and a damaged item in opposite hands. Carry a matching anvil material. Stand still and hold Use for two seconds. A successful repair spends the kit and one material.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.name": "Tailoring",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.summary": "Make cut pieces and sew your first garment at the clothcrafting station.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.text": "Build a Clothcrafting Station from Weavers Paradise. Craft an empty spool and a Spinning Jenny. Feed the jenny wool and an empty spool to spin a wool spool for the station recipe.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.cut.name": "Prepare cut pieces",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.cut.text": "Start with a leather chestplate or a scarf. Look up the garment in EMI, then open the recipe for its cut pieces. Use leather for the chestplate and string or woven wool cloth for the scarf. For the Wandering Magician's robe, use leather and arcane essence. Make a needle from three iron nuggets and thread it with string.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.sew.name": "Sew by hand",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.sew.text": "Put the cut pieces in the station and keep a threaded needle in your inventory. Press **Sew** and follow the arrows before time runs out. A basic pattern still produces a garment at low quality if you miss the stitches. Check the finished piece and its quality, then press **Take**. You get the unthreaded needle back.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.quick.name": "Learn faster sewing",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.quick.text": "Hand sewing earns practice. Tailoring talents open advanced patterns and unlock **Quick** sewing by tier. Sew the chosen pattern by hand once before using **Quick**. The station shows any missing requirement. Quick sewing spends the same supplies and gives an ordinary result.",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.supplies.name": "Get wool thread and cloth",
+  "book.aeroscapes_reimagine.field_guide.workshop.tailoring.supplies.text": "Some shepherds sell wool spools and wool cloth. You can also spin your own wool and weave the spools at the Clothcrafting Station. Use either source of woven wool cloth for the same scarf pattern.",
   "book.aeroscapes_reimagine.field_guide.workshop.field_repair.summary": "Restore part of a favorite item’s durability away from the anvil.",
   "book.aeroscapes_reimagine.field_guide.workshop.household.name": "Meals, flowers and paths",
   "book.aeroscapes_reimagine.field_guide.workshop.household.summary": "Set a meal on the table, breed a flower and keep an earthen trail from wearing away.",
@@ -393,5 +404,6 @@
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.0.title": "Supplies and directions",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.0.text": "Talk to a keeper at a working landing for supplies. Crouch and interact to ask for directions. If the keeper knows a village with a safe approach, choose Add Waypoint to save a personal marker. You can edit it in Xaero’s map.",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.title": "Repair stock",
-  "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.text": "A repair keeper offers a paid request when the planks have sold out. Accept and hand in the request through the keeper’s quest menu."
+  "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.text": "A repair keeper offers a paid request when the planks have sold out. Accept and hand in the request through the keeper’s quest menu.",
+  "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text": "Learn Iron Work Tools. On an Overgeared anvil, work three thallasium ingots. Make a Thallasium Anvil from three Thallasium Blocks and four more ingots. Put the worked metal and an Iron Hammer in the Thallasium Anvil, select the pickaxe head and take it. To make the hammer, forge four heated iron ingots into its head and attach two sticks. Find both stations and their recipes in EMI."
 }

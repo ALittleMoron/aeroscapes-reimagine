@@ -1,0 +1,21 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "C C",
+    "LCL",
+    "LLL"
+  ],
+  "result": {
+    "id": "hybrid_aquatic:diving_suit",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

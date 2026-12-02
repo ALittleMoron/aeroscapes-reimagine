@@ -1,0 +1,21 @@
+{
+  "template": {
+    "tag": "c:strings"
+  },
+  "base": [
+    {
+      "item": "minecraft:fishing_rod"
+    },
+    {
+      "item": "tide:stone_fishing_rod"
+    }
+  ],
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_iron"
+  },
+  "result": {
+    "id": "tide:iron_fishing_rod",
+    "count": 1
+  },
+  "type": "minecraft:smithing_transform"
+}

@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:stone_axe"
   },
-  "x": 10,
-  "y": 5,
+  "x": 12,
+  "y": 0,
   "pages": [
     {
       "type": "modonomicon:text",

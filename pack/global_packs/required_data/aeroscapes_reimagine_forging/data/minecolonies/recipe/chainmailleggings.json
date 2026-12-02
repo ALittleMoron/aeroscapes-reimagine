@@ -1,0 +1,21 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_iron_chain"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "CNC",
+    "N N",
+    "N N"
+  ],
+  "result": {
+    "id": "minecraft:chainmail_leggings",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

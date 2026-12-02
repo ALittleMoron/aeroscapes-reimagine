@@ -1,0 +1,21 @@
+{
+  "key": {
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "N": {
+      "item": "minecraft:iron_nugget"
+    }
+  },
+  "pattern": [
+    "NIN",
+    "N N",
+    "I I"
+  ],
+  "result": {
+    "id": "hybrid_aquatic:magnetic_hook",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,24 @@
+{
+  "key": {
+    "c": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    "m": {
+      "item": "theurgy:mercury_shard"
+    },
+    "s": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " sm",
+    " cs",
+    "s  "
+  ],
+  "result": {
+    "id": "theurgy:mercurial_wand",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

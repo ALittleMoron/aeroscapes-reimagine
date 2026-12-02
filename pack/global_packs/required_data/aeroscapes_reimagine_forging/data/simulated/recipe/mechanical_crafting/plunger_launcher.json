@@ -1,0 +1,34 @@
+{
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "C": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    "F": {
+      "item": "create:fluid_pipe"
+    },
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "tag": "c:slime_balls"
+    },
+    "R": {
+      "item": "simulated:rope_coupling"
+    }
+  },
+  "pattern": [
+    "   P",
+    "AMFR",
+    "CC P"
+  ],
+  "result": {
+    "id": "simulated:plunger_launcher",
+    "count": 1
+  },
+  "category": "misc",
+  "accept_mirrored": true,
+  "type": "create:mechanical_crafting"
+}

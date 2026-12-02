@@ -6,6 +6,7 @@ import java.util.IdentityHashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.resources.ResourceLocation;
@@ -24,6 +25,11 @@ public final class HeldEquipmentRendering {
   private static final ModelResourceLocation LUNCHBOX = model("nutritionalbalance", "lunchbox");
   private static final ModelResourceLocation ALTIMETER =
       model("supplementaries", "altimeter_template");
+  private static final ModelResourceLocation PYRIUM_HAFT =
+      ModelResourceLocation.standalone(
+          ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "item/pyrium_staff_haft"));
+  private static final ModelResourceLocation PYRIUM_SHAFT =
+      model("irons_spellbooks", "pyrium_staff_shaft");
   private static final Map<BakedModel, BakedModel> ALTIMETERS = new IdentityHashMap<>();
 
   private HeldEquipmentRendering() {}
@@ -114,6 +120,35 @@ public final class HeldEquipmentRendering {
     if (!ItemModelResources.enabled()) return;
     event.register(LUNCHBOX);
     event.register(ALTIMETER);
+    event.register(PYRIUM_SHAFT);
+  }
+
+  @SubscribeEvent
+  public static void bakePyriumShaft(ModelEvent.ModifyBakingResult event) {
+    if (!ItemModelResources.enabled()) return;
+    var models = event.getModels();
+    var original = models.get(PYRIUM_HAFT);
+    var shaft = models.get(PYRIUM_SHAFT);
+    if (original != null
+        && shaft != null
+        && !shaft
+            .getParticleIcon(ModelData.EMPTY)
+            .contents()
+            .name()
+            .equals(MissingTextureAtlasSprite.getLocation()))
+      models.put(PYRIUM_HAFT, pyriumShaft(original, shaft));
+  }
+
+  static BakedModel pyriumShaft(BakedModel original, BakedModel shaft) {
+    return new BakedModelWrapper<>(original) {
+      @Override
+      public BakedModel applyTransform(
+          ItemDisplayContext context, PoseStack pose, boolean leftHand) {
+        // Iron's reads getTransforms() again when placing the head and floating orb.
+        BakedModel nativeModel = super.applyTransform(context, pose, leftHand);
+        return held(context) ? shaft : nativeModel;
+      }
+    };
   }
 
   @SubscribeEvent

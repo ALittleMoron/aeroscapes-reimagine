@@ -1,0 +1,21 @@
+{
+  "key": {
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "I  ",
+    "SI ",
+    "S I"
+  ],
+  "result": {
+    "id": "mca:needle_and_thread",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

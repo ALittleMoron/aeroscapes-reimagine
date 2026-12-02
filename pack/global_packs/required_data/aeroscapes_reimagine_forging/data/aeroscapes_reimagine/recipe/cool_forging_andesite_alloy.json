@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_andesite_alloy"
+  },
+  "output": {
+    "id": "create:andesite_alloy",
+    "count": 1
+  }
+}

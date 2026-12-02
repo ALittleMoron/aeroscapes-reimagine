@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_pyrium"
+  },
+  "output": {
+    "id": "irons_spellbooks:pyrium_ingot",
+    "count": 1
+  }
+}

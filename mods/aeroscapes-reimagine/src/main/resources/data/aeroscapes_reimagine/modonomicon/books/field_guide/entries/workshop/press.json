@@ -5,7 +5,7 @@
     "item": "create:mechanical_press"
   },
   "x": 12,
-  "y": 9,
+  "y": 12,
   "pages": [
     {
       "type": "modonomicon:text",

@@ -1,4 +1,7 @@
 {
+  "aeroscapes_reimagine.forging.emi.anvil": "Требуется наковальня:",
+  "aeroscapes_reimagine.forging.emi.tier.stone": "каменная",
+  "aeroscapes_reimagine.forging.emi.tier.iron": "железная",
   "tooltip.aeroscapes_reimagine.tool_handling": "Талант для полной скорости: %s",
   "tooltip.aeroscapes_reimagine.tool_undertrained": "Работает медленнее без нужного таланта.",
   "tooltip.aeroscapes_reimagine.tool_training_menu": "Таланты → Профессии → %s, ветка «%s»",
@@ -939,5 +942,19 @@
   "aeroscapes_reimagine.keeper.role.field_kitchen": "У меня есть хлеб для тех, кто прилетел между трапезами.",
   "aeroscapes_reimagine.keeper.role.rescue_cache": "Этот запас поможет путникам, у которых кончилась еда.",
   "aeroscapes_reimagine.keeper.role.signal_point": "Огни должны оставаться видны. У меня есть запасные факелы.",
-  "aeroscapes_reimagine.keeper.role.cartography_shelter": "У меня есть бумага, если нужно обновить карты."
+  "aeroscapes_reimagine.keeper.role.cartography_shelter": "У меня есть бумага, если нужно обновить карты.",
+  "aeroscapes_reimagine.tailoring.sew": "Шить",
+  "aeroscapes_reimagine.tailoring.quick": "Быстро",
+  "aeroscapes_reimagine.tailoring.take": "Забрать",
+  "aeroscapes_reimagine.tailoring.requirement.pieces": "Положите выкройку или катушки",
+  "aeroscapes_reimagine.tailoring.requirement.busy": "На столе уже есть заказ",
+  "aeroscapes_reimagine.tailoring.requirement.pattern_talent": "Изучите талант выкроек",
+  "aeroscapes_reimagine.tailoring.requirement.threaded_needle": "Нужна игла с ниткой",
+  "aeroscapes_reimagine.tailoring.requirement.quick_talent": "Нужен талант быстрого шитья",
+  "aeroscapes_reimagine.tailoring.requirement.hand_sewing": "Сшейте эту выкройку вручную",
+  "item.aeroscapes_reimagine.cut_leather": "Кожаная выкройка",
+  "item.aeroscapes_reimagine.cut_cloth": "Тканевая выкройка",
+  "aeroscapes_reimagine.tailoring.pieces_for": "Выкройка: %s",
+  "aeroscapes_reimagine:tailored_headwear_ordinary.label": "Обычное",
+  "aeroscapes_reimagine:tailored_headwear_poor.label": "Низкое"
 }

@@ -50,6 +50,16 @@
       "displayGroupName": false,
       "showInList": true
     },
+    "tailoring": {
+      "maxLevel": 50,
+      "icon": "weaversparadise:textures/item/needle.png",
+      "iconSize": 16,
+      "useTotalLevels": false,
+      "color": 13540249,
+      "noAfkPenalty": true,
+      "displayGroupName": false,
+      "showInList": true
+    },
     "brewing": {
       "maxLevel": 50,
       "icon": "minecraft:textures/item/brewing_stand.png",

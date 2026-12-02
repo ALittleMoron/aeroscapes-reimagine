@@ -258,12 +258,15 @@ from a clean client directory. Named cases can be selected directly with the
 appropriate fixture. The waypoint fixture uses a walkable deck in a real
 village. Natural flight and foot approaches need independent world checks.
 
-Use a client journey when a regression can break a player action or observation
-at a screen, keybinding, packet, loaded resource or client-only mod boundary.
-Exercise a few related actions and check the resulting state after each
-meaningful transition. A dedicated server can verify terrain, physics, raids,
-payout rules and persistence. Use static checks for ordinary translation text
-and data. Manual player acceptance covers appearance, controls and feel.
+Keep a client journey when it covers complex behavior a server check cannot
+establish, such as a dialogue action opening and updating a waypoint on the
+client map. Add a focused regression case when reproducing the failure requires
+a running client, such as a crash before the title screen or after world entry.
+Exercise the actions and check the resulting state at each meaningful
+transition. Use one-time checks for routine visual or layout fixes, static
+checks for translation text and data, and dedicated servers for mechanics such
+as physics, raids, payouts and persistence. Owner acceptance covers appearance,
+controls and feel.
 
 ## Repeatable ship progression smoke check
 

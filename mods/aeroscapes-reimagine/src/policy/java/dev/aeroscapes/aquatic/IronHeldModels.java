@@ -88,6 +88,7 @@ final class IronHeldModels {
   }
 
   static void addResources(Path assets, Map<Path, byte[]> output) throws IOException {
+    PyriumStaffShaft.addResources(assets, output);
     var models = states();
     var replaced =
         models.keySet().stream().map(name -> MOD + name).collect(Collectors.toUnmodifiableSet());

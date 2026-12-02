@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:chiseled_bookshelf"
   },
-  "x": 20,
-  "y": 0,
+  "x": 16,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",

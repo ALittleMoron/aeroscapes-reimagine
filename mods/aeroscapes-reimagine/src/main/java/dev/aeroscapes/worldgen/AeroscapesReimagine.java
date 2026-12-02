@@ -89,6 +89,9 @@ public final class AeroscapesReimagine {
     dev.aeroscapes.equipment.armor.SpecialistArmor.register(modBus);
     dev.aeroscapes.expedition.ExpeditionDiscoveries.register(modBus);
     dev.aeroscapes.engineering.EngineeringMaterials.register(modBus);
+    dev.aeroscapes.equipment.tailoring.Tailoring.register(modBus);
+    dev.aeroscapes.equipment.workshop.WorkshopEquipmentMaterials.register(modBus);
+    dev.aeroscapes.equipment.workshop.EndNetherWorkshopMaterials.register(modBus);
     if (ModList.get().isLoaded("animalhusbandry"))
       dev.aeroscapes.husbandry.TroughAutomation.register(modBus);
     dev.aeroscapes.engineering.OilFields.register(modBus);

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "aeroscapes_reimagine:end_netherite_hammer_fitting"
+  },
+  "base": {
+    "item": "betterend:diamond_hammer"
+  },
+  "result": {
+    "count": 1,
+    "id": "betterend:netherite_hammer"
+  },
+  "template": {
+    "item": "betterend:netherite_upgrade_smithing_template"
+  }
+}

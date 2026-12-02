@@ -1,0 +1,24 @@
+{
+  "type": "overgeared:forging",
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "1": {
+      "item": "overgeared:heated_copper_ingot"
+    }
+  },
+  "pattern": [
+    "1 1",
+    " 1 ",
+    " 1 "
+  ],
+  "result": {
+    "id": "supplementaries:wrench",
+    "count": 1
+  }
+}

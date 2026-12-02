@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_netherite_scrap"
+  },
+  "output": {
+    "id": "minecraft:netherite_scrap",
+    "count": 1
+  }
+}

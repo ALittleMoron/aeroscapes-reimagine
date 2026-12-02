@@ -12778,6 +12778,62 @@
     "origin": "Owner-selected Priority 4 visual effects; unchanged official Modrinth file"
   },
   {
+    "slug": "vortylib",
+    "name": "VortyLib",
+    "project_id": "8yPMyGv5",
+    "version_id": "NEWQFZX4",
+    "version": "1.2.6.2",
+    "filename": "vortylib-1.2.6.2.jar",
+    "sha512": "8102fd27e072c45ff3274c37201d36af143d10c55cb327c3d9f331842603ffa0edfbba3ee70b9fa296f152acb3f1beb8d4b189d4d376b94613644abab6b2b3cf",
+    "sha1": "fca68bda4f43d059c1018e85d1d447414baf6167",
+    "file_size": 858809,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/Vortianski/VortyLib",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Equipment workshops 0.16.0. Required library for the pinned Weavers Paradise file. Unchanged official file.",
+    "provider_dependencies": [
+      {
+        "version_id": null,
+        "project_id": "vvuO3ImH",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "descriptor_dependencies": {
+      "vortylib": [
+        {
+          "modId": "neoforge",
+          "type": "required",
+          "versionRange": "[21.1.194,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "type": "required",
+          "versionRange": "[1.21.1]",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "embedded_license": "MIT"
+  },
+  {
     "slug": "wakes-reforged",
     "name": "Wakes Reforged",
     "project_id": "E0SdeAoH",
@@ -12916,6 +12972,129 @@
       "source_comparison": "Release-era source matches1.0.7 distributed mixin inventory; later HEAD holding-index changes are absent and not claimed as installed."
     },
     "dependency_note": "Actual descriptor requires Waystones>=21.1.39,Sable>=2.0.3,Create>=6.0.10,NeoForge>=21.1.228. All exact current pins satisfy. Native Sable transform/loading/client guard used; actual owner visual acceptance remains separate."
+  },
+  {
+    "slug": "weavers-paradise",
+    "name": "Weavers Paradise",
+    "project_id": "Q5xngUCT",
+    "version_id": "ua1037dF",
+    "version": "1.6.4",
+    "filename": "weaversparadise-1.6.4.jar",
+    "sha512": "c1d959c89e156e7d0a3678f0424d2c2326acc84129582ab33b369dba5a02fcf44176c63ad980920ae4c0f77f1aee6b4831c794135d0dd279780a3d23e5c749ca",
+    "sha1": "cca71b85e37d8d81c1e93a23330f40f72feb6adb",
+    "file_size": 2223946,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/Vortianski/Weavers-Paradise/tree/master",
+    "dependencies": [
+      {
+        "project_id": "vvuO3ImH",
+        "version_id": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "8yPMyGv5",
+        "version_id": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Equipment workshops 0.16.0. Reuses the interactive clothcrafting station and wool/silk textile chain for equipment workshops. Unchanged official file.",
+    "provider_dependencies": [
+      {
+        "version_id": null,
+        "project_id": "bcOsQHnC",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "uXhSmPjd",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "zV5r3pPn",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "TQr3t8Sb",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "nU0bVIaL",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "vvuO3ImH",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "pZ2wrerK",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "8yPMyGv5",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "descriptor_dependencies": {
+      "weaversparadise": [
+        {
+          "modId": "neoforge",
+          "type": "required",
+          "versionRange": "[21.1.199,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "minecraft",
+          "type": "required",
+          "versionRange": "[1.21.1]",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "curios",
+          "type": "required",
+          "versionRange": "[9.3.1+1.21.1,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        },
+        {
+          "modId": "vortylib",
+          "type": "required",
+          "versionRange": "[1.2.5,)",
+          "ordering": "NONE",
+          "side": "BOTH"
+        }
+      ]
+    },
+    "embedded_license": "MIT"
   },
   {
     "slug": "wetland-whimsy",

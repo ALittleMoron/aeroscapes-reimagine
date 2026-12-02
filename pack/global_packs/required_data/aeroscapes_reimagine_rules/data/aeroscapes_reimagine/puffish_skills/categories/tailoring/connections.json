@@ -1,0 +1,18 @@
+{
+  "normal": {
+    "unidirectional": [
+      [
+        "sewing_reinforced",
+        "sewing_reinforced_quick"
+      ],
+      [
+        "sewing_reinforced",
+        "sewing_master"
+      ],
+      [
+        "sewing_master",
+        "sewing_master_quick"
+      ]
+    ]
+  }
+}

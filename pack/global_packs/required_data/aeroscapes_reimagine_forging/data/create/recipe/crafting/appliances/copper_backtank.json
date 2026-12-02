@@ -1,0 +1,27 @@
+{
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "B": {
+      "tag": "c:storage_blocks/copper"
+    },
+    "G": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    }
+  },
+  "pattern": [
+    "AGA",
+    "PBP",
+    " P "
+  ],
+  "result": {
+    "id": "create:copper_backtank",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

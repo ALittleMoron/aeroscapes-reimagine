@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_netherite"
+  },
+  "output": {
+    "id": "minecraft:netherite_ingot",
+    "count": 1
+  }
+}

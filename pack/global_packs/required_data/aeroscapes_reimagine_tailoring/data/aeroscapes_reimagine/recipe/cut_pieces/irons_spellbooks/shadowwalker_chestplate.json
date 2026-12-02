@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "irons_spellbooks:wizard_base_chestplate"
+    },
+    {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    {
+      "item": "irons_spellbooks:ender_rune"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "irons_spellbooks/shadowwalker_chestplate"
+      }
+    }
+  }
+}

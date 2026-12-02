@@ -1,0 +1,21 @@
+{
+  "key": {
+    "0": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "1": {
+      "item": "aeroscapes_reimagine:forged_iron_fastener"
+    }
+  },
+  "pattern": [
+    " 11",
+    " 11",
+    "0  "
+  ],
+  "result": {
+    "id": "supplementaries:bubble_blower",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

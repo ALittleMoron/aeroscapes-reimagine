@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:iron_pickaxe"
   },
-  "x": 10,
-  "y": 4,
+  "x": 8,
+  "y": 8,
   "pages": [
     {
       "type": "modonomicon:text",

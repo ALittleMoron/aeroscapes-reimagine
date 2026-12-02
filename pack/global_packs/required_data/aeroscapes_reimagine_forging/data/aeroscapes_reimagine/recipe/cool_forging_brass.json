@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_brass"
+  },
+  "output": {
+    "id": "create:brass_ingot",
+    "count": 1
+  }
+}

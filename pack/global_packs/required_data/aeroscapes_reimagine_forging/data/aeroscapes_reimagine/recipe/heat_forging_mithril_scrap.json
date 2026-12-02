@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "irons_spellbooks:mithril_scrap"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_mithril_scrap",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

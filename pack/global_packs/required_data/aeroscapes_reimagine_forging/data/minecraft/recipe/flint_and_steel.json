@@ -1,0 +1,16 @@
+{
+  "category": "equipment",
+  "result": {
+    "id": "minecraft:flint_and_steel",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:flint"
+    },
+    {
+      "item": "aeroscapes_reimagine:forged_steel"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

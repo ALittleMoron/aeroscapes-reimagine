@@ -29,7 +29,7 @@ End cities and the Dungeons and Taverns End Castle are longer stops. End Lightho
 
 Mine thallasium ore in end stone with a stone pickaxe or better, then smelt the raw ore. Look for a Handle Attachment Smithing Template in Chorus Forest ruins and End villages. A Thallasium Anvil requires three blocks of thallasium and four ingots.
 
-Put an Iron Hammer and three more ingots in the Thallasium Anvil. Use the arrows in the anvil menu to select the pickaxe head, then take it. Finish the tool with the template and a stick at an ordinary smithing table. EMI shows the anvil and smithing recipes. The Field Guide explains the sequence. A reforged hammer can save some of its wear each time a forge succeeds.
+Learn **Iron Work Tools** in Smithing. Work three additional thallasium ingots on an Overgeared anvil. Put the worked thallasium and an Iron Hammer in the Thallasium Anvil. Use the arrows in the anvil menu to select the pickaxe head, then take it. To make the hammer, forge its head from four heated iron ingots and attach it to two sticks. Finish the tool with the template and a stick at an ordinary smithing table. EMI shows the anvil and smithing recipes. The Field Guide explains the sequence. A reforged hammer can save some of its wear each time a forge succeeds.
 
 ## Open a ship cache
 

@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    {"id": "weaversparadise:clothcrafting_station", "required": false},
     "aeroscapes_reimagine:oil_bearing_rock"
   ]
 }

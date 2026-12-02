@@ -1,0 +1,13 @@
+{
+  "id": "aeroscapes_reimagine:tailored_headwear_ordinary",
+  "verifiers": [
+    {
+      "id": "ratatouille:chef_hat_with_goggles"
+    }
+  ],
+  "weight": 60,
+  "style": {
+    "color": "gray"
+  },
+  "attributes": []
+}

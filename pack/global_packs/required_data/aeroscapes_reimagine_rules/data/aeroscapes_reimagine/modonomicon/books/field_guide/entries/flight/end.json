@@ -6,7 +6,7 @@
     "item": "minecraft:end_stone"
   },
   "x": 16,
-  "y": 21,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -17,6 +17,13 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.flight.end.cache_title",
       "text": "book.aeroscapes_reimagine.field_guide.flight.end.cache"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "flight/provisions",
+      "line_enabled": true,
+      "draw_arrow": false
     }
   ]
 }

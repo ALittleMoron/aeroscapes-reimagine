@@ -34,7 +34,7 @@ abstract class WorkshopQuickMoveMixin {
     if (menu instanceof SmithingMenu smithing
         && smithing.getSlot(SmithingMenu.RESULT_SLOT).getItem() == source
         && destination.container instanceof Inventory inventory) {
-      WorkshopQuality.finishBetterEndSmithing(
+      WorkshopQuality.finishForeignSmithing(
           inventory.player, result, smithing.getSlot(SmithingMenu.BASE_SLOT).getItem());
     } else if (WorkshopManufacture.finishedEquipment(result)) {
       for (var slot : menu.slots) {

@@ -39,6 +39,8 @@ repositories {
       includeModule("maven.modrinth", "sable")
       includeModule("maven.modrinth", "particle-rain")
       includeModule("maven.modrinth", "Gj6Yce3v")
+      includeModule("maven.modrinth", "Q5xngUCT")
+      includeModule("maven.modrinth", "8yPMyGv5")
       includeModule("maven.modrinth", "punchy-fpa")
       includeModule("maven.modrinth", "better-combat")
       includeModule("maven.modrinth", "playeranimator")
@@ -242,6 +244,8 @@ dependencies {
   compileOnly("maven.modrinth:pehkui-rebuilt:pQdozoO0") { isTransitive = false }
   // Compile-only Mojang-mapped API. Runtime remains the pinned Fabric file via Connector.
   compileOnly("maven.modrinth:skills:8tfcI2wU") { isTransitive = false }
+  compileOnly("maven.modrinth:Q5xngUCT:ua1037dF") { isTransitive = false }
+  compileOnly("maven.modrinth:8yPMyGv5:NEWQFZX4") { isTransitive = false }
   compileOnly("maven.modrinth:joy-of-painting:73U02HbA") { isTransitive = false }
   navigationApi("maven.modrinth:xaeros-minimap:irjR7dHk")
   navigationApi("maven.modrinth:xaeros-world-map:SnQ4SoDe")

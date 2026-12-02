@@ -4,8 +4,8 @@
   "icon": {
     "item": "aeronautics:propeller_bearing"
   },
-  "x": 23,
-  "y": 5,
+  "x": 20,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",

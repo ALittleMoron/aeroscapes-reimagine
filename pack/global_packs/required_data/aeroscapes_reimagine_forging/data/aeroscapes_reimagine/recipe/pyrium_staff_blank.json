@@ -1,0 +1,22 @@
+{
+  "type": "overgeared:forging",
+  "tier": "iron",
+  "hammering": 5,
+  "has_quality": false,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "x": {
+      "item": "aeroscapes_reimagine:heated_pyrium"
+    }
+  },
+  "pattern": [
+    "xx"
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:pyrium_staff_blank",
+    "count": 1
+  }
+}

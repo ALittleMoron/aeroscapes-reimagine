@@ -1,0 +1,31 @@
+{
+  "template": {
+    "item": "irons_spellbooks:timeless_slurry"
+  },
+  "base": {
+    "item": "irons_spellbooks:decrepit_scythe"
+  },
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_pyrium"
+  },
+  "result": {
+    "id": "irons_spellbooks:hellrazor",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": false,
+        "data": [
+          {
+            "id": "irons_spellbooks:raise_hell",
+            "index": 0,
+            "level": 3,
+            "locked": true
+          }
+        ],
+        "maxSpells": 1,
+        "spellWheel": true
+      }
+    }
+  },
+  "type": "minecraft:smithing_transform"
+}

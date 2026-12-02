@@ -1,0 +1,13 @@
+{
+  "type": "bclib:smithing",
+  "allowedTools": "betterend:anvil_tool/diamond",
+  "anvilLevel": 3,
+  "damage": 3,
+  "input": {
+    "item": "aeroscapes_reimagine:worked_terminite"
+  },
+  "inputCount": 3,
+  "result": {
+    "item": "betterend:terminite_pickaxe_head"
+  }
+}

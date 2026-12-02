@@ -1,0 +1,24 @@
+{
+  "key": {
+    "Q": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    },
+    "T": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    " Q ",
+    " S ",
+    " T "
+  ],
+  "result": {
+    "id": "eclipticseasons:salt_wand",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

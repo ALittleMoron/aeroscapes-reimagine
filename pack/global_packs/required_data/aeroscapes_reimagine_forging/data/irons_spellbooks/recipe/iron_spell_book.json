@@ -1,0 +1,32 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_iron_chain"
+    },
+    "L": {
+      "tag": "c:leathers"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "pattern": [
+    "CLL",
+    "CPP",
+    "CLL"
+  ],
+  "result": {
+    "id": "irons_spellbooks:iron_spell_book",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": true,
+        "data": [],
+        "maxSpells": 6,
+        "spellWheel": true
+      }
+    }
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

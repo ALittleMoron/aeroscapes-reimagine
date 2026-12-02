@@ -14,6 +14,21 @@ listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
 The companion uses SWAY's public block registration to extend the existing
 plant behavior to BetterNether, Luminous: Nether and BetterEnd.
 
+## Tailoring providers in 0.16.0
+
+[Weavers Paradise 1.6.4](https://modrinth.com/mod/weavers-paradise/version/ua1037dF)
+supplies the clothcrafting station, spinning jenny and textile ingredients.
+The original NeoForge file needs NeoForge 21.1.199 or newer, the pack's existing
+Curios pin and [VortyLib 1.2.6.2](https://modrinth.com/mod/vortylib/version/NEWQFZX4).
+Both files run on both sides and their descriptors and project pages declare MIT.
+The pack references the original downloads.
+
+The tailoring data pack keeps wool and silk supply routes and the workshop
+tools. The clothcrafting station weaves fabrics and sews equipment. The data
+pack restricts the native crafting catalogue and removes the provider's Curios
+assignments, temperature entries and biome modifiers. Two loot conditions keep
+cosmetic drops out of existing chests.
+
 ## End habitats in 0.14.0
 
 [BetterEnd: New Dawn 21.0.39](https://modrinth.com/mod/betterend-neoforge/version/j1z79Nh7) adds End

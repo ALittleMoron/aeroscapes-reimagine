@@ -5,8 +5,8 @@
   "icon": {
     "item": "farmersdelight:beef_stew"
   },
-  "x": -5,
-  "y": 4,
+  "x": 0,
+  "y": 0,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -27,6 +27,13 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.workshop.household.birds.title",
       "text": "book.aeroscapes_reimagine.field_guide.workshop.household.birds.text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "workshop/copper_ingots",
+      "line_enabled": true,
+      "draw_arrow": false
     }
   ]
 }

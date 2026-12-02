@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_palladium"
+  },
+  "output": {
+    "id": "galosphere:palladium_ingot",
+    "count": 1
+  }
+}

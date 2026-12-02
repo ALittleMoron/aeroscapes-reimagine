@@ -1,0 +1,25 @@
+{
+  "type": "overgeared:forging",
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "C": {
+      "item": "overgeared:heated_copper_ingot"
+    }
+  },
+  "pattern": [
+    "C C",
+    "C C",
+    "   "
+  ],
+  "result": {
+    "id": "hybrid_aquatic:diving_boots",
+    "count": 1
+  },
+  "category": "ARMORS"
+}

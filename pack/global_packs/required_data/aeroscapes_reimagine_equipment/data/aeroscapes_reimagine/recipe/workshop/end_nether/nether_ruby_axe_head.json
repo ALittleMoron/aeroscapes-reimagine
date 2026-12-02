@@ -1,0 +1,27 @@
+{
+  "type": "overgeared:forging",
+  "category": "TOOL_HEADS",
+  "hammering": 4,
+  "has_quality": false,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "betternether:nether_ruby"
+    }
+  },
+  "pattern": [
+    "##",
+    "# "
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:nether_ruby_axe_head"
+  },
+  "show_notification": false,
+  "tier": "iron",
+  "blueprint": [
+    "axe"
+  ]
+}

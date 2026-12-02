@@ -1,0 +1,16 @@
+{
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "item": "farmersdelight:diamond_knife"
+  },
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_netherite"
+  },
+  "result": {
+    "id": "farmersdelight:netherite_knife",
+    "count": 1
+  },
+  "type": "minecraft:smithing_transform"
+}

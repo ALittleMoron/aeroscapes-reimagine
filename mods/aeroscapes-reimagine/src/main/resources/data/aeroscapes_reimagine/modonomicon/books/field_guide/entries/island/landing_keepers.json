@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:compass"
   },
-  "x": 25,
-  "y": 5,
+  "x": 8,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -18,5 +18,12 @@
       "text": "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.text"
     }
   ],
-  "description": "book.aeroscapes_reimagine.field_guide.island.landing_keepers.summary"
+  "description": "book.aeroscapes_reimagine.field_guide.island.landing_keepers.summary",
+  "parents": [
+    {
+      "entry": "island/resident_errands",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
 }

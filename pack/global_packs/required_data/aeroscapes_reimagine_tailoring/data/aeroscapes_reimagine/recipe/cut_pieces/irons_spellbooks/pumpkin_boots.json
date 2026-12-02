@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    {
+      "item": "minecraft:hay_block"
+    },
+    {
+      "item": "minecraft:hay_block"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "irons_spellbooks/pumpkin_boots"
+      }
+    }
+  }
+}

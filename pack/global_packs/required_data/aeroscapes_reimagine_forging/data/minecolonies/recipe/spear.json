@@ -1,0 +1,24 @@
+{
+  "key": {
+    "B": {
+      "item": "structurize:sceptergold"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "  I",
+    " B ",
+    "S  "
+  ],
+  "result": {
+    "id": "minecolonies:spear",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

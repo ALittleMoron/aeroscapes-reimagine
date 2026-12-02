@@ -1,0 +1,29 @@
+{
+  "sewing_basic_quick": {
+    "x": -60,
+    "y": 25,
+    "definition": "sewing_basic_quick",
+    "root": true
+  },
+  "sewing_reinforced": {
+    "x": 0,
+    "y": 25,
+    "definition": "sewing_reinforced",
+    "root": true
+  },
+  "sewing_reinforced_quick": {
+    "x": -30,
+    "y": -30,
+    "definition": "sewing_reinforced_quick"
+  },
+  "sewing_master": {
+    "x": 30,
+    "y": -30,
+    "definition": "sewing_master"
+  },
+  "sewing_master_quick": {
+    "x": 30,
+    "y": -85,
+    "definition": "sewing_master_quick"
+  }
+}

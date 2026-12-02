@@ -1,0 +1,21 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    "I": {
+      "item": "hexcasting:amethyst_dust"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CIC",
+    " C "
+  ],
+  "result": {
+    "id": "hexcasting:cypher",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

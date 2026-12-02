@@ -4,8 +4,8 @@
   "icon": {
     "item": "overgeared:steel_pickaxe"
   },
-  "x": 15,
-  "y": 14,
+  "x": 12,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",

@@ -1,0 +1,30 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": "Aeroscapes Reimagine: tailoring workshop"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "weaversparadise",
+        "path": "curios/.*"
+      },
+      {
+        "namespace": "weaversparadise",
+        "path": "legendarysurvivaloverhaul/.*"
+      },
+      {
+        "namespace": "weaversparadise",
+        "path": "cold_sweat/.*"
+      },
+      {
+        "namespace": "weaversparadise",
+        "path": "neoforge/biome_modifier/.*"
+      },
+      {
+        "namespace": "weaversparadise",
+        "path": "recipe/(?!(?:misc/(?:clothcrafting_table|empty_spool|leather_strip|needle|needle_threading|spinning_jenny|spool_silk|spool_wool|weavers_shears)_recipe|quality/cloth/(?:cloth_silk|cloth_wool)_recipe)\\.json$).*\\.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:forged_iron_fastener",
+    "count": 9
+  }
+}

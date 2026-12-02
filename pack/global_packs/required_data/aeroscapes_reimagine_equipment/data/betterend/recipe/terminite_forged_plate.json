@@ -1,0 +1,12 @@
+{
+  "type": "bclib:smithing",
+  "allowedTools": "betterend:anvil_tool/diamond",
+  "anvilLevel": 3,
+  "damage": 3,
+  "input": {
+    "item": "aeroscapes_reimagine:worked_terminite"
+  },
+  "result": {
+    "item": "betterend:terminite_forged_plate"
+  }
+}

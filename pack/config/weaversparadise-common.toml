@@ -1,0 +1,5 @@
+# Whether clothing enchantments grant the provider's special item abilities.
+itemAbilities = false
+# Cosmetic loot is disabled by the tailoring data pack.
+armorLootboxChance = 0.05
+plushieChance = 0.05

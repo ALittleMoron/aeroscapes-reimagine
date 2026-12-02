@@ -1,0 +1,16 @@
+{
+  "category": "misc",
+  "result": {
+    "id": "chipped:chisel",
+    "count": 1
+  },
+  "ingredients": [
+    {
+      "item": "chipped:mason_table"
+    },
+    {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless"
+}

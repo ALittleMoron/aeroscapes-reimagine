@@ -4,8 +4,8 @@
   "icon": {
     "item": "overgeared:stone_smithing_anvil"
   },
-  "x": 5,
-  "y": 0,
+  "x": 4,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",

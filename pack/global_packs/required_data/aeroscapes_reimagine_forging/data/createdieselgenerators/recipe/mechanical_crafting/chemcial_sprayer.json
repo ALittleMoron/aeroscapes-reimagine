@@ -1,0 +1,30 @@
+{
+  "key": {
+    "M": {
+      "item": "create:precision_mechanism"
+    },
+    "P": {
+      "item": "create:fluid_pipe"
+    },
+    "C": {
+      "item": "aeroscapes_reimagine:forged_copper_block"
+    },
+    "H": {
+      "item": "createdieselgenerators:kelp_handle"
+    },
+    "K": {
+      "item": "minecraft:dried_kelp"
+    }
+  },
+  "pattern": [
+    "HH  ",
+    "MCKP"
+  ],
+  "result": {
+    "id": "createdieselgenerators:chemical_sprayer",
+    "count": 1
+  },
+  "category": "misc",
+  "accept_mirrored": true,
+  "type": "create:mechanical_crafting"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "create:goggles"
+    },
+    {
+      "item": "ratatouille:chef_hat"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "ratatouille/chef_hat_with_goggles"
+      }
+    }
+  }
+}

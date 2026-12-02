@@ -1,0 +1,30 @@
+{
+  "type": "weaversparadise:clothcrafting",
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "aeroscapes_reimagine:cut_leather",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "minecraft/leather_leggings"
+      }
+    },
+    "strict": false
+  },
+  "spool_cost": 1,
+  "spool_return": {
+    "id": "weaversparadise:needle"
+  },
+  "spool_return_count": 1,
+  "game_duration": 160,
+  "tiers": [
+    {
+      "min_score": 0,
+      "max_score": 999,
+      "result": {
+        "id": "minecraft:leather_leggings",
+        "count": 1
+      },
+      "count": 1
+    }
+  ]
+}

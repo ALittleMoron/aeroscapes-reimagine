@@ -1,0 +1,27 @@
+{
+  "type": "overgeared:forging",
+  "category": "TOOL_HEADS",
+  "hammering": 3,
+  "has_quality": false,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "betternether:cincinnasite_ingot"
+    }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:cincinnasite_sword_blade"
+  },
+  "show_notification": false,
+  "tier": "stone",
+  "blueprint": [
+    "sword"
+  ]
+}

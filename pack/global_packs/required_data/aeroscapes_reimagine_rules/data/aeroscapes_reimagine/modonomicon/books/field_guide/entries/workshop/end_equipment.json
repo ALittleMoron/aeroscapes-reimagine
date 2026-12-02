@@ -5,8 +5,8 @@
   "icon": {
     "item": "betterend:thallasium_pickaxe"
   },
-  "x": 29,
-  "y": 9,
+  "x": 24,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -22,6 +22,13 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.finish_title",
       "text": "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.finish_text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "workshop/diamond_pick",
+      "line_enabled": true,
+      "draw_arrow": false
     }
   ]
 }

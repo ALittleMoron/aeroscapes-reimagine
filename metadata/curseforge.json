@@ -2476,6 +2476,36 @@
       "verification": "Native pinned packwiz fingerprint match and official Core API SHA-1 match the locally rehashed SHA-512-bound primary artifact; CF download was not separately repeated."
     },
     {
+      "slug": "weavers-paradise",
+      "primary_project_id": "Q5xngUCT",
+      "primary_sha512": "c1d959c89e156e7d0a3678f0424d2c2326acc84129582ab33b369dba5a02fcf44176c63ad980920ae4c0f77f1aee6b4831c794135d0dd279780a3d23e5c749ca",
+      "status": "hosted",
+      "project_id": 1334789,
+      "file_id": 9479905,
+      "filename": "weaversparadise-1.6.4.jar",
+      "sha512": "c1d959c89e156e7d0a3678f0424d2c2326acc84129582ab33b369dba5a02fcf44176c63ad980920ae4c0f77f1aee6b4831c794135d0dd279780a3d23e5c749ca",
+      "sha1": "cca71b85e37d8d81c1e93a23330f40f72feb6adb",
+      "file_size": 2223946,
+      "parity": "exact",
+      "review": {},
+      "verification": "The official CurseForge CDN download matches the selected Modrinth artifact byte for byte."
+    },
+    {
+      "slug": "vortylib",
+      "primary_project_id": "8yPMyGv5",
+      "primary_sha512": "8102fd27e072c45ff3274c37201d36af143d10c55cb327c3d9f331842603ffa0edfbba3ee70b9fa296f152acb3f1beb8d4b189d4d376b94613644abab6b2b3cf",
+      "status": "hosted",
+      "project_id": 1578928,
+      "file_id": 9479774,
+      "filename": "vortylib-1.2.6.2.jar",
+      "sha512": "8102fd27e072c45ff3274c37201d36af143d10c55cb327c3d9f331842603ffa0edfbba3ee70b9fa296f152acb3f1beb8d4b189d4d376b94613644abab6b2b3cf",
+      "sha1": "fca68bda4f43d059c1018e85d1d447414baf6167",
+      "file_size": 858809,
+      "parity": "exact",
+      "review": {},
+      "verification": "The official CurseForge CDN download matches the selected Modrinth artifact byte for byte."
+    },
+    {
       "slug": "wetland-whimsy",
       "primary_project_id": "PsS0ZPEe",
       "primary_sha512": "d16ef908206d80d4a5eea7df520692d5cefefe155e08d0997fc374d3257e8c1581caa3da2c62b910e75707697d493729a461adc2c4f3d1c4eb60f5c6635ea8f8",

@@ -1,0 +1,27 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    },
+    "L": {
+      "item": "create:andesite_alloy"
+    },
+    "R": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "LRSSS",
+    "CC   "
+  ],
+  "result": {
+    "id": "create:potato_cannon",
+    "count": 1
+  },
+  "category": "misc",
+  "accept_mirrored": true,
+  "type": "create:mechanical_crafting"
+}

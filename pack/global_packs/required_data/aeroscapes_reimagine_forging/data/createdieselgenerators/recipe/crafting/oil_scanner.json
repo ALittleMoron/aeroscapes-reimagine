@@ -1,0 +1,27 @@
+{
+  "key": {
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "S": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    }
+  },
+  "pattern": [
+    "ACA",
+    "SIS",
+    " I "
+  ],
+  "result": {
+    "id": "createdieselgenerators:oil_scanner",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

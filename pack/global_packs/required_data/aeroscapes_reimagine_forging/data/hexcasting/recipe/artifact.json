@@ -1,0 +1,24 @@
+{
+  "key": {
+    "A": {
+      "item": "hexcasting:charged_amethyst"
+    },
+    "D": {
+      "tag": "minecraft:creeper_drop_music_discs"
+    },
+    "F": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    }
+  },
+  "pattern": [
+    " F ",
+    "FAF",
+    " D "
+  ],
+  "result": {
+    "id": "hexcasting:artifact",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

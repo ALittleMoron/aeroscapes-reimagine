@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_netherite_scrap",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

@@ -1,0 +1,27 @@
+{
+  "key": {
+    "B": {
+      "item": "aeroscapes_reimagine:forged_brass"
+    },
+    "I": {
+      "tag": "c:plates/iron"
+    },
+    "V": {
+      "tag": "create:valve_handles"
+    },
+    "Z": {
+      "item": "create:blaze_burner"
+    }
+  },
+  "pattern": [
+    "VI ",
+    "BZB",
+    " B "
+  ],
+  "result": {
+    "id": "createbigcannons:cannon_welder",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

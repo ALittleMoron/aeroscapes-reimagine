@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "xxx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:forged_iron_bars",
+    "count": 16
+  }
+}

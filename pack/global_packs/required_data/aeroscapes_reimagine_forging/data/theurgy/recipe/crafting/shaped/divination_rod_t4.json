@@ -1,0 +1,27 @@
+{
+  "key": {
+    "A": {
+      "tag": "c:gems/amethyst"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "M": {
+      "item": "aeroscapes_reimagine:forged_netherite_scrap"
+    },
+    "R": {
+      "tag": "c:rods/blaze"
+    }
+  },
+  "pattern": [
+    " GM",
+    " RG",
+    "A  "
+  ],
+  "result": {
+    "id": "theurgy:divination_rod_t4",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

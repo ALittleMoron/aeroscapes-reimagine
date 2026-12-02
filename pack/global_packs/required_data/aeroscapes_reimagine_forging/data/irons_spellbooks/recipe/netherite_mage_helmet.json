@@ -1,0 +1,16 @@
+{
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "tag": "irons_spellbooks:wizard_base_helmet"
+  },
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_netherite"
+  },
+  "result": {
+    "id": "irons_spellbooks:netherite_mage_helmet",
+    "count": 1
+  },
+  "type": "minecraft:smithing_transform"
+}

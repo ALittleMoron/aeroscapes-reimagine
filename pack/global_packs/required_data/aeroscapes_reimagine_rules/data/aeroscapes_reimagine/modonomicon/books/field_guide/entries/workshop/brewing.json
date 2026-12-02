@@ -5,7 +5,7 @@
   "icon": {
     "item": "minecraft:brewing_stand"
   },
-  "x": 25,
+  "x": -4,
   "y": 0,
   "pages": [
     {
@@ -27,6 +27,13 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.workshop.brewing.experiment_title",
       "text": "book.aeroscapes_reimagine.field_guide.workshop.brewing.experiment_text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "workshop/household",
+      "line_enabled": true,
+      "draw_arrow": false
     }
   ]
 }

@@ -21,6 +21,7 @@ public enum ProfessionDiscipline {
   COOKING("cooking", 2, "hearty_meal", "quick_meal"),
   BREWING("brewing", 4, "brewing_mastery_1", "brewing_manual_practice"),
   ENCHANTING("enchanting", 8, "enchanting_mastery_1", "enchanting_book_copy"),
+  TAILORING("tailoring", 6),
   PICKAXE_HANDLING("pickaxe_handling", 5),
   AXE_HANDLING("axe_handling", 5),
   SHOVEL_HANDLING("shovel_handling", 5),
@@ -74,6 +75,8 @@ public enum ProfessionDiscipline {
     if (this == SMITHING) {
       if (level >= 1) practice++;
       if (level >= 28) practice++;
+    } else if (this == TAILORING && level >= 2) {
+      practice = 1 + Math.max(0, (Math.clamp(level, 0, 50) - 2) / 4);
     } else if (this == COOKING && level >= 3) practice = Math.max(1, practice);
     return Math.min(cap, practice + (starterCredit ? 1 : 0));
   }

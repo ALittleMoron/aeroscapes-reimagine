@@ -4,8 +4,8 @@
   "icon": {
     "item": "simulated:throttle_lever"
   },
-  "x": 18,
-  "y": 5,
+  "x": 16,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",

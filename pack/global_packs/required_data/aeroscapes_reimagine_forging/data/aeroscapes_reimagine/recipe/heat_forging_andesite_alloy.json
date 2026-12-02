@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "create:andesite_alloy"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_andesite_alloy",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

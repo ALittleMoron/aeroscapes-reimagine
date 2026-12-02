@@ -1,0 +1,18 @@
+{
+  "key": {
+    "N": {
+      "item": "aeroscapes_reimagine:forged_iron_fastener"
+    }
+  },
+  "pattern": [
+    "N  ",
+    "N N",
+    "NNN"
+  ],
+  "result": {
+    "id": "hybrid_aquatic:barbed_hook",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:ingots/pyrium"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_pyrium",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 150
+}

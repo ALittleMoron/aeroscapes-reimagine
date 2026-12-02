@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "item": "minecraft:blaze_rod"
+    },
+    "I": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    }
+  },
+  "pattern": [
+    "  #",
+    "I I",
+    " I "
+  ],
+  "result": {
+    "id": "tide:fiery_hook",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

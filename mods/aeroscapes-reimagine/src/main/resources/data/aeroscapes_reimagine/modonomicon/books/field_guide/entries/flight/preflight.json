@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:compass"
   },
-  "x": 9,
-  "y": 10,
+  "x": 8,
+  "y": 8,
   "pages": [
     {
       "type": "modonomicon:text",

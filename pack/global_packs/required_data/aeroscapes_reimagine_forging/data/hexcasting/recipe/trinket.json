@@ -1,0 +1,21 @@
+{
+  "key": {
+    "C": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "I": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CIC",
+    " C "
+  ],
+  "result": {
+    "id": "hexcasting:trinket",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

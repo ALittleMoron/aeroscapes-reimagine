@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:red_banner"
   },
-  "x": 15,
-  "y": 5,
+  "x": 12,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -23,5 +23,12 @@
       "text": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.return.text"
     }
   ],
-  "description": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.summary"
+  "description": "book.aeroscapes_reimagine.field_guide.island.rescue_camps.summary",
+  "parents": [
+    {
+      "entry": "island/landing_keepers",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
 }

@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:written_book"
   },
-  "x": 20,
-  "y": 5,
+  "x": 4,
+  "y": 4,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -13,5 +13,12 @@
       "text": "book.aeroscapes_reimagine.field_guide.island.resident_errands.0.text"
     }
   ],
-  "description": "book.aeroscapes_reimagine.field_guide.island.resident_errands.summary"
+  "description": "book.aeroscapes_reimagine.field_guide.island.resident_errands.summary",
+  "parents": [
+    {
+      "entry": "island/clean_water",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
 }

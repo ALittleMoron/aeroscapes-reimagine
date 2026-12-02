@@ -1,0 +1,22 @@
+{
+  "key": {
+    "i": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "l": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    " i ",
+    "l l",
+    "lll"
+  ],
+  "result": {
+    "id": "legendarysurvivaloverhaul:canteen",
+    "count": 1
+  },
+  "group": "drink",
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

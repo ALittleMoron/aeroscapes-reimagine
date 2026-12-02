@@ -1,0 +1,24 @@
+{
+  "type": "overgeared:forging",
+  "category": "ARMORS",
+  "hammering": 4,
+  "has_quality": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "betternether:nether_ruby"
+    }
+  },
+  "pattern": [
+    "###",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "betternether:nether_ruby_helmet"
+  },
+  "show_notification": false,
+  "tier": "iron"
+}

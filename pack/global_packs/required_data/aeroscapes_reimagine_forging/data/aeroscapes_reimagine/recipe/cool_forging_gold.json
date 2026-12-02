@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_gold"
+  },
+  "output": {
+    "id": "minecraft:gold_ingot",
+    "count": 1
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "key": {
+    "H": {
+      "item": "create:brass_hand"
+    },
+    "L": {
+      "item": "aeroscapes_reimagine:forged_brass"
+    },
+    "R": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " L ",
+    " R ",
+    "SSS",
+    "SSS",
+    " H "
+  ],
+  "result": {
+    "id": "create:extendo_grip",
+    "count": 1
+  },
+  "show_notification": false,
+  "category": "misc",
+  "accept_mirrored": false,
+  "type": "create:mechanical_crafting"
+}

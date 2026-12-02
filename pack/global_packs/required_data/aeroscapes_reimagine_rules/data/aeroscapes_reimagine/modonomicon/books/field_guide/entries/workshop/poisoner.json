@@ -5,7 +5,7 @@
   "icon": {
     "item": "aeroscapes_reimagine:poison_dart"
   },
-  "x": 25,
+  "x": -4,
   "y": 4,
   "pages": [
     {
@@ -17,6 +17,13 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_title",
       "text": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_text"
+    }
+  ],
+  "parents": [
+    {
+      "entry": "workshop/brewing",
+      "line_enabled": true,
+      "draw_arrow": false
     }
   ]
 }

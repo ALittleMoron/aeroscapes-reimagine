@@ -1,0 +1,32 @@
+{
+  "key": {
+    "G": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    },
+    "M": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "H": {
+      "item": "irons_spellbooks:hogskin"
+    }
+  },
+  "pattern": [
+    "GMM",
+    "GHH",
+    "GMM"
+  ],
+  "result": {
+    "id": "irons_spellbooks:gold_spell_book",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": true,
+        "data": [],
+        "maxSpells": 8,
+        "spellWheel": true
+      }
+    }
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

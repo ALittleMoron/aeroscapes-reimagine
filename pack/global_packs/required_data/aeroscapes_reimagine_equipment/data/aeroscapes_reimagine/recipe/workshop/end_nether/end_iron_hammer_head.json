@@ -1,0 +1,24 @@
+{
+  "type": "overgeared:forging",
+  "category": "TOOL_HEADS",
+  "hammering": 4,
+  "has_quality": false,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "overgeared:heated_iron_ingot"
+    }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:end_iron_hammer_head"
+  },
+  "show_notification": false,
+  "tier": "stone"
+}

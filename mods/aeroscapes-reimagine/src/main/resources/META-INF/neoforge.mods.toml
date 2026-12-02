@@ -141,6 +141,9 @@ config = "aeroscapes_reimagine.progression.mixins.json"
 config = "aeroscapes_reimagine.workshop.mixins.json"
 
 [[mixins]]
+config = "aeroscapes_reimagine.tailoring.mixins.json"
+
+[[mixins]]
 config = "aeroscapes_reimagine.freight.mixins.json"
 
 [[mixins]]

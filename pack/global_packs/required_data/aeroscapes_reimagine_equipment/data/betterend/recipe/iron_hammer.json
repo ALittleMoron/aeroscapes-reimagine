@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "H": {
+      "item": "aeroscapes_reimagine:end_iron_hammer_head"
+    }
+  },
+  "pattern": [
+    "H",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "betterend:iron_hammer"
+  }
+}

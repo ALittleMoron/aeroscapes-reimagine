@@ -1,0 +1,25 @@
+{
+  "type": "overgeared:forging",
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "G": {
+      "item": "aeroscapes_reimagine:heated_gold"
+    }
+  },
+  "pattern": [
+    "  G",
+    " G ",
+    "G  "
+  ],
+  "result": {
+    "id": "crittersandcompanions:gold_dragonfly_armor",
+    "count": 1
+  },
+  "category": "ARMORS"
+}

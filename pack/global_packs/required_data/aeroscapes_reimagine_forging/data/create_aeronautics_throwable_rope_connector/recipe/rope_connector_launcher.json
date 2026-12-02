@@ -1,0 +1,27 @@
+{
+  "key": {
+    "A": {
+      "item": "create:polished_cut_asurine_slab"
+    },
+    "L": {
+      "item": "aeroscapes_reimagine:forged_andesite_alloy"
+    },
+    "R": {
+      "item": "create:precision_mechanism"
+    },
+    "S": {
+      "item": "create:fluid_pipe"
+    }
+  },
+  "pattern": [
+    "LRSSS",
+    "AA   "
+  ],
+  "result": {
+    "id": "create_aeronautics_throwable_rope_connector:rope_connector_launcher",
+    "count": 1
+  },
+  "category": "misc",
+  "accept_mirrored": true,
+  "type": "create:mechanical_crafting"
+}

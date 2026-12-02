@@ -1,0 +1,24 @@
+{
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  },
+  "base": {
+    "tag": "irons_spellbooks:wizard_base_chestplate"
+  },
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_netherite"
+  },
+  "result": {
+    "id": "irons_spellbooks:netherite_mage_chestplate",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": true,
+        "data": [],
+        "maxSpells": 1,
+        "spellWheel": true
+      }
+    }
+  },
+  "type": "minecraft:smithing_transform"
+}

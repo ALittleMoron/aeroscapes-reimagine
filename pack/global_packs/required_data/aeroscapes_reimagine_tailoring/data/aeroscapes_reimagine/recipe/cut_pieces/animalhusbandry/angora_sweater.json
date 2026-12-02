@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    },
+    {
+      "item": "animalhusbandry:angora_yarn"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "animalhusbandry/angora_sweater"
+      }
+    }
+  }
+}

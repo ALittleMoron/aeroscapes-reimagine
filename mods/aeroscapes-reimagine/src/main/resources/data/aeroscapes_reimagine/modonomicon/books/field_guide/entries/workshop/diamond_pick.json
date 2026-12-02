@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:diamond_pickaxe"
   },
-  "x": 26,
-  "y": 14,
+  "x": 20,
+  "y": 16,
   "pages": [
     {
       "type": "modonomicon:text",

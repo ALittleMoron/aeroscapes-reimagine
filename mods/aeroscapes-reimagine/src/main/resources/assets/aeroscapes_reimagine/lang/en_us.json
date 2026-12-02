@@ -1,4 +1,7 @@
 {
+  "aeroscapes_reimagine.forging.emi.anvil": "Anvil required:",
+  "aeroscapes_reimagine.forging.emi.tier.stone": "Stone",
+  "aeroscapes_reimagine.forging.emi.tier.iron": "Iron",
   "tooltip.aeroscapes_reimagine.tool_handling": "Talent for full speed: %s",
   "tooltip.aeroscapes_reimagine.tool_undertrained": "Slower handling until trained.",
   "tooltip.aeroscapes_reimagine.tool_training_menu": "Talents → Professions → %s (%s nodes)",
@@ -892,5 +895,19 @@
   "aeroscapes_reimagine.keeper.role.field_kitchen": "I have bread for travellers who arrive between meals.",
   "aeroscapes_reimagine.keeper.role.rescue_cache": "This cache helps travellers who are short on provisions.",
   "aeroscapes_reimagine.keeper.role.signal_point": "Keep the lights visible. I carry spare torches.",
-  "aeroscapes_reimagine.keeper.role.cartography_shelter": "I have paper if you need to update your charts."
+  "aeroscapes_reimagine.keeper.role.cartography_shelter": "I have paper if you need to update your charts.",
+  "aeroscapes_reimagine.tailoring.sew": "Sew",
+  "aeroscapes_reimagine.tailoring.quick": "Quick",
+  "aeroscapes_reimagine.tailoring.take": "Take",
+  "aeroscapes_reimagine.tailoring.requirement.pieces": "Insert cut pieces or spools",
+  "aeroscapes_reimagine.tailoring.requirement.busy": "Station has an unfinished order",
+  "aeroscapes_reimagine.tailoring.requirement.pattern_talent": "Learn this pattern tier",
+  "aeroscapes_reimagine.tailoring.requirement.threaded_needle": "Carry a threaded needle",
+  "aeroscapes_reimagine.tailoring.requirement.quick_talent": "Matching Quick Sewing talent required",
+  "aeroscapes_reimagine.tailoring.requirement.hand_sewing": "Sew this pattern by hand first",
+  "item.aeroscapes_reimagine.cut_leather": "Cut Leather Pieces",
+  "item.aeroscapes_reimagine.cut_cloth": "Cut Cloth Pieces",
+  "aeroscapes_reimagine.tailoring.pieces_for": "Cut pieces for %s",
+  "aeroscapes_reimagine:tailored_headwear_ordinary.label": "Ordinary",
+  "aeroscapes_reimagine:tailored_headwear_poor.label": "Poor"
 }

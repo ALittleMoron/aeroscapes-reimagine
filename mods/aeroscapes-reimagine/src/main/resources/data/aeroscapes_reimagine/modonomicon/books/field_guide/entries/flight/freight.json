@@ -4,8 +4,8 @@
   "icon": {
     "item": "minecraft:barrel"
   },
-  "x": 24,
-  "y": 14,
+  "x": 20,
+  "y": 12,
   "pages": [
     {
       "type": "modonomicon:text",
@@ -33,5 +33,12 @@
       "text": "book.aeroscapes_reimagine.field_guide.flight.freight.fixture.text"
     }
   ],
-  "description": "book.aeroscapes_reimagine.field_guide.flight.freight.summary"
+  "description": "book.aeroscapes_reimagine.field_guide.flight.freight.summary",
+  "parents": [
+    {
+      "entry": "flight/provisions",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
 }

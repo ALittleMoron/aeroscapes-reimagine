@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_boots"
+    },
+    {
+      "item": "spawn:booby_egg_shard"
+    },
+    {
+      "item": "spawn:booby_egg_shard"
+    },
+    {
+      "item": "spawn:booby_egg_shard"
+    },
+    {
+      "item": "spawn:booby_egg_shard"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_leather",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "spawn/blue_footed_boots"
+      }
+    }
+  }
+}

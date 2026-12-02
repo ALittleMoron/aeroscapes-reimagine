@@ -5,6 +5,8 @@ import java.lang.reflect.Proxy;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.ItemTransform;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
@@ -50,6 +52,7 @@ public final class HeldEquipmentRenderingTest {
         HeldEquipmentRendering.altimeter(ItemDisplayContext.GUI, original) == original,
         "The GUI keeps its complete native instrument model");
     sandpaper();
+    pyriumShaft();
     System.out.println(
         "Held custom renderers: contexts, moving scales, render passes and transforms passed");
   }
@@ -89,11 +92,53 @@ public final class HeldEquipmentRenderingTest {
     }
   }
 
+  @SuppressWarnings("deprecation") // Iron's still reads the native model's transform table.
+  private static void pyriumShaft() {
+    var vector = new org.joml.Vector3f(1.0f);
+    var nativeHand = new ItemTransform(vector, vector, vector);
+    var nativeTransforms =
+        new ItemTransforms(
+            nativeHand,
+            nativeHand,
+            nativeHand,
+            nativeHand,
+            ItemTransform.NO_TRANSFORM,
+            ItemTransform.NO_TRANSFORM,
+            ItemTransform.NO_TRANSFORM,
+            ItemTransform.NO_TRANSFORM,
+            com.google.common.collect.ImmutableMap.of());
+    AtomicInteger applied = new AtomicInteger();
+    BakedModel original = fixture(List.of(quad()), applied, nativeTransforms);
+    BakedModel shaft = fixture(List.of(quad()), new AtomicInteger());
+    BakedModel routed = HeldEquipmentRendering.pyriumShaft(original, shaft);
+
+    for (var context : ItemDisplayContext.values()) {
+      PoseStack expected = new PoseStack();
+      PoseStack actual = new PoseStack();
+      boolean leftHand = context.name().endsWith("LEFT_HAND");
+      original.applyTransform(context, expected, leftHand);
+      BakedModel rendered = routed.applyTransform(context, actual, leftHand);
+      require(
+          rendered == (HeldEquipmentRendering.held(context) ? shaft : original),
+          "Pyrium Staff selects physical shaft only in hands: " + context);
+      require(actual.last().pose().equals(expected.last().pose()), "Keep native grip: " + context);
+      require(
+          routed.getTransforms().getTransform(context) == nativeTransforms.getTransform(context),
+          "The orb and head retain the provider transform: " + context);
+    }
+    require(applied.get() == 2 * ItemDisplayContext.values().length, "Apply each transform once");
+  }
+
   private static BakedQuad quad() {
     return new BakedQuad(new int[32], -1, Direction.SOUTH, null, true);
   }
 
   private static BakedModel fixture(List<BakedQuad> quads, AtomicInteger transforms) {
+    return fixture(quads, transforms, ItemTransforms.NO_TRANSFORMS);
+  }
+
+  private static BakedModel fixture(
+      List<BakedQuad> quads, AtomicInteger transforms, ItemTransforms display) {
     return (BakedModel)
         Proxy.newProxyInstance(
             HeldEquipmentRenderingTest.class.getClassLoader(),
@@ -101,8 +146,12 @@ public final class HeldEquipmentRenderingTest {
             (proxy, method, arguments) ->
                 switch (method.getName()) {
                   case "getQuads" -> quads;
+                  case "getTransforms" -> display;
                   case "applyTransform" -> {
                     transforms.incrementAndGet();
+                    display
+                        .getTransform((ItemDisplayContext) arguments[0])
+                        .apply((boolean) arguments[2], (PoseStack) arguments[1]);
                     yield proxy;
                   }
                   case "getRenderPasses" -> List.of(proxy);

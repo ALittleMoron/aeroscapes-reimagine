@@ -1,0 +1,38 @@
+{
+  "key": {
+    "N": {
+      "item": "aeroscapes_reimagine:forged_netherite"
+    },
+    "R": {
+      "item": "irons_spellbooks:ruined_book"
+    },
+    "T": {
+      "item": "irons_spellbooks:magic_cloth"
+    },
+    "B": {
+      "item": "irons_spellbooks:blood_vial"
+    },
+    "L": {
+      "item": "irons_spellbooks:lightning_bottle"
+    }
+  },
+  "pattern": [
+    "TNT",
+    "BRB",
+    "TLT"
+  ],
+  "result": {
+    "id": "irons_spellbooks:netherite_spell_book",
+    "count": 1,
+    "components": {
+      "irons_spellbooks:spell_container": {
+        "mustEquip": true,
+        "data": [],
+        "maxSpells": 12,
+        "spellWheel": true
+      }
+    }
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

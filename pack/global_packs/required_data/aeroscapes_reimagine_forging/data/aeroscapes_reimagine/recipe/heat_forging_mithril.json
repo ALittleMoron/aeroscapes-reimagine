@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "tag": "c:ingots/mithril"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_mithril",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 150
+}

@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_arcane"
+  },
+  "output": {
+    "id": "irons_spellbooks:arcane_ingot",
+    "count": 1
+  }
+}

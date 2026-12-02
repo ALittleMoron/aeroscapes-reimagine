@@ -1,0 +1,21 @@
+{
+  "key": {
+    "G": {
+      "item": "create:andesite_alloy"
+    },
+    "P": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    }
+  },
+  "pattern": [
+    "P P",
+    "P P",
+    "G G"
+  ],
+  "result": {
+    "id": "create:copper_diving_boots",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

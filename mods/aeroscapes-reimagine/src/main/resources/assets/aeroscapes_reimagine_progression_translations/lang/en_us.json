@@ -303,5 +303,18 @@
   "puffish_skills.aeroscapes_reimagine.brewing.brewing_experiments.description": "Combine ingredients that share an aspect in a heated Aspect Cauldron.",
   "aeroscapes_reimagine.progression.ranger_practice_level": "Ranger practice · level %s",
   "aeroscapes_reimagine.progression.ranger_practice_next": "Next point · level %s",
-  "aeroscapes_reimagine.progression.ranger_practice_max": "Practice points earned"
+  "aeroscapes_reimagine.progression.ranger_practice_max": "Practice points earned",
+  "puffish_skills.aeroscapes_reimagine.tailoring.title": "Tailoring",
+  "puffish_skills.aeroscapes_reimagine.tailoring.description": "Cloth and leather workshop practice.",
+  "pmmo.tailoring": "Tailoring",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_basic_quick.title": "Quick Sewing I",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_basic_quick.description": "Fast-sew a basic pattern after sewing it by hand.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced.title": "Reinforced Patterns",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced.description": "Sew reinforced leather and specialized cloth equipment.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced_quick.title": "Quick Sewing II",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_reinforced_quick.description": "Fast-sew a reinforced pattern after sewing it by hand.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.title": "Master Patterns",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.description": "Sew the advanced robes and most demanding specialist gear.",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.title": "Quick Sewing III",
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Fast-sew a master pattern after sewing it by hand."
 }

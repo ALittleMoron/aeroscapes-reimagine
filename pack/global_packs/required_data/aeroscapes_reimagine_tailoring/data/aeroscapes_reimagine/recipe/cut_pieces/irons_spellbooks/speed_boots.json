@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "irons_spellbooks:mithril_weave"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "irons_spellbooks:archevoker_boots"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "irons_spellbooks:divine_soulshard"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "irons_spellbooks/speed_boots"
+      }
+    }
+  }
+}

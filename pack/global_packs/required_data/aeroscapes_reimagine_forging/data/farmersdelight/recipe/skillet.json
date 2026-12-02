@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "/": {
+      "item": "minecraft:brick"
+    }
+  },
+  "pattern": [
+    " ##",
+    " ##",
+    "/  "
+  ],
+  "result": {
+    "id": "farmersdelight:skillet",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

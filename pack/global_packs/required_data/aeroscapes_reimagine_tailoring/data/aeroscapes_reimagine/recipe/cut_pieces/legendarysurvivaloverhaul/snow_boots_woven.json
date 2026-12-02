@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "weaversparadise:wool_cloth"
+    },
+    {
+      "item": "weaversparadise:wool_cloth"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "legendarysurvivaloverhaul/snow_boots"
+      }
+    }
+  }
+}

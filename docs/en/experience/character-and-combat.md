@@ -63,7 +63,7 @@ Magic practice continues earning points at the same rate after level 50. Each pr
 
 Magic levels now follow their own practice curve; the other skills keep their previous curves. Mastery readiness and point rewards use the same credited magic XP. For example, Magic level 15 requires 4,301 XP, level 30 requires 21,101, level 45 requires 57,701 and level 50 requires 72,701. Reaching a mastery level opens its prerequisite, while buying the talent still costs a point.
 
-Open **Character → Talents** from the inventory. Pick **Classes** or **Professions**, then choose a tree on the second row. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows all three classes, seven professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
+Open **Character → Talents** from the inventory. Pick **Classes** or **Professions**, then choose a tree on the second row. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows all three classes, eight professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
 
 Select a node to read its effect and price, then press **Learn**. Drag the tree to move, use the wheel to zoom, or press **Overview** to fit the whole tree. Search highlights matching talents. Enter selects and centers the next match. Some talents exclude each other, such as Onslaught and Firm footing. Dashed links mark these alternatives, and the details name the other choice. Closing Talents returns to the character sheet. Closing Nutrients returns to the inventory.
 
@@ -118,6 +118,14 @@ To make a stone tool, use flint on stone to get knapping rocks. Hold one rock in
 The Smithing tree has separate manufacture branches for work tools and combat equipment, starting at iron. Expedition finds can be used as soon as you obtain them. Steel gear can be upgraded with a diamond upgrade template. Find a template and copy it. Learning either **Diamond Work Tools** or **Diamond Arms and Armor** opens **Diamond Template**, which lets you forge a template from materials.
 
 Personal Smithing practice and accurate hammer strikes improve the chances of better initial quality. Automated production grants no personal Smithing practice or workmanship bonus.
+
+To make metal gear, heat and work the metal with Overgeared. Some items take a forged part to another station for assembly. For a Pyrium Staff, work two pyrium ingots into its part and assemble it with netherite and Magic Cloth. In the End, work thallasium before using the BetterEnd anvil to make the head for a tool. The anvil still requires its own hammer and the final tool uses its native template. For smaller composite tools, such as flint and steel, look up the required forged fitting in EMI.
+
+### Tailoring
+
+Find the piece you want in EMI and look up its cut pieces. Basic leather armor and the Wandering Magician outfit are available without talents. Make a Needle, thread it at a crafting table and keep it in your inventory. Put the cut pieces in a Clothcrafting Station and choose **Sew**. Follow the displayed arrows. A basic pattern still produces the item if you miss the stitches. Take the finished piece and the needle from the station.
+
+Hand sewing earns Tailoring practice. **Talents → Professions → Tailoring** unlocks reinforced patterns and advanced robes. Each tier has its own **Quick Sewing** talent. Once you have sewn a pattern by hand and learned its Quick Sewing talent, **Quick** produces an ordinary-quality garment at the same material and thread cost. A shepherd can sell wool spools or woven cloth. Home recipes start with everyday leather, string or wool.
 
 ### Field repair
 

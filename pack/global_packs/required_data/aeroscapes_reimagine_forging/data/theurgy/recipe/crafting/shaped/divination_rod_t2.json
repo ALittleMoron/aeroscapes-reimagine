@@ -1,0 +1,27 @@
+{
+  "key": {
+    "A": {
+      "tag": "c:gems/amethyst"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "M": {
+      "item": "aeroscapes_reimagine:forged_gold_fastener"
+    },
+    "R": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " GM",
+    " AG",
+    "R  "
+  ],
+  "result": {
+    "id": "theurgy:divination_rod_t2",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

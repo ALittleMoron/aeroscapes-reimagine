@@ -1,0 +1,21 @@
+{
+  "key": {
+    "#": {
+      "tag": "c:gems/amethyst"
+    },
+    "X": {
+      "item": "aeroscapes_reimagine:forged_copper"
+    }
+  },
+  "pattern": [
+    " # ",
+    " X ",
+    " X "
+  ],
+  "result": {
+    "id": "minecraft:spyglass",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

@@ -1,0 +1,10 @@
+{
+  "type": "overgeared:cooling",
+  "input": {
+    "item": "aeroscapes_reimagine:heated_mithril_scrap"
+  },
+  "output": {
+    "id": "irons_spellbooks:mithril_scrap",
+    "count": 1
+  }
+}

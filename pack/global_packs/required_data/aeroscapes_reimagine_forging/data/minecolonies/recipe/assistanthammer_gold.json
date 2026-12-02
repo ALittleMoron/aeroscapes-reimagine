@@ -1,0 +1,24 @@
+{
+  "key": {
+    "B": {
+      "item": "structurize:sceptergold"
+    },
+    "G": {
+      "item": "aeroscapes_reimagine:forged_gold"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "GBG",
+    " S "
+  ],
+  "result": {
+    "id": "minecolonies:assistanthammer_gold",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}

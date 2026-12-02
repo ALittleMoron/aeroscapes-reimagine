@@ -1,0 +1,14 @@
+{
+  "enabled": false,
+  "levels": {
+    "1": [
+      {
+        "item_cost": {
+          "item": "weaversparadise:wool_cloth",
+          "count": 1
+        },
+        "xp_levels": 1
+      }
+    ]
+  }
+}

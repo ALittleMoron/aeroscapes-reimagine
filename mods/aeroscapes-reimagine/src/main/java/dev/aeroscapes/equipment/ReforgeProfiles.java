@@ -72,6 +72,12 @@ public final class ReforgeProfiles {
     return roll(item, false, boost);
   }
 
+  public static ResourceLocation initialSewingGrade(Item item, boolean poor) {
+    var profiles = choices(item, false).get(poor ? Quality.POOR : Quality.ORDINARY);
+    if (profiles == null || profiles.isEmpty()) return null;
+    return profiles.get(ThreadLocalRandom.current().nextInt(profiles.size())).id();
+  }
+
   private static ResourceLocation roll(Item item, boolean paid, int boost) {
     var choices = choices(item, paid);
     if (choices.isEmpty()) return null;

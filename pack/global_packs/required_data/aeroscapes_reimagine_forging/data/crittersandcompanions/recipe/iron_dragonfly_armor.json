@@ -1,0 +1,25 @@
+{
+  "type": "overgeared:forging",
+  "tier": "stone",
+  "hammering": 3,
+  "has_quality": true,
+  "needs_minigame": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "show_notification": true,
+  "key": {
+    "I": {
+      "item": "overgeared:heated_iron_ingot"
+    }
+  },
+  "pattern": [
+    "  I",
+    " I ",
+    "I  "
+  ],
+  "result": {
+    "id": "crittersandcompanions:iron_dragonfly_armor",
+    "count": 1
+  },
+  "category": "ARMORS"
+}

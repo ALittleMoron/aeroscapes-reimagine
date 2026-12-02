@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "aeroscapes_reimagine:heated_andesite_alloy",
+    "aeroscapes_reimagine:heated_arcane",
+    "aeroscapes_reimagine:heated_brass",
+    "aeroscapes_reimagine:heated_gold",
+    "aeroscapes_reimagine:heated_iron_chain",
+    "aeroscapes_reimagine:heated_mithril",
+    "aeroscapes_reimagine:heated_mithril_scrap",
+    "aeroscapes_reimagine:heated_netherite",
+    "aeroscapes_reimagine:heated_netherite_scrap",
+    "aeroscapes_reimagine:heated_palladium",
+    "aeroscapes_reimagine:heated_pyrium"
+  ]
+}

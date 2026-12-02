@@ -4,6 +4,16 @@ description: Version history.
 status: available
 ---
 
+## 0.16.0
+
+- Prepare cut pieces and sew leather gear, scarves and robes at the clothcrafting station. Tailoring talents unlock advanced patterns and quick sewing.
+- Buy wool thread and cloth from shepherds or make the same supplies at home.
+- Forge metal tools, weapons and armor from more mods, or assemble them from forged parts.
+- Assemble the Pyrium Staff from a forged part. Its held shaft has a solid model and keeps the animated orb.
+- Follow a garment’s pattern in EMI to its cutting recipes and back to the matching garment.
+- Read the required hits and anvil tier below the forging grid in EMI.
+- Reorganized the Field Guide’s island, workshop and flight entries and redrew the five tailoring talent icons.
+
 ## 0.15.0
 
 - Take errands from village residents and follow progress in the character sheet journal.

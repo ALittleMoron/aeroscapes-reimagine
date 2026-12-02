@@ -1,0 +1,24 @@
+{
+  "type": "overgeared:forging",
+  "category": "MISC",
+  "hammering": 3,
+  "has_quality": true,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "betternether:cincinnasite_ingot"
+    }
+  },
+  "pattern": [
+    " #",
+    "# "
+  ],
+  "result": {
+    "count": 1,
+    "id": "betternether:cincinnasite_shears"
+  },
+  "show_notification": false,
+  "tier": "stone"
+}

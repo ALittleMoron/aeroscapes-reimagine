@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:chain"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:heated_iron_chain",
+    "count": 1
+  },
+  "experience": 0,
+  "cookingtime": 100
+}

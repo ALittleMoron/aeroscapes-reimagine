@@ -1,0 +1,21 @@
+{
+  "key": {
+    "X": {
+      "item": "aeroscapes_reimagine:forged_iron"
+    },
+    "L": {
+      "item": "minecraft:lapis_lazuli"
+    }
+  },
+  "pattern": [
+    "X",
+    "X",
+    "L"
+  ],
+  "result": {
+    "id": "littletiles:chisel",
+    "count": 1
+  },
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

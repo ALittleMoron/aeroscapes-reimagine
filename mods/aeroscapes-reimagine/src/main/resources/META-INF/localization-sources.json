@@ -2268,5 +2268,49 @@
     "scope": "Original pack translations for missing names, settings, interface strings and book text, with exact-value guards for active upstream strings. The guards preserve player resource-pack replacements.",
     "source_comparison": "Compared the exact provider dictionaries and actual registry, client screen, tooltip and Patchouli entry paths. The vanilla gamerule editor uses the registered namespaced key including its colon. Mod Menu exposes the Luminous server spec through the pinned NeoForge configuration screen. The ritual tooltip, cast feedback and tome feedback use localized components while retaining native text for any unknown value. Song titles, artist credits and intentionally empty lines retain their provider values.",
     "terms": "BetterNether is by Team BetterX and Raijin. Its localization and guide text are covered by the JAR MIT notice. Luminous: Nether is by RipleysMods and declares All Rights Reserved. Its assets remain in the provider JAR, with original pack-authored localized display text and the exact upstream guards in the companion."
+  },
+  "weavers_manual_0_16": {
+    "targets": {
+      "weaversparadise": "1.6.4 / MR ua1037dF",
+      "patchouli": "1.21.1-93-NEOFORGE / MR BIogJv2D"
+    },
+    "sources": [
+      {
+        "jar_entry": "data/weaversparadise/patchouli_books/weavers_manual/book.json",
+        "filename": "weaversparadise-1.6.4.jar",
+        "sha256": "e3c9783a85ea91f530e72782dd63db010cee7ad6c72dd8645fb3c4b24f7ea239"
+      },
+      {
+        "jar_entry": "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/getting_started/clothcrafting.json",
+        "filename": "weaversparadise-1.6.4.jar",
+        "sha256": "9bcbfb5a3df99f4b98b9a4c4b56747ee244daf592545fed1f107cc068fa8cfe8"
+      },
+      {
+        "jar_entry": "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/getting_started/clothcrafting.json",
+        "filename": "weaversparadise-1.6.4.jar",
+        "sha256": "0a32a3245d448a4ad13485acde42fcf62aa69773104361c64d39e5e3465e50de"
+      }
+    ],
+    "resources": [
+      {
+        "resource": "assets/aeroscapes_reimagine_tailoring_translations/lang/ru_ru.json",
+        "entries": 2,
+        "sha256": "304133de0c091a09a6acd0a10f676bf3988184e8cd31125224860340e01bfa9c"
+      },
+      {
+        "resource": "assets/weaversparadise/patchouli_books/weavers_manual/en_us/entries/getting_started/clothcrafting.json",
+        "entries": 3,
+        "sha256": "bfe63484cd5a4ac0c4f8a1c4cbaef2ac5d3d4fcf54e7c166a0d2f8db03b3bc02"
+      },
+      {
+        "resource": "assets/weaversparadise/patchouli_books/weavers_manual/ru_ru/entries/getting_started/clothcrafting.json",
+        "entries": 3,
+        "sha256": "4bed94128d32cea7a8a508ea410cca917d025425390f5c307583831b8196c4a7"
+      },
+      "aeroscapes_reimagine.tailoring.mixins.json"
+    ],
+    "scope": "Russian Patchouli item title and landing-page text, plus revised clothcrafting instructions in English and Russian. The original book ID, chapter ID, page count and quality anchor are preserved.",
+    "source_comparison": "Patchouli 93 reads the book descriptor directly from Weavers Paradise. The item name and landing screen pass both descriptor strings to Minecraft as translation keys. Exact Russian aliases resolve them and the English originals fall back to themselves. The four categories and 16 entries already have Russian assets in the provider JAR. The revised clothcrafting page replaces the baked English preview with text and uses the registered recipe ID. The book-only client adapter fixes all 60 legacy bare recipe names using exact registered paths from the pinned file. It preserves localized content and current recipe IDs.",
+    "terms": "Weavers Paradise is by Vortianski and declares MIT. The original book files remain in the provider JAR. The replacement instructions and Russian aliases were authored for this pack."
   }
 }

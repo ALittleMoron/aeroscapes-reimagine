@@ -1,0 +1,24 @@
+{
+  "name": "Тканеделие",
+  "icon": "weaversparadise:clothcrafting_station",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/clothcrafting_table_recipe",
+      "text": "На станции тканеделия из катушек с нитями делают ткань."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Работа на станции",
+      "text": "Положите катушку в станцию. Повторяйте последовательности стрелок, пока идёт отсчёт. Чем больше стежков вы выполните, тем выше $(l:weaversparadise:getting_started/clothcrafting#quality)качество ткани$(/l)."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Качество",
+      "anchor": "quality",
+      "text": "Прочность одежды Weavers Paradise зависит от вида и количества ткани. Чем выше качество ткани, тем дольше прослужит одежда.$(br2)О том, как шить снаряжение по выкройкам, рассказывает глава «Пошив снаряжения» в Полевом справочнике воздухоплавателя."
+    }
+  ]
+}

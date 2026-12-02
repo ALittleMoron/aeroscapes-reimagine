@@ -28,6 +28,11 @@ official project and NeoForge descriptor. The pack references the original JAR.
 https://modrinth.com/mod/overgeared/version/WTCXb5BM
 https://www.curseforge.com/minecraft/mc-mods/overgeared/files/9659545
 
+Weavers Paradise 1.6.4 and VortyLib 1.2.6.2: Vortianski, MIT.
+The pack references both original NeoForge files and uses independent datapack rules.
+https://modrinth.com/mod/weavers-paradise/version/ua1037dF
+https://modrinth.com/mod/vortylib/version/NEWQFZX4
+
 Ribbits 4.1.6: the official download is referenced unchanged. Code is LGPLv3.
 The Ribbit character and assets are © 2025 Refresh Studios and Bonsai Studios,
 all rights reserved under the terms in the original JAR.

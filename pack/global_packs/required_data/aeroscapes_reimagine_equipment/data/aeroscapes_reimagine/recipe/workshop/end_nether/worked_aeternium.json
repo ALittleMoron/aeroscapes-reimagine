@@ -1,0 +1,23 @@
+{
+  "type": "overgeared:forging",
+  "category": "MISC",
+  "hammering": 4,
+  "has_quality": false,
+  "has_polishing": false,
+  "need_quenching": false,
+  "needs_minigame": true,
+  "key": {
+    "#": {
+      "item": "betterend:aeternium_ingot"
+    }
+  },
+  "pattern": [
+    "#"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:worked_aeternium"
+  },
+  "show_notification": false,
+  "tier": "iron"
+}

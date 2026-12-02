@@ -1,0 +1,22 @@
+{
+  "key": {
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "o": {
+      "item": "aeroscapes_reimagine:worked_cincinnasite"
+    }
+  },
+  "pattern": [
+    "WoW",
+    "WWW",
+    " W "
+  ],
+  "result": {
+    "id": "minecraft:shield",
+    "count": 1
+  },
+  "group": "nether_shield",
+  "category": "equipment",
+  "type": "minecraft:crafting_shaped"
+}

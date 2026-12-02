@@ -4,8 +4,8 @@
   "icon": {
     "item": "aeroscapes_reimagine:field_repair_kit"
   },
-  "x": -3,
-  "y": 9,
+  "x": -4,
+  "y": 12,
   "pages": [
     {
       "type": "modonomicon:text",

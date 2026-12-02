@@ -1,0 +1,21 @@
+{
+  "key": {
+    "A": {
+      "item": "aeroscapes_reimagine:forged_arcane"
+    },
+    "D": {
+      "tag": "c:gems/diamond"
+    }
+  },
+  "pattern": [
+    "DA ",
+    "A A",
+    " A "
+  ],
+  "result": {
+    "id": "irons_spellbooks:mana_ring",
+    "count": 1
+  },
+  "category": "misc",
+  "type": "minecraft:crafting_shaped"
+}
