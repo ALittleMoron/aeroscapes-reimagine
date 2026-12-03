@@ -105,6 +105,7 @@ public final class NutritionPanel {
               attackReduction(),
               NutritionDeficits.MOVEMENT_TIER,
               NutritionDeficits.MOVEMENT_PERCENT,
+              NutritionStamina.CAPACITY_PERCENT,
               NutritionDeficits.MINING_TIER,
               NutritionDeficits.MINING_PERCENT);
       graphics.renderTooltip(client.font, client.font.split(thresholds, width), mouseX, mouseY);

@@ -5,6 +5,7 @@ import java.util.Deque;
 import java.util.List;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
+import org.joml.Matrix4f;
 import traben.entity_model_features.EMFAnimationApi;
 import traben.entity_model_features.models.IEMFModel;
 import traben.entity_model_features.models.animation.state.EMFBipedPose;
@@ -16,6 +17,8 @@ import traben.entity_model_features.models.parts.EMFModelPartRoot;
 public final class HookPoseSnapshot {
   private static final ThreadLocal<Deque<HookPoseSnapshot>> ACTIVE =
       ThreadLocal.withInitial(ArrayDeque::new);
+  private final Matrix4f entityPose;
+  private Matrix4f entityToModel;
   private HookModelPose parts;
   private AbstractClientPlayer player;
   private PlayerModel<?> model;
@@ -24,11 +27,14 @@ public final class HookPoseSnapshot {
   private EMFEntityRenderState state;
   private EMFBipedPose bipedPose;
 
-  public HookPoseSnapshot() {
+  public HookPoseSnapshot(Matrix4f pose) {
+    entityPose = new Matrix4f(pose);
     ACTIVE.get().push(this);
   }
 
-  public void apply(AbstractClientPlayer player, PlayerModel<?> model, float partialTick) {
+  public void apply(
+      AbstractClientPlayer player, PlayerModel<?> model, Matrix4f pose, float partialTick) {
+    entityToModel = new Matrix4f(pose).invert().mul(entityPose);
     // Remounting EMF's API entity state resets the player and invalidates its render guard.
     if (model instanceof IEMFModel emf && emf.emf$isEMFModel()) {
       root = emf.emf$getEMFRootModel();
@@ -60,7 +66,9 @@ public final class HookPoseSnapshot {
   }
 
   private void overlay() {
-    HookHangingPose.thirdPerson(player, model, partialTick);
+    if (!HandleHangingPose.thirdPerson(player, model, entityToModel, partialTick)) {
+      HookHangingPose.thirdPerson(player, model, partialTick);
+    }
     if (state != null) state.setBipedPose(new EMFBipedPose(model));
   }
 

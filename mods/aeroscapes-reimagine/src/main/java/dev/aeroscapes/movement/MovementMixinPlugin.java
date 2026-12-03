@@ -15,6 +15,13 @@ public final class MovementMixinPlugin implements IMixinConfigPlugin {
     var mods = FMLLoader.getLoadingModList();
     Map<String, String> versions =
         new HashMap<>(Map.of("yo_hooks", "5.4.0", "neoforge", "21.1.244"));
+    if (mixinClassName.endsWith("StaminaHandleMixin")
+        || mixinClassName.endsWith("StaminaRopeRideMixin")
+        || mixinClassName.endsWith("HandleNativePoseMixin")
+        || mixinClassName.endsWith("HandleNativeSwingMixin")) {
+      versions.put("simulated", "1.3.2");
+      versions.put("sable", "2.0.6");
+    }
     if (mixinClassName.contains(".HookReforge")) versions.put("tieredneo", "1.2.0+1.21.1");
     else versions.put("paraglider", "21.1.5");
     if (mixinClassName.contains("ForeignConfiguration")
@@ -25,11 +32,13 @@ public final class MovementMixinPlugin implements IMixinConfigPlugin {
         || mixinClassName.endsWith("HookRenderOrderMixin")
         || mixinClassName.endsWith("HookWorldRenderMixin")
         || mixinClassName.endsWith("HookLineMixin")
-        || mixinClassName.endsWith("HookFirstPersonPoseMixin")) {
+        || mixinClassName.endsWith("HookFirstPersonPoseMixin")
+        || mixinClassName.endsWith("HandleNativeSwingMixin")) {
       versions.put("punchy", "3.0");
       versions.put("flerovium", "1.1.2");
     }
-    if (mixinClassName.endsWith("HookPlayerPoseMixin")) {
+    if (mixinClassName.endsWith("HookPlayerPoseMixin")
+        || mixinClassName.endsWith("HandleNativePoseMixin")) {
       versions.put("entity_model_features", "3.3.12");
       versions.put("entity_texture_features", "7.2.6");
     }

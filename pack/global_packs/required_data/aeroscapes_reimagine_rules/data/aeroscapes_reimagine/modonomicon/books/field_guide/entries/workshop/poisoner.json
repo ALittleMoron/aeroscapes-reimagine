@@ -17,6 +17,11 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_title",
       "text": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.bow_title",
+      "text": "book.aeroscapes_reimagine.field_guide.workshop.poisoner.bow_text"
     }
   ],
   "parents": [

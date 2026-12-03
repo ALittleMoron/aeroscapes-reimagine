@@ -95,7 +95,7 @@ final class CharacterSheetPanel extends AbstractWidget {
     roles.add(
         icon(
             raceIcon(race),
-            text(race.id() + ".name"),
+            sourceTitle("race", text(race.id() + ".name")),
             text(race.id() + ".benefits")
                 .append("\n")
                 .append(text(race.id() + ".drawbacks"))
@@ -103,30 +103,37 @@ final class CharacterSheetPanel extends AbstractWidget {
                     affinityLine(skills, skill -> RaceTraits.racePracticeModifier(race, skill)))));
     var classSkills = new ArrayList<>(skills);
     classSkills.add(ProgressionBridge.RANGER_PRACTICE);
+    var classDetails =
+        CharacterDetails.classBenefits(role)
+            .append("\n")
+            .append(text("starter", CharacterDetails.talent(starter, "title")));
+    if (!current)
+      classDetails.append("\n").append(CharacterDetails.classStarterDescription(role, starter));
     roles.add(
         icon(
             classIcon(role),
-            CharacterDetails.className(role),
-            CharacterDetails.classBenefits(role)
-                .append("\n")
-                .append(text("starter", CharacterDetails.talent(starter, "title")))
-                .append(
-                    affinityLine(
-                        classSkills, skill -> RaceTraits.classPracticeModifier(role, skill)))));
+            sourceTitle("class", CharacterDetails.className(role)),
+            classDetails.append(
+                affinityLine(
+                    classSkills, skill -> RaceTraits.classPracticeModifier(role, skill)))));
     if (subclass != null) {
       roles.add(
           icon(
               subclassIcon(subclass),
-              CharacterDetails.subclassName(subclass),
+              sourceTitle("subclass", CharacterDetails.subclassName(subclass)),
               CharacterDetails.subclassSummary(subclass)));
     }
     ItemStack professionIcon = profession.kit().getFirst();
     roles.add(
         new Icon(
             professionIcon,
-            CharacterDetails.professionName(profession),
-            CharacterDetails.professionTalent(professionStarter, "title")
-                .append(": ")
+            sourceTitle("profession", CharacterDetails.professionName(profession)),
+            (current
+                    ? CharacterDetails.professionTalent(professionStarter, "title").append(": ")
+                    : text(
+                            "profession_starter",
+                            CharacterDetails.professionTalent(professionStarter, "title"))
+                        .append("\n"))
                 .append(CharacterDetails.professionTalent(professionStarter, "description"))
                 .append(
                     affinityLine(
@@ -141,6 +148,10 @@ final class CharacterSheetPanel extends AbstractWidget {
                 item ->
                     new Icon(item, item.getHoverName(), text("sheet_kit_count", item.getCount())))
             .toList();
+  }
+
+  private Component sourceTitle(String kind, Component name) {
+    return current ? name : CharacterDetails.source(kind, name);
   }
 
   private static Component affinityLine(
@@ -214,7 +225,7 @@ final class CharacterSheetPanel extends AbstractWidget {
       centered(
           graphics,
           font,
-          text("sheet_summary." + role.id()),
+          current ? text("sheet_summary." + role.id()) : text("review_roles_hint"),
           x + width / 2,
           y + 20,
           width - 12,

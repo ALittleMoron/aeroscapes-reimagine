@@ -61,6 +61,7 @@ public enum CombatDirection {
       "duelist_parry",
       "duelist_sidestep",
       "poisoner_prepared_hit",
+      "poisoner_bow_shot",
       "poisoner_brewing_affinity",
       "poisoner_coating",
       "poisoner_dart",

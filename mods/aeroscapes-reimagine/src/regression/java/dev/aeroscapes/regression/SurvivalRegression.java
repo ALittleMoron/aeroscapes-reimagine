@@ -26,6 +26,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
+import javax.annotation.Nullable;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -62,6 +63,12 @@ import sfiomn.legendarysurvivaloverhaul.api.thirst.ThirstUtil;
 import sfiomn.legendarysurvivaloverhaul.common.attachments.thirst.ThirstAttachment;
 import sfiomn.legendarysurvivaloverhaul.config.Config;
 import sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil;
+import tictim.paraglider.api.movement.Movement;
+import tictim.paraglider.api.movement.ParagliderPlayerStates;
+import tictim.paraglider.api.stamina.Stamina;
+import tictim.paraglider.api.stamina.StaminaEfficiencyLogic;
+import tictim.paraglider.contents.Contents;
+import tictim.paraglider.impl.movement.ServerPlayerMovement;
 
 /** Native server-player nutrition, drinking, recipe and persistence boundaries. */
 public final class SurvivalRegression {
@@ -521,6 +528,7 @@ public final class SurvivalRegression {
     sword.forEachModifier(
         EquipmentSlot.MAINHAND,
         (attribute, modifier) -> player.getAttribute(attribute).addTransientModifier(modifier));
+    ((ServerPlayerMovement) Movement.get(player)).update();
     var normal = NutritionAttributes.of(player);
     require(normal.attack() >= 8, "Native weapon modifiers did not equip");
 
@@ -567,14 +575,21 @@ public final class SurvivalRegression {
     verifyNutrientPenalties(session, normal, 1, "The first requirement immediately below ten");
     proteins.setValue(0);
     verifyNutrientPenalties(session, normal, 2, "Two deficiencies still only reduce attack damage");
+    var stamina = Stamina.get(player);
+    stamina.setStamina(stamina.maxStamina());
+    stamina.setExtraStamina(120);
     vegetables.setValue(0);
-    verifyNutrientPenalties(session, normal, 3, "The third deficiency adds the movement penalty");
-    verifyNutrientSnapshot(session, vegetables);
+    verifyNutrientPenalties(
+        session, normal, 3, "The third deficiency adds the movement penalty", vegetables);
+    require(
+        near(stamina.stamina(), stamina.maxStamina()) && near(stamina.extraStamina(), 120),
+        "A capacity reduction clamps the ordinary reserve and preserves the temporary reserve");
+    stamina.setExtraStamina(0);
     carbs.setValue(0);
     verifyNutrientPenalties(session, normal, 4, "Four deficiencies still have just two penalties");
     sugar.setValue(Math.nextDown(10.0f));
-    verifyNutrientPenalties(session, normal, 5, "Deficient sugars add mining at five deficiencies");
-    verifyNutrientSnapshot(session, sugar);
+    verifyNutrientPenalties(
+        session, normal, 5, "Deficient sugars add mining at five deficiencies", sugar);
     verifyNutrientPenalties(session, normal, 5, "Refreshing an unchanged tier does not stack it");
     player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 300));
     tickNutrition(player);
@@ -596,13 +611,13 @@ public final class SurvivalRegression {
     }
 
     sugar.setValue(10);
-    verifyNutrientPenalties(session, normal, 4, "Recovering the fifth deficiency clears mining");
-    verifyNutrientSnapshot(session, sugar);
+    verifyNutrientPenalties(
+        session, normal, 4, "Recovering the fifth deficiency clears mining", sugar);
     vegetables.setValue(10);
     verifyNutrientPenalties(session, normal, 3, "Three remaining deficiencies still slow movement");
     proteins.setValue(10);
-    verifyNutrientPenalties(session, normal, 2, "Recovering the third deficiency clears movement");
-    verifyNutrientSnapshot(session, proteins);
+    verifyNutrientPenalties(
+        session, normal, 2, "Recovering the third deficiency clears movement", proteins);
     carbs.setValue(10);
     verifyNutrientPenalties(
         session, normal, 1, "One deficiency still lowers equipped attack damage");
@@ -670,6 +685,15 @@ public final class SurvivalRegression {
 
   private static void verifyNutrientPenalties(
       TestShipPlayerSession session, NutritionAttributes normal, int deficient, String scenario) {
+    verifyNutrientPenalties(session, normal, deficient, scenario, null);
+  }
+
+  private static void verifyNutrientPenalties(
+      TestShipPlayerSession session,
+      NutritionAttributes normal,
+      int deficient,
+      String scenario,
+      @Nullable IPlayerNutrient snapshot) {
     var player = session.player;
     List<Holder<MobEffect>> effects =
         List.of(
@@ -717,6 +741,53 @@ public final class SurvivalRegression {
         near(actual.digSpeed(), normal.digSpeed() * miningFactor),
         scenario + " native mining speed");
     require(player.getMaxHealth() == 20, scenario + " maximum health");
+    require(
+        near(actual.staminaCapacity(), normal.staminaCapacity() * (deficient >= 3 ? 0.8 : 1)),
+        scenario + " stamina capacity");
+    if (snapshot != null) verifyNutrientSnapshot(session, snapshot);
+    verifySprintCost(player, normal.sprintEfficiency() - (deficient >= 5 ? 0.2 : 0), scenario);
+  }
+
+  private static void verifySprintCost(ServerPlayer player, double efficiency, String scenario) {
+    var movement = (ServerPlayerMovement) Movement.get(player);
+    var stamina = Stamina.get(player);
+    double reserve = stamina.stamina();
+    double extraReserve = stamina.extraStamina();
+    boolean depleted = stamina.isDepleted();
+    int recoveryDelay = movement.recoveryDelay();
+    boolean grounded = player.onGround();
+    boolean sprinting = player.isSprinting();
+    try {
+      // Measuring a sprint must not change the reserves used by the nutrition assertions.
+      double probeReserve = Math.min(100, stamina.maxStamina());
+      stamina.setStamina(probeReserve);
+      stamina.setExtraStamina(0);
+      stamina.setDepleted(false);
+      player.setOnGround(true);
+      player.setSprinting(true);
+      movement.update();
+      double expected = StaminaEfficiencyLogic.applyEfficiency(-5, efficiency);
+      require(
+          movement.state().is(ParagliderPlayerStates.RUNNING)
+              && near(movement.staminaDelta(), expected)
+              && near(stamina.stamina() - probeReserve, expected),
+          scenario
+              + " sprint stamina cost: state="
+              + movement.state().id()
+              + ", predicted="
+              + movement.staminaDelta()
+              + ", actual="
+              + (stamina.stamina() - probeReserve)
+              + ", expected="
+              + expected);
+    } finally {
+      player.setSprinting(sprinting);
+      player.setOnGround(grounded);
+      movement.setRecoveryDelay(recoveryDelay);
+      stamina.setDepleted(depleted);
+      stamina.setExtraStamina(extraReserve);
+      stamina.setStamina(reserve);
+    }
   }
 
   private static void verifyNutrientSnapshot(
@@ -739,13 +810,26 @@ public final class SurvivalRegression {
   }
 
   private record NutritionAttributes(
-      double attack, double movement, double mining, double digSpeed) {
+      double attack,
+      double movement,
+      double mining,
+      double digSpeed,
+      double staminaCapacity,
+      double sprintEfficiency) {
     static NutritionAttributes of(ServerPlayer player) {
+      var gliding = Contents.get();
+      // Paragliders sums both modifiers' offsets from the neutral attribute value of one.
+      double efficiency =
+          player.getAttributeValue(gliding.staminaEfficiency())
+              + player.getAttributeValue(gliding.runningStaminaEfficiency())
+              - 2;
       return new NutritionAttributes(
           player.getAttributeValue(Attributes.ATTACK_DAMAGE),
           player.getAttributeValue(Attributes.MOVEMENT_SPEED),
           player.getAttributeValue(Attributes.BLOCK_BREAK_SPEED),
-          player.getDigSpeed(Blocks.STONE.defaultBlockState(), player.blockPosition()));
+          player.getDigSpeed(Blocks.STONE.defaultBlockState(), player.blockPosition()),
+          Stamina.get(player).maxStamina(),
+          efficiency);
     }
   }
 

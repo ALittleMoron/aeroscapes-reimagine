@@ -1,0 +1,8 @@
+{
+  "aeroscapes_reimagine.survival.statue.offer": "Предложите сферы духа, чтобы получить опыт выживания.",
+  "aeroscapes_reimagine.survival.statue.experience": "До %s ед. опыта выживания",
+  "aeroscapes_reimagine.survival.statue.ceiling": "Вы достигли предела выживания. Сохраните сферы духа.",
+  "aeroscapes_reimagine.survival.statue.retired.upgrade": "Устаревший предмет. Постоянные улучшения теперь находятся в древе выживания.",
+  "aeroscapes_reimagine.survival.statue.retired.refund": "Устаревший предмет. Перераспределить очки выживания можно общим сбросом талантов.",
+  "aeroscapes_reimagine.survival.statue.retired.essence": "Устаревший предмет. При переводе в очки выживания учитывается запас эссенции, сохранённый в данных персонажа."
+}

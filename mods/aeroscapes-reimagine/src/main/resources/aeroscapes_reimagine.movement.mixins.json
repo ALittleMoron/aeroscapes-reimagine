@@ -6,11 +6,20 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ParagliderStatueBoundsMixin",
+    "StaminaMovementMixin",
+    "StaminaCreativeMixin",
+    "StaminaClimbMixin",
+    "StaminaServerSprintMixin",
+    "StaminaHookReelMixin",
+    "StaminaHandleMixin",
+    "StaminaRopeRideMixin",
     "HookMiningMixin",
     "HookReforgeClimbMixin",
     "HookReforgeTravelMixin",
     "HookReforgeItemMixin",
-    "HookReforgeWearMixin"
+    "HookReforgeWearMixin",
+    "ParagliderSurvivalBargainMixin",
+    "ParagliderLegacyVesselMixin"
   ],
   "client": [
     "HookConfigurationLanguageMixin",
@@ -23,12 +32,16 @@
     "HookToggleKeyAccess",
     "HookOptionsMixin",
     "ParagliderExhaustionMixin",
+    "StaminaSprintMixin",
+    "StaminaHookClientReelMixin",
     "HookKeyDefaultsMixin",
     "HookItemCaptureMixin",
     "HookItemOwnerMixin",
     "HookRenderOrderMixin",
     "HookWorldRenderMixin",
     "HookLineMixin",
+    "HandleNativePoseMixin",
+    "HandleNativeSwingMixin",
     "HookFirstPersonPoseMixin",
     "HookPlayerPoseMixin"
   ],

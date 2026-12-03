@@ -155,7 +155,7 @@
   "aeroscapes_reimagine:mace_epic.label": "Эпическое",
   "aeroscapes_reimagine.equipment.mace_epic.description": "Удары с земли наносят на 8% больше урона.",
   "aeroscapes_reimagine:mace_legendary_brace.label": "Легендарное · Устой",
-  "aeroscapes_reimagine.equipment.mace_legendary_brace.description": "После успешного удара с падения сопротивление отбрасыванию повышается на 20 п. п. на 2 с. Урон удара с земли +8%.",
+  "aeroscapes_reimagine.equipment.mace_legendary_brace.description": "Попадание с падения на 2 секунды гасит ещё 20% отбрасывания. Удары с земли наносят на 8% больше урона.",
   "aeroscapes_reimagine:shield_poor.label": "Плохое",
   "aeroscapes_reimagine:shield_ordinary.label": "Обычное",
   "aeroscapes_reimagine:shield_fine.label": "Хорошее",

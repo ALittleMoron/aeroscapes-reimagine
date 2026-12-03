@@ -92,9 +92,40 @@ final class CharacterDetails {
     section(details, text("racial_drawbacks"), ChatFormatting.GOLD, text(key + "drawbacks"));
     if (expanded) {
       section(details, text("body"), ChatFormatting.AQUA, text(key + "body"));
-      details.append("\n").append(text("vessels"));
+      details.append("\n").append(text("racial_limits"));
     }
     return details;
+  }
+
+  record RacialAttributes(int hearts, int stamina, int walkPercent) {
+    static RacialAttributes of(Race race) {
+      return switch (race) {
+        case HUMAN -> new RacialAttributes(10, 1000, 100);
+        case DWARF -> new RacialAttributes(12, 1100, 95);
+        case GOBLIN -> new RacialAttributes(8, 850, 100);
+        case ELF -> new RacialAttributes(9, 900, 106);
+      };
+    }
+  }
+
+  static MutableComponent racePreview(
+      Race race, int style, boolean expanded, NumberFormat numbers) {
+    var stats = RacialAttributes.of(race);
+    return Component.empty()
+        .append(text("racial_stats").withStyle(ChatFormatting.AQUA))
+        .append("\n")
+        .append(
+            text(
+                "racial_values",
+                stats.hearts(),
+                numbers.format(stats.stamina()),
+                stats.walkPercent()))
+        .append("\n\n")
+        .append(race(race, style, expanded));
+  }
+
+  static MutableComponent source(String kind, Component name) {
+    return text("review_source_name", text("review_source." + kind), name);
   }
 
   record StartingAttributes(
@@ -104,12 +135,9 @@ final class CharacterDetails {
       int armor = characterClass == CharacterClass.WARRIOR ? ClassTraits.WARRIOR_ARMOR : 0;
       int mana = 100 + (characterClass == CharacterClass.MAGE ? ClassTraits.MAGE_MANA : 0);
       double reach = 4.5 + (professionStarter.equals("long_reach") ? 1 : 0);
-      return switch (race) {
-        case HUMAN -> new StartingAttributes(10, 1000, 100, armor, mana, reach);
-        case DWARF -> new StartingAttributes(12, 1100, 95, armor, mana, reach);
-        case GOBLIN -> new StartingAttributes(8, 850, 100, armor, mana, reach);
-        case ELF -> new StartingAttributes(9, 900, 106, armor, mana, reach);
-      };
+      var racial = RacialAttributes.of(race);
+      return new StartingAttributes(
+          racial.hearts(), racial.stamina(), racial.walkPercent(), armor, mana, reach);
     }
   }
 
@@ -152,15 +180,19 @@ final class CharacterDetails {
         details,
         text("starter", talent(starter, "title")),
         ChatFormatting.AQUA,
-        characterClass == CharacterClass.MAGE
-            ? text("mage_start")
-            : talent(starter, "description"));
+        classStarterDescription(characterClass, starter));
     if (expanded) {
       if (characterClass == CharacterClass.RANGER)
         details.append("\n").append(text("light_weapons"));
       details.append("\n").append(text("talent_access"));
     }
     return details;
+  }
+
+  static Component classStarterDescription(CharacterClass characterClass, String starter) {
+    return characterClass == CharacterClass.MAGE
+        ? text("mage_start")
+        : talent(starter, "description");
   }
 
   private static Component classRates(CharacterClass characterClass, boolean benefits) {

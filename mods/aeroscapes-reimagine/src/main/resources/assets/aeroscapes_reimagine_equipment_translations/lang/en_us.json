@@ -113,7 +113,7 @@
   "aeroscapes_reimagine:mace_epic.label": "Epic",
   "aeroscapes_reimagine.equipment.mace_epic.description": "Grounded hits deal 8% more damage.",
   "aeroscapes_reimagine:mace_legendary_brace.label": "Legendary · Brace",
-  "aeroscapes_reimagine.equipment.mace_legendary_brace.description": "After a successful smash, gain 20 points of knockback resistance for 2 seconds. Grounded hit damage +8%.",
+  "aeroscapes_reimagine.equipment.mace_legendary_brace.description": "After landing a smash, block another 20% of knockback for 2 seconds. Grounded hits deal 8% more damage.",
   "aeroscapes_reimagine:shield_poor.label": "Poor",
   "aeroscapes_reimagine:shield_ordinary.label": "Ordinary",
   "aeroscapes_reimagine:shield_fine.label": "Fine",

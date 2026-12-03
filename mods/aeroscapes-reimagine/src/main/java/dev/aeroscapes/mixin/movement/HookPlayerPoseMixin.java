@@ -3,7 +3,9 @@ package dev.aeroscapes.mixin.movement;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.aeroscapes.movement.HandleHangingPose;
 import dev.aeroscapes.movement.HookHangingPose;
 import dev.aeroscapes.movement.HookPoseSnapshot;
 import java.util.ArrayDeque;
@@ -42,15 +44,23 @@ public abstract class HookPlayerPoseMixin<T extends LivingEntity> {
       float age,
       float headYaw,
       float headPitch,
-      Operation<Void> original) {
+      Operation<Void> original,
+      @Local(argsOnly = true) PoseStack pose) {
     original.call(animatedModel, entity, limbSwing, limbAmount, age, headYaw, headPitch);
     if (entity instanceof AbstractClientPlayer player
         && animatedModel instanceof PlayerModel<?> playerModel
-        && HookHangingPose.hasPose(player, Math.clamp(age - player.tickCount, 0, 1))) {
+        && aeroscapes$hasHangingPose(player, Math.clamp(age - player.tickCount, 0, 1))) {
       HookPoseSnapshot saved = aeroscapes$savedPoses.peek();
       if (saved == null) return;
-      saved.apply(player, playerModel, Math.clamp(age - player.tickCount, 0, 1));
+      saved.apply(
+          player, playerModel, pose.last().pose(), Math.clamp(age - player.tickCount, 0, 1));
     }
+  }
+
+  @Unique
+  private static boolean aeroscapes$hasHangingPose(AbstractClientPlayer player, float partialTick) {
+    return HandleHangingPose.hasPose(player, partialTick)
+        || HookHangingPose.hasPose(player, partialTick);
   }
 
   @WrapMethod(
@@ -67,11 +77,11 @@ public abstract class HookPlayerPoseMixin<T extends LivingEntity> {
       int light,
       Operation<Void> original) {
     if (!(entity instanceof AbstractClientPlayer player)
-        || !HookHangingPose.hasPose(player, partialTick)) {
+        || !aeroscapes$hasHangingPose(player, partialTick)) {
       original.call(entity, yaw, partialTick, pose, buffers, light);
       return;
     }
-    HookPoseSnapshot saved = new HookPoseSnapshot();
+    HookPoseSnapshot saved = new HookPoseSnapshot(pose.last().pose());
     aeroscapes$savedPoses.push(saved);
     try {
       original.call(entity, yaw, partialTick, pose, buffers, light);

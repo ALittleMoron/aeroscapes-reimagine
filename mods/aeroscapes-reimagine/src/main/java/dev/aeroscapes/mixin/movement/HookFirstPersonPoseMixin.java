@@ -3,6 +3,7 @@ package dev.aeroscapes.mixin.movement;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.aeroscapes.movement.HandleHangingPose;
 import dev.aeroscapes.movement.HookHangingPose;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.HumanoidArm;
@@ -29,7 +30,9 @@ public abstract class HookFirstPersonPoseMixin {
       Matrix4f matrix,
       Operation<Void> original,
       @Local(argsOnly = true) float partialTick) {
-    HookHangingPose.firstPerson(player, arm, matrix, partialTick);
+    if (!HandleHangingPose.firstPerson(player, arm, matrix, partialTick)) {
+      HookHangingPose.firstPerson(player, arm, matrix, partialTick);
+    }
     original.call(player, arm, matrix);
   }
 }

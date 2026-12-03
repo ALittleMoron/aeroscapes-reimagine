@@ -103,10 +103,14 @@
   "aeroscapes_reimagine.poisoner.dart_tip": "Learn Poison Darts. Use this dart in either hand to poison one target on a direct hit.",
   "aeroscapes_reimagine.poisoner.splash_tip": "With Extended Splash Poison learned, manually brew a splash potion of Poison II with redstone.",
   "book.aeroscapes_reimagine.field_guide.workshop.poisoner.name": "Poisoner",
-  "book.aeroscapes_reimagine.field_guide.workshop.poisoner.summary": "Prepared poison, coated daggers and darts",
+  "book.aeroscapes_reimagine.field_guide.workshop.poisoner.summary": "Prepared poison, Poisoned Shot, coated daggers and darts",
   "book.aeroscapes_reimagine.field_guide.workshop.poisoner.text": "Poisoner talents sit in the Ranger tree and are open to any class. Prepare Poison and deal one direct melee hit while the technique is primed. A miss or full block leaves it ready.\n\nAfter learning Dagger Coating, hold a compatible dagger in the main hand and a spider eye in the off hand. Sneak and use to coat the dagger. A water bottle in the off hand rinses it and leaves an empty bottle. A coated dagger can be traded. A prepared strike takes precedence over the coating.",
   "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_title": "Darts and brewing",
   "book.aeroscapes_reimagine.field_guide.workshop.poisoner.brew_text": "Craft four darts with a stick, feather and spider eye. After learning Poison Darts, use one from either hand. A hit can affect one target. Missing still spends the dart.\n\nWith Extended Splash Poison learned, add redstone to a splash potion of Poison II in a manually loaded brewing stand. The poison lasts longer and follows the usual splash rules.",
+  "book.aeroscapes_reimagine.field_guide.workshop.poisoner.bow_title": "Poisoned Shot",
+  "book.aeroscapes_reimagine.field_guide.workshop.poisoner.bow_text": "Learn Poisoned Shot and assign it to the ability wheel. Hold a regular bow with an ordinary arrow selected, cast the technique and aim until the bow releases at full draw. Firing spends one arrow and begins the cooldown, even if the bow has Infinity or the arrow misses. A direct hit can inflict Poison I on one target. Switching bows before release cancels the draw without spending an arrow.",
+  "aeroscapes_reimagine.technique.poisoner_bow_shot.name": "Poisoned Shot",
+  "aeroscapes_reimagine.technique.poisoner_bow_shot.description": "Cast with a regular bow and an ordinary arrow to fire automatically at full draw. One arrow is spent even with Infinity. A direct hit can poison one target.",
   "aeroscapes_reimagine.technique.poisoner_prepared_hit.name": "Prepared Poison",
   "aeroscapes_reimagine.technique.poisoner_prepared_hit.description": "Prime your next direct melee hit with Poison II. A miss or a fully blocked hit keeps it ready for up to eight seconds."
 }

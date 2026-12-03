@@ -1,6 +1,7 @@
 package dev.aeroscapes.progression.client;
 
 import dev.aeroscapes.progression.ProfessionDiscipline;
+import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.client.TalentClient.ClassTree;
 import dev.aeroscapes.progression.client.TalentScreen.Location;
 import dev.aeroscapes.progression.client.TalentScreen.Page;
@@ -43,6 +44,16 @@ public final class TalentNavigationTest {
       require(
           reopened.location().available(Set.of(mage)::contains).category().equals(mage),
           "If a section has no categories, reopen the first available section");
+      var survival = new Location(Page.SURVIVAL, ClassTree.RANGER, ProfessionDiscipline.BUILDING);
+      require(
+          survival
+              .available(Set.of(SurvivalProgression.CATEGORY)::contains)
+              .category()
+              .equals(SurvivalProgression.CATEGORY),
+          "Survival has its own main page and no subsection");
+      require(
+          survival.available(Set.of(warrior)::contains).category().equals(warrior),
+          "Missing Survival data falls back to the available classes");
       TalentScreen.logout(null);
       require(
           new TalentScreen(new ClientSkillScreenData()).location().category().equals(warrior),

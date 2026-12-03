@@ -191,6 +191,11 @@
     "y": -132,
     "definition": "poisoner_prepared_hit"
   },
+  "poisoner_bow_shot": {
+    "x": 369,
+    "y": -132,
+    "definition": "poisoner_bow_shot"
+  },
   "poisoner_coating": {
     "x": 369,
     "y": -80,

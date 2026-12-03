@@ -1,0 +1,24 @@
+package dev.aeroscapes.mixin.movement;
+
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
+import dev.aeroscapes.movement.SharedStamina;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(ServerGamePacketListenerImpl.class)
+public abstract class StaminaServerSprintMixin {
+  @WrapWithCondition(
+      method = "handlePlayerCommand",
+      at =
+          @At(
+              value = "INVOKE",
+              target = "Lnet/minecraft/server/level/ServerPlayer;setSprinting(Z)V",
+              ordinal = 0),
+      require = 1)
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private boolean aeroscapes$staminaRequiredToSprint(ServerPlayer player, boolean sprint) {
+    return !sprint || !SharedStamina.blocksFastMovement(player);
+  }
+}

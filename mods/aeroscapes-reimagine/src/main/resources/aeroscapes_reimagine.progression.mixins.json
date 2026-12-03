@@ -63,6 +63,10 @@
     "ToolHandlingBlockUseMixin",
     "ToolHandlingShearsMixin",
     "TalentPracticeGateMixin",
-    "TalentCategoryAccess"
+    "TalentCategoryAccess",
+    "SurvivalPlayerMixin",
+    "SurvivalFoodDataMixin",
+    "SurvivalLivingEntityMixin",
+    "SurvivalEffectAccess"
   ]
 }

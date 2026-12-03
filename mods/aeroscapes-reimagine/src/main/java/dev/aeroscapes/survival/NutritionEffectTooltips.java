@@ -49,7 +49,11 @@ public final class NutritionEffectTooltips {
     var effect = event.getEffectInstance().getEffect();
     Component description;
     if (effect.is(NutritionDeficits.MOVEMENT.getKey())) {
-      description = Component.translatable(TEXT + "movement", NutritionDeficits.MOVEMENT_PERCENT);
+      description =
+          Component.translatable(
+              TEXT + "movement",
+              NutritionDeficits.MOVEMENT_PERCENT,
+              NutritionStamina.CAPACITY_PERCENT);
     } else if (effect.is(NutritionDeficits.MINING.getKey())) {
       description = Component.translatable(TEXT + "mining", NutritionDeficits.MINING_PERCENT);
     } else if (ModList.get().isLoaded("nutritionalbalance")

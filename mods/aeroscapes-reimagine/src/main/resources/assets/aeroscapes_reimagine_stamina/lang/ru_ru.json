@@ -1,0 +1,13 @@
+{
+  "aeroscapes_reimagine.stamina.handle_slip": "Руки соскальзывают с рукояти.",
+  "aeroscapes_reimagine.stamina.hook_slip": "Руки соскальзывают с верёвки крюка.",
+  "aeroscapes_reimagine.stamina.zipline_slip": "Вы вот-вот сорвётесь с троса.",
+  "paraglider.configuration.aeroscapes_reimagine": "Aeroscapes Reimagine",
+  "paraglider.configuration.climbing": "Подъём",
+  "paraglider.configuration.handle_grip": "Висение на рукояти",
+  "paraglider.configuration.holding_climbable": "Удержание на опоре для лазания",
+  "paraglider.configuration.hook_suspension": "Висение на верёвке крюка",
+  "paraglider.configuration.powered_conveyor": "Цепной конвейер с приводом",
+  "paraglider.configuration.resting_in_shallows": "Отдых на мелководье",
+  "paraglider.configuration.zipline": "Спуск по тросу"
+}

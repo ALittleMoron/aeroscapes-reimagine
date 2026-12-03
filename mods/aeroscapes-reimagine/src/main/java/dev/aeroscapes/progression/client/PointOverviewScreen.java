@@ -1,6 +1,7 @@
 package dev.aeroscapes.progression.client;
 
 import dev.aeroscapes.progression.ProfessionDiscipline;
+import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.client.TalentClient.ClassTree;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -65,6 +66,14 @@ final class PointOverviewScreen extends Screen {
           classRight,
           FIRST_ROW + tree.ordinal() * ROW_HEIGHT);
     }
+
+    drawBalance(
+        graphics,
+        TalentScreen.text("page.survival"),
+        SurvivalProgression.CATEGORY,
+        20,
+        classRight,
+        FIRST_ROW + (ClassTree.values().length + 1) * ROW_HEIGHT);
 
     int rowHeight =
         Math.min(ROW_HEIGHT, (height - FIRST_ROW - 42) / ProfessionDiscipline.values().length);

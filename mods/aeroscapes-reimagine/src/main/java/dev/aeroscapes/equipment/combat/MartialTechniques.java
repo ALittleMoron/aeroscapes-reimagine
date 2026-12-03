@@ -181,7 +181,7 @@ public final class MartialTechniques {
         if (technique == MartialTechnique.DASH) stance.dashEnd = end;
         else stance.disengageEnd = end;
       }
-      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT -> {
+      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT, POISONER_BOW_SHOT -> {
         MartialArchery.beginDraw(player, technique);
         return;
       }
@@ -229,7 +229,7 @@ public final class MartialTechniques {
       case SHIELD_SHOVE -> shoveReason(player);
       case HEAVY_STRIKE, OFFENSIVE_STANCE -> wields(player, HEAVY_WEAPONS) ? "" : "technique_heavy";
       case FLANK_STRIKE, DUELIST_PARRY -> wields(player, LIGHT_WEAPONS) ? "" : "technique_light";
-      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT ->
+      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT, POISONER_BOW_SHOT ->
           MartialArchery.reason(player, technique);
       case DASH, DISENGAGE -> footworkReason(player);
       case POISONER_PREPARED_HIT -> "";
@@ -278,7 +278,7 @@ public final class MartialTechniques {
   private static String status(ServerPlayer player, MartialTechnique technique) {
     return switch (technique) {
       case DASH, DISENGAGE -> footworkActive(player, technique) ? PRIMED : "";
-      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT ->
+      case SLOWING_SHOT, MARKING_SHOT, QUICK_SHOT, TRIPLE_SHOT, POISONER_BOW_SHOT ->
           MartialArchery.status(player, technique);
       case SHIELD_BRACE -> braced(player) ? PRIMED : "";
       case SHIELD_SHOVE -> "";

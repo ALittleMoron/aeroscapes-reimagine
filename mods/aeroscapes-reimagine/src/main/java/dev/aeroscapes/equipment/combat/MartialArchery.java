@@ -38,6 +38,8 @@ public final class MartialArchery {
   private static final int SHOT_LIFETIME = 200;
   private static final int MARK_LIFETIME = 140;
   private static final int SLOW_TICKS = 80;
+  private static final int POISON_TICKS = 160;
+  private static final String POISON_SHOOTER = "aeroscapes_reimagine:poison_shooter";
   private static final int VOLLEY_INTERVAL = 5;
   private static final Map<ServerPlayer, Archer> ARCHERS = new WeakHashMap<>();
   private static final Map<AbstractArrow, Shot> SHOTS = new WeakHashMap<>();
@@ -46,6 +48,8 @@ public final class MartialArchery {
       MartialTechnique technique, InteractionHand hand, ItemStack bow, ServerLevel level) {}
 
   private record Mark(UUID target, long end, long lastLaunched) {}
+
+  private record ReservedArrow(int slot, ItemStack ammo) {}
 
   private record Shot(
       Archer archer,
@@ -66,6 +70,7 @@ public final class MartialArchery {
     private long launched;
     private @Nullable Drawing drawing;
     private boolean releasing;
+    private @Nullable ReservedArrow poisonAmmo;
     private @Nullable Mark mark;
     private List<ItemStack> stagedArrows = List.of();
     private @Nullable Volley volley;
@@ -102,6 +107,9 @@ public final class MartialArchery {
     var projectile = player.getProjectile(bow);
     if (technique == MartialTechnique.TRIPLE_SHOT) {
       return tripleSources(player, projectile).isEmpty() ? "technique_three_arrows" : "";
+    }
+    if (technique == MartialTechnique.POISONER_BOW_SHOT) {
+      return ordinaryArrowSlot(player, projectile) >= 0 ? "" : "technique_arrow";
     }
     return ordinaryArrow(projectile) ? "" : "technique_arrow";
   }
@@ -157,6 +165,46 @@ public final class MartialArchery {
 
   private static boolean ordinaryArrow(ItemStack stack) {
     return stack.is(Items.ARROW) && !SmokeArrows.isSmoke(stack);
+  }
+
+  private static int ordinaryArrowSlot(ServerPlayer player, ItemStack selected) {
+    if (!ordinaryArrow(selected)) return -1;
+    var inventory = player.getInventory();
+    for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+      if (inventory.getItem(slot) == selected) return slot;
+    }
+    return -1;
+  }
+
+  public static boolean releasingPoisonedBow(ServerPlayer player, ItemStack bow) {
+    Archer archer = ARCHERS.get(player);
+    return archer != null && releasing(archer, bow) == MartialTechnique.POISONER_BOW_SHOT;
+  }
+
+  public static List<ItemStack> reservePoisonArrow(ServerPlayer player, ItemStack selected) {
+    int slot = ordinaryArrowSlot(player, selected);
+    if (slot < 0) return List.of();
+    var ammo = selected.split(1);
+    ARCHERS.get(player).poisonAmmo = new ReservedArrow(slot, ammo);
+    player.getInventory().setChanged();
+    return List.of(ammo);
+  }
+
+  private static void refundPoisonArrow(ServerPlayer player, Archer archer) {
+    var reserved = archer.poisonAmmo;
+    if (reserved == null) return;
+    archer.poisonAmmo = null;
+    var inventory = player.getInventory();
+    ItemStack current = inventory.getItem(reserved.slot());
+    if (current.isEmpty()) {
+      inventory.setItem(reserved.slot(), reserved.ammo());
+    } else if (ItemStack.isSameItemSameComponents(current, reserved.ammo())
+        && current.getCount() < current.getMaxStackSize()) {
+      current.grow(1);
+    } else {
+      inventory.placeItemBackInInventory(reserved.ammo());
+    }
+    inventory.setChanged();
   }
 
   private static void addArrowSources(List<ItemStack> sources, ItemStack stack) {
@@ -234,6 +282,14 @@ public final class MartialArchery {
     if (archer == null) return;
     MartialTechnique technique = releasing(archer, weapon);
     Volley volley = null;
+    if (technique == MartialTechnique.POISONER_BOW_SHOT) {
+      if (archer.poisonAmmo == null || archer.poisonAmmo.ammo() != ammo) {
+        technique = null;
+      } else {
+        archer.poisonAmmo = null;
+        arrow.getPersistentData().putUUID(POISON_SHOOTER, player.getUUID());
+      }
+    }
     if (technique == MartialTechnique.TRIPLE_SHOT) {
       if (archer.stagedArrows.isEmpty()) {
         technique = null;
@@ -301,6 +357,7 @@ public final class MartialArchery {
   }
 
   public static void landed(AbstractArrow arrow, LivingEntity target, boolean damaged) {
+    landPoisonShot(arrow, target, damaged);
     if (!(arrow.getOwner() instanceof ServerPlayer player)) return;
     Shot shot = shot(player, arrow);
     if (shot == null) return;
@@ -325,6 +382,29 @@ public final class MartialArchery {
       SpellKnowledge.message(player, MartialTechniques.MARKED);
       showMark(player, target);
       PreparedAbilities.sync(player, false);
+    }
+  }
+
+  private static void landPoisonShot(AbstractArrow arrow, LivingEntity target, boolean damaged) {
+    if (!(arrow.level() instanceof ServerLevel level)) return;
+    var data = arrow.getPersistentData();
+    if (!data.hasUUID(POISON_SHOOTER)) return;
+    var originalShooter = data.getUUID(POISON_SHOOTER);
+    data.remove(POISON_SHOOTER);
+    if (!damaged) return;
+    ServerPlayer player =
+        arrow.getOwner() instanceof ServerPlayer owner && owner.getUUID().equals(originalShooter)
+            ? owner
+            : level.getServer().getPlayerList().getPlayer(originalShooter);
+    if (player != null) Poisoner.apply(player, target, POISON_TICKS, 0);
+  }
+
+  public static void endPoisonShot(AbstractArrow arrow) {
+    if (arrow.level().isClientSide()) return;
+    arrow.getPersistentData().remove(POISON_SHOOTER);
+    Shot shot = SHOTS.get(arrow);
+    if (shot != null && shot.technique() == MartialTechnique.POISONER_BOW_SHOT) {
+      SHOTS.remove(arrow);
     }
   }
 
@@ -367,6 +447,7 @@ public final class MartialArchery {
     try {
       player.releaseUsingItem();
     } finally {
+      refundPoisonArrow(player, archer);
       archer.releasing = false;
       archer.drawing = null;
       PreparedAbilities.sync(player, false);
@@ -376,7 +457,13 @@ public final class MartialArchery {
   private static void cancelDraw(ServerPlayer player, Archer archer) {
     Drawing drawing = archer.drawing;
     archer.drawing = null;
-    if (drawing != null && usingBow(player, drawing)) player.stopUsingItem();
+    // NeoForge can transfer an ongoing use to an equal replacement in the same hand.
+    if (drawing != null
+        && player.isUsingItem()
+        && player.getUsedItemHand() == drawing.hand()
+        && player.getUseItem().is(Items.BOW)) {
+      player.stopUsingItem();
+    }
   }
 
   private static void tickVolley(ServerPlayer player, Archer archer) {

@@ -243,9 +243,8 @@ final class TestShipPlayerSession implements AutoCloseable {
   }
 
   <T extends CustomPacketPayload> T takePayload(Class<T> type) {
-    var payload = connection.lastPayload;
-    connection.lastPayload = null;
-    require(type.isInstance(payload), "Missing outgoing " + type.getSimpleName());
+    var payload = connection.lastPayloadByType.remove(type);
+    require(payload != null, "Missing outgoing " + type.getSimpleName());
     return type.cast(payload);
   }
 
@@ -324,7 +323,8 @@ final class TestShipPlayerSession implements AutoCloseable {
     private int volleyTrailPackets;
     @Nullable private ClientboundLevelParticlesPacket smokeParticles;
     @Nullable private ClientboundLevelParticlesPacket rescueFlare;
-    @Nullable private CustomPacketPayload lastPayload;
+    private final Map<Class<? extends CustomPacketPayload>, CustomPacketPayload> lastPayloadByType =
+        new HashMap<>();
     private final Map<Holder<MobEffect>, Packet<?>> effectChanges = new HashMap<>();
     @Nullable private AbilityNetwork.Snapshot abilities;
     @Nullable private TranslatableContents studyProgress;
@@ -383,7 +383,10 @@ final class TestShipPlayerSession implements AutoCloseable {
           && chat.content().getContents() instanceof TranslatableContents text
           && text.getKey().equals("tooltip.aeroscapes_reimagine.armor.equip_denied"))
         armorEquipDenial = text;
-      if (packet instanceof ClientboundCustomPayloadPacket message) lastPayload = message.payload();
+      if (packet instanceof ClientboundCustomPayloadPacket message) {
+        var payload = message.payload();
+        lastPayloadByType.put(payload.getClass(), payload);
+      }
       if (packet instanceof ClientboundUpdateMobEffectPacket effect)
         effectChanges.put(effect.getEffect(), effect);
       if (packet instanceof ClientboundRemoveMobEffectPacket effect)

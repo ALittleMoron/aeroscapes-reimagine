@@ -23,6 +23,7 @@
     "progression.BuildingDurabilityMixin",
     "technique.AbilityBowReleaseMixin",
     "technique.MartialArrowImpactMixin",
+    "technique.MartialProjectileDeflectionMixin",
     "technique.LivingDamageRecoveryAccess",
     "technique.MartialArrowLaunchMixin",
     "technique.TripleShotBowMixin",

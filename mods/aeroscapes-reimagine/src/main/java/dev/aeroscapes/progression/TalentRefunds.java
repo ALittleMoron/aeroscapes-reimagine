@@ -284,7 +284,7 @@ public final class TalentRefunds {
   }
 
   private static List<String> pools() {
-    var ids = new ArrayList<>(List.of("combat", "ranger", "magic"));
+    var ids = new ArrayList<>(List.of("combat", "ranger", "magic", SurvivalProgression.SKILL));
     for (var discipline : ProfessionDiscipline.values()) ids.add(discipline.skill());
     return List.copyOf(ids);
   }

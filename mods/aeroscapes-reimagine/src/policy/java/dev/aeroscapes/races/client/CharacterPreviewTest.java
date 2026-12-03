@@ -34,6 +34,7 @@ public final class CharacterPreviewTest {
 
   public static void verify() throws IOException {
     checkReturningCharacters();
+    checkStageDetails();
     checkAppearance();
     var definitionsByProfession = new EnumMap<Profession, JsonObject>(Profession.class);
     for (var job : Profession.values()) {
@@ -93,6 +94,55 @@ public final class CharacterPreviewTest {
     for (var locale : List.of(Locale.US, Locale.forLanguageTag("ru-RU"))) checkTranslations(locale);
   }
 
+  private static void checkStageDetails() {
+    var numbers = NumberFormat.getNumberInstance(Locale.US);
+    var fresh = new RaceClient.Profile(null, 0, Race.DEFAULT_TINT, null, "", null, "", false);
+    var race = previewKeys(new RaceScreen(fresh, false).details(numbers));
+    require(
+        race.containsAll(
+                Set.of("racial_stats", "racial_values", "human.benefits", "human.drawbacks"))
+            && race.stream()
+                .noneMatch(key -> key.startsWith("class.") || key.startsWith("profession."))
+            && !race.contains("combined_practice")
+            && !race.contains("starter")
+            && !race.contains("profession_starter")
+            && !race.contains("reserves")
+            && !race.contains("movement"),
+        "Opening character creation shows racial values and traits without the default class or"
+            + " profession");
+
+    var raceChosen =
+        new RaceClient.Profile(Race.DWARF, 0, Race.DEFAULT_TINT, null, "", null, "", false);
+    var role = previewKeys(new RaceScreen(raceChosen, false).details(numbers));
+    require(
+        role.containsAll(Set.of("class.warrior.benefits", "class_drawbacks", "starter"))
+            && !role.contains("racial_values")
+            && !role.contains("combined_practice")
+            && role.stream().noneMatch(key -> key.startsWith("profession.")),
+        "Choosing a class shows the class's contribution and selected starter");
+    var expandedRace = previewKeys(CharacterDetails.racePreview(Race.DWARF, 1, true, numbers));
+    require(
+        expandedRace.containsAll(Set.of("dwarf.style.1", "dwarf.body", "racial_limits")),
+        "Expanded race detail preserves the chosen appearance and racial body");
+  }
+
+  private static Set<String> previewKeys(Component details) {
+    Set<String> keys = new HashSet<>();
+    addPreviewKeys(details, keys);
+    return keys;
+  }
+
+  private static void addPreviewKeys(Component details, Set<String> keys) {
+    if (details.getContents() instanceof TranslatableContents contents) {
+      String prefix = "aeroscapes_reimagine.race.";
+      if (contents.getKey().startsWith(prefix))
+        keys.add(contents.getKey().substring(prefix.length()));
+      for (Object argument : contents.getArgs())
+        if (argument instanceof Component nested) addPreviewKeys(nested, keys);
+    }
+    for (Component sibling : details.getSiblings()) addPreviewKeys(sibling, keys);
+  }
+
   private static void checkAppearance() {
     require(
         AppearanceChoices.read(new int[0]).equals(AppearanceChoices.NONE),
@@ -141,9 +191,14 @@ public final class CharacterPreviewTest {
         translated(CharacterDetails.subclassProfile(subclass), keys);
         translated(CharacterDetails.subclassSummary(subclass), keys);
       }
+    translated(RaceVisuals.text("review_roles_hint"), keys);
+    for (String kind : List.of("race", "class", "subclass", "profession"))
+      translated(CharacterDetails.source(kind, Component.literal("Example")), keys);
     for (Race race : Race.values()) {
       for (int style = 0; style < race.styleCount(); style++)
-        translated(CharacterDetails.race(race, style, true), keys);
+        translated(
+            CharacterDetails.racePreview(race, style, true, NumberFormat.getInstance(locale)),
+            keys);
       for (CharacterClass role : CharacterClass.selectable()) {
         for (String ability : role.starters())
           translated(CharacterDetails.classProfile(role, ability, true), keys);

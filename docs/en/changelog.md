@@ -4,6 +4,20 @@ description: Version history.
 status: available
 ---
 
+## 0.17.0
+
+- Sprinting, swimming and gliding draw from the same stamina reserve.
+- Spend stamina from the same reserve on climbs, unsupported hook use, ship grips and rope rides.
+- Food deficits reduce available stamina and raise the cost of travel.
+- Practice survival to earn talents for health, stamina, melee strength and resistance.
+- Offer Spirit Orbs for Survival experience at Goddess Statues. Previous permanent upgrades and stored essence convert into Survival points.
+- Learn Poisoned Shot and prepare a poisoned ordinary arrow from the ability wheel.
+- Character creation shows race, class, subclass, and profession contributions on their own pages, with the combined result on the review page.
+- Travel uses no stamina in Creative. Carrying a sprint into a free fall costs no stamina.
+- Give every race a larger stamina reserve at each Deep Reserve rank.
+- Learn Steady Effort after Deep Reserve III to spend 15% less stamina.
+- Reach for the bar when hanging from a ship handle in first and third person.
+
 ## 0.16.0
 
 - Prepare cut pieces and sew leather gear, scarves and robes at the clothcrafting station. Tailoring talents unlock advanced patterns and quick sewing.

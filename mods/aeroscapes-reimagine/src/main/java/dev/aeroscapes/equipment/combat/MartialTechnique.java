@@ -23,6 +23,7 @@ public enum MartialTechnique {
   OFFENSIVE_STANCE("offensive_stance", 100, 440),
   DUELIST_PARRY("duelist_parry", 8, 100),
   POISONER_PREPARED_HIT("poisoner_prepared_hit", 160, 240),
+  POISONER_BOW_SHOT("poisoner_bow_shot", 0, 240),
   BEASTMASTER_FOX("beastmaster_fox", 0, 0),
   BEASTMASTER_WOLF("beastmaster_wolf", 0, 0),
   BEASTMASTER_BEAR("beastmaster_bear", 0, 0),
@@ -49,7 +50,7 @@ public enum MartialTechnique {
     this.icon =
         ResourceLocation.fromNamespaceAndPath(
             "aeroscapes_reimagine",
-            (talent.equals("poisoner_prepared_hit")
+            (talent.startsWith("poisoner_")
                     ? "textures/gui/skills/talents/"
                     : "textures/technique/")
                 + talent

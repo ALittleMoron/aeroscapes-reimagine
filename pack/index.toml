@@ -245,6 +245,18 @@ file = "config/overgeared-common.toml"
 hash = "c1f5019f51c7c7deebf4456a85bcd127b73652b849b70378f9ac8fd6d37b5281"
 
 [[files]]
+file = "config/paraglider-common.toml"
+hash = "7fe39fc1c21a9e53fb622973dc0116ec9d648f1b3bcb7c7df5cee8b2e4fce4bd"
+
+[[files]]
+file = "config/paraglider-player-states.toml"
+hash = "325d0d9e64ba23943d1514260626e60ccf4695e421b08168c7b21f55196d2b57"
+
+[[files]]
+file = "config/paraglider-server.toml"
+hash = "7174f7ee95356592d396bb5b1cb734eb7ad97632e8c152c3f32b1a67d9e9f761"
+
+[[files]]
 file = "config/particlerain/config.json"
 hash = "37e1fec6dec64bf22d238d68deef6ebeec7fd93f9b91176c9966af8a529f4e97"
 
@@ -5854,7 +5866,7 @@ hash = "417fc5e5afcee0274275ff15177dd54bd6073312ea9c0d0031e7cd248f97d8b0"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/modonomicon/books/field_guide/entries/workshop/poisoner.json"
-hash = "400ba7d84edf9968d6c4a987feedd1bb54ca93730fc1173e4c1d0eb264acec8e"
+hash = "735efe5d4c9538c43abc593bc7b4aeae432c58aff55a3be36715f54285914f30"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/dwarf.json"
@@ -6094,19 +6106,19 @@ hash = "ec71f011bb66f3fdd8304a109b7ac73a2100ae4c6a64a7ed3de020c179e29144"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/category.json"
-hash = "a9fd93da09f9a85dc89608ef98cb6ba658109e97a0888b2a4c97d78eed0e21a9"
+hash = "6d2aa37231c5cf6236dcf9a4b757dc5f73e4d294ce5d21e86a1baf2abc9e6bef"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/connections.json"
-hash = "c5bc48bcdf7c61ae6815148e54f565214045a3ee7b6c874231968ab61a802b4c"
+hash = "959bff6f2e4d4e28a48826cfe0297b0bb8edef8cacc9b4572d0b65e11c375344"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/definitions.json"
-hash = "9b51a7631ca50bf6e01471f84d85aa193892b0b9af07a68788bbb625f9f5c682"
+hash = "978b79a2c76cec0c6a06a1aab5b684ea87d6b4d61de60829c59e80c1f026b61a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/ranger/skills.json"
-hash = "2e17babaa273201678c376e867b506bf02f0b117919f3c3ae8ac4c1b0c7b13e7"
+hash = "f231ce7bd278212c083a11f3e89cf96df065166d24012093e61bdf57fb505761"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/shears_handling/category.json"
@@ -6157,6 +6169,22 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_re
 hash = "4f3216dd2149fdcbff33dcd005ae69b8db9916920289cfcdc816a7d0c08e06ec"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/category.json"
+hash = "5009cdd85530c2c86955c67835d75b4fbedec20a01442c1241963fcbdcdf12ec"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/connections.json"
+hash = "30a8e55223b0f81286b14677cc0969f9639029d4ce61ee6486d2f72f39093b3f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/definitions.json"
+hash = "3a51b212d5897aaa1cbe1187aadcbaaf1c6aad06dc473605842a6b6dc3dedda7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/survival/skills.json"
+hash = "4af603a9d1745b9c1306680a7782befe3b1c1d441882f4462d0495dc32028936"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/tailoring/category.json"
 hash = "662832cb66036fbfa8892ca55474637cf2e3b58cae567f17800eed8143d71a1a"
 
@@ -6174,7 +6202,7 @@ hash = "ec69ebf4f786d4df5ec8c3ebdb8cb57c1a6bb1dba89fba86079b8235e24472d8"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/config.json"
-hash = "840d2ca72203864195a0c1c5366feb8e74999114370f4f45fde7aca9b889ea30"
+hash = "a9da004dbd1588570a28ac731e767d2482bb8c02f5b7af785f005a57c37af786"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/forge_diamond_upgrade_template.json"
@@ -6187,6 +6215,10 @@ hash = "02fd5e34015de0193b20ba25d4337ebeec4de9fd62a7257537015431e51a04ad"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/steel_wool.json"
 hash = "54099600758b7557a769230e42cfa629eb1c8cdbbf5c52be3866c7723c6e726e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/survival_experience.json"
+hash = "e029c0eacaf43095e187ccd952d0f9d7a9504eb2302affeae892a7f874a9f65d"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/construction_blocks.json"
@@ -6729,6 +6761,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/neoorigins/or
 hash = "9151908f75de9e772c6c001797eee03cf76c8accf6303d72703ee1e133ef1613"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/paraglider/paraglider/bargain_types/goddess_statue.json"
+hash = "dd863d1188d831f69021b836ba68887e1e669c2db6db0d8e285abfafc1529671"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/anticheese.json"
 hash = "2435a48e3f1bf12d9b0b153bf3514765badaa799ea04c92c37424f85e1ad6d68"
 
@@ -6746,7 +6782,7 @@ hash = "c7c28c4858b5d91131d8917fec8895f75c9479d92fda98c51e8f7ad81485f1f1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/skills.json"
-hash = "e282dbcf10ab3061c19c971204c02b2b88e6306c5fba707de9fa983bb3088808"
+hash = "44db0fedef8493f97b62703bc4973ccba626c75d51c50249d5aab37f852e9b0e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/quark/recipe/tweaks/crafting/elytra_duplication.json"
@@ -8523,7 +8559,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "f1f5eb81bf5a3aa7fd0d8bd08fb1e231cf683d38d8901699c7e5c4cbcb8321ed"
+hash = "0efd8d9506b23a3318bd082d87290e6be853c3ac1bbe8c241d6859c553f42964"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -8582,7 +8618,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "cce660306e18cd3c99add70dfee6d99851fc9c967c77ed4ca4fd5fbc787a119b"
+hash = "7b60f91440c08351b61e9a8a53e47121cdede67c6bcbf22798deeab8d3edc8f9"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"

@@ -20,18 +20,11 @@ The major number changes when the pack reaches a new large goal. That transition
 
 The project's major goals are:
 
-| Milestone | Result                                                                                                                                                                                                                              |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `1.0.0`   | The complete agreed core: required major mods and refinements are implemented and checked together.                                                                                                                                 |
-| `2.0.0`   | Deep integration between systems: for example, magical tools help players learn and develop engineering, and activities across different areas support each other. Additional quests or a quest line may explain those connections. |
-
-### 3.0.0: difficult deferred work
-
-The `2.x` development cycle will tackle difficult changes that earlier stages deferred or left unexplored. Some need a new approach after an unsuccessful prototype. `3.0.0` marks completion of that work. The timing of individual projects within `2.x` is open.
-
-- **Nether islands.** Build on the island prototype and revisit natural structure placement, lava containment and island shapes.
-- **Overworld rivers.** Develop supported riverbeds and natural banks that fit the floating islands.
-- **End island generation.** Evaluate additional island forms and vertical variation around the existing End habitats. The design and scope are open.
+| Milestone | Result                                                                                                                                                                                                                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `1.0.0`   | The complete agreed core: required major mods and refinements are implemented and checked together.                                                                                                                                                                                                                       |
+| `2.0.0`   | Deep integration between systems: for example, magical tools help players learn and develop engineering, and activities across different areas support each other. Additional quests or a quest line may explain those connections.                                                                                       |
+| `3.0.0`   | Completes difficult work deferred to `2.x`: refine the Nether island prototype's terrain, structure placement and lava containment, shape natural riverbeds and banks on Overworld islands, and study new island forms and heights around existing End habitats. Project order and the scope of the End work remain open. |
 
 ### Minor: a completed development goal
 
@@ -56,9 +49,9 @@ The main development stages are:
 | `0.14.0`  | New places, encounters and discoveries in the End.                                                                          |
 | `0.15.0`  | Resident errands, rescue calls, airship freight, a personal quest journal and landing-post keepers.                         |
 | `0.16.0`  | Workshop crafting for equipment from across the pack, with tailoring for cloth and leather gear.                            |
-| `0.18.0`  | Shared stamina for movement, general talents for stamina and health, and a Poisoner bow option.                             |
-| `0.19.0`  | Airship controls, fittings and cabins, plus wired workshop pumps and servos if compatibility is confirmed.                  |
-| `0.20.0`  | Wheeled, tracked and walking vehicles, cargo boats, bridges and multilevel docks with shore-driven machinery.               |
+| `0.17.0`  | Shared stamina for movement, Survival talents for stamina and health, and a Poisoner bow technique.                         |
+| `0.18.0`  | Airship controls, fittings and cabins, plus wired workshop pumps and servos if compatibility is confirmed.                  |
+| `0.19.0`  | Wheeled, tracked and walking vehicles, cargo boats, bridges and multilevel docks with shore-driven machinery.               |
 | `1.0.0`   | The pack's core systems work together.                                                                                      |
 
 Character creation offers four races, four classes and four professions. Magic should offer worthwhile activities in both combat and daily life.

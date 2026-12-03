@@ -6,6 +6,7 @@ import dev.aeroscapes.magic.MagicPracticeProgress;
 import dev.aeroscapes.magic.MagicTalents;
 import dev.aeroscapes.races.ClassProgression;
 import dev.aeroscapes.races.RaceIdentity;
+import dev.aeroscapes.survival.SurvivalPractice;
 import harmonised.pmmo.api.APIUtils;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -35,7 +36,7 @@ public final class ProgressionBridge {
   public static final int LEVELS_PER_POINT = 5;
   public static final int CLASS_PRACTICE_MAX_LEVEL = 50;
   public static final int COMBAT_POINT_CAP = 21;
-  public static final int RANGER_POINT_CAP = 45;
+  public static final int RANGER_POINT_CAP = 47;
   public static final String COMBAT_CATEGORY = "aeroscapes_reimagine:combat";
   public static final String RANGER_CATEGORY = "aeroscapes_reimagine:ranger";
   public static final String MAGIC_CATEGORY = "aeroscapes_reimagine:magic";
@@ -56,6 +57,8 @@ public final class ProgressionBridge {
     NeoForge.EVENT_BUS.addListener(ProgressionBridge::syncOnLogin);
     NeoForge.EVENT_BUS.addListener(ProgressionBridge::refreshAfterPractice);
     PracticeActions.register();
+    SurvivalPractice.register();
+    NeoForge.EVENT_BUS.addListener(SurvivalProgression::clonePlayer);
   }
 
   public static int classPracticePoints(long practiceLevel, int cap) {
@@ -84,6 +87,13 @@ public final class ProgressionBridge {
     RefundPenalty.sync(player, WARRIOR_PRACTICE);
     RefundPenalty.sync(player, RANGER_PRACTICE);
     RefundPenalty.sync(player, "magic");
+    setPoints(
+        player,
+        SurvivalProgression.CATEGORY.toString(),
+        SurvivalProgression.pointsAtLevel(
+            levels.getOrDefault(SurvivalProgression.SKILL, 0L),
+            SurvivalProgression.legacyCredit(player)));
+    RefundPenalty.sync(player, SurvivalProgression.SKILL);
     for (var tree : ProfessionDiscipline.values()) {
       String skill = tree.skill();
       int grants = counts.getOrDefault(skill, 0);
@@ -124,6 +134,7 @@ public final class ProgressionBridge {
     return skills.hasCategory(COMBAT)
         && skills.hasCategory(RANGER)
         && skills.hasCategory(MAGIC)
+        && skills.hasCategory(SurvivalProgression.CATEGORY)
         && Arrays.stream(ProfessionDiscipline.values())
             .allMatch(tree -> skills.hasCategory(tree.category()));
   }
@@ -141,6 +152,8 @@ public final class ProgressionBridge {
     long level = APIUtils.getAllLevels(player).getOrDefault(pool, 0L);
     if (pool.equals(WARRIOR_PRACTICE)) return classPoints(level, COMBAT_POINT_CAP, freeGrantCost);
     if (pool.equals(RANGER_PRACTICE)) return classPoints(level, RANGER_POINT_CAP, freeGrantCost);
+    if (pool.equals(SurvivalProgression.SKILL))
+      return SurvivalProgression.pointsAtLevel(level, SurvivalProgression.legacyCredit(player));
     var bank = ProfessionDiscipline.bySkill(pool).orElseThrow();
     return Math.min(bank.cap() - freeGrantCost, bank.earned(level, false));
   }

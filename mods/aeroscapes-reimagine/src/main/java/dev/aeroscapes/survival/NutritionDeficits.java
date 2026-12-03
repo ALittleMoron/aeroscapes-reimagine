@@ -98,6 +98,7 @@ public final class NutritionDeficits {
     refreshNativeAttackModifier(player);
     boolean movementChanged = apply(player, MOVEMENT, deficient >= MOVEMENT_TIER);
     boolean miningChanged = apply(player, MINING, deficient >= MINING_TIER);
+    NutritionStamina.update(player, deficient);
     return movementChanged || miningChanged;
   }
 

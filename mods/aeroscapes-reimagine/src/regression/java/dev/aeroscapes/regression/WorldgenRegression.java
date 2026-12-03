@@ -781,6 +781,29 @@ public final class WorldgenRegression {
       LOGGER.info("Nutrition persistence {} passed", nutritionPersistence);
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.release017")) {
+      boolean movement =
+          verifyQolCase("0.17 movement and legacy credit", () -> MovementRegression.verify(level));
+      boolean statue =
+          verifyQolCase(
+              "0.17 Goddess Statue exchange", () -> SurvivalStatueRegression.verifyExchange(level));
+      boolean nutrition =
+          verifyQolCase("0.17 nutrition", () -> SurvivalRegression.verifyNutrition(level));
+      boolean talents =
+          verifyQolCase("0.17 Survival talents", () -> SurvivalTalentRegression.verify(level));
+      boolean martial =
+          verifyQolCase("0.17 martial abilities", () -> MartialClassRegression.verify(level));
+      if (!(movement && statue && nutrition && talents && martial)) {
+        throw new IllegalStateException("One or more release 0.17 regressions failed");
+      }
+      LOGGER.info("Release 0.17 integrated regressions passed");
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.survivalTalents")) {
+      SurvivalTalentRegression.verify(level);
+      LOGGER.info("Survival talent regression passed");
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.nutrition")) {
       SurvivalRegression.verifyNutrition(level);
       LOGGER.info("Nutrition regression passed");

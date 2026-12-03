@@ -1,0 +1,24 @@
+{
+  "category": "island",
+  "name": "book.aeroscapes_reimagine.field_guide.island.survival.name",
+  "icon": {
+    "texture": "aeroscapes_reimagine:textures/gui/skills/talents/survival_trailwise.png"
+  },
+  "x": -4,
+  "y": 3,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.survival.name",
+      "text": "book.aeroscapes_reimagine.field_guide.island.survival.text"
+    }
+  ],
+  "description": "book.aeroscapes_reimagine.field_guide.island.survival.summary",
+  "parents": [
+    {
+      "entry": "island/rock",
+      "line_enabled": true,
+      "draw_arrow": false
+    }
+  ]
+}

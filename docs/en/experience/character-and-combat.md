@@ -63,11 +63,17 @@ Magic practice continues earning points at the same rate after level 50. Each pr
 
 Magic levels now follow their own practice curve; the other skills keep their previous curves. Mastery readiness and point rewards use the same credited magic XP. For example, Magic level 15 requires 4,301 XP, level 30 requires 21,101, level 45 requires 57,701 and level 50 requires 72,701. Reaching a mastery level opens its prerequisite, while buying the talent still costs a point.
 
-Open **Character → Talents** from the inventory. Pick **Classes** or **Professions**, then choose a tree on the second row. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows all three classes, eight professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
+Open **Character → Talents** from the inventory. Pick **Classes** or **Professions** and choose a tree on the second row, or open the **Survival** tree directly. A profession's general talents and tool branches sit together. The header names the current balance, including the tool's balance when you select a tool talent. **All Points** shows the three class balances, Survival, eight professions and five tool families together. Zero balances appear dimmed, and a minus sign shows how many points you need to earn in that practice before you can spend again. **Back** restores your selected tree, position and zoom.
 
 Select a node to read its effect and price, then press **Learn**. Drag the tree to move, use the wheel to zoom, or press **Overview** to fit the whole tree. Search highlights matching talents. Enter selects and centers the next match. Some talents exclude each other, such as Onslaught and Firm footing. Dashed links mark these alternatives, and the details name the other choice. Closing Talents returns to the character sheet. Closing Nutrients returns to the inventory.
 
 To check your levels, open the inventory and click the **Skills** button with gold bars, above the nutrients button between your character and the crafting grid: a panel attached to the left side of the inventory, where the recipe book also opens, lists combat and profession skills with their progress and a search field; scroll it with the mouse wheel or drag its scrollbar, and press the button again to hide it. Skills, Nutrients and the character sheet are also available with the accessory slots open. Skills and accessories replace each other; closing one leaves the other closed. **P** opens the Project MMO glossary in the world. In an inventory, hover over an item and press **Ctrl+P** to inspect it in the glossary. The level list on the game screen is hidden by default so it does not cover the minimap; assign _Toggle Skill List_ in Controls to show it.
+
+### Survival practice
+
+Open **Character → Talents → Survival** to see your level, progress to the next point and current balance. Hanging from a grappling hook, taking damage, healing and restoring hunger all earn experience. Food gives practice for the hunger it actually restores. Every talent uses the same points and opens through the connections shown in the tree.
+
+Learn talents for a larger stamina reserve, faster recovery at rest or extra hearts. After Deep Reserve III, Steady Effort reduces stamina use by 15%. Health ranks cost more than stamina ranks. Your race limits how much health and stamina you can gain from talents. Equipment bonuses stack separately. Each Strength rank adds one base damage to melee hits, including unarmed hits. Other ranks shorten poison and reduce knockback.
 
 ## Prepared abilities
 
@@ -110,6 +116,8 @@ When you have active summons, open **Animals** from the character sheet. Select 
 ### Poisoner
 
 Learn Poisoner with Ranger points. Activate its prepared technique before a direct melee hit. A miss or successful block keeps the charge. Later talents unlock a lasting dagger coating, single-target poison darts and longer-lasting splash poison. For the coating, sneak and use an eligible dagger with a spider eye in your other hand. Use a water bottle the same way to rinse it off. Read the Field Guide or EMI for recipes and the required talents.
+
+Learn **Poisoned Shot** in the same branch and prepare the technique in the wheel. A fully drawn ordinary bow fires one ordinary arrow, even with Infinity, and starts a twelve-second cooldown. The first target the arrow hits receives Poison I for eight seconds if susceptible. Switching bows during the draw cancels it without spending an arrow.
 
 ## Making tools and equipment
 

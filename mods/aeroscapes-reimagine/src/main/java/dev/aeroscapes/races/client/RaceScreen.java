@@ -25,6 +25,7 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
@@ -214,9 +215,13 @@ final class RaceScreen extends Screen implements ChangeView {
   }
 
   private Component details() {
-    var doc = Component.empty();
     var language = minecraft.getLanguageManager().getSelected();
     var numbers = NumberFormat.getNumberInstance(Locale.forLanguageTag(language.replace('_', '-')));
+    return details(numbers);
+  }
+
+  Component details(NumberFormat numbers) {
+    var doc = Component.empty();
     if (changeSession != 0) doc.append(ChangeClient.text("keep_kit")).append("\n\n");
     if (grantPending) doc.append(text("grant_pending")).append("\n\n");
     else if (retry) doc.append(text("retry")).append("\n\n");
@@ -230,30 +235,44 @@ final class RaceScreen extends Screen implements ChangeView {
         doc.append(CharacterDetails.subclassProfile(choice)).append("\n");
       return doc;
     }
-    doc.append(CharacterDetails.identity(race, characterClass, profession))
-        .append("\n")
-        .append(text("starter", CharacterDetails.talent(starter(), "title")))
-        .append("\n")
-        .append(
-            text(
-                "profession_starter",
-                CharacterDetails.professionTalent(professionStarter(), "title")))
-        .append("\n\n")
-        .append(
-            CharacterDetails.attributes(
-                race, characterClass, professionStarter(), expanded, numbers))
-        .append("\n\n")
-        .append(CharacterDetails.practice(race, characterClass, profession, expanded));
-    if (subclass() != null) doc.append("\n\n").append(CharacterDetails.subclassProfile(subclass()));
-    if (expanded || page == Page.PROFESSION || page == Page.SUMMARY)
+    return switch (page) {
+      case RACE -> doc.append(CharacterDetails.racePreview(race, style(), expanded, numbers));
+      case CLASS -> doc.append(CharacterDetails.classProfile(characterClass, starter(), expanded));
+      case PROFESSION ->
+          doc.append(CharacterDetails.professionProfile(profession, professionStarter(), expanded));
+      case SUMMARY -> doc.append(reviewDetails(numbers));
+      case SUBCLASS -> throw new IllegalStateException("Subclass uses the comparison view");
+    };
+  }
+
+  private Component reviewDetails(NumberFormat numbers) {
+    var doc =
+        CharacterDetails.identity(race, characterClass, profession)
+            .append("\n\n")
+            .append(
+                CharacterDetails.attributes(
+                    race, characterClass, professionStarter(), expanded, numbers))
+            .append("\n\n")
+            .append(CharacterDetails.practice(race, characterClass, profession, expanded))
+            .append("\n\n")
+            .append(text("review_source.race").withStyle(ChatFormatting.AQUA))
+            .append("\n")
+            .append(CharacterDetails.race(race, style(), expanded))
+            .append("\n\n")
+            .append(text("review_source.class").withStyle(ChatFormatting.AQUA))
+            .append("\n")
+            .append(CharacterDetails.classProfile(characterClass, starter(), expanded));
+    var selectedSubclass = subclass();
+    if (selectedSubclass != null)
       doc.append("\n\n")
-          .append(CharacterDetails.professionProfile(profession, professionStarter(), expanded));
-    if (expanded || page == Page.CLASS || page == Page.SUMMARY)
-      doc.append("\n\n").append(CharacterDetails.classProfile(characterClass, starter(), expanded));
-    if (expanded || page == Page.RACE || page == Page.SUMMARY)
-      doc.append("\n\n").append(CharacterDetails.race(race, style(), expanded));
-    if (page == Page.SUMMARY && !sheet && !grantPending)
-      doc.append("\n\n").append(text("permanent"));
+          .append(text("review_source.subclass").withStyle(ChatFormatting.AQUA))
+          .append("\n")
+          .append(CharacterDetails.subclassProfile(selectedSubclass));
+    doc.append("\n\n")
+        .append(text("review_source.profession").withStyle(ChatFormatting.AQUA))
+        .append("\n")
+        .append(CharacterDetails.professionProfile(profession, professionStarter(), expanded));
+    if (!sheet && !grantPending) doc.append("\n\n").append(text("permanent"));
     return doc;
   }
 

@@ -1,13 +1,13 @@
 name = "Aeroscapes Reimagine"
 author = "Aeroscapes Reimagine contributors"
-version = "0.16.0"
+version = "0.17.0"
 description = "Fly an airship you built with Create Aeronautics, explore floating islands, and make a home in the sky."
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "7ff6ac6b7946c4b37da0852df1a61ee28392b6acc43258203748b2d9d5b9cf15"
+hash = "04acb3f7ad1bd1802eeac8bfbb7f0685118a11306793a8765d91bfb4e2b5ccd2"
 
 [versions]
 minecraft = "1.21.1"

@@ -1,0 +1,104 @@
+{
+  "trailwise": {
+    "x": 0,
+    "y": 0,
+    "definition": "trailwise",
+    "root": true
+  },
+  "capacity_1": {
+    "x": -64,
+    "y": -68,
+    "definition": "capacity_1",
+    "root": false
+  },
+  "capacity_2": {
+    "x": -112,
+    "y": -68,
+    "definition": "capacity_2",
+    "root": false
+  },
+  "capacity_3": {
+    "x": -160,
+    "y": -68,
+    "definition": "capacity_3",
+    "root": false
+  },
+  "stamina_efficiency": {
+    "x": -208,
+    "y": -68,
+    "definition": "stamina_efficiency",
+    "root": false
+  },
+  "recovery_1": {
+    "x": -64,
+    "y": 0,
+    "definition": "recovery_1",
+    "root": false
+  },
+  "recovery_2": {
+    "x": -112,
+    "y": 0,
+    "definition": "recovery_2",
+    "root": false
+  },
+  "recovery_3": {
+    "x": -160,
+    "y": 0,
+    "definition": "recovery_3",
+    "root": false
+  },
+  "health_1": {
+    "x": -64,
+    "y": 68,
+    "definition": "health_1",
+    "root": false
+  },
+  "health_2": {
+    "x": -112,
+    "y": 68,
+    "definition": "health_2",
+    "root": false
+  },
+  "health_3": {
+    "x": -160,
+    "y": 68,
+    "definition": "health_3",
+    "root": false
+  },
+  "strength_1": {
+    "x": 64,
+    "y": -68,
+    "definition": "strength_1",
+    "root": false
+  },
+  "strength_2": {
+    "x": 112,
+    "y": -68,
+    "definition": "strength_2",
+    "root": false
+  },
+  "poison_1": {
+    "x": 64,
+    "y": 0,
+    "definition": "poison_1",
+    "root": false
+  },
+  "poison_2": {
+    "x": 112,
+    "y": 0,
+    "definition": "poison_2",
+    "root": false
+  },
+  "knockback_1": {
+    "x": 64,
+    "y": 68,
+    "definition": "knockback_1",
+    "root": false
+  },
+  "knockback_2": {
+    "x": 112,
+    "y": 68,
+    "definition": "knockback_2",
+    "root": false
+  }
+}

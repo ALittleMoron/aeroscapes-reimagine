@@ -25,15 +25,20 @@ abstract class TripleShotBowMixin {
               target =
                   "Lnet/minecraft/world/item/BowItem;draw(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;)Ljava/util/List;"))
   @SuppressWarnings("PMD.UnusedPrivateMethod")
-  private static List<ItemStack> aeroscapes$tripleDraw(
+  private static List<ItemStack> aeroscapes$techniqueDraw(
       ItemStack bow,
       ItemStack ammo,
       LivingEntity shooter,
       Operation<List<ItemStack>> original,
       @Local float power) {
-    if (power == 1.0F && shooter instanceof ServerPlayer player) {
-      ItemStack first = MartialArchery.drawTriple(player, bow, ammo);
-      if (!first.isEmpty()) return List.of(first);
+    if (shooter instanceof ServerPlayer player) {
+      if (MartialArchery.releasingPoisonedBow(player, bow)) {
+        return power == 1.0F ? MartialArchery.reservePoisonArrow(player, ammo) : List.of();
+      }
+      if (power == 1.0F) {
+        ItemStack first = MartialArchery.drawTriple(player, bow, ammo);
+        if (!first.isEmpty()) return List.of(first);
+      }
     }
     return original.call(bow, ammo, shooter);
   }

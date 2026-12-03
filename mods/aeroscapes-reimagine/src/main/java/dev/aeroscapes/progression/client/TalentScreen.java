@@ -12,6 +12,7 @@ import dev.aeroscapes.progression.CombatDirection;
 import dev.aeroscapes.progression.CombatTalentRequirements;
 import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.progression.ProgressionBridge;
+import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.client.TalentClient.ClassTree;
 import harmonised.pmmo.core.Core;
 import harmonised.pmmo.storage.Experience;
@@ -290,8 +291,7 @@ public final class TalentScreen extends Screen {
   }
 
   private ClientCategoryData category() {
-    return data.getCategory(page == Page.PROFESSION ? profession.category() : classTree.category())
-        .orElse(null);
+    return data.getCategory(location().category()).orElse(null);
   }
 
   private void refreshTree() {
@@ -416,6 +416,7 @@ public final class TalentScreen extends Screen {
   }
 
   private int controlsTop() {
+    if (page == Page.SURVIVAL) return 95;
     return showingRanger() ? 119 : 90;
   }
 
@@ -566,7 +567,7 @@ public final class TalentScreen extends Screen {
     var category = activeCategory();
     updatePath(showingMage() ? category : null);
     if (category != null) drawActiveBalance(graphics, category);
-    if (showingRanger()) drawRangerPractice(graphics, category);
+    if (showingRanger() || page == Page.SURVIVAL) drawPractice(graphics, category);
     int top = canvasTop();
     AtlasProgressionWidgets.panel(graphics, 16, top, canvasWidth(), canvasHeight());
     AtlasProgressionWidgets.panel(graphics, inspectorX(), top, 156, height - top - 32);
@@ -596,33 +597,35 @@ public final class TalentScreen extends Screen {
     graphics.drawString(font, text("navigation"), 20, height - 24, MUTED, false);
   }
 
-  private void drawRangerPractice(GuiGraphics graphics, @Nullable ClientCategoryData category) {
-    int top = 89, center = width / 2, half = Math.min(140, (width - 48) / 2);
+  private static int practicePoints(boolean survival, int level) {
+    return survival
+        ? SurvivalProgression.pointsAtLevel(level, 0)
+        : ProgressionBridge.classPracticePoints(level, ProgressionBridge.RANGER_POINT_CAP);
+  }
+
+  private void drawPractice(GuiGraphics graphics, @Nullable ClientCategoryData category) {
+    boolean survival = page == Page.SURVIVAL;
+    String skill = survival ? SurvivalProgression.SKILL : ProgressionBridge.RANGER_PRACTICE;
+    int cap = survival ? SurvivalProgression.MAX_LEVEL : ProgressionBridge.CLASS_PRACTICE_MAX_LEVEL;
+    int maxPoints = survival ? SurvivalProgression.POINT_CAP : ProgressionBridge.RANGER_POINT_CAP;
+    int top = survival ? 65 : 89;
+    int center = width / 2, half = Math.min(140, (width - 48) / 2);
     AtlasProgressionWidgets.panel(graphics, 16, top, width - 32, 26);
-    var xp =
-        Core.get(LogicalSide.CLIENT)
-            .getData()
-            .getXpMap(null)
-            .get(ProgressionBridge.RANGER_PRACTICE);
-    int level =
-        xp == null
-            ? 0
-            : Math.clamp(xp.getLevel().getLevel(), 0, ProgressionBridge.CLASS_PRACTICE_MAX_LEVEL);
-    int cap = ProgressionBridge.CLASS_PRACTICE_MAX_LEVEL;
-    int maxPoints = ProgressionBridge.RANGER_POINT_CAP;
-    int currentPoints = ProgressionBridge.classPracticePoints(level, maxPoints);
+    var xp = Core.get(LogicalSide.CLIENT).getData().getXpMap(null).get(skill);
+    int level = xp == null ? 0 : Math.clamp(xp.getLevel().getLevel(), 0, cap);
+    int currentPoints = practicePoints(survival, level);
     int previous = level;
-    while (previous > 0
-        && ProgressionBridge.classPracticePoints(previous - 1, maxPoints) == currentPoints)
-      previous--;
+    while (previous > 0 && practicePoints(survival, previous - 1) == currentPoints) previous--;
     int next = Math.min(cap, level + 1);
-    while (next < cap && ProgressionBridge.classPracticePoints(next, maxPoints) == currentPoints)
-      next++;
-    boolean capped =
-        level >= cap
-            || category != null
-                && category.getEarnedPoints() >= category.getConfig().spentPointsLimit();
-    Component status = capped ? text("ranger_practice_max") : text("ranger_practice_next", next);
+    while (next < cap && practicePoints(survival, next) == currentPoints) next++;
+    boolean recovering =
+        survival && level >= cap && category != null && category.getEarnedPoints() < maxPoints;
+    boolean capped = level >= cap || category != null && category.getEarnedPoints() >= maxPoints;
+    String practice = skill + "_practice_";
+    Component status =
+        recovering
+            ? text(practice + "recover")
+            : capped ? text(practice + "max") : text(practice + "next", next);
     double partial =
         xp == null
             ? 0
@@ -632,7 +635,7 @@ public final class TalentScreen extends Screen {
                 1);
     double fraction =
         capped ? 1 : Math.clamp((level - previous + partial) / (next - previous), 0, 1);
-    graphics.drawCenteredString(font, text("ranger_practice_level", level), center, top + 4, GOLD);
+    graphics.drawCenteredString(font, text(practice + "level", level), center, top + 4, GOLD);
     graphics.fill(center - half, top + 14, center + half, top + 24, 0xff23384c);
     graphics.fill(
         center - half, top + 14, center - half + (int) (2 * half * fraction), top + 24, 0xff47794e);
@@ -642,9 +645,11 @@ public final class TalentScreen extends Screen {
   private void drawActiveBalance(GuiGraphics graphics, ClientCategoryData category) {
     int balance = TalentClient.pointBalance(category);
     var label =
-        page == Page.CLASSES
-            ? classTree.balance(balance)
-            : text("bank_balance", categoryTitle(category), balance);
+        switch (page) {
+          case CLASSES -> classTree.balance(balance);
+          case SURVIVAL -> text("class_balance.survival", balance);
+          case PROFESSION -> text("bank_balance", categoryTitle(category), balance);
+        };
     int right = width - 45;
     int available = Math.max(1, right - overview.getX() - overview.getWidth() - 8);
     int labelWidth = font.width(label);
@@ -912,7 +917,8 @@ public final class TalentScreen extends Screen {
           y = paragraph(graphics, categoryTitle(pool), x, y, GOLD);
           y = paragraph(graphics, points, x, y, MUTED) + 5;
         }
-      } else if (page == Page.PROFESSION && profession == ProfessionDiscipline.ENCHANTING) {
+      } else if (page == Page.SURVIVAL
+          || page == Page.PROFESSION && profession == ProfessionDiscipline.ENCHANTING) {
         y = paragraph(graphics, category.getConfig().description(), x, y, TEXT) + 7;
       }
       y = paragraph(graphics, text("select"), x, y, TEXT);
@@ -943,6 +949,9 @@ public final class TalentScreen extends Screen {
         }
         var state = state(category, node);
         selectionAction.active = state == Skill.State.AFFORDABLE;
+        if (page == Page.SURVIVAL && state == Skill.State.UNLOCKED) {
+          selectionAction.setMessage(text("state.unlocked"));
+        }
         if (wheelAbility(category, node, state) != null) {
           selectionAction.setMessage(text("add_to_wheel"));
           selectionAction.active = true;
@@ -1153,7 +1162,11 @@ public final class TalentScreen extends Screen {
 
   record Location(Page page, ClassTree classTree, ProfessionDiscipline profession) {
     ResourceLocation category() {
-      return page == Page.PROFESSION ? profession.category() : classTree.category();
+      return switch (page) {
+        case CLASSES -> classTree.category();
+        case PROFESSION -> profession.category();
+        case SURVIVAL -> SurvivalProgression.CATEGORY;
+      };
     }
 
     Location available(Predicate<ResourceLocation> exists) {
@@ -1172,10 +1185,18 @@ public final class TalentScreen extends Screen {
                 .findFirst()
                 .orElse(null);
       Page availablePage = page;
-      if (page == Page.CLASSES && availableClass == null && availableProfession != null)
-        availablePage = Page.PROFESSION;
-      if (page == Page.PROFESSION && availableProfession == null && availableClass != null)
-        availablePage = Page.CLASSES;
+      boolean survivalAvailable = exists.test(SurvivalProgression.CATEGORY);
+      boolean currentAvailable =
+          switch (page) {
+            case CLASSES -> availableClass != null;
+            case PROFESSION -> availableProfession != null;
+            case SURVIVAL -> survivalAvailable;
+          };
+      if (!currentAvailable) {
+        if (availableClass != null) availablePage = Page.CLASSES;
+        else if (availableProfession != null) availablePage = Page.PROFESSION;
+        else if (survivalAvailable) availablePage = Page.SURVIVAL;
+      }
       return new Location(
           availablePage,
           availableClass == null ? classTree : availableClass,
@@ -1203,7 +1224,8 @@ public final class TalentScreen extends Screen {
 
   enum Page {
     CLASSES("classes"),
-    PROFESSION("profession");
+    PROFESSION("profession"),
+    SURVIVAL("survival");
     final String id;
 
     Page(String id) {

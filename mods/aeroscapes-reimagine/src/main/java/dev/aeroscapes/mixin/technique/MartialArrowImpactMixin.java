@@ -9,9 +9,19 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(AbstractArrow.class)
 abstract class MartialArrowImpactMixin {
+  @Inject(
+      method = {"onHitEntity", "onHitBlock"},
+      at = @At("RETURN"))
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private void aeroscapes$endPoisonShot(CallbackInfo callback) {
+    MartialArchery.endPoisonShot((AbstractArrow) (Object) this);
+  }
+
   @WrapOperation(
       method = "onHitEntity",
       at =

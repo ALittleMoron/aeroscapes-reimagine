@@ -41,6 +41,15 @@ public final class TalentBudgetTest {
     caps.put("combat", ProgressionBridge.COMBAT_POINT_CAP);
     caps.put("ranger", ProgressionBridge.RANGER_POINT_CAP);
     caps.put("magic", MagicTalents.pointCap());
+    caps.put(SurvivalProgression.SKILL, SurvivalProgression.POINT_CAP);
+    require(
+        SurvivalProgression.pointsAtLevel(2, 0) == 0
+            && SurvivalProgression.pointsAtLevel(3, 0) == 1
+            && SurvivalProgression.pointsAtLevel(26, 0) == 19
+            && SurvivalProgression.pointsAtLevel(49, 0) < SurvivalProgression.POINT_CAP
+            && SurvivalProgression.pointsAtLevel(50, 0) == SurvivalProgression.POINT_CAP
+            && SurvivalProgression.pointsAtLevel(26, 37) == SurvivalProgression.POINT_CAP,
+        "Survival progress funds the first purchase, a mature build, and the complete catalogue");
     for (String bank : List.of("combat", "ranger")) {
       int cap = caps.get(bank);
       require(

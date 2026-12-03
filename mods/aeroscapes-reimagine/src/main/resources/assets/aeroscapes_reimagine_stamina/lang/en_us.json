@@ -1,0 +1,13 @@
+{
+  "aeroscapes_reimagine.stamina.handle_slip": "Your grip is slipping.",
+  "aeroscapes_reimagine.stamina.hook_slip": "Your grip on the grappling rope is slipping.",
+  "aeroscapes_reimagine.stamina.zipline_slip": "You are about to let go of the zipline.",
+  "paraglider.configuration.aeroscapes_reimagine": "Aeroscapes Reimagine",
+  "paraglider.configuration.climbing": "Climbing",
+  "paraglider.configuration.handle_grip": "Hanging from a handle",
+  "paraglider.configuration.holding_climbable": "Holding onto a climbable block",
+  "paraglider.configuration.hook_suspension": "Hanging from a grappling rope",
+  "paraglider.configuration.powered_conveyor": "Powered chain conveyor",
+  "paraglider.configuration.resting_in_shallows": "Resting in shallow water",
+  "paraglider.configuration.zipline": "Riding a zipline"
+}

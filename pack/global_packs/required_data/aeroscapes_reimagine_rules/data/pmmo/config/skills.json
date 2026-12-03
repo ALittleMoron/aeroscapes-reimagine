@@ -179,6 +179,16 @@
       "noAfkPenalty": true,
       "displayGroupName": false,
       "showInList": true
+    },
+    "survival": {
+      "maxLevel": 50,
+      "icon": "aeroscapes_reimagine:textures/gui/skills/talents/survival_trailwise.png",
+      "iconSize": 16,
+      "useTotalLevels": false,
+      "color": 9329286,
+      "noAfkPenalty": true,
+      "displayGroupName": false,
+      "showInList": true
     }
   },
   "types": {
@@ -188,7 +198,8 @@
         "combat",
         "ranger",
         "archery",
-        "magic"
+        "magic",
+        "survival"
       ],
       "color": 14921313
     },

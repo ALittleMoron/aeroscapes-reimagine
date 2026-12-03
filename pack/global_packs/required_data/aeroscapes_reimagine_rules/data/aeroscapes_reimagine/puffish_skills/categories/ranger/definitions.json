@@ -935,6 +935,32 @@
     "rewards": [],
     "cost": 2
   },
+  "poisoner_bow_shot": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_bow_shot.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_bow_shot.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/poisoner_bow_shot.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 2
+  },
   "poisoner_coating": {
     "title": {
       "translate": "puffish_skills.aeroscapes_reimagine.ranger.poisoner_coating.title"

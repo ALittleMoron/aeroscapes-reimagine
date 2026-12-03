@@ -11,6 +11,7 @@ import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.magic.PreparedAbilities;
 import dev.aeroscapes.progression.CombatDirection;
 import dev.aeroscapes.progression.ProgressionBridge;
+import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.ClassTraits;
 import dev.aeroscapes.races.Profession;
@@ -28,6 +29,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -56,6 +58,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowNockEvent;
@@ -112,6 +115,7 @@ final class MartialClassRegression {
             verifyQuickShot(session);
             verifyTripleShot(session);
             verifyTripleShotAmmo(session);
+            verifyPoisonerBow(session);
           }
           if (role == CharacterClass.WARRIOR) {
             verifyShieldShove(session);
@@ -823,6 +827,365 @@ final class MartialClassRegression {
       MartialTechniques.reset(player);
       clock.setGameTime(start);
     }
+  }
+
+  private static void verifyPoisonerBow(TestShipPlayerSession session) {
+    var player = session.player;
+    var level = player.serverLevel();
+    var clock = level.getServer().getWorldData().overworldData();
+    long start = clock.getGameTime();
+    var technique = MartialTechnique.POISONER_BOW_SHOT;
+    var bow = Items.BOW.getDefaultInstance();
+    bow.enchant(
+        level
+            .registryAccess()
+            .lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(Enchantments.INFINITY),
+        1);
+    player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+    player.getInventory().setItem(10, ItemStack.EMPTY);
+    player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+    player.setDeltaMovement(Vec3.ZERO);
+    session.look(0, 0);
+    var provider = SkillsMod.getInstance();
+    var points = ResourceLocation.parse("aeroscapes_reimagine:martial_fixture");
+    provider.setPoints(player, RANGER, points, 20, true);
+    for (String node :
+        List.of("light_weapon_handling", "poisoner_prepared_hit", "poisoner_bow_shot")) {
+      if (provider.getSkillState(player, RANGER, node).orElseThrow() != Skill.State.UNLOCKED)
+        provider.tryUnlockSkill(player, RANGER, node, false);
+      require(
+          provider.getSkillState(player, RANGER, node).orElseThrow() == Skill.State.UNLOCKED,
+          "Ranger can purchase " + node + " through its prerequisite path");
+    }
+    prepare(player, 0, technique);
+    PreparedAbilities.select(player, 0);
+    var block = BlockPos.containing(player.getX(), player.getEyeY(), player.getZ() + 5);
+    var originalBlock = level.getBlockState(block);
+    try {
+      session.receivePlayPayload(new AbilityNetwork.Cast(), "6");
+      require(
+          !player.isUsingItem() && cooldown(session, technique) == 0,
+          "Poisoner requires an ordinary physical arrow even with Infinity");
+
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW, 2));
+      castBow(session, technique);
+      bowTicks(player, 8);
+      var replacement = bow.copy();
+      player.setItemInHand(InteractionHand.MAIN_HAND, replacement);
+      bowTicks(player, 1);
+      require(!player.isUsingItem(), "Changing to an identical bow ends the native draw");
+      bowTicks(player, BowItem.MAX_DRAW_DURATION);
+      require(
+          ownedArrows(player).isEmpty()
+              && player.getOffhandItem().getCount() == 2
+              && cooldown(session, technique) == 0
+              && replacement.getDamageValue() == bow.getDamageValue(),
+          "Changing an identical bow spends no ammo, durability or cooldown");
+      player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+
+      player.getInventory().setItem(10, new ItemStack(Items.ARROW));
+      for (var special : List.of(Items.TIPPED_ARROW.getDefaultInstance(), smokeAmmo())) {
+        player.setItemInHand(InteractionHand.OFF_HAND, special);
+        session.receivePlayPayload(new AbilityNetwork.Cast(), "6");
+        require(
+            !player.isUsingItem() && cooldown(session, technique) == 0,
+            "Selected tipped or smoke ammunition stays on its own route");
+      }
+      player.getInventory().setItem(10, ItemStack.EMPTY);
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW, 2));
+
+      Consumer<EntityJoinLevelEvent> rejectArrow =
+          event -> {
+            if (event.getEntity() instanceof AbstractArrow arrow && arrow.getOwner() == player)
+              event.setCanceled(true);
+          };
+      NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, rejectArrow);
+      try {
+        castBow(session, technique);
+        bowTicks(player, BowItem.MAX_DRAW_DURATION);
+        require(
+            player.getOffhandItem().getCount() == 2
+                && cooldown(session, technique) == 0
+                && ownedArrows(player).isEmpty(),
+            "A canceled projectile spawn returns the reserved arrow and leaves cooldown ready");
+      } finally {
+        NeoForge.EVENT_BUS.unregister(rejectArrow);
+      }
+
+      verifyPoisonerArrowHits(session, technique, bow);
+
+      clock.setGameTime(clock.getGameTime() + technique.cooldownTicks() + 1);
+      level.setBlockAndUpdate(block, Blocks.STONE.defaultBlockState());
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW));
+      var missed = firePoisonerBow(session, technique);
+      require(player.getOffhandItem().isEmpty(), "A miss still spends its ordinary arrow");
+      for (int tick = 0; tick < 14; tick++) missed.tick();
+      missed.playerTouch(player);
+      require(missed.isRemoved(), "An arrow lodged in a block can be recovered normally");
+      int recoveredSlot =
+          player.getInventory().findSlotMatchingItem(Items.ARROW.getDefaultInstance());
+      require(recoveredSlot >= 0, "Pickup returns an ordinary arrow with native item components");
+      var recovered = player.getInventory().removeItem(recoveredSlot, 1);
+      player.setItemInHand(InteractionHand.OFF_HAND, recovered);
+      level.setBlockAndUpdate(block, originalBlock);
+      var target = poisonerTarget(player, 5.5);
+      try {
+        var ordinary = fullDraw(player, bow).getFirst();
+        for (int tick = 0; tick < 5 && !ordinary.isRemoved(); tick++) ordinary.tick();
+        require(
+            target.getHealth() < target.getMaxHealth() && !target.hasEffect(MobEffects.POISON),
+            "Firing a recovered arrow manually deals native damage with no poison");
+      } finally {
+        target.discard();
+      }
+    } finally {
+      level.setBlockAndUpdate(block, originalBlock);
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      MartialTechniques.reset(player);
+      clock.setGameTime(start);
+    }
+  }
+
+  private static void verifyPoisonerArrowHits(
+      TestShipPlayerSession session, MartialTechnique technique, ItemStack bow) {
+    var player = session.player;
+    var level = player.serverLevel();
+    var clock = level.getServer().getWorldData().overworldData();
+    var first = poisonerTarget(player, 5.5);
+    var second = poisonerTarget(player, 8);
+    try {
+      var old = fullDraw(player, bow).getFirst();
+      var piercingBow = bow.copy();
+      piercingBow.enchant(
+          level
+              .registryAccess()
+              .lookupOrThrow(Registries.ENCHANTMENT)
+              .getOrThrow(Enchantments.PIERCING),
+          1);
+      player.setItemInHand(InteractionHand.MAIN_HAND, piercingBow);
+      session.receivePlayPayload(new AbilityNetwork.Cast(), "6");
+      require(player.isUsingItem(), "Poisoner starts its draw while an older arrow is in flight");
+      for (int tick = 0; tick < 5 && !old.isRemoved(); tick++) old.tick();
+      require(
+          first.getHealth() < first.getMaxHealth() && !first.hasEffect(MobEffects.POISON),
+          "An ordinary arrow already in flight stays ordinary after activation");
+      first.invulnerableTime = 0;
+      bowTicks(player, BowItem.MAX_DRAW_DURATION - 1);
+      require(
+          player.isUsingItem() && player.getOffhandItem().getCount() == 2,
+          "Poisoner holds the native draw and spends nothing before full power");
+      bowTicks(player, 1);
+      var arrows = ownedArrows(player);
+      require(
+          arrows.size() == 1
+              && arrows.getFirst().isCritArrow()
+              && player.getOffhandItem().getCount() == 1
+              && cooldown(session, technique) == technique.cooldownTicks(),
+          "Poisoner automatically releases exactly one paid arrow even with Infinity");
+      var arrow = arrows.getFirst();
+      require(arrow.getPierceLevel() == 1, "Fixture bow grants native piercing");
+      for (int tick = 0; tick < 5 && !arrow.isRemoved(); tick++) arrow.tick();
+      var poison = first.getEffect(MobEffects.POISON);
+      require(
+          poison != null && poison.getAmplifier() == 0 && poison.getDuration() == 160,
+          "Direct damage inflicts eight seconds of Poison I");
+      require(
+          second.getHealth() < second.getMaxHealth() && !second.hasEffect(MobEffects.POISON),
+          "A projectile that hits two creatures can poison only the first");
+    } finally {
+      player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      first.discard();
+      second.discard();
+    }
+
+    clock.setGameTime(clock.getGameTime() + technique.cooldownTicks() + 1);
+    var shield = poisonerTarget(player, 5.5);
+    shield.setYRot(180);
+    shield.setYHeadRot(180);
+    shield.setYBodyRot(180);
+    shield.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.SHIELD));
+    shield.startUsingItem(InteractionHand.OFF_HAND);
+    for (int tick = 0; tick < 6; tick++) shield.tick();
+    require(shield.isBlocking(), "The shield fixture is actively blocking");
+    try {
+      var arrow = firePoisonerBow(session, technique);
+      for (int tick = 0; tick < 4 && !arrow.isRemoved(); tick++) arrow.tick();
+      require(
+          arrow.getDeltaMovement().z < 0
+              && shield.getHealth() == shield.getMaxHealth()
+              && !shield.hasEffect(MobEffects.POISON),
+          "A fully blocked arrow bounces and cannot poison the shield holder");
+      shield.stopUsingItem();
+      arrow.setPos(shield.getX(), shield.getY() + 0.5, shield.getZ() - 2);
+      arrow.setDeltaMovement(0, 0, 3);
+      shield.invulnerableTime = 0;
+      arrow.tick();
+      require(
+          shield.getHealth() < shield.getMaxHealth() && !shield.hasEffect(MobEffects.POISON),
+          "A bounced arrow carries no poison to a later hit");
+    } finally {
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      shield.discard();
+    }
+
+    clock.setGameTime(clock.getGameTime() + technique.cooldownTicks() + 1);
+    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW));
+    var undead = opponent(player, 0, 5.5);
+    try {
+      var arrow = firePoisonerBow(session, technique);
+      for (int tick = 0; tick < 5 && !arrow.isRemoved(); tick++) arrow.tick();
+      require(
+          undead.getHealth() < undead.getMaxHealth()
+              && !undead.hasEffect(MobEffects.POISON)
+              && player.getOffhandItem().isEmpty(),
+          "An immune target still takes native arrow damage and the shot costs an arrow");
+    } finally {
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      undead.discard();
+    }
+
+    clock.setGameTime(clock.getGameTime() + technique.cooldownTicks() + 1);
+    verifyPoisonerDeflection(session, technique);
+
+    clock.setGameTime(clock.getGameTime() + technique.cooldownTicks() + 1);
+    verifyPoisonerResistanceAfterReload(session, technique);
+  }
+
+  private static void verifyPoisonerDeflection(
+      TestShipPlayerSession session, MartialTechnique technique) {
+    var player = session.player;
+    var level = player.serverLevel();
+    var breeze = EntityType.BREEZE.create(level);
+    require(breeze != null, "Create a Breeze for native arrow deflection");
+    breeze.setNoAi(true);
+    breeze.setNoGravity(true);
+    breeze.setPos(player.position().add(0, 0, 5.5));
+    require(level.addFreshEntity(breeze), "Register the Breeze");
+    try {
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW));
+      var arrow = firePoisonerBow(session, technique);
+      for (int tick = 0; tick < 4 && arrow.getDeltaMovement().z > 0; tick++) arrow.tick();
+      require(
+          arrow.getDeltaMovement().z < 0
+              && !arrow.isRemoved()
+              && breeze.getHealth() == breeze.getMaxHealth(),
+          "The Breeze reverses the shot through native projectile deflection");
+      breeze.discard();
+      var target = poisonerTarget(player, 5.5);
+      try {
+        arrow.setPos(target.getX(), target.getY() + 0.5, target.getZ() - 2);
+        arrow.setDeltaMovement(0, 0, 3);
+        arrow.tick();
+        require(
+            target.getHealth() < target.getMaxHealth() && !target.hasEffect(MobEffects.POISON),
+            "A native deflection spends the payload before a later damaging hit");
+      } finally {
+        target.discard();
+      }
+    } finally {
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      breeze.discard();
+    }
+  }
+
+  private static void verifyPoisonerResistanceAfterReload(
+      TestShipPlayerSession session, MartialTechnique technique) {
+    var shooter = session.player;
+    var level = shooter.serverLevel();
+    var server = level.getServer();
+    boolean previousPvp = server.isPvpAllowed();
+    TestShipPlayerSession defender;
+    ProgressionRegression.listPlayer(level, shooter, false);
+    try {
+      defender =
+          TestShipPlayerSession.create(
+              level,
+              UUID.randomUUID(),
+              "PoisonResistance",
+              shooter.position().add(0, 0, 5.5),
+              null);
+    } finally {
+      ProgressionRegression.listPlayer(level, shooter, true);
+    }
+    try (defender) {
+      var target = defender.player;
+      ProgressionRegression.listPlayer(level, target, true);
+      server.setPvpAllowed(true);
+      try {
+        target.setNoGravity(true);
+        PlayerLifecycleEvents.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(target));
+        require(
+            RaceIdentity.choose(
+                target,
+                Race.HUMAN,
+                0,
+                CharacterClass.WARRIOR,
+                CharacterClass.WARRIOR.starters().getFirst(),
+                Profession.BLACKSMITH,
+                "material_repair"),
+            "Choose the defender's character");
+        var provider = SkillsMod.getInstance();
+        var tree = SurvivalProgression.CATEGORY;
+        provider.setPoints(
+            target, tree, ResourceLocation.parse("aeroscapes_reimagine:poison_fixture"), 6, true);
+        for (String talent : List.of("trailwise", "poison_1", "poison_2")) {
+          provider.tryUnlockSkill(target, tree, talent, false);
+          require(
+              provider.getSkillState(target, tree, talent).orElseThrow() == Skill.State.UNLOCKED,
+              "Defender buys " + talent);
+        }
+        for (int tick = 0; tick < 60; tick++) target.tick();
+        target.setHealth(target.getMaxHealth());
+
+        shooter.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW));
+        var arrow = firePoisonerBow(session, technique);
+        require(shooter.getOffhandItem().isEmpty(), "The paid shot spends its one ordinary arrow");
+        var savedArrow = arrow.saveWithoutId(new CompoundTag());
+        arrow.discard();
+        MartialTechniques.reset(shooter);
+        var restored = EntityType.ARROW.create(level);
+        require(restored != null, "Create a native arrow to reload the paid shot");
+        restored.load(savedArrow);
+        require(level.addFreshEntity(restored), "Reload the arrow while still in flight");
+        for (int tick = 0; tick < 4 && !restored.isRemoved(); tick++) restored.tick();
+
+        var poison = target.getEffect(MobEffects.POISON);
+        require(
+            target.getHealth() < target.getMaxHealth()
+                && poison != null
+                && poison.getAmplifier() == 0
+                && poison.getDuration() == 96,
+            "The reloaded paid shot damages the defender and both Survival ranks shorten Poison I");
+      } finally {
+        ownedArrows(shooter).forEach(AbstractArrow::discard);
+        server.setPvpAllowed(previousPvp);
+        ProgressionRegression.listPlayer(level, target, false);
+      }
+    }
+  }
+
+  private static AbstractArrow firePoisonerBow(
+      TestShipPlayerSession session, MartialTechnique technique) {
+    castBow(session, technique);
+    bowTicks(session.player, BowItem.MAX_DRAW_DURATION);
+    var arrows = ownedArrows(session.player);
+    require(
+        arrows.size() == 1 && cooldown(session, technique) == technique.cooldownTicks(),
+        "A launched Poisoner shot starts cooldown with one native arrow");
+    return arrows.getFirst();
+  }
+
+  private static Pig poisonerTarget(ServerPlayer player, double distance) {
+    var target = new Pig(EntityType.PIG, player.serverLevel());
+    target.setNoAi(true);
+    target.setNoGravity(true);
+    target.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100);
+    target.setHealth(100);
+    target.setPos(player.position().add(0, 0.8, distance));
+    require(player.serverLevel().addFreshEntity(target), "Register a poison-vulnerable fixture");
+    return target;
   }
 
   private static ItemStack smokeAmmo() {
