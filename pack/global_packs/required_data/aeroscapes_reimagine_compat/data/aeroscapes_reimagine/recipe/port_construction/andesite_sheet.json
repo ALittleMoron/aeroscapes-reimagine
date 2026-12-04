@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "createcasing:andesite_sheet"
+    },
+    {
+      "item": "vintageimprovements:andesite_sheet"
+    }
+  ],
+  "result": {
+    "id": "createdeco:andesite_sheet",
+    "count": 1
+  }
+}

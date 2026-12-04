@@ -4,6 +4,14 @@ description: Version history.
 status: available
 ---
 
+## 0.19.0
+
+- Build independent wheeled, tracked and walking vehicles with their own parts. Wheel sounds follow the road surface.
+- Build a cargo boat with floaters and unload at a shore or a player-built dock.
+- Move goods between floors on a cargo lift and drive a docked winch from a shore shaft.
+- Finish ports and vehicles with metal walkways, handrails, lamps and folding or sliding doors.
+- Repeat bridge and pier sections from a pattern using survival materials, and supply building projects with shaft-powered cobblestone production.
+
 ## 0.18.0
 
 - Shape airship hulls with slopes and panels, and build glazed cabins with matching doors and hatches.

@@ -1,0 +1,12 @@
+name = "SnAssets Library - General"
+filename = "snassets-1.0.3.jar"
+side = "client"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/9094/847/snassets-1.0.3.jar"
+hash-format = "sha512"
+hash = "eb4045828020fe6422bc6d78f1075dcb9c0ed493fa3828f951b0859ba06c914631853675982d7e24d522937d3b00146f7e076f7df3d384f30475d3824abfb485"
+
+[update.curseforge]
+project-id = 1592344
+file-id = 9094847

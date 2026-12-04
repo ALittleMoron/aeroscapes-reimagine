@@ -311,6 +311,26 @@ public final class WorldgenRegression {
       LOGGER.info("Steam disk persistence regression passed: {}", steamSave);
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.portWatercraft")) {
+      PortWatercraftRegression.start(level);
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.portWatercraftRecipes")) {
+      PortWatercraftRegression.verifyRecipes(level);
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.constructionSupply")) {
+      ConstructionSupplyRegression.start(level);
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.groundVehicleRecipes")) {
+      GroundVehicleRecipesRegression.verify(level);
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.patternSupply")) {
+      PatternSupplyRegression.start(level);
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.workshopConstruction")) {
       WorkshopConstructionRegression.start(level);
       return;

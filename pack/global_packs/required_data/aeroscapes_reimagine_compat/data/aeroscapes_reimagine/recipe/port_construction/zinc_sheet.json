@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": [
+    {
+      "item": "createcasing:zinc_sheet"
+    },
+    {
+      "item": "vintageimprovements:zinc_sheet"
+    }
+  ],
+  "result": {
+    "id": "createdeco:zinc_sheet",
+    "count": 1
+  }
+}

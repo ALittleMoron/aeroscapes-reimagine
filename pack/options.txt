@@ -48,3 +48,13 @@ key_key.pmmo.addVein:key.keyboard.unknown
 key_key.pmmo.subVein:key.keyboard.unknown
 key_key.pmmo.cyclevein:key.keyboard.unknown
 key_iris.keybind.toggleShaders:key.keyboard.unknown
+key_key.dashpanels.hold_move_camera:key.keyboard.f6
+key_key.dashpanels.hold_to_open_wiki:key.keyboard.f7
+key_key.let_it_walk.raise:key.keyboard.period
+key_key.let_it_walk.lower:key.keyboard.comma
+key_key.let_it_walk.lean:key.keyboard.right.alt
+key_key.let_it_walk.lean_mode:key.keyboard.right.control
+key_key.let_it_walk.flight:key.keyboard.unknown
+key_key.let_it_walk.dash:key.keyboard.end
+key_key.let_it_walk.grab:key.keyboard.insert
+key_key.let_it_walk.crab:key.keyboard.delete

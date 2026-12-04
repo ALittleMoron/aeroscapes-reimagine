@@ -1121,6 +1121,47 @@
     "origin": "Owner-approved 0.6.0 sky liveliness; unchanged official Modrinth file"
   },
   {
+    "slug": "azimuth",
+    "name": "Azimuth API",
+    "project_id": "RpH8tmT1",
+    "version_id": "dxtZVosY",
+    "version": "1.4.10",
+    "filename": "azimuth-1.4.10.jar",
+    "sha1": "911e255bd09a6bcb2ca85ea172d1812e0f4665f1",
+    "sha512": "29d2ee1b146d91047bc265a4902d43c20a825005921aeb9c7c4e96be0ae880b1bc842ca5e2b9c607dc46bede744ab023dc5ba8876ac8892f06d3550637819349",
+    "file_size": 143818,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Both-side support library required by Bits n Bobs. The official metadata names the mod Azimuth API, with the native ID azimuth."
+  },
+  {
     "slug": "badoptimizations",
     "name": "BadOptimizations",
     "project_id": "g96Z4WVZ",
@@ -1271,6 +1312,48 @@
     },
     "dependency_note": "Provider labels both sides required; actual NeoForge entry point is empty, rendering subscribers are Dist.CLIENT and the only active ItemRenderer mixin is client-scoped. Client-only installation supplies book appearance without a dedicated-server dependency or new gameplay registry.",
     "artifact_license": "Native JAR declares Apache-2.0; provider project retains ARR and artwork/platform terms. Do not infer a blanket Apache artwork grant."
+  },
+  {
+    "slug": "bellsandwhistles",
+    "name": "Create: Bells & Whistles",
+    "project_id": "gJ5afkVv",
+    "version_id": "w0mifib8",
+    "version": "v0.4.7-1.21.1",
+    "filename": "bellsandwhistles-0.4.7-1.21.1.jar",
+    "sha512": "482ee096477b89ed8ec5ce008a4a8ac0ae853079a4f5ce16ad0e0dd9b2eb12b3326f17acaaca1eae0bc51ad238f4e51c8d5b93ded71fe7240717ac8600041c59",
+    "sha1": "85944080f8bd47dad64a8193a70662cd9ddbb200",
+    "file_size": 193619,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "url": null
+    },
+    "source_url": "https://github.com/sudoLev/BellsAndWhistlesMod",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 engineering addition; unchanged official Modrinth file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "embedded_license": "GPL-3.0",
+    "native_route_note": "Posable headlights, grab rails, folding and sliding doors for vehicles. NeoForge [21.0.0-beta,), Minecraft [1.21,1.21.2), Create [6.0.2,6.1.0)."
   },
   {
     "slug": "better-advancements",
@@ -1807,6 +1890,71 @@
     "project_id": "DAXbR0Wj",
     "status": "deferred",
     "reason": "Beta bridge-dependent biome filtering; replace required mappings with native data."
+  },
+  {
+    "slug": "bits-n-tracks-ce",
+    "name": "Create: Bits 'n' Tracks Community Edition",
+    "project_id": "g9koB07q",
+    "version_id": "8PAIGbq2",
+    "version": "3.0.4",
+    "filename": "bits_n_tracks-3.0.4.jar",
+    "sha512": "a09f2a94d522b043536e8241266fd6d937fb30df7fc7f3d43bca65596ac023b14462e4a989ae7aa5154c484c41c4a1cbfac6b7fd98dcc26e5a53805454b63ee2",
+    "sha1": "d6f115d64b1f8885bd71cb317f78ef742b4c60eb",
+    "file_size": 1289436,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GNU General Public License v3.0 only",
+      "url": "https://raw.githubusercontent.com/Atmerek/bits-n-tracks-ce/refs/heads/main/LICENSE"
+    },
+    "source_url": "https://github.com/Atmerek/bits-n-tracks-ce",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "T9PomCSv",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "wYkiNwv2",
+        "file_name": null,
+        "dependency_type": "incompatible"
+      },
+      {
+        "version_id": null,
+        "project_id": "oWaK0Q19",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "T8bvmqVZ",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Uses Bits n Bobs 2.3.5 flanged wheels, belt and tread running gear, and suspension. Native ranges cover Create 6.0.10, Sable 2.0.6 and Aeronautics 1.3.2."
   },
   {
     "slug": "blockui",
@@ -3724,15 +3872,20 @@
     "slug": "create-bits-n-bobs",
     "name": "Create: Bits 'n' Bobs",
     "project_id": "T8bvmqVZ",
-    "version_id": "XKDQlGJW",
-    "version": "0.0.44",
-    "filename": "bits_n_bobs-0.0.44.jar",
-    "sha512": "147a2d2067918e8e3a70565c7f9a3a08c7040aedf767d31bc646343d2ef3701e3eab1bb4681a4adde1e8c7f8068daeb3170db575edfbc129fa09718d7ac7bc98",
+    "version_id": "g9Lmjjc5",
+    "version": "2.3.5",
+    "filename": "bits_n_bobs-2.3.5.jar",
+    "sha512": "33aaa835f1b1774a2b2f14ed6015efdf47a5b3827e702814c651ccde08ef5fda7572f6734c3b0f136795b45972a153c8dfe330df708b6487e58e18a29c689cb8",
+    "sha1": "50119ba6849f2b165ab692ab312dbe4867444ac0",
+    "file_size": 2433531,
     "release_type": "release",
     "side": "both",
     "kind": "mod",
     "loaders": [
       "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
     ],
     "license": {
       "id": "MIT",
@@ -3746,15 +3899,81 @@
         "project_id": "LNytGWDc",
         "file_name": null,
         "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "sHO3MhQx",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "RpH8tmT1",
+        "file_name": null,
+        "dependency_type": "required"
       }
     ],
     "status": "included",
-    "origin": "Aeroscapes 1.0.8",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Upgrades the existing 0.0.44 pin to the version required by Bits n Tracks CE. Native optional Create Encased, Design n Decor and Create Connected overlap settings apply. Embeds Sable Companion 1.4.2, compatible with the already resolved 1.6.0."
+  },
+  {
+    "slug": "create-cobblestone",
+    "name": "Create Cobblestone",
+    "project_id": "ihpnEd80",
+    "version_id": "yJiZnWZD",
+    "version": "1.5.1+neoforge-1.21.1-160",
+    "filename": "createcobblestone-1.5.1+neoforge-1.21.1-160.jar",
+    "sha512": "86e87569446e78ac6bd73a8911e7ccbb3c8e97dfcdf1fc5842fc3c90d77f88c0023a207321e6e476d9053e23c7bcc7e47f080269973ee4d34de886f1c31cb853",
+    "sha1": "b8c4bb988a38a733258ff7c882c873f07df4aaa1",
+    "file_size": 573579,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
     "game_versions": [
       "1.21.1"
     ],
-    "sha1": "2d577eb7e47b860fc32e4ebd33405715252c5072",
-    "file_size": 1613264
+    "license": {
+      "id": "CC0-1.0",
+      "name": "Creative Commons Zero v1.0 Universal",
+      "url": null
+    },
+    "source_url": "https://github.com/StickyPiston-development/CreateCobblestone",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "F2XXc3ws",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "lhGA9TYQ",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 engineering addition; unchanged official Modrinth file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "embedded_license": "CC0 1.0 Universal",
+    "native_route_note": "Kinetically driven construction-stone supply. NeoForge [21,), Minecraft [1.21.1], Create [6.0.0,6.1). Architectury API is already pinned. The optional deepslate generation datapack is outside this integration."
   },
   {
     "slug": "create-connected",
@@ -3803,6 +4022,41 @@
     },
     "embedded_license": "GNU Affero General Public License v3.0",
     "native_route_note": "NeoForge [21.1.200,), Minecraft [1.21.1,1.22), Create [6.0.10,). Optional JEI is already installed."
+  },
+  {
+    "slug": "create-deco",
+    "name": "Create Deco",
+    "project_id": "sMvUb4Rb",
+    "version_id": "qrcMVoBD",
+    "version": "2.1.3",
+    "filename": "createdeco-2.1.3.jar",
+    "sha512": "c536662f9d47ad57a37419165ded14835b23ad6c3e82a920298ecd7ee074244b0b6062ef9cc7ea4501ddd35919a840faccd7fc64e43eb8df31e12076681c3c0d",
+    "sha1": "93d9eff58b46c6953e907d071e6be4e3ce07be38",
+    "file_size": 3328498,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/talrey/CreateDeco",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 engineering addition; unchanged official Modrinth file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "embedded_license": "All Rights Reserved",
+    "native_route_note": "Dock walkways, rails, supports and sheet-metal finishes. NeoForge [21.1.209,), Minecraft [1.21.1], Create [6.0.7,6.1.0). The embedded descriptor and CurseForge say All Rights Reserved while Modrinth says MIT. Uses the official intact file through provider downloads."
   },
   {
     "slug": "create-design-n-decor",
@@ -4116,6 +4370,90 @@
     "native_route_note": "Minecraft[1.21.1], NeoForge[21.1.219,), Create[6.0.9,6.1.0); client optional JEI[19.27.0.336,) and Jade[15.10.5+neoforge,) are satisfied by the existing pins. The version API references another Create6.0.10 build; the actual descriptor range accepts the unchanged selected Create pin."
   },
   {
+    "slug": "create-offroad-narrow-roads",
+    "name": "Create Offroad: Narrow Roads",
+    "project_id": "SFV6RPwE",
+    "version_id": "aaIULYZb",
+    "version": "0.5.1",
+    "filename": "offroadstepup-0.5.1.jar",
+    "sha512": "cadf2f05f6e40075526ca256895021e5e4f6d0709975805da53f635a0845f2be8dc13a3ab3b5ca9d3726c36bb677371d4eb8daa3ccf2143d9881dee985c7fecc",
+    "sha1": "7c1933962a57de032010a437ec76dfd565901541",
+    "file_size": 347149,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "project_id": "oWaK0Q19",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Adds compact, centered and lateral wheel mounts and a tiny tire. Uses Offroad 1.3.2 from the Aeronautics bundle and embeds Sable Companion 1.6.0. The Modrinth listing says MIT and the exact JAR descriptor says All Rights Reserved. Linked upstream bytes are unchanged.",
+    "distribution_note": "The Modrinth listing declares MIT while the native JAR declares All Rights Reserved without a bundled license. The pack links to the unchanged official download."
+  },
+  {
+    "slug": "create-pattern-schematics",
+    "name": "Create: Pattern Schematics",
+    "project_id": "cpqKG67r",
+    "version_id": "VSJhIkG2",
+    "version": "2.0.10",
+    "filename": "create_pattern_schematics-2.0.10.jar",
+    "sha512": "c55e7d708aab59990ea123b32b5ecca3cdd8a0409e441257e87ac2bc414c15a4976ed06fb4aea3f4c216c4951f519295bb111c896642fd80520bcfc9227e24ee",
+    "sha1": "e3dea574c3b3d590444796a42e8f7456280b1063",
+    "file_size": 221764,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/cakeGit/Pattern-Schematics-Multiloader",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 engineering addition; unchanged official Modrinth file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "embedded_license": "All Rights Reserved",
+    "native_route_note": "Repeated pier and bridge sections through Create schematic tools. The published 2.0.10 fixes compatibility with the Create 6.0.7 API. NeoForge [21.0.0,), Minecraft [1.21.1], Create [6.0.1,6.1.0). The embedded descriptor says All Rights Reserved while Modrinth says MIT. Uses the official intact file through provider downloads."
+  },
+  {
     "slug": "create-ratatouille",
     "name": "Create Ratatouille",
     "project_id": "XM0ifg8q",
@@ -4156,6 +4494,66 @@
     ],
     "sha1": "1d4fc95a34bd9c18babc08be7e23100ddb9d05cd",
     "file_size": 917618
+  },
+  {
+    "slug": "create-rolling-tones",
+    "name": "Create: Rolling Tones",
+    "project_id": "eMSbM34C",
+    "version_id": "6QNmBE48",
+    "version": "rolling_tones_0.2.2",
+    "filename": "rolling-tones-0.2.2.jar",
+    "sha1": "d70d0ad8f1dc00ffba316db953d151c793f02675",
+    "sha512": "737f119adaa07b0d885bc72705b0220d575f6ffc0d17f85f402bacee7ab4c2a0560bf65d77135fd85609510eb2526664e6e179b37eb64c029747cfe93fda0494",
+    "file_size": 120235,
+    "release_type": "release",
+    "side": "client",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-only",
+      "name": "GNU General Public License v3.0 only",
+      "url": null
+    },
+    "source_url": "https://github.com/SnailPerson/Create-Rolling-Tones",
+    "dependencies": [
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "T9PomCSv",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "oWaK0Q19",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "curseforge:1592344",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "unsupported"
+    },
+    "native_route_note": "Client sound library consumer. GPL-3.0-only code and All Rights Reserved assets in the built descriptor. The optional tracks integration targets mod ID tracks, which differs from Bits n Tracks CE (bits_n_tracks).",
+    "distribution_note": "The JAR separately reserves rights to assets. The pack links to the unchanged official download."
   },
   {
     "slug": "create-simulated-additions",
@@ -4279,6 +4677,59 @@
       "source_comparison": "All24recipes and the heat/engine accounting paths compared with exact binary resources and bytecode; no full binary rebuild claimed.",
       "corresponding_source": "pack/licenses/steampowered-3.2.1-corresponding-source.zip",
       "source_sha256": "84869202f60c11ae312f75060f40b2fbf4e867c948515e63a29784b3b6044d2d"
+    }
+  },
+  {
+    "slug": "create-subelevators",
+    "name": "Create: SubElevators",
+    "project_id": "curseforge:1798221",
+    "version_id": "9556678",
+    "version": "1.0.0",
+    "filename": "create-subelevators-neoforge-1.21.1-1.0.0.jar",
+    "sha512": "1409b18ea79b076cab3ccee40f64fbeada3d6e66ab361af8de956da97eb38cfa1e6b74b8dcba815877fa8d6fbe9c282771504c02e9d13cb3835e661a569f9a38",
+    "sha1": "331700bca16db18b0ed3fcc7b9b0fccdae05a01c",
+    "file_size": 72498,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "T9PomCSv",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 vehicle and port additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "The Zinc Elevator Pulley requires Create [6.0.10,6.1.0) and Sable [2.0.0,3.0.0), both covered by the pack pins. The provider ships the MIT notice and credits adapted Create code and assets.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 1798221,
+      "file_id": 9556678,
+      "url": "https://mediafilez.forgecdn.net/files/9556/678/create-subelevators-neoforge-1.21.1-1.0.0.jar"
     }
   },
   {
@@ -4698,6 +5149,53 @@
     "project_id": "PHfxYsDH",
     "status": "deferred",
     "reason": "Fabric-only mob-cap/persistence changes are not required for island generation."
+  },
+  {
+    "slug": "dashpanels",
+    "name": "Dashpanels",
+    "project_id": "xZJfGh82",
+    "version_id": "aH1Oe6Kk",
+    "version": "2.1+neoforge1.21.1",
+    "filename": "dashpanels-2.1+neoforge1.21.1.jar",
+    "sha512": "aecba4c55d94852919a2afb8aa717001900df8a5bac395ad5858545b4bdf95a8f37fd6ee99254746e65f0999fb30aaa2029fab13ca1efb82a0da9dccc718cd98",
+    "sha1": "2d8b1f07b0ef3f24610324ec3e594edf356b8f36",
+    "file_size": 891155,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/BoxxedDev/control-panels",
+    "dependencies": [
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": "Nfh3zmbE",
+        "project_id": "K0NYarUG",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Analogue control modules for Let it Walk! Retains bundled Sable Companion 1.6.0. The loader uses the separately pinned Fancy Tab Sections 6.2.1 API to avoid discovering the stale nested wdUtils descriptor. ComputerCraft remains optional."
   },
   {
     "slug": "delightful-creators",
@@ -6260,6 +6758,40 @@
     "project_id": "Wq5SjeWM",
     "status": "deferred",
     "reason": "Reference branding/menu state is replaced by the standard game menu."
+  },
+  {
+    "slug": "fancytabsections",
+    "name": "Fancy Tab Sections",
+    "project_id": "K0NYarUG",
+    "version_id": "Nfh3zmbE",
+    "version": "6.2.1-NEOFORGE-1.21.1",
+    "filename": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+    "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
+    "sha512": "2a1a33794e7677f9bf259e3ef38bfaa895fbaf86491125628f27d0f3964e70fdc1a10c39829fb0453500f15b328f7a2a3ce4a347d67ceb7ee56ca6f06ef7d6cc",
+    "file_size": 89474,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/MC-Expanded/Fancy-Tabs-Sections",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Official library upgrade for the bundled Dashpanels dependency in 0.19.0.",
+    "provider_environment": {
+      "client": "required",
+      "server": "unsupported"
+    },
+    "native_route_note": "Dashpanels 2.1 already resolves Fancy Tab Sections on both sides via Jar-in-Jar. The standalone upstream 6.2.1 overrides its 6.0 embed, preserves the Dashpanels API, and removes the wdUtils dependency whose 1.2 descriptor advertises an absent access transformer."
   },
   {
     "slug": "farmers-croptopia",
@@ -8677,6 +9209,67 @@
     "status": "included",
     "origin": "Owner-selected QoL batches 1A/1B for 0.2.2",
     "native_route_note": "Keep native tooltip scrolling NEVER and width/height limits0; Smart Tooltip Scroll owns scrolling. Provider JAR is unchanged; independently authored UI supplements and the shared display adapter belong to the owned mod."
+  },
+  {
+    "slug": "let-it-walk",
+    "name": "Let it Walk!",
+    "project_id": "curseforge:1780503",
+    "version_id": "9867986",
+    "version": "1.0.0",
+    "filename": "let_it_walk-1.0.0.jar",
+    "sha512": "4ebb8a41be7a06e3ac348dd8218dae5d00a17a4cace2d6a14cef4479c8bcaf1eede59b94a3988676662db280cd8b8a99bfaae520be47447b811fbd185b7dc890",
+    "sha1": "dd12570531aa60466067c677ae0da29bb7200ca5",
+    "file_size": 1177338,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "All Rights Reserved",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "project_id": "T9PomCSv",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "xZJfGh82",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Exact research file and only published version with required Dashpanels integration. Native walkers use Sable 2.x and Dashpanels 2.1+. Optional Create 6.0.10 recipes are enabled by the existing pin.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 1780503,
+      "file_id": 9867986,
+      "url": "https://mediafilez.forgecdn.net/files/9867/986/let_it_walk-1.0.0.jar"
+    },
+    "distribution_note": "Link to the unmodified official CurseForge CDN file.",
+    "exception": "The owner approved exact CurseForge beta file 9867986 for the 0.19.0 Dashpanels-controlled four-leg walker. The author currently publishes only beta files."
   },
   {
     "slug": "lever-drugster",
@@ -11334,6 +11927,48 @@
     "file_size": 12986135
   },
   {
+    "slug": "sable-floaters",
+    "name": "Sable: Floaters",
+    "project_id": "kjqs1O8F",
+    "version_id": "PjmCUp0h",
+    "version": "1.0.1",
+    "filename": "sablefloaters-1.0.1.jar",
+    "sha512": "e50954360759db69c346375759316326e60bd796b8819ec1743060c8dec2525e9f988df453409826866b732cc5f7ddf0479ff62a6c29a9b7d52ceab6bc17d3a6",
+    "sha1": "3ac14a9a2318e27c929d97bd7806eb3f1371fdfb",
+    "file_size": 32779,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "All Rights Reserved",
+      "url": null
+    },
+    "source_url": "https://github.com/MrPavl1nus/Sable-Floaters",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "T9PomCSv",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 vehicle and port additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "The published 1.0.1 release keeps the embedded mod version at 1.0.0. Its descriptor requires NeoForge 21.1.228 or newer. Sable is required by Modrinth metadata and the exact physics callback uses the pinned Sable 2.0.6 API. Lift is applied only if the floater samples a nonempty world fluid.",
+    "distribution_note": "The export links to the unchanged publisher download. No redistribution grant for bundling the JAR is relied on."
+  },
+  {
     "slug": "saplanting",
     "name": "Saplanting",
     "project_id": "Vo4uFiz0",
@@ -11929,6 +12564,47 @@
     "reason": "Owner declined this option in the bounded miscellaneous-content selection; historical technical evidence is not an installation queue."
   },
   {
+    "slug": "snassets",
+    "name": "SnAssets Library - General",
+    "project_id": "curseforge:1592344",
+    "version_id": "9094847",
+    "version": "1.0.3",
+    "filename": "snassets-1.0.3.jar",
+    "sha1": "7ec3bc42fc78129548c3d873a675add1e05bba92",
+    "sha512": "eb4045828020fe6422bc6d78f1075dcb9c0ed493fa3828f951b0859ba06c914631853675982d7e24d522937d3b00146f7e076f7df3d384f30475d3824abfb485",
+    "file_size": 35789690,
+    "release_type": "release",
+    "side": "client",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "supported",
+      "server": "supported"
+    },
+    "native_route_note": "Client sound library required by Rolling Tones. Official 1.0.3 adds pack.mcmeta and preserves the 1.0.2 sound paths.",
+    "source": {
+      "type": "curseforge",
+      "project_id": 1592344,
+      "file_id": 9094847,
+      "url": "https://mediafilez.forgecdn.net/files/9094/847/snassets-1.0.3.jar"
+    },
+    "distribution_note": "The author permits public or private modpacks to reference an unchanged official Modrinth or CurseForge download."
+  },
+  {
     "slug": "snow-under-trees",
     "name": "Snow Under Trees",
     "project_id": "Q3vyMuj2",
@@ -12500,6 +13176,47 @@
     },
     "distribution_note": "The GitHub archive references the exact unchanged publisher download. Modrinth and CurseForge publication remain disabled.",
     "exception": "Exact NeoForge beta within the selected MineColonies range. This file matched the settlement coexistence bench."
+  },
+  {
+    "slug": "struts",
+    "name": "Strut Your Stuff (Struts)",
+    "project_id": "sHO3MhQx",
+    "version_id": "BOTN7zzN",
+    "version": "1.3.1",
+    "filename": "struts-1.3.1.jar",
+    "sha1": "131663d29e0dd944e03299b35bda18aefacd1932",
+    "sha512": "f7c9c3b66c926c163a8c747d3b50c45589f1796711bc9de0e3bb3f024cb18a552e9b7df6e667b813d12aba50377a39a1cd80a493925f164deb89c8a9dc709f49",
+    "file_size": 216678,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "5lpsZoRi",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 island vehicles and ports; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Both-side strut library required by Bits n Bobs, with a native Sable Companion copy. The baseline already resolves Sable Companion 1.6.0."
   },
   {
     "slug": "subtle-effects",
@@ -13426,6 +14143,54 @@
       ]
     },
     "embedded_license": "MIT"
+  },
+  {
+    "slug": "vs-sable-hose-connectors",
+    "name": "VS / Sable Hose Connectors",
+    "project_id": "YaZEkFmd",
+    "version_id": "2UHpqeLs",
+    "version": "0.2.2",
+    "filename": "VS-Sable-HoseConnectors-0.2.2-1.21.1.jar",
+    "sha512": "601e1ba5f4d25cba01bf1cfce3e55cf5ecae0f14f7b1a072742a30f59af769636edf83c49ec0eb1a4ea67a5478687df69400bfe96f48ad136c92f09923b8f9ea",
+    "sha1": "c7bcae645d9c505b2bb68c97648008c65cd69621",
+    "file_size": 2088408,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/M-K2525/VS_Hose_Connectors",
+    "dependencies": [
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "T9PomCSv",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.19.0 vehicle and port additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "The descriptor requires Create [6.0.9,6.1.0). Use its reflective Sable route for sublevel coordinates and native Create kinetic propagation for Chain Connectors. The existing Sable and Create pins expose the targeted signatures. The Valkyrien Skies, TFMG, Power Grid and CC: Tweaked integrations are optional and unused here.",
+    "provider_dependencies": []
   },
   {
     "slug": "wakes-reforged",

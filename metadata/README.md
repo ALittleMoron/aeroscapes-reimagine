@@ -14,6 +14,46 @@ listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
 The companion uses SWAY's public block registration to extend the existing
 plant behavior to BetterNether, Luminous: Nether and BetterEnd.
 
+## Island vehicles and ports in 0.19.0
+
+Offroad: Narrow Roads supplies wheel mounts and a compact tire for the bundled
+Offroad module. Rolling Tones and its SNAssets library run on the client for
+surface-dependent wheel audio. Bits ’n’ Tracks Community Edition uses Bits ’n’
+Bobs 2.3.5 with Azimuth and Struts. Dashpanels provides analogue controls for
+Let It Walk! The approved experimental pin is the original Let It Walk! 1.0.0
+CurseForge file 9867986, which requires Sable 2 and Dashpanels 2.1 or later.
+
+Sable: Floaters samples fluid in the world to apply buoyancy to an assembled
+boat. Create: SubElevators uses Sable moving platforms with Create kinetics.
+VS / Sable Hose Connectors supplies the rotational shore link. Native Create
+Simulated handles docked item and fluid transfers.
+
+Create Deco supplies port walkways, stairs and barriers. Create: Bells & Whistles
+adds vehicle lamps, handrails and metro panels. The pinned file contains metro-door
+assets without registered door items. Use the registered Copycats+ folding and
+sliding doors and apply the full metro casing as the finish. Create: Pattern Schematics 2.0.10
+includes the publisher’s fixes for the recent Create 6 API. Create Cobblestone
+uses the installed Architectury API and adds a kinetic stone supply.
+
+Struts 1.3.1 preserves the dedicated-server collision fixes. The pack's
+discovery service checks the original JAR hash and moves its RenderSystem
+accessor to the client list. Fancy Tab Sections 6.2.1 provides the API
+Dashpanels uses. The discovery overlay removes the old Fancy Tab Sections
+entry from Dashpanels’ nested dependency index so NeoForge does not load its
+wdUtils subtree. The bundled Sable Companion and the provider JAR stay intact.
+
+The pack references the original binaries. The Narrow Roads, Create Deco and
+Pattern Schematics JAR descriptors reserve rights while their project pages
+list MIT. The pack keeps the provider files intact and uses independently
+authored compatibility resources.
+
+The held Pattern Schematics, vehicle tools, running-gear models and Island
+Atlas HUD sprites use original geometry
+and artwork composed by a deterministic script from explicit shapes, colours
+and pixel positions. The inventory icons still use the original provider
+references. The owned language resources distinguish adjustable Design n’
+Decor catwalks from Create Deco's catwalk, stair and railing system.
+
 ## Airship hulls and cabins in 0.18.0
 
 [Copycats+ 3.0.11](https://modrinth.com/mod/copycats/version/zLlVJXf0)

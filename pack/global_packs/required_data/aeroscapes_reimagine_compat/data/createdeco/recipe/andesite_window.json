@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "A": {
+      "tag": "c:ingots/andesite_alloy"
+    },
+    "G": {
+      "tag": "c:glass_blocks/colorless"
+    }
+  },
+  "pattern": [
+    " A",
+    "AG",
+    " A"
+  ],
+  "result": {
+    "id": "createdeco:andesite_window",
+    "count": 2
+  }
+}

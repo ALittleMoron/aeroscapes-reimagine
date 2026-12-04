@@ -1,0 +1,11 @@
+{
+  "block.subelevators.zinc_elevator_pulley": "Цинковая лифтовая лебёдка",
+  "block.subelevators.zinc_elevator_pulley.tooltip.summary": "Работает как _лифтовая лебёдка_. Кабина движется как _физическая конструкция_ и может перевозить _транспорт_ и другие подвижные конструкции.",
+  "block.subelevators.zinc_elevator_pulley.tooltip.condition1": "С несколькими лебёдками",
+  "block.subelevators.zinc_elevator_pulley.tooltip.behaviour1": "Каждая цинковая лебёдка над крышей кабины держит _один трос_. Поставьте _не менее трёх_ лебёдок в разных точках, чтобы кабина _не кренилась_. Подведите _вращение_ к лебёдке, которой будете собирать лифт.",
+  "block.subelevators.zinc_elevator_pulley.tooltip.condition2": "С контроллером штуковины в кабине",
+  "block.subelevators.zinc_elevator_pulley.tooltip.behaviour2": "_Прокрутите колёсико_ на контроллере, чтобы выбрать этаж. _Нажмите правой кнопкой_, чтобы отправить кабину.",
+  "subelevators.assembly.on_sub_level": "Цинковая лифтовая лебёдка не работает на движущейся конструкции",
+  "subelevators.controls.no_floors": "Нет этажей",
+  "subelevators.controls.calling": "Выбран этаж %s"
+}

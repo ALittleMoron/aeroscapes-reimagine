@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "immersive_weathering:mossy_bricks"
+  },
+  "result": {
+    "id": "createdeco:mossy_red_bricks",
+    "count": 1
+  }
+}

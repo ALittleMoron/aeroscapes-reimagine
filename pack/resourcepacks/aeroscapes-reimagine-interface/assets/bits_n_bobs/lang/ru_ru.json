@@ -1,0 +1,14 @@
+{
+  "bits_n_bobs.ponder.foreign_label": "Create: Bits 'n' Bobs",
+  "block.bits_n_bobs.industrial_truss": "Металлическая ферма",
+  "block.bits_n_bobs.industrial_truss.tooltip.summary": "Служит _кожухом для труб и валов_.",
+  "block.bits_n_bobs.industrial_truss_pipe": "Труба в металлической ферме",
+  "block.bits_n_bobs.industrial_truss_shaft": "Вал в металлической ферме",
+  "create.gui.assembly.exception.bits_n_bobs.no_chain_to_attach_to": "Рядом нет цепи, к которой можно прикрепиться.",
+  "message.bits_n_bobs.cogwheel_chain.chain_addition_aborted.invalid_cogwheel_type.cogwheel_chain_type.bits_n_bobs.belt": "Ремень устанавливается на шестерню с ребордами.",
+  "message.bits_n_bobs.cogwheel_chain.chain_addition_aborted.invalid_cogwheel_type.cogwheel_chain_type.bits_n_bobs.chain": "На эту шестерню нельзя установить цепь.",
+  "message.bits_n_bobs.cogwheel_chain.chain_addition_aborted.invalid_cogwheel_type.cogwheel_chain_type.bits_n_bobs.rope": "Канат устанавливается на шестерню с ребордами.",
+  "message.bits_n_bobs.cogwheel_chain.chain_addition_aborted.not_enough_material": "Не хватает материалов для завершения передачи.",
+  "message.bits_n_bobs.cogwheel_chain.chain_addition_aborted.out_of_node_count": "В передаче слишком много звеньев.",
+  "tooltip.bits_n_bobs.suppressed_cogwheel": "Эта деревянная шестерня скрыта в настройках Create: Bits 'n' Bobs."
+}

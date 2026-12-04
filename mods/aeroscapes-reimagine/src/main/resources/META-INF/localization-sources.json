@@ -2312,5 +2312,69 @@
     "scope": "Russian Patchouli item title and landing-page text, plus revised clothcrafting instructions in English and Russian. The original book ID, chapter ID, page count and quality anchor are preserved.",
     "source_comparison": "Patchouli 93 reads the book descriptor directly from Weavers Paradise. The item name and landing screen pass both descriptor strings to Minecraft as translation keys. Exact Russian aliases resolve them and the English originals fall back to themselves. The four categories and 16 entries already have Russian assets in the provider JAR. The revised clothcrafting page replaces the baked English preview with text and uses the registered recipe ID. The book-only client adapter fixes all 60 legacy bare recipe names using exact registered paths from the pinned file. It preserves localized content and current recipe IDs.",
     "terms": "Weavers Paradise is by Vortianski and declares MIT. The original book files remain in the provider JAR. The replacement instructions and Russian aliases were authored for this pack."
+  },
+  "port_finishes_0_19": {
+    "targets": {
+      "createdeco": "2.1.3 / MR qrcMVoBD",
+      "bellsandwhistles": "0.4.7 / MR w0mifib8",
+      "create_pattern_schematics": "2.0.10 / MR VSJhIkG2",
+      "createcobblestone": "1.5.1 / MR yJiZnWZD",
+      "dndecor": "2.2b / MR uQsIRky8"
+    },
+    "sources": [
+      {
+        "jar_entry": "assets/createdeco/lang/en_us.json",
+        "filename": "createdeco-2.1.3.jar",
+        "sha256": "9ed87eb0c055624733d3e890b9d98f68578c1b9323b7d23b0f5239705411e9d3"
+      },
+      {
+        "jar_entry": "assets/createdeco/lang/ru_ru.json",
+        "filename": "createdeco-2.1.3.jar",
+        "sha256": "3477d32bc54532a21339f1796fe337b52f970ea503e3efe9f595cbbbf26c8128"
+      },
+      {
+        "jar_entry": "assets/bellsandwhistles/lang/en_us.json",
+        "filename": "bellsandwhistles-0.4.7-1.21.1.jar",
+        "sha256": "4d7cd387de4779e697aab4188b86ffce2ef460a00490269d24af8cdadf4ce5cc"
+      },
+      {
+        "jar_entry": "assets/bellsandwhistles/lang/ru_ru.json",
+        "filename": "bellsandwhistles-0.4.7-1.21.1.jar",
+        "sha256": "b3ce01ec64c3cca3856fdeb3fa2103c420de8714ec02c8f5e96856f4ef40f5d1"
+      },
+      {
+        "jar_entry": "assets/create_pattern_schematics/lang/en_us.json",
+        "filename": "create_pattern_schematics-2.0.10.jar",
+        "sha256": "4c3468925d880b2f6e5ba381754ef05c8087fe247f5ed70e7404301b00fa9fa3"
+      },
+      {
+        "jar_entry": "assets/create_pattern_schematics/lang/ru_ru.json",
+        "filename": "create_pattern_schematics-2.0.10.jar",
+        "sha256": "5b92b25396db1c109892633c7f12fded5c554f3223ca2c93ba0de6506c44d707"
+      },
+      {
+        "jar_entry": "assets/createcobblestone/lang/en_us.json",
+        "filename": "createcobblestone-1.5.1+neoforge-1.21.1-160.jar",
+        "sha256": "a3e613032e8e8bd461fa590a7bed1ec194413601e46c9bfa50c7092cc2c45954"
+      },
+      {
+        "jar_entry": "assets/createcobblestone/lang/ru_ru.json",
+        "filename": "createcobblestone-1.5.1+neoforge-1.21.1-160.jar",
+        "sha256": "2adac901c672805f98a2ce6aa2f05ca5530f99e48bfaa37ed95fbc8781404425"
+      },
+      {
+        "jar_entry": "assets/dndecor/lang/en_us.json",
+        "filename": "Design-n-Decor-1.21.1-2.2b.jar",
+        "sha256": "23bb3a7c597704d18e3e2fb8458d7609027bd3d89752d49be6f711b3d736e2f0"
+      },
+      {
+        "jar_entry": "assets/dndecor/lang/ru_ru.json",
+        "filename": "Design-n-Decor-1.21.1-2.2b.jar",
+        "sha256": "4e35c7227f2f3ce32365befa5ada95e9b5154029c4bf186e4f22be5298aea13e"
+      }
+    ],
+    "scope": "Missing Create Deco Russian block names and tab labels, provider branding, and distinct labels for the two catwalk and sheet-metal families. Pattern Schematics status and Ponder heading corrections.",
+    "source_comparison": "Each selected exact provider dictionary was parsed. Names of overlapping blocks were reconciled with native recipes and block properties: Create Deco uses a supported walkway with matching stairs and railings, while Design n’ Decor has eight adjustable deck heights.",
+    "terms": "Original provider JARs remain unchanged. New Russian values and guarded replacements are original pack wording. Exact upstream label strings are retained as lookup guards."
   }
 }

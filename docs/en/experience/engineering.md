@@ -32,6 +32,29 @@ The included additions provide gyroscopic stabilization and rope connectors for 
 
 A home aboard ship is part of the intended experience. The range of storage, kitchen equipment and machinery usable while moving is still being established; not every stationary machine can be assumed to work on a vessel.
 
+## Island vehicles and ports
+
+Wheeled, tracked and walking machines use different running gear and can each
+be built directly. Use compact wheel mounts where a shorter wheelbase helps.
+Wheel sound changes with the surface. Tracked machines use the Bits ’n’ Bobs
+and Bits ’n’ Tracks Community Edition parts. Use Dashpanels controls to send
+analogue redstone signals to a walking machine. Jet feet can still assist a jump. Sustained powered flight uses an aircraft.
+
+Floaters support an assembled boat when they are in water. Build a hull around
+the available depth, add storage and a drive, and leave room to come alongside
+a dock or unload at the shore.
+
+For a multilevel dock, place three pulleys at non-collinear points to keep a SubElevators
+platform level. Use Contraption Controls to choose and call a floor. Link two
+Chain Connectors to drive a berthed mechanism from a rotating shaft on the
+pier. Use the ordinary Docking Connector for items and fluids.
+
+Create Deco supplies metal walks and rails. Bells & Whistles adds lamps,
+handrails and metro panels. Use a folding or sliding Copycats+ door and apply
+a metro casing for matching trim. Use Pattern Schematics to repeat part of a
+pier or bridge and bring the blocks needed for each repeat.
+A kinetic generator can feed cobblestone into storage for the next build.
+
 ## Before departure
 
 Assign **Open preflight information** under **Options → Controls → Aeroscapes Reimagine: flight**, then open it while aboard an assembled vessel. Refresh reads the current mass, connected bodies, pressure-adjusted balloon support, gas fill and leaks from the server. Values become stale after five seconds; refresh after changing the vessel or its surroundings.

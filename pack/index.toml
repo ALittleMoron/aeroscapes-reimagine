@@ -189,6 +189,10 @@ file = "config/legendarytooltips.toml"
 hash = "27402b88c2e848cb3d4e125de391a06d5ac141d494462c99485c18beb2a0298d"
 
 [[files]]
+file = "config/let_it_walk-server.toml"
+hash = "8198e335bdff4bf2b65ef8d0061849ce3fa767a70955a3252db95de9271ae646"
+
+[[files]]
 file = "config/litematica.json"
 hash = "a8d4f6ddb62b208260065ee9cf603c8d2e7e7756929acdb9d70c7b25aca07df4"
 
@@ -483,6 +487,22 @@ hash = "9ad49ec5ba813ee473b9ab8199503eefca544fac3db00d11a1b3dcc189eae509"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/milling/cacao_nibs.json"
 hash = "a699405f3ab0dd712ad2729803b1368b352b701f938c43a9389311e9425b8dd2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/port_construction/andesite_sheet.json"
+hash = "db215bf4f8c11ed508246ee0ae8bee41dac6673f3368b689dfbb782157eaf443"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/port_construction/cracked_red_bricks.json"
+hash = "d573eb536b42465517b472c740d471c89308253bdd8c9b2de859b6d44ecd1550"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/port_construction/mossy_red_bricks.json"
+hash = "0c2eddf6b5e95de586b9d969c7894ea5cf6b0bbc2cf6a6a7b744acb4e86e2404"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/port_construction/zinc_sheet.json"
+hash = "071fac8d758255d49d750584054b415b820ac126d83580b536764dc8359d28b8"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/pressing/steel_sheet.json"
@@ -849,6 +869,34 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createadditi
 hash = "5cbe4414a2e60254fa67c4cd8f7d4f09fed33443617fefa6cfb75adbc6e85708"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/andesite_window.json"
+hash = "47c182dbf6678239cc26edb2e56188b609420819d46e7df4d4e53c7855c8e301"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/brass_sheet_metal.json"
+hash = "5aebcc1a5b12974c26de571f8735a451da1fe600408e3b0ddf4973813bfe5d7b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/copper_sheet_metal.json"
+hash = "7067b6ac063e2ed60eea718f46bc01b73c241d8455c654b9efa49dc89ec45c04"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/cracked_red_bricks_from_bricks_smelting.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/placard.json"
+hash = "ddc3d0dd56b604d914bedbf2f985a2f0b5f7374eac79aad668a8a2cfd7cc154c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/pressing/andesite_sheet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/recipe/pressing/zinc_sheet.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createfood/recipe/minecraft/campfire_cooking/ginger_cookie_from_campfire_cooking.json"
 hash = "f105a54d9f7cedf0d805b768d83819a5eef531f81a8c3a21fd0ed75ffab734cb"
 
@@ -957,8 +1005,20 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/immersive_we
 hash = "09ae71ec5b1efa917810c9e21aac1776497a716a8879408ee1cc75f2c0eee499"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/let_it_walk/recipe/crafting/cord.json"
+hash = "16b3151f6d999a5b4b9b6028c7109027bddd7382658ae770b24c5585f455bced"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/dimension/overworld.json"
 hash = "07cb4d08e420d75260ca2a564fb2e0ee2922d290446a2db0ac7e4029143961f0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/recipe/mossy_red_bricks_from_moss_block.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/recipe/mossy_red_bricks_from_vine.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/tags/block/mineable/pickaxe.json"
@@ -8739,7 +8799,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "895348fd8dc0859b79d73dbad1cb1efb5ee9128c8a2a2d4846bb60cf3936f778"
+hash = "ad33ce1e1eebfcf946d01eb376ee9fbf78be6aaa3eb59cd879e725941aa13e36"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -8803,11 +8863,11 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "75efc4c4d07d6fadeb6f5b5b8784301b7f3125ac8a119e449811b4101937ec9c"
+hash = "85408d44209662f497f4d458d1ffb33625f99f9c782769034a8d1444ae5c93ca"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
-hash = "93014f816116673c2a2a14887f562ec959183ac365259f18d86f37643325081b"
+hash = "46ffb4c2c06b8ca45f2e067233d6ee17bad23578135355af077c1d49bb182681"
 
 [[files]]
 file = "mods/agricraft-rereloaded.pw.toml"
@@ -8880,6 +8940,11 @@ hash = "64f8f6f407660c2c9583e772a264b356b59d5f214c9183951d70f1f9efb646bf"
 metafile = true
 
 [[files]]
+file = "mods/azimuth.pw.toml"
+hash = "1a6238000935ecfce108b0aaf1a8d25a4fa22386fa19673e703ecc48ef9444c9"
+metafile = true
+
+[[files]]
 file = "mods/badoptimizations.pw.toml"
 hash = "cb7e2166aa909cbd176e57fb12ebd303943b941bc10a5b35b85aa86f50cacd15"
 metafile = true
@@ -8897,6 +8962,11 @@ metafile = true
 [[files]]
 file = "mods/beautiful-enchanted-books-mod-edition.pw.toml"
 hash = "fe1592310dc150cd1fac23d0e1f9d3c749456e150961d57ea180fa4f26b49313"
+metafile = true
+
+[[files]]
+file = "mods/bellsandwhistles.pw.toml"
+hash = "82b917bdcd7da6a6b88fe2e9cb1578205e1c8eab9e8d9be24260c07030206888"
 metafile = true
 
 [[files]]
@@ -8942,6 +9012,11 @@ metafile = true
 [[files]]
 file = "mods/biolith.pw.toml"
 hash = "c91c0ff99a3503cfa5b1088f1188e1416659e76520f99416148cfaeafedc0700"
+metafile = true
+
+[[files]]
+file = "mods/bits-n-tracks-ce.pw.toml"
+hash = "7655e326f0363d3bd1be53d5b7a477d4f5d186d4d1d3d0f4f57059cf1108726d"
 metafile = true
 
 [[files]]
@@ -9151,12 +9226,22 @@ metafile = true
 
 [[files]]
 file = "mods/create-bits-n-bobs.pw.toml"
-hash = "a5a530aedf073eb67ac0db3ce6062229c9a4d959e0a060f440afd099d016b7b0"
+hash = "f4830a0c7d6e310cbfa56c96e480067927e51436dcda6da1c8ac756e05fd425d"
+metafile = true
+
+[[files]]
+file = "mods/create-cobblestone.pw.toml"
+hash = "996c79b3ad308a6b76e8648fd563893650ff54cdf4f0a256dad39aaa2627b593"
 metafile = true
 
 [[files]]
 file = "mods/create-connected.pw.toml"
 hash = "4cd88d6d9a61e9fac5606902c06a30f2de440e34f9367d7e73909d20318c7da1"
+metafile = true
+
+[[files]]
+file = "mods/create-deco.pw.toml"
+hash = "719e3806ee365aa3091084a05d6d10174fb3537afd0f2065bb5f0573efcab7d5"
 metafile = true
 
 [[files]]
@@ -9195,8 +9280,23 @@ hash = "ca60966a44176a823e1a04f729bb252d76684d30cd851060a7ef6d95b6055099"
 metafile = true
 
 [[files]]
+file = "mods/create-offroad-narrow-roads.pw.toml"
+hash = "9d25cb9c666c889626f0c010fa9c05304bb93363955ecbedcb0cd61429afc031"
+metafile = true
+
+[[files]]
+file = "mods/create-pattern-schematics.pw.toml"
+hash = "1d705641b7e698dfd4eda670494ac37321006a3f3b219f0e2af24175593317ee"
+metafile = true
+
+[[files]]
 file = "mods/create-ratatouille.pw.toml"
 hash = "bcf7a380919f0e7e3cda21f4347d195c6807c9d4c1377ddfef1ae57770345543"
+metafile = true
+
+[[files]]
+file = "mods/create-rolling-tones.pw.toml"
+hash = "2323fe779ee11f195edda60f56bd143e57d7cb151a5c143325055c60f7245e5e"
 metafile = true
 
 [[files]]
@@ -9207,6 +9307,11 @@ metafile = true
 [[files]]
 file = "mods/create-steam-powered.pw.toml"
 hash = "9e598c0d567e71f76227c2e2fbff534faabf34b9baefe41e959160b3cd8bdd94"
+metafile = true
+
+[[files]]
+file = "mods/create-subelevators.pw.toml"
+hash = "93c3d6a01bb8d4f1bd106065a1d9fc0932ecd96ec6e082c565b7e499c2513cc7"
 metafile = true
 
 [[files]]
@@ -9247,6 +9352,11 @@ metafile = true
 [[files]]
 file = "mods/curios.pw.toml"
 hash = "0035495b2e145c17b6f7e4361c1bf29c1857feb2823149b8dcf8bedd11aba078"
+metafile = true
+
+[[files]]
+file = "mods/dashpanels.pw.toml"
+hash = "f8a8e782b81fa03c77a5904e522e5b4af0cd60064d0dace784f62a2c26f8ac7a"
 metafile = true
 
 [[files]]
@@ -9417,6 +9527,11 @@ metafile = true
 [[files]]
 file = "mods/fallingleavesforge.pw.toml"
 hash = "61c964d14abc68d3cb625647599c8ea15427305b5b53b7fbbe43613f4a88ab30"
+metafile = true
+
+[[files]]
+file = "mods/fancytabsections.pw.toml"
+hash = "05fd173a1c0637ff1229f28f12f5de1ee33ae03d69ad5443739b729ff832f57d"
 metafile = true
 
 [[files]]
@@ -9677,6 +9792,11 @@ metafile = true
 [[files]]
 file = "mods/legendary-tooltips.pw.toml"
 hash = "56a60a3d1aefc48f50d3b30f2c2c78cf674e363d0599c4c01c00d404af675d2b"
+metafile = true
+
+[[files]]
+file = "mods/let-it-walk.pw.toml"
+hash = "1a580225fee667eb5342bb1492b3a4e1cb4b8c5363e9fe4f08e02bea5ef2ed38"
 metafile = true
 
 [[files]]
@@ -9995,6 +10115,11 @@ hash = "9f6217b331cf2424538167b30b813aaa335c6c84eed18c1b6e1bc245a2dfbb8c"
 metafile = true
 
 [[files]]
+file = "mods/sable-floaters.pw.toml"
+hash = "bb7a1083e8f99a8dfdd1b67efe5b16fe08d1784fd990250e87843da9ea10448e"
+metafile = true
+
+[[files]]
 file = "mods/sable.pw.toml"
 hash = "bc4dc367b41e578d1f8d12498227396e44590a601a348614f714eb56e26e2f89"
 metafile = true
@@ -10070,6 +10195,11 @@ hash = "c72b91025f181cfc270c16b6d039ecf35e0c38721b0be2213d9af29a2a78880b"
 metafile = true
 
 [[files]]
+file = "mods/snassets.pw.toml"
+hash = "a41bd45168fa50e581247d46938f8a2e1a0613625cca3d485ba02f4c85f18d21"
+metafile = true
+
+[[files]]
 file = "mods/snow-under-trees.pw.toml"
 hash = "faac56aa93c06b535997ed60da4f6ff9371d73a2c1f3a664bb1f7dbdbe5f485a"
 metafile = true
@@ -10127,6 +10257,11 @@ metafile = true
 [[files]]
 file = "mods/structurize.pw.toml"
 hash = "efe7f478ed5e3203496f02f8de4747b6c3df8e86cea69cf1a4700b5da4731d6b"
+metafile = true
+
+[[files]]
+file = "mods/struts.pw.toml"
+hash = "d23a38028f199e58fdd862b39de3d522da69dd47ed1324f23179d3871d4185d2"
 metafile = true
 
 [[files]]
@@ -10230,6 +10365,11 @@ hash = "ac55343e80c2f9f86be34235d22b441c018fbc2fed1f89aa6a21e1ababa033ca"
 metafile = true
 
 [[files]]
+file = "mods/vs-sable-hose-connectors.pw.toml"
+hash = "b3c71909ec5391429855dd47701388c142c2f53529cf6e578fa64b0a83e435ea"
+metafile = true
+
+[[files]]
 file = "mods/wakes-reforged.pw.toml"
 hash = "7d349fdee6f3482b8f15a913603a9a6fcdcb782c8927abb2061957ef77523b8d"
 metafile = true
@@ -10306,7 +10446,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "4341c7ca5ede90f66b136dcbb6b3714d01fefd16d9698bf67c677c5a632edd30"
+hash = "06687d249595570cc53b93be62484126dabfe548bf65de9f444fdf2d37964aa2"
 
 [[files]]
 file = "polytone_options.json"
@@ -11202,7 +11342,7 @@ hash = "a70f202878ada3cbb1c75b543d21035d1fa1b6d68c9e925036853333b7a8f230"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/aeroscapes_reimagine/atlas/panels.json"
-hash = "9803a60a9cf85fb79789e8913c3cfa308c35857c3d4b1cefa162abf688b8a8ef"
+hash = "ef87ffb6a9af438e45c4fc349d5016b44dcc5098dd8d0ca349783ee0424cdc44"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/aeroscapes_reimagine/textures/gui/interface/atlas.png"
@@ -11249,6 +11389,18 @@ file = "resourcepacks/aeroscapes-reimagine-interface/assets/analogleverdrag/lang
 hash = "f7819c5c44bab41aab3c8760582dd077fbf749d472d223054beb3af4fab9dfa1"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/azimuth/lang/ru_ru.json"
+hash = "49307480c058da2fc72338592f282f7e24df57a658fab2a4f2f1db15da19fc93"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/bits_n_bobs/lang/ru_ru.json"
+hash = "7eae344378ff43aaac0166dd84b317aaab0f8e429473a333299050ccc806ec86"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/bits_n_tracks/lang/ru_ru.json"
+hash = "2cf869140c178930949148183df26aaf6714ba07f956982ce484a0c8d7049fa7"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/copycats/lang/en_us.json"
 hash = "13a98170ba5f807d64ca56a7983eb9c1884965674d0e5944569b80ee4b245bfd"
 
@@ -11259,6 +11411,14 @@ hash = "13a98170ba5f807d64ca56a7983eb9c1884965674d0e5944569b80ee4b245bfd"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/create_connected/textures/gui/sequencer.png"
 hash = "7ca41d173d6f2171bf373ea9b8b1113e2c666f4d0ca82f9a8c8a101ee539edec"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/create_pattern_schematics/textures/gui/clone_tool.png"
+hash = "db9bd8a15595042bc2db5155ead373a047e7a23998ae0cf7789f1efdf6799c3c"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/create_pattern_schematics/textures/gui/slot_overlay.png"
+hash = "27d2f2c597dea8ff37289aa3a045634098d98399ca1546b93dfb741f2c37c2d8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/create_simulated_additions/lang/ru_ru.json"
@@ -11293,8 +11453,16 @@ file = "resourcepacks/aeroscapes-reimagine-interface/assets/createcasing/lang/ru
 hash = "bbba757518cf102b9eeb4b242d3f333fc60225840a77c8616864c5a8d8b03201"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/createdeco/lang/ru_ru.json"
+hash = "f49af8d8d0dd43c1f575710adbf54c23b42e9114a371fd0ea249bdc7a5d47da1"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/createframed/lang/ru_ru.json"
 hash = "9ec8a1ab0363936ad6acf245ca993c0739a1c0ac71f9f8ffb829540773c539ba"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/dashpanels/lang/ru_ru.json"
+hash = "81d810d306ebd2292baaab17fb3c5dd956aff7b37b08899b4107cad7f0ea8435"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/displaydelight/lang/en_us.json"
@@ -11310,7 +11478,7 @@ hash = "c6d3c126c841655cd765eb976077237fa1d8eaf9697c45bc8ac43146221ab325"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/dndecor/lang/ru_ru.json"
-hash = "fa5b7d5e14050f9d146ba6555e59f183bfb64960c5c2f79bc02aa7d3ad560ff5"
+hash = "00d6a980062e952ca2ab97a76ac12325567aca91aa022ea3c5e70bdb9681a2c4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/dyeable_ropes/lang/en_us.json"
@@ -11331,6 +11499,10 @@ hash = "01e6a306f7dd5ca102bf3f4529b459f9c19aa7ea4cf166bff0d9d725d2b21912"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/emi/textures/gui/widgets.png"
 hash = "55b518d8ab030fc854dc3f12c562b842d7a8cc057aa283ea1a0e31f99843b75d"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/fancytabsections/lang/ru_ru.json"
+hash = "288f24da6e2851119f9bdc2d9c2c5ee72a87ff75a68fd64b6e4aeba621714ec4"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/hotstuff/lang/en_us.json"
@@ -11913,6 +12085,10 @@ file = "resourcepacks/aeroscapes-reimagine-interface/assets/nutritionalbalance/t
 hash = "af74effe8da93fe71e932ab9521cf5acd86695dadb6f007e121183c581826029"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/offroadstepup/lang/ru_ru.json"
+hash = "ed03708b915b793d67db33551708b24cb8ee64d925dca6503ba78e143af0ed22"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/overgeared/textures/gui/sprites/recipe_book/anvil_disabled.png"
 hash = "3a883501260db1ab41ca80e12ce03e5e5ee95115a356435d9d5d8a114760b252"
 
@@ -11937,6 +12113,10 @@ file = "resourcepacks/aeroscapes-reimagine-interface/assets/pmmo/textures/gui/sp
 hash = "1c909586c22f9575cb0d798d347183d54cf404980bc7e2aeea34e600580663b5"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/rollingtones/lang/ru_ru.json"
+hash = "680145900e30e290164b74c1476884e2332aefb1347e4254d64e5c31f4daaa5d"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/simulated/lang/en_us.json"
 hash = "2b9d9278b972f875d6d3f93d2d0507c39b412b242f51a3a90a4c5e7c5da4efaf"
 
@@ -11947,6 +12127,14 @@ hash = "32d5fd6a819d9b5b344d43ec1e41ae461a9e6b31cd33eddc16c63d35838380d7"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/smoothscrolling/lang/ru_ru.json"
 hash = "857bbea180d34235e3f4f111fa21614ebb2321d9d19cb772142e4ad6fd0f388d"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/struts/lang/ru_ru.json"
+hash = "650448e0e21190344daad304b1d15b5dbca1bd8d9290fe4acaff9f83c2092828"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/subelevators/lang/ru_ru.json"
+hash = "0270963ce64e52cfd3ac64b2b1327cfb6d1e772a6cdf23ecd5018c46e3a051f6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/tieredneo/textures/gui/reforging_screen.png"
@@ -12043,6 +12231,10 @@ hash = "268cd78beaa0b4d682d4abe0e2cb75d41c446c4f08e42a1bebd565aa254d2d74"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/assets/toms_storage/textures/gui/sprites/widget/small_scroll_hovered.png"
 hash = "0bb058113a84c987706c331eecc85bd7b6552cdddd73fc474709dc75a4e50725"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-interface/assets/vsfluidlink/lang/ru_ru.json"
+hash = "29013b47272cce048a0491e6a91cbb9f52c9e4c88ddb7ad5406d6aa09698fdb6"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-interface/licenses/EMI-MIT.txt"
@@ -13913,6 +14105,10 @@ file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reim
 hash = "8eff17cf8d8348a3b68151c62c20cdcfba1e8571f59df07d182b45406647c7e5"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/equipment/vehicle_tools.png"
+hash = "6c8c2cd9637b2cfd66b4c3a71f4ad1105576f765163d77e500074fd6435d713e"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/knives/diamond.png"
 hash = "a6b0722a49e76badbd2fea80363db66bdb6fd581e6b6137f6470f4550d16b582"
 
@@ -13931,6 +14127,10 @@ hash = "1c918417a83ce6e70bc70ddd768cd8e7eef3bf8cb70497c0d93df3f5fd641a03"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/knives/netherite.png"
 hash = "d630ea31f8fad1548bf2e58ea949c22297e9f2cf67d2058ab32591d04d470cde"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/port_schematic.png"
+hash = "2ccdb80677280bfae5084c83125d5215ffd1fba76e136ea14036487fcbdd15d5"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/aeroscapes_reimagine/textures/item/reviewed_equipment/brown_net.png"
@@ -14361,6 +14561,30 @@ file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/betterarcheolog
 hash = "5f10b7ef98e64cfed2570f5185225654dc493c2458aa465fccecd8aa72795e87"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/equipment/held/industrial_belt.json"
+hash = "c12e017d2f0b5c9d7c1543f372cb23356b24624846f78758880d6183de56fb26"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/equipment/held/suspension_piece.json"
+hash = "7fc38a1e18e5c799482545e3433adf5fc63bd341056573414ccc5ebe8ff8141d"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/equipment/held/tank_tread.json"
+hash = "7300f5c85de638c3db2b702a4b0f3a0c6bb8e1aca9fefac38f0552e4f0a3a738"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/industrial_belt.json"
+hash = "59d1c36d2f7d758b2978c5b0aab24bb4bbff6fcd5a7697e23b99a24fffbcaa9a"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/suspension_piece.json"
+hash = "fc7016e3ecc75725096955c0ab467602ea83e8b9e2d21c0e307077ca9a1a563f"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/bits_n_tracks/models/item/tank_tread.json"
+hash = "e15d53a0e372a16f59ae52cc8150455f8b7b534ddd6e2c6e0ad8f94aea131d1e"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/brewinandchewin/models/item/equipment/field/kombucha/body.obj"
 hash = "b19752cc43bc5eb1a1bf9d11d9e59702a1b8578206f0b61f87ae96315089cf5d"
 
@@ -14543,6 +14767,30 @@ hash = "4792c0fcd584b307a8d2a8b0285e2c236b0b5f1754c73610ea1c01e6f90c12cb"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_aeronautics_throwable_rope_connector/models/item/throwable_rope_connector.json"
 hash = "ccf6a47f236329974606a42652c69e95e470329913be91fb1e399959855e6d56"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/empty_pattern_schematic.json"
+hash = "91f17455927482d3cb17ff03f3c7782a0d38655f79fc8d0d284fe69a573032b4"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/equipment/held/empty_pattern_schematic.json"
+hash = "1b17f7ed0ec97f5c8f927ff2fb68cdccf72a18da8b3ed3cb3220d7dad99450fd"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/equipment/held/pattern_schematic.json"
+hash = "3b9669bdd99bccafe2ec9ec1e8e97d9a056d3bd795f87dafa0a4de6f67b93c04"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/equipment/held/pattern_schematic_and_quill.json"
+hash = "0b058208362b6fa8f159cd4457a6522a01b0121ce5a389b61599d0b37571ed2b"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/pattern_schematic.json"
+hash = "1bbcc75d8b0e7af15ba7c8ef3034b3c5c80155eb691fdb7884280482dcfda6a3"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/create_pattern_schematics/models/item/pattern_schematic_and_quill.json"
+hash = "e79a42d789df8f69d5e5d7174c59bb3f614f981d5761274121bf81fc9680d0d3"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/createbigcannons/models/item/block_armor_inspection_tool.json"
@@ -15351,6 +15599,38 @@ hash = "0a1ae6ba95953cf64d36ed2378b008bff2f4f2b04ea6815f0f08c06784f0cf65"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/crittersandcompanions/models/item/grappling_hook.json"
 hash = "41fe878ec842417d2b908570a5e033bf9da68a9f12a2806705b26cafe244fdd1"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/cable_stripper.json"
+hash = "82da5af798632952b4a495084072d8fc7b1bf0cb229d4990af1e654b2cd78d35"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/equipment/held/cable_stripper.json"
+hash = "739258fd341fdeb9a4d0ba27de3cfae2c517265fd8366f88d1236fec38e2540c"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/equipment/held/key.json"
+hash = "d8fd77680ee5d89a12be094fce4d5d5e2f591241b362b6b6d92788cf487aa4db"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/equipment/held/paint_brush.json"
+hash = "1a5a4c2f3c7b8c8a914158b4d0a1db7323a53046e654206739f445c3d6fa2815"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/equipment/held/wrench.json"
+hash = "5f9014b92146166fa8e0a2c8c12a2584d8ba3eb4a0a543f8931051d9b854d061"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/key.json"
+hash = "60f62d512b643257aa23a9873c6bb2ef9cfd8e60de096b85afc0eab7f2252798"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/paint_brush.json"
+hash = "fa351d8ccdb8d2e7937e2a520d65a64b8d88296801a7ee54d4ff293a14d9e45c"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/dashpanels/models/item/wrench.json"
+hash = "1d8cf708a8dcf0e18158a41916fd2f83a1bb630bebfdf3cf1a3eb9585cb3ef0f"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/eclipticseasons/models/item/broom.json"
@@ -20615,6 +20895,30 @@ hash = "a454ae43255dbf10b7d1425166ad7fa01fd16d692400d00e7b5ed5e676a13431"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/legendarysurvivaloverhaul/models/item/thermometer/thermometer_29.json"
 hash = "25cac813b8b92cdac6350b5a202e2195ba0e07a818b2425417ae46aa24a2bcb8"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/amethyst_kammerton.json"
+hash = "a50e6dc97a45c239c6ea9255306d04b8b9dcf421f8a0221a68b72c77967777a0"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/cord.json"
+hash = "6ddba96f0c9cb92b09f7795ba7b2cc4ba56a208ef20c4373efe6568d5dff9b66"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/equipment/held/amethyst_kammerton.json"
+hash = "2dce242e064dc394c8b84c5f45803e620e77561651c70a3f37f3f3b70dd41b19"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/equipment/held/cord.json"
+hash = "5d85b2f45171ca79887c8b3fe2136666cb10addcd485e2a405088c5759cc0538"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/equipment/held/limb_positioner.json"
+hash = "2702cef32fbf515d35f837fd1622405ddcb4957d7fa5945952918259dd4adc1b"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/let_it_walk/models/item/limb_positioner.json"
+hash = "5f17148f4bfbd5901460397e2389f7f95128fc76331fd46ef64615d94c861e8e"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-refined-compat/assets/littletiles/models/item/bag.json"

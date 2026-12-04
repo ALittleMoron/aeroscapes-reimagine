@@ -20311,5 +20311,299 @@
     "key": "title.config.betterend.generator.structure.replace_portal",
     "expected": "Использовать портал в стиле BetterEnd",
     "replacement": "Использовать портал BetterEnd: New Dawn"
+  },
+  {
+    "language": "en_us",
+    "key": "itemGroup.bellsandwhistlestab",
+    "expected": "Bells & Whistles",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "ru_ru",
+    "key": "itemGroup.bellsandwhistlestab",
+    "expected": "Create: Прибамбасы",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "en_us",
+    "key": "creativetab.bellsandwhistlestab",
+    "expected": "Bells & Whistles",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "ru_ru",
+    "key": "creativetab.bellsandwhistlestab",
+    "expected": "Create: Прибамбасы",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "en_us",
+    "key": "creativetab.bellsandwhistles.bells_and_whistles",
+    "expected": "Bells & Whistles",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "ru_ru",
+    "key": "creativetab.bellsandwhistles.bells_and_whistles",
+    "expected": "Create: Прибамбасы",
+    "replacement": "Create: Bells & Whistles"
+  },
+  {
+    "language": "en_us",
+    "key": "create_pattern_schematics.ponder.tag.pattern_schematics",
+    "expected": "Pattern Schematics",
+    "replacement": "Create: Pattern Schematics"
+  },
+  {
+    "language": "ru_ru",
+    "key": "create_pattern_schematics.ponder.tag.pattern_schematics",
+    "expected": "Шаблонные Схематики",
+    "replacement": "Create: Pattern Schematics"
+  },
+  {
+    "language": "ru_ru",
+    "key": "create_pattern_schematics.contraption_application.applied_to",
+    "expected": "Шаблонная схематика применена к ",
+    "replacement": "Шаблон назначен. Активаторов: "
+  },
+  {
+    "language": "ru_ru",
+    "key": "create_pattern_schematics.contraption_application.deployers",
+    "expected": "Автономному активатору(ам)",
+    "replacement": ""
+  },
+  {
+    "language": "ru_ru",
+    "key": "create_pattern_schematics.ponder.schematic_printing.header",
+    "expected": "Печатью шаблонов при помощи шаблонных схематик",
+    "replacement": "Как печатать повторяющиеся секции"
+  },
+  {
+    "language": "ru_ru",
+    "key": "create_pattern_schematics.ponder.train_schematic_printing.header",
+    "expected": "Бесконечной печатью схематик при помощи поездов",
+    "replacement": "Печать повторяющихся секций с поезда"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.andesite_catwalk",
+    "expected": "Andesite Catwalk",
+    "replacement": "Andesite Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.brass_catwalk",
+    "expected": "Brass Catwalk",
+    "replacement": "Brass Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.copper_catwalk",
+    "expected": "Copper Catwalk",
+    "replacement": "Copper Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.gold_catwalk",
+    "expected": "Gold Catwalk",
+    "replacement": "Gold Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.industrial_catwalk",
+    "expected": "Industrial Catwalk",
+    "replacement": "Industrial Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.iron_catwalk",
+    "expected": "Iron Catwalk",
+    "replacement": "Iron Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.netherite_catwalk",
+    "expected": "Netherite Catwalk",
+    "replacement": "Netherite Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.dndecor.zinc_catwalk",
+    "expected": "Zinc Catwalk",
+    "replacement": "Zinc Adjustable Catwalk"
+  },
+  {
+    "language": "en_us",
+    "key": "block.createdeco.andesite_sheet_metal",
+    "expected": "Andesite Sheet Metal",
+    "replacement": "Andesite Sheet Metal Block"
+  },
+  {
+    "language": "en_us",
+    "key": "block.createdeco.brass_sheet_metal",
+    "expected": "Brass Sheet Metal",
+    "replacement": "Brass Sheet Metal Block"
+  },
+  {
+    "language": "en_us",
+    "key": "block.createdeco.copper_sheet_metal",
+    "expected": "Copper Sheet Metal",
+    "replacement": "Copper Sheet Metal Block"
+  },
+  {
+    "language": "en_us",
+    "key": "block.createdeco.iron_sheet_metal",
+    "expected": "Iron Sheet Metal",
+    "replacement": "Iron Sheet Metal Block"
+  },
+  {
+    "language": "en_us",
+    "key": "block.createdeco.zinc_sheet_metal",
+    "expected": "Zinc Sheet Metal",
+    "replacement": "Zinc Sheet Metal Block"
+  },
+  {
+    "language": "ru_ru",
+    "key": "creativetab.sablefloaters.floaters_creative_tab",
+    "expected": "Sable: Поплавки",
+    "replacement": "Sable: Floaters"
+  },
+  {
+    "language": "en_us",
+    "key": "sablefloaters.config.depthOffset.tooltip",
+    "expected": "Depth offset for force calculationю TUNE CAREFULLY",
+    "replacement": "Depth offset used to calculate buoyancy. Adjust carefully."
+  },
+  {
+    "language": "en_us",
+    "key": "sablefloaters.config.floater_max_load.tooltip",
+    "expected": "Max load in kpg per floater",
+    "replacement": "Maximum load per floater."
+  },
+  {
+    "language": "en_us",
+    "key": "creativetab.vsfluidlink_tab",
+    "expected": "VS Hose Connectors",
+    "replacement": "VS / Sable Hose Connectors"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.config.title",
+    "expected": "Rolling Tones Client Settings",
+    "replacement": "Create: Rolling Tones Client Settings"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.command.reload.success",
+    "expected": "Rolling Tones tuning reloaded from %s",
+    "replacement": "Create: Rolling Tones tuning reloaded from %s"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.command.reload.failed",
+    "expected": "Rolling Tones kept the previous tuning: %s",
+    "replacement": "Create: Rolling Tones kept the previous tuning: %s"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.command.status",
+    "expected": "Rolling Tones: %s contact sound controller(s), %s track ambience vehicle(s), tuning %s",
+    "replacement": "Create: Rolling Tones: %s contact sound controller(s), %s track ambience vehicle(s), tuning %s"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.command.open_config",
+    "expected": "Rolling Tones config folder: %s",
+    "replacement": "Create: Rolling Tones config folder: %s"
+  },
+  {
+    "language": "en_us",
+    "key": "rollingtones.config.option.volume.global.description",
+    "expected": "Master volume multiplier for every Rolling Tones sound.",
+    "replacement": "Master volume multiplier for every Create: Rolling Tones sound."
+  },
+  {
+    "language": "en_us",
+    "key": "tab.bits_n_bobs.base",
+    "expected": "Bits 'n' Bobs",
+    "replacement": "Create: Bits 'n' Bobs"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tab.bits_n_bobs.base",
+    "expected": "Bits 'n' Bobs",
+    "replacement": "Create: Bits 'n' Bobs"
+  },
+  {
+    "language": "en_us",
+    "key": "tab.bits_n_bobs.deco",
+    "expected": "Bits 'n' Bobs' Block Palettes",
+    "replacement": "Create: Bits 'n' Bobs Block Palettes"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tab.bits_n_bobs.deco",
+    "expected": "Bits 'n' Bobs: Строительные блоки",
+    "replacement": "Create: Bits 'n' Bobs: строительные блоки"
+  },
+  {
+    "language": "en_us",
+    "key": "bits_n_bobs.ponder.foreign_label",
+    "expected": "Bits n Bobs",
+    "replacement": "Create: Bits 'n' Bobs"
+  },
+  {
+    "language": "en_us",
+    "key": "key.categories.bits_n_tracks",
+    "expected": "Bits 'n' Tracks",
+    "replacement": "Create: Bits 'n' Tracks Community Edition"
+  },
+  {
+    "language": "en_us",
+    "key": "tab.bits_n_tracks.base",
+    "expected": "Bits 'n' Tracks CE",
+    "replacement": "Create: Bits 'n' Tracks Community Edition"
+  },
+  {
+    "language": "ru_ru",
+    "key": "tab.bits_n_tracks.base",
+    "expected": "Bits 'n' Tracks CE",
+    "replacement": "Create: Bits 'n' Tracks Community Edition"
+  },
+  {
+    "language": "en_us",
+    "key": "advancement.bits_n_tracks.root",
+    "expected": "Gearing Up",
+    "replacement": "Create: Bits 'n' Tracks Community Edition"
+  },
+  {
+    "language": "en_us",
+    "key": "advancement.bits_n_tracks.meet_the_team.desc",
+    "expected": "Collect the head of everyone behind Bits 'n' Tracks",
+    "replacement": "Collect the head of everyone behind Create: Bits 'n' Tracks Community Edition"
+  },
+  {
+    "language": "ru_ru",
+    "key": "creativetab.dashpanels.dashpanels",
+    "expected": "Панели",
+    "replacement": "§lDashpanels"
+  },
+  {
+    "language": "ru_ru",
+    "key": "block.dashpanels.panel_link",
+    "expected": "Панель ссылок",
+    "replacement": "Модуль связи панелей"
+  },
+  {
+    "language": "ru_ru",
+    "key": "item.dashpanels.navball",
+    "expected": "Звонок",
+    "replacement": "Авиагоризонт"
+  },
+  {
+    "language": "ru_ru",
+    "key": "widget.dashpanels.stripped_cable.scrollbar",
+    "expected": "Скролл-бар",
+    "replacement": "Полоса прокрутки"
   }
 ]

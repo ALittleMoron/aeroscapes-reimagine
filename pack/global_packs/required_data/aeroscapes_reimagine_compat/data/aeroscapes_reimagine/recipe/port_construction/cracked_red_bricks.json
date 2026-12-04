@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "immersive_weathering:cracked_bricks"
+  },
+  "result": {
+    "id": "createdeco:cracked_red_bricks",
+    "count": 1
+  }
+}

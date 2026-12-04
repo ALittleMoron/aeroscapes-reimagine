@@ -1362,5 +1362,40 @@
       "data/absolute_kinematics/recipe/hinge.json"
     ],
     "reason": "Absolute Kinematics and the bundled Create Offroad both use the same three-ingredient column. Move the hinge to a two-row pattern with the same ingredients and retain Offroad's borehead bearing."
+  },
+  {
+    "targets": {
+      "sMvUb4Rb": "qrcMVoBD",
+      "GWp4jCJj": "bOiDu0LS",
+      "15fFZ3f4": "yioQUGiO",
+      "hSSqdyU1": "tFR79nyG",
+      "curseforge:1255448": "8941692",
+      "AtjxBimt": "n3NgrJOg"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/port_construction/andesite_sheet.json",
+      "data/aeroscapes_reimagine/recipe/port_construction/cracked_red_bricks.json",
+      "data/aeroscapes_reimagine/recipe/port_construction/mossy_red_bricks.json",
+      "data/aeroscapes_reimagine/recipe/port_construction/zinc_sheet.json",
+      "data/createdeco/recipe/andesite_window.json",
+      "data/createdeco/recipe/brass_sheet_metal.json",
+      "data/createdeco/recipe/copper_sheet_metal.json",
+      "data/createdeco/recipe/cracked_red_bricks_from_bricks_smelting.json",
+      "data/createdeco/recipe/placard.json",
+      "data/createdeco/recipe/pressing/andesite_sheet.json",
+      "data/createdeco/recipe/pressing/zinc_sheet.json",
+      "data/minecraft/recipe/mossy_red_bricks_from_moss_block.json",
+      "data/minecraft/recipe/mossy_red_bricks_from_vine.json"
+    ],
+    "reason": "Preserve the existing plate, window, brick and other crafting routes when adding Create Deco. Distinct sheet-metal and window patterns keep their materials and yields. Convert existing sheets and weathered bricks one for one in a stonecutter. Correct the malformed white dye ingredient without changing the native placard output."
+  },
+  {
+    "targets": {
+      "curseforge:1780503": "9867986"
+    },
+    "files": [
+      "data/let_it_walk/recipe/crafting/cord.json"
+    ],
+    "reason": "Let It Walk cord uses three string to preserve the established two-string desert boot cut-pieces recipe."
   }
 ]

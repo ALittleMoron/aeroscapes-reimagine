@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "P P",
+    "   ",
+    "P P"
+  ],
+  "result": {
+    "id": "createdeco:brass_sheet_metal",
+    "count": 4
+  }
+}
