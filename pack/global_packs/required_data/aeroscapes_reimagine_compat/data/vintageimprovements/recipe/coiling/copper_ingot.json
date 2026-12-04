@@ -1,0 +1,16 @@
+{
+  "type": "vintageimprovements:coiling",
+  "spring_color": "C15A36",
+  "ingredients": [
+    {
+      "tag": "c:ingots/copper"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "vintageimprovements:copper_spring"
+    }
+  ],
+  "processing_time": 120
+}

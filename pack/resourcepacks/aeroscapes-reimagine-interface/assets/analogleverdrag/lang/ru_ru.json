@@ -1,0 +1,9 @@
+{
+  "config.analogleverdrag.client_enable_caverns_and_chasms_resistor": "Управление резистором Caverns & Chasms на клиенте",
+  "config.analogleverdrag.enable_caverns_and_chasms_resistor": "Управление резистором Caverns & Chasms",
+  "key.analogleverdrag.debug_report": "Скопировать полный отладочный отчёт",
+  "key.categories.analogleverdrag": "Lever drugster",
+  "screen.analogleverdrag.config.client_enable_caverns_and_chasms_resistor.description": "Показывает интерфейс и включает управление резистором Caverns & Chasms на этом клиенте.",
+  "screen.analogleverdrag.config.debug_logs.description": "Записывает подробности совместимости в latest.log. Клавиша «Скопировать полный отладочный отчёт» сохраняет сведения о цели, дальности взаимодействия, Sable и DBW для отчёта об ошибке.",
+  "screen.analogleverdrag.config.enable_caverns_and_chasms_resistor.description": "Разрешает всем игрокам управлять резистором Caverns & Chasms перетаскиванием."
+}

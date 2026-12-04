@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "netherite_rods",
+  "key": {
+    "#": {
+      "tag": "c:plates/netherite"
+    }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "vintageimprovements:netherite_rod"
+  }
+}

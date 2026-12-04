@@ -14,6 +14,48 @@ listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
 The companion uses SWAY's public block registration to extend the existing
 plant behavior to BetterNether, Luminous: Nether and BetterEnd.
 
+## Airship hulls and cabins in 0.18.0
+
+[Copycats+ 3.0.11](https://modrinth.com/mod/copycats/version/zLlVJXf0)
+supplies slopes and panels. The provider permits use in modpacks. Its native
+Sable data cover the basic shapes. The Catwalk item places a Board block, so
+the compatibility datapack filters the Catwalk's invalid block selector. The
+half panel uses half the full panel's Sable mass and volume. Create: Connected
+keeps its distinct parts and native conversion recipes.
+
+[Create: Framed 1.8.2](https://modrinth.com/mod/create-framed/version/yioQUGiO)
+supplies matching coloured glazing, doors and trapdoors. Its original JAR
+uses the MIT license. Both mods run on client and server, and their
+[Copycats+](https://www.curseforge.com/minecraft/mc-mods/copycats/files/9504789)
+and [Create: Framed](https://www.curseforge.com/minecraft/mc-mods/create-framed/files/8394637)
+CurseForge files match the Modrinth downloads byte for byte.
+
+## Analogue airship controls in 0.18.0
+
+- [Create: Aeroworks 1.5.0+mc1.21.1](https://modrinth.com/mod/P26k79kP/version/6kk7ruR3). Modular consoles, analogue control modules and a powered gyroscope. NeoForge 21+, Create 6+ and Sable 1.1+ on both sides. The included Simulated 1.3.2 meets the optional 1.3+ descriptor.
+- [Hot's Aerostuff 1.1.7](https://modrinth.com/mod/UFCtLrRv/version/p1qiZ6zk). Analogue torsion spring and wireless frequency relays. The descriptor requires Create, Aeronautics, Simulated and Sable on both sides, supplied by the existing exact pins.
+- [Lever drugster 1.8.8](https://modrinth.com/mod/GQNtImhh/version/epR68IoB). Adds drag input to existing analogue controls, including the Create, Create: Connected and Design n’ Decor integrations. Requires NeoForge 21.1.219+.
+- [Create Aeronautics: Compact Controls 1.0-pre-release](https://modrinth.com/mod/Se3H3xEe/version/o6WSuJTg). Independent analogue joystick, column and portable engine. Requires Create 6.0.10+ and Sable 2.x. The pack provides the currently registered portable engine ingredient.
+
+## Airship fittings in 0.18.0
+
+- [Absolute Kinematics 1.0.1](https://www.curseforge.com/minecraft/mc-mods/absolute-kinematics/files/8511680). The hinge supplies the loading ramp and native end stops. Its circulation and recipes use the existing Create 6.0.10 and Aeronautics bundle; direct external class and method references match.
+- [Create Aeronautics: Transmission & Linkage 0.2.9](https://modrinth.com/mod/Y1dq5ioE/version/WoUjC6d4). Survival brass and andesite universal-joint rods use a separate articulated drive route. The descriptor requires Create 6.0.10+, Sable 2.0+ and Simulated 1.3+.
+- [Create Simulated Additions 0.2.3](https://modrinth.com/mod/rlv7S1aF/version/tP7OCy3K). The I2 engine mounts vertically and offers clockwise, neutral and counterclockwise output. The artifact lists two client GUI mixins in its common configuration; verify the actual dedicated-server startup.
+- [Dyeable Ropes for Create Aeronautics 1.2.4](https://modrinth.com/mod/dfrdhOy5/version/LzrpQ1uK). Targets Simulated 1.3.x and Sable 2.x. The throwable connector first completes an ordinary strand. The strand can then be dyed and its color is saved by UUID.
+
+The pack builds a separate NeoForge discovery service alongside its companion.
+It verifies the exact Create Simulated Additions 0.2.3 JAR and places two GUI
+mixins in the client-only list while loading it. The shared tab registration
+stays active on both sides. The installed provider JAR stays byte-identical.
+The service lives in its own JAR so NeoForge can discover it before ordinary
+mods, and its build inputs are included in the companion source archive.
+
+## Workshop construction in 0.18.0
+
+- [Create Encased 1.21.1-1.10.1-fix1](https://modrinth.com/mod/hSSqdyU1/version/tFR79nyG). Applies Create casings to functional machinery. Requires the pinned Create 6.0.10. Optional KubeJS and Slice & Dice integrations are outside this release.
+- [Create: Design n' Decor 2.2b](https://modrinth.com/mod/x49wilh8/version/uQsIRky8). Supplies large fans, flywheels and diagonal girders. Create 6.0.4+, Ponder 0.8+ and client Flywheel 1.x are covered by the pack.
+
 ## Tailoring providers in 0.16.0
 
 [Weavers Paradise 1.6.4](https://modrinth.com/mod/weavers-paradise/version/ua1037dF)
@@ -1284,3 +1326,13 @@ Owned EN/RU language supplements cover the actual client, common and server conf
 `pack/mods/flywheel.pw.toml` pins official Maven Flywheel 1.0.6, client-only. Its bytes match Create 6.0.10's nested copy and its embedded `META-INF/LICENSE.md` retains MIT and Jozufozu's copyright. Vanillin 1.1.3 contains 1.0.4 under another Maven coordinate; an explicit provider prevents NeoForge's JarJar selection from satisfying Sable/Simulated with that older mod. Create retains its nested server library.
 
 The GitHub archive references the official Maven URL for the exact file. Export verification checks its client-only destination, SHA-512, SHA-1 and size. Reconsider the explicit provider only when the replacement combination selects the required version without it.
+
+## Create Crafts & Additions
+
+[Create Crafts & Additions 1.7.2](https://modrinth.com/mod/createaddition/version/hsjVajlP)
+supplies wired power, an electric fluid pump and a positioning servo.
+The native MIT-licensed NeoForge file requires Minecraft 1.21.1, Create
+6.0.7 through 6.0.x and NeoForge 21.1.248 or newer on both sides. The
+[matching CurseForge download](https://www.curseforge.com/minecraft/mc-mods/createaddition/files/9029800)
+has the same SHA-512. The included Sable Companion 1.6.0 matches the copies
+shipped by other installed airship mods.

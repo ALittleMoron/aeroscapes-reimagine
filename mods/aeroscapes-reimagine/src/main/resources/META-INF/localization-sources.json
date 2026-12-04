@@ -1,7 +1,7 @@
 {
   "format": 1,
   "minecraft": "1.21.1",
-  "neoforge": "21.1.244",
+  "neoforge": "21.1.248",
   "scope": "Effective missing English/Russian player-facing catalog, nested-item, biome/HUD, interface and configuration text for exact pinned resources. Registered server configuration is supplemented by client-only and Dist.CLIENT-created definitions, native/factory/shared-menu routes, literal comments/enums/units and runtime metadata. Existing changed provider/user text is preserved by guarded correction and native fallback priority. Saplanting uses its separate classloader dictionary.",
   "sources": {
     "bmp": {
@@ -439,7 +439,7 @@
   },
   "configuration_inputs": {
     "minecraft": "1.21.1",
-    "neoforge": "21.1.244",
+    "neoforge": "21.1.248",
     "ponder": "1.0.82+mc1.21.1",
     "puzzleslib": "21.1.66",
     "definition_coverage": {

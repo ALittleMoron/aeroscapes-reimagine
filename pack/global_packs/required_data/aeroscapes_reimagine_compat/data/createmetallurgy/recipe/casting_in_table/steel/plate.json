@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:plates/steel"
+      }
+    }
+  ],
+  "type": "createmetallurgy:casting_in_table",
+  "ingredients": [
+    {
+      "type": "neoforge:single",
+      "amount": 90,
+      "fluid": "createmetallurgy:molten_steel"
+    },
+    {
+      "item": "createmetallurgy:graphite_plate_mold"
+    }
+  ],
+  "processing_time": 60,
+  "result": {
+    "item": {
+      "id": "aeroscapes_reimagine:steel_sheet",
+      "count": 1
+    }
+  }
+}

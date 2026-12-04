@@ -1,6 +1,6 @@
 {
   "minecraft": "1.21.1",
-  "neoforge": "21.1.244",
+  "neoforge": "21.1.248",
   "patch_resource": "mods/aeroscapes-reimagine/src/main/resources/aeroscapes_reimagine/data-patches.json",
   "providers": [
     {

@@ -4,6 +4,16 @@ description: Version history.
 status: available
 ---
 
+## 0.18.0
+
+- Shape airship hulls with slopes and panels, and build glazed cabins with matching doors and hatches.
+- Pilot airships from a modular cockpit or compact joystick with independent steering and thrust controls.
+- Fit airships with hinged ramps, articulated drives, reversible engines and colour-coded ropes.
+- Encase working machinery and build workshops with large fans, flywheels and diagonal girders.
+- Build a brass-era wired workshop with an electric pump and a positioning servo.
+- Fixed a client crash when lighting updates arrive for an unloaded part of an airship.
+- The ship hinge and the borehead bearing use different crafting patterns.
+
 ## 0.17.0
 
 - Sprinting, swimming and gliding draw from the same stamina reserve.

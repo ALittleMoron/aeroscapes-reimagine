@@ -15,7 +15,7 @@ java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 
 neoForge {
   enable {
-    version = "21.1.244"
+    version = "21.1.248"
     // The binary-patched Minecraft API produces different javac bridge methods in entity renderers.
     isDisableRecompilation = false
   }
@@ -68,6 +68,7 @@ repositories {
       includeModule("maven.modrinth", "create-diesel-generators")
       includeModule("maven.modrinth", "GWp4jCJj")
       includeModule("maven.modrinth", "Soft45xC")
+      includeModule("maven.modrinth", "createaddition")
       includeModule("maven.modrinth", "create-liquid-fuel")
       includeModule("maven.modrinth", "create-steam-powered")
       includeModule("maven.modrinth", "createfluidlogistic")
@@ -371,13 +372,36 @@ dependencies {
 
 val regression =
   sourceSets.create("regression") {
-    compileClasspath = sourceSets.main.get().compileClasspath + sourceSets.main.get().output
+    compileClasspath += sourceSets.main.get().compileClasspath + sourceSets.main.get().output
     runtimeClasspath = output + compileClasspath
   }
+
+dependencies {
+  add(regression.compileOnlyConfigurationName, "maven.modrinth:createaddition:hsjVajlP") {
+    isTransitive = false
+  }
+  add(
+    regression.compileOnlyConfigurationName,
+    "curse.maven:vintage-improvements-ssw-1255448:8941692",
+  ) {
+    isTransitive = false
+  }
+}
 
 val clientRegression =
   sourceSets.create("clientRegression") {
     compileClasspath = sourceSets.main.get().compileClasspath + sourceSets.main.get().output
+  }
+
+val simulatedAdditionsLocator =
+  sourceSets.create("simulatedAdditionsLocator") {
+    compileClasspath = sourceSets.main.get().compileClasspath
+  }
+
+val simulatedAdditionsLocatorJar =
+  tasks.register<Jar>("simulatedAdditionsLocatorJar") {
+    from(simulatedAdditionsLocator.output)
+    archiveBaseName = "aeroscapes-simulated-additions-locator"
   }
 
 spotless {

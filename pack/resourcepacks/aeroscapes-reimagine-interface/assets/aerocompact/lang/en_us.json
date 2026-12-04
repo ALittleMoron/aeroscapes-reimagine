@@ -1,0 +1,9 @@
+{
+  "aerocompact.configuration.title": "Create Aeronautics: Compact Controls",
+  "aerocompact.simulated_section.aerocompact": "Create Aeronautics: Compact Controls",
+  "gui.aerocompact.range.analog": "0 to 15",
+  "gui.aerocompact.range.binary": "0 or 15",
+  "gui.aerocompact.range.directional": "0 to 15",
+  "message.aerocompact.surface.assembled": "Control surface assembled",
+  "message.aerocompact.surface.released": "Control surface disassembled"
+}

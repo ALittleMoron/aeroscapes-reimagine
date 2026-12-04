@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "brass_wires",
+  "key": {
+    "#": {
+      "tag": "c:plates/brass"
+    }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 4,
+    "id": "vintageimprovements:brass_wire"
+  }
+}

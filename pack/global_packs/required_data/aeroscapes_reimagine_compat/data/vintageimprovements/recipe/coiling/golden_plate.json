@@ -1,0 +1,16 @@
+{
+  "type": "vintageimprovements:coiling",
+  "spring_color": "FAD64A",
+  "ingredients": [
+    {
+      "tag": "c:plates/gold"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "vintageimprovements:small_golden_spring"
+    }
+  ],
+  "processing_time": 60
+}

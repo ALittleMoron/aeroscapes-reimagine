@@ -31,7 +31,7 @@ public final class NavigationMixinPlugin implements IMixinConfigPlugin {
             "xaeroworldmap", "1.47.0",
             "xaerominimap", "26.6.0",
             "xaerolib", "1.7.3",
-            "neoforge", "21.1.244");
+            "neoforge", "21.1.248");
     if (lookup.apply("xaeroworldmap") == null || lookup.apply("xaerominimap") == null) return false;
     for (var entry : required.entrySet()) {
       String actual = lookup.apply(entry.getKey());

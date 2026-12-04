@@ -1,0 +1,16 @@
+{
+  "type": "vintageimprovements:coiling",
+  "spring_color": "C15A36",
+  "ingredients": [
+    {
+      "tag": "c:plates/copper"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "vintageimprovements:small_copper_spring"
+    }
+  ],
+  "processing_time": 60
+}

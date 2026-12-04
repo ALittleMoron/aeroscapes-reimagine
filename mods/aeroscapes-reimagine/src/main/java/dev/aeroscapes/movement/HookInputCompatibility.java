@@ -38,7 +38,7 @@ public final class HookInputCompatibility {
     if (!ModList.get().isLoaded("yo_hooks")) return;
     event.enqueueWork(
         () -> {
-          for (var expected : Map.of("yo_hooks", "5.4.0", "neoforge", "21.1.244").entrySet()) {
+          for (var expected : Map.of("yo_hooks", "5.4.0", "neoforge", "21.1.248").entrySet()) {
             String actual =
                 ModList.get()
                     .getModContainerById(expected.getKey())

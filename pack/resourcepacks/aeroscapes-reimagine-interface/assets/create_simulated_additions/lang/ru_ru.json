@@ -1,0 +1,8 @@
+{
+  "block.create_simulated_additions.ckb_redstone_computator": "Редстоуновый вычислитель",
+  "block.create_simulated_additions.ckbg_mid_drive_engine": "Двигатель с центральным приводом",
+  "block.create_simulated_additions.ckbgi_2_engine": "Двигатель I2",
+  "block.create_simulated_additions.ckbgv_4_engine": "Двигатель V4",
+  "item_group.create_simulated_additions.create_simulated_additions_tab": "Create Simulated Additions",
+  "subtitles.engine_run": "Двигатель работает"
+}

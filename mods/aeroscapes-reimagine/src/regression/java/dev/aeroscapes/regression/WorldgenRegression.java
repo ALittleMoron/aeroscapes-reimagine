@@ -311,6 +311,37 @@ public final class WorldgenRegression {
       LOGGER.info("Steam disk persistence regression passed: {}", steamSave);
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.workshopConstruction")) {
+      WorkshopConstructionRegression.start(level);
+      return;
+    }
+    String shipFittings = System.getProperty("aeroscapes.regression.shipFittings");
+    if (shipFittings != null) {
+      ShipFittingsRegression.start(level, shipFittings);
+      return;
+    }
+    String airshipHull = System.getProperty("aeroscapes.regression.airshipHull");
+    if (airshipHull != null) {
+      AirshipHullRegression.start(level, airshipHull);
+      return;
+    }
+    String wiredWorkshop = System.getProperty("aeroscapes.regression.wiredWorkshop");
+    if (wiredWorkshop != null) {
+      WiredWorkshopTickRegression.start(level, wiredWorkshop);
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.wiredWorkshopData")) {
+      AirshipAddonRecipesRegression.verify(level);
+      FoundryRegression.verify(level);
+      WiredWorkshopDataRegression.verify(level, level.getSharedSpawnPos().above(48));
+      LOGGER.info("Wired workshop data and airship recipes passed");
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.airshipAddonRecipes")) {
+      AirshipAddonRecipesRegression.verify(level);
+      LOGGER.info("Airship addon recipes regression passed");
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.steamFluid")) {
       TagCompatibilityRegression.verify(level);
       FoundryRegression.verify(level);

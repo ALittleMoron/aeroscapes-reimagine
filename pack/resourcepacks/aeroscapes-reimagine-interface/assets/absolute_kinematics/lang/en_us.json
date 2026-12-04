@@ -1,0 +1,10 @@
+{
+  "absolute_kinematics.configuration.items": "Items to Log",
+  "absolute_kinematics.configuration.items.tooltip": "A list of items to log on common setup.",
+  "absolute_kinematics.configuration.logDirtBlock": "Log Dirt Block",
+  "absolute_kinematics.configuration.logDirtBlock.tooltip": "Whether to log the dirt block on common setup",
+  "absolute_kinematics.configuration.magicNumber": "Magic Number",
+  "absolute_kinematics.configuration.magicNumber.tooltip": "A magic number",
+  "absolute_kinematics.configuration.magicNumberIntroduction": "Magic Number Introduction",
+  "absolute_kinematics.configuration.magicNumberIntroduction.tooltip": "What you want the introduction message to be for the magic number"
+}

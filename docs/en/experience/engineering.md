@@ -14,9 +14,15 @@ Engineering centers on Create’s moving parts, mechanical power and item handli
 
 [Machines and logistics](mods/) explains the roles of the engineering additions; [cooking and farming](../building-and-daily-life/food/) covers kitchen automation.
 
+At the brass stage, an alternator turns shaft rotation into electrical power. Use a copper spool to join connectors. Set the generator's connector to pull and the machine's connector to push. The electric pump moves fluid through pipes without a shaft at the pump. Use a wrench to reverse the flow. The servo turns an attached assembly to a position set by the strength and side of a redstone signal. Find the recipes in EMI and the wiring and steering controls in each machine's Ponder scenes. The Vintage SSW laser still runs from a shaft.
+
 ## Aircraft
 
 Aeronautics adds vehicles and physical contraptions using Sable. Ships are intended for scouting, carrying resources and supplying distant homes, with room for designs ranging from small scouts to cargo airships and flying homes.
+
+The modular Aeroworks cockpit lets you arrange steering and thrust controls around the pilot. Compact Controls puts those inputs on a standalone joystick. Use the controls' bindings to send analogue signals to the ship's steering and drive mechanisms.
+
+Shaped panels and slopes let you follow the hull's outline. Use matching panes, doors and hatches for an enclosed cabin, and give each hinged ramp or articulated drive clearance throughout its travel.
 
 The **Skyfarer’s Field Guide** appears in your inventory when you first join a world. Hold it and right-click the air. **About the Pack** introduces survival, toolmaking, talents and travel between islands. In **Your starting island**, open **Strike stones loose** to learn how to get the stones for knapping. You can read any step and see its prerequisites. Completing an action advances the route. It goes from making a stone pickaxe through building a workshop to a first flight. Side branches cover drinking water, upgraded tools, reforging and enchantments.
 

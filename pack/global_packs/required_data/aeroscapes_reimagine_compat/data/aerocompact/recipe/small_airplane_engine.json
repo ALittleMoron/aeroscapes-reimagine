@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " L ",
+    "SPS",
+    "BEB"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:lever"
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "P": {
+      "item": "create:propeller"
+    },
+    "B": {
+      "item": "minecraft:iron_block"
+    },
+    "E": {
+      "item": "simulated:red_portable_engine"
+    }
+  },
+  "result": {
+    "id": "aerocompact:small_airplane_engine",
+    "count": 1
+  }
+}

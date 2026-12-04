@@ -1,0 +1,16 @@
+{
+  "type": "vintageimprovements:coiling",
+  "spring_color": "828282",
+  "ingredients": [
+    {
+      "tag": "c:plates/iron"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "vintageimprovements:small_iron_spring"
+    }
+  ],
+  "processing_time": 60
+}

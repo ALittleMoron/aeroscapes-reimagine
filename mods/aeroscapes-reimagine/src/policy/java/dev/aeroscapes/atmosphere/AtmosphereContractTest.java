@@ -66,7 +66,7 @@ public final class AtmosphereContractTest {
         Map.of(
             "emi_ores", "1.3+1.21.1+neoforge",
             "create", "6.0.10",
-            "neoforge", "21.1.244");
+            "neoforge", "21.1.248");
     require(
         AtmosphereMixinPlugin.shouldApplyForVersions(
             "dev.aeroscapes.mixin.emi.EmiOresSyncMixin", server::get),
@@ -98,6 +98,7 @@ public final class AtmosphereContractTest {
   public static void main(String[] arguments) throws IOException, ReflectiveOperationException {
     betterCombatThirdPerson();
     dieselVersionGates();
+    vintageLaserPowerGate();
     swordCastPresentation();
     shortBladeAttack();
     thirdPersonBladeCombo();
@@ -291,6 +292,33 @@ public final class AtmosphereContractTest {
     }
   }
 
+  private static void vintageLaserPowerGate() {
+    String mixin = "dev.aeroscapes.mixin.engineering.electricity.VintageLaserPowerMixin";
+    var versions =
+        new HashMap<>(
+            Map.of(
+                "vintageimprovements",
+                "1.21.1-0.0.0.8",
+                "createaddition",
+                "1.7.2",
+                "neoforge",
+                "21.1.248"));
+    require(
+        AtmosphereMixinPlugin.shouldApplyForVersions(mixin, versions::get),
+        "Vintage laser retains shaft power with the pinned electrical addon");
+    versions.put("createaddition", "1.7.1");
+    try {
+      AtmosphereMixinPlugin.shouldApplyForVersions(mixin, versions::get);
+      throw new AssertionError("Changed electrical addon must be reviewed");
+    } catch (IllegalStateException expected) {
+      require(expected.getMessage().contains("createaddition 1.7.1"), "Report the changed addon");
+    }
+    versions.remove("createaddition");
+    require(
+        !AtmosphereMixinPlugin.shouldApplyForVersions(mixin, versions::get),
+        "Native Vintage power detection remains active without the addon");
+  }
+
   private static void dieselVersionGates() {
     // These are the complete versions in the pinned JAR descriptors, including Minecraft suffixes.
     Map<String, String> versions =
@@ -304,7 +332,7 @@ public final class AtmosphereContractTest {
             "tieredneo",
             "1.2.0+1.21.1",
             "neoforge",
-            "21.1.244");
+            "21.1.248");
     for (String name :
         List.of(
             "dev.aeroscapes.mixin.engineering.FiniteOilMixin",
@@ -506,7 +534,7 @@ public final class AtmosphereContractTest {
     require(
         bodyCalls == 1,
         "The sandpaper adapter targets only the native body draw, retaining the polishing overlay");
-    Map<String, String> versions = Map.of("create", "6.0.10", "neoforge", "21.1.244");
+    Map<String, String> versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
     require(
         AtmosphereMixinPlugin.shouldApplyForVersions(
             "dev.aeroscapes.mixin.atmosphere.SandpaperHeldModelMixin", versions::get),
@@ -520,7 +548,7 @@ public final class AtmosphereContractTest {
                 "accurateblockplacement", "1.4.8_mc-1.20.5-1.21.1",
                 "connector", "2.0.0-beta.17+1.21.1",
                 "cloth_config", "15.0.140",
-                "neoforge", "21.1.244"));
+                "neoforge", "21.1.248"));
     for (String mixin :
         List.of("AccuratePlacementInteractionMixin", "AccuratePlacementEnumLanguageMixin")) {
       String name = "dev.aeroscapes.mixin." + mixin;
@@ -560,7 +588,7 @@ public final class AtmosphereContractTest {
                 "sable",
                 "2.0.6",
                 "neoforge",
-                "21.1.244"));
+                "21.1.248"));
     require(
         AtmosphereMixinPlugin.shouldApplyForVersions(name, versions::get),
         "The reviewed construction physics pins enable the position-aware shape adapter");
@@ -1713,7 +1741,7 @@ public final class AtmosphereContractTest {
             "punchy", "3.0",
             "create", "6.0.10",
             "create_aeronautics_throwable_rope_connector", "0.4.3",
-            "neoforge", "21.1.244");
+            "neoforge", "21.1.248");
     require(
         AtmosphereMixinPlugin.shouldApplyForVersions(mixin, client::get),
         "the installed Punchy and rope launcher use the scoped hand callback");
@@ -1745,7 +1773,7 @@ public final class AtmosphereContractTest {
         Map.of(
             "distanthorizons", "3.3.3",
             "betterclouds", "1.13.11+1.21.1-neoforge",
-            "neoforge", "21.1.244");
+            "neoforge", "21.1.248");
     require(
         AtmosphereMixinPlugin.shouldApplyForVersions(mixin, client::get),
         "the pinned client uses the deferred DH initialization");

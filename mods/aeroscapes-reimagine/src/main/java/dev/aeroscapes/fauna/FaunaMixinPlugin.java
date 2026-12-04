@@ -14,14 +14,14 @@ public final class FaunaMixinPlugin implements IMixinConfigPlugin {
       return available("naturalist", "2.0.7")
           && available("entity_model_features", "3.3.12")
           && available("entity_texture_features", "7.2.6")
-          && available("neoforge", "21.1.244");
+          && available("neoforge", "21.1.248");
     if (mixin.endsWith("FaunaPackDescriptionMixin"))
       return available("naturalist", "2.0.7")
           && available("crittersandcompanions", "2.7.0")
-          && available("neoforge", "21.1.244");
+          && available("neoforge", "21.1.248");
     String id = mixin.contains("Naturalist") ? "naturalist" : "crittersandcompanions";
     return available(id, id.equals("naturalist") ? "2.0.7" : "2.7.0")
-        && available("neoforge", "21.1.244");
+        && available("neoforge", "21.1.248");
   }
 
   private static boolean available(String id, String expected) {

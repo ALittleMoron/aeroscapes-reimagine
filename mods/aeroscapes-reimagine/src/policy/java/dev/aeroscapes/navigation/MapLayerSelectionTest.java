@@ -72,7 +72,7 @@ public final class MapLayerSelectionTest {
             "xaerolib",
             "1.7.3",
             "neoforge",
-            "21.1.244");
+            "21.1.248");
     require(
         NavigationMixinPlugin.supportsVersions(supported::get),
         "Exact native versions are supported");

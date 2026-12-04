@@ -19,5 +19,9 @@
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "client": [
+    "ClientLightChunkMixin",
+    "ClientStarlightChunkMixin"
+  ]
 }

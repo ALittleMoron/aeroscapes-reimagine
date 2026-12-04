@@ -13,7 +13,7 @@ public final class ArcheologyMixinPlugin implements IMixinConfigPlugin {
   @Override
   public boolean shouldApplyMixin(String target, String mixin) {
     return available("betterarcheology", "1.21.1-1.3.9")
-        && available("neoforge", "21.1.244")
+        && available("neoforge", "21.1.248")
         && (!mixin.contains(".Resourceful") || available("resourcefulconfig", "3.0.11"));
   }
 

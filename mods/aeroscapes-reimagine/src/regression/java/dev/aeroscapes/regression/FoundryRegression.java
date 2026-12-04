@@ -20,6 +20,7 @@ import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
+import net.neoforged.fml.ModList;
 
 /** Exercises the loaded tag/condition boundary behind the foundry's material conservation. */
 public final class FoundryRegression {
@@ -27,6 +28,9 @@ public final class FoundryRegression {
 
   public static void verify(ServerLevel level) {
     for (String metal : List.of("steel", "zinc", "netherite", "bronze")) wireCycle(level, metal);
+    if (ModList.get().isLoaded("createaddition")) {
+      verifyNetheriteRolling(level, recipe(level, "vintageimprovements:rolling/netherite_rod"));
+    }
     verifyLaserGlass(level);
     steelSheets(level);
     LadleRegression.verify(level);
@@ -216,6 +220,22 @@ public final class FoundryRegression {
     require(
         crafting.value().getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),
         "Wire craft must not return input metal");
+  }
+
+  private static void verifyNetheriteRolling(ServerLevel level, Recipe<?> rolling) {
+    var rod = stack("vintageimprovements:netherite_rod");
+    var casting = recipe(level, "createmetallurgy:casting_in_table/netherite/rod");
+    var molten = encoded(level, casting).getAsJsonArray("ingredients").get(0).getAsJsonObject();
+    require(rolling.getIngredients().getFirst().test(rod), "Cast rod feeds the rolling mill");
+    var wire = rolling.getResultItem(level.registryAccess());
+    var melting = processing(level, "createmetallurgy:melting/netherite/wire");
+    require(melting.getIngredients().getFirst().test(wire), "Rolled wire can be remelted");
+    require(
+        melting.getFluidResults().getFirst().getAmount()
+                * wire.getCount()
+                * casting.getResultItem(level.registryAccess()).getCount()
+            == molten.get("amount").getAsInt(),
+        "Casting, rolling and remelting preserve the amount of netherite");
   }
 
   private static void steelSheets(ServerLevel level) {

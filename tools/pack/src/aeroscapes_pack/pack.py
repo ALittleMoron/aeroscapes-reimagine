@@ -59,6 +59,7 @@ RELEASE_EXCEPTIONS = frozenset(
         ("curseforge:522992", "6367809", "beta"),
         ("curseforge:527361", "7231908", "beta"),
         ("RCRxC1tD", "c2SowFEz", "beta"),
+        ("Se3H3xEe", "o6WSuJTg", "beta"),
         ("AtjxBimt", "n3NgrJOg", "beta"),
         # Client acceptance of casting and the custom gesture is pending.
         ("gedNE4y2", "HJZB6bmA", "beta"),

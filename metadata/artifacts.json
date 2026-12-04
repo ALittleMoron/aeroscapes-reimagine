@@ -29,6 +29,59 @@
     "file_size": 1974380
   },
   {
+    "slug": "absolute-kinematics",
+    "name": "Absolute Kinematics",
+    "project_id": "curseforge:1619610",
+    "version_id": "8511680",
+    "version": "1.0.1",
+    "filename": "absolute_kinematics-1.0.1.jar",
+    "sha512": "ff89f5e875e9a6c5e07ea03cd562b4f9942f4ce009f8b652c84748c19a9da48036e9acb4b6a778497655cb81d8efb9a20dd29fa82d5bd1577d160394c168b195",
+    "sha1": "fc502f4edfab93626a08d33aee45947323533623",
+    "file_size": 255396,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "project_id": "LNytGWDc",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "project_id": "oWaK0Q19",
+        "version_id": null,
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "The hinge supplies the loading ramp and native end stops. Its circulation and recipes use the existing Create 6.0.10 and Aeronautics bundle; direct external class and method references match.",
+    "source": {
+      "project_id": 1619610,
+      "file_id": 8511680,
+      "url": "https://mediafilez.forgecdn.net/files/8511/680/absolute_kinematics-1.0.1.jar",
+      "type": "curseforge"
+    }
+  },
+  {
     "slug": "accurate-block-placement-reborn",
     "name": "Accurate Block Placement Reborn",
     "project_id": "kzwxhsjp",
@@ -3052,6 +3105,53 @@
     "native_route_note": "Client-only sound injections replace the vanilla rain sound branch; no world content or networking requires server installation. Uses the Weather sound category. Exact 1.0.2 JAR has optional Sable >=2.0.0 support, absent from the older published 1.21.1 source branch. API terms are ARR while the original descriptor declares MIT; retain both and reference the original unchanged Modrinth file under its specific-file modpack policy."
   },
   {
+    "slug": "copycats",
+    "name": "Create: Copycats+",
+    "project_id": "UT2M39wf",
+    "version_id": "zLlVJXf0",
+    "version": "3.0.11+mc.1.21.1-neoforge",
+    "filename": "copycats-3.0.11+mc.1.21.1-neoforge.jar",
+    "sha512": "2487a341060483e670a9fe5f5b4994470c6a9b048c7be061451f859b1861eae4cd15dc75e693a4588942b7c07f56f67b689c8fc8a99de93cc8cf531536684c84",
+    "sha1": "020a921b43794bb2172d48a5e6ec4a4f56a681b9",
+    "file_size": 1805121,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/copycats-plus/copycats",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "u6dRKJwZ",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 hull and cabin work; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "NeoForge 21.1.200+ and Create 6.0.8+ on both sides. Native Sable data cover the shaped hull parts. The compat datapack removes one item-only selector and gives the half panel half the full panel's mass and volume."
+  },
+  {
     "slug": "corpse",
     "name": "Corpse",
     "project_id": "WrpuIfhw",
@@ -3274,6 +3374,75 @@
     "file_size": 33123131
   },
   {
+    "slug": "create-aeronautics-compact-controls",
+    "name": "Create Aeronautics: Compact Controls",
+    "project_id": "Se3H3xEe",
+    "version_id": "o6WSuJTg",
+    "version": "1.0-pre-release",
+    "filename": "aerocompact-1.0-pre-release.jar",
+    "sha512": "7d12b68b134b00420fa991243d0b1c016f26fd54a626a60d6ab73af620b4e66921e4838399d725bc96328d82bd2cb3d93713524c5a6606e8ae8b254fc2725989",
+    "sha1": "a697dbb62267ae6f0fa1696b4b263d867e7d7afa",
+    "file_size": 313851,
+    "release_type": "beta",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Independent analogue joystick, column and portable engine. Requires Create 6.0.10+ and Sable 2.x. The pack provides the currently registered portable engine ingredient.",
+    "exception": "Owner approved this exact file for 0.18.0 subject to flight and rejoin checks on both cockpit designs."
+  },
+  {
+    "slug": "create-aeronautics-transmission-linkage",
+    "name": "Create Aeronautics: Transmission & Linkage",
+    "project_id": "Y1dq5ioE",
+    "version_id": "WoUjC6d4",
+    "version": "0.2.9",
+    "filename": "create_aeronautics_transmission_linkage-0.2.9.jar",
+    "sha512": "da593d7462f100abe6b5ce2ddb661228433890dda1c66d87cbf0eff4f97637c102cd9f12be1d9e40e967e17b35a28d10a41fdfea571c2dc64be8d28eb2d5ace5",
+    "sha1": "408317e1fe8b44512007df662a342888acf67871",
+    "file_size": 736565,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "CC-BY-NC-4.0",
+      "name": "Creative Commons Attribution Non Commercial 4.0 International",
+      "url": null
+    },
+    "source_url": "https://github.com/userenxv/aeronautics-utility-objects",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Survival brass and andesite universal-joint rods use a separate articulated drive route. The descriptor requires Create 6.0.10+, Sable 2.0+ and Simulated 1.3+."
+  },
+  {
     "slug": "create-aeroportals",
     "name": "Create: AeroPortals",
     "project_id": "curseforge:1549100",
@@ -3457,6 +3626,53 @@
     "license_note": "Project API lists MIT, but the distributed NeoForge manifest declares All Rights Reserved; preserve the API and embedded descriptor labels."
   },
   {
+    "slug": "create-aeroworks",
+    "name": "Create: Aeroworks",
+    "project_id": "P26k79kP",
+    "version_id": "6kk7ruR3",
+    "version": "1.5.0+mc1.21.1",
+    "filename": "aeroworks-1.5.0.jar",
+    "sha512": "d79435aaf9c8d8697d1cb5a95b2189ab00ac1387dcbcdc0fbd701a25a22678eba2107e55b8da47bf0089282280ee2b3ff36418d9d7bda744b210d5fa5f4ca697",
+    "sha1": "0dffcd74781e2f7d0495c4aad1165eb3473476ec",
+    "file_size": 790152,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-Create-Aeroworks-License",
+      "name": "",
+      "url": "https://github.com/aeroworks-hangar/aeroworks-license/blob/main/LICENSE.md"
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "T9PomCSv",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Modular consoles, analogue control modules and a powered gyroscope. NeoForge 21+, Create 6+ and Sable 1.1+ on both sides. The included Simulated 1.3.2 meets the optional 1.3+ descriptor."
+  },
+  {
     "slug": "create-big-cannons",
     "name": "Create Big Cannons",
     "project_id": "GWp4jCJj",
@@ -3589,6 +3805,47 @@
     "native_route_note": "NeoForge [21.1.200,), Minecraft [1.21.1,1.22), Create [6.0.10,). Optional JEI is already installed."
   },
   {
+    "slug": "create-design-n-decor",
+    "name": "Create: Design n' Decor",
+    "project_id": "x49wilh8",
+    "version_id": "uQsIRky8",
+    "version": "2.2b",
+    "filename": "Design-n-Decor-1.21.1-2.2b.jar",
+    "sha512": "d888553c8a254c3654f8da2ae2cae0bb642594546c71988739c93bf6b18668145e0ce5b1c20ae0544b9b6019f17e4da944bd5bc17e4c6b73e7f1374cfa2c9db9",
+    "sha1": "ff5f0411a3d82e15d69b65617128f6d54e818e1b",
+    "file_size": 6329899,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-MIT-Code-AND-ARR-Art",
+      "name": "",
+      "url": null
+    },
+    "source_url": "https://github.com/DrMango14/Create-Design-n-Decor",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Supplies large fans, flywheels and diagonal girders. Create 6.0.4+, Ponder 0.8+ and client Flywheel 1.x are covered by the pack."
+  },
+  {
     "slug": "create-diesel-generators",
     "name": "Create: Diesel Generators",
     "project_id": "ZM3tt6p1",
@@ -3637,6 +3894,65 @@
     "native_route_note": "NeoForge [21.1.174,), Minecraft [1.21.1], Create [6.0.7,6.1.0). Optional Strut Your Stuff [1.3.0,) is absent; its girder strut is conditional. Source revision 79ce136730871b6f3f7b55d3cc748ff2bec2ad12; EN/RU resources match the distributed JAR byte-for-byte."
   },
   {
+    "slug": "create-encased",
+    "name": "Create Encased",
+    "project_id": "hSSqdyU1",
+    "version_id": "tFR79nyG",
+    "version": "1.21.1-1.10.1-fix1",
+    "filename": "Create Encased-1.21.1-1.10.1-fix1.jar",
+    "sha512": "3d0b98164205c6621bf4f3cbbf9b56c232ab760dbc9ddeaa90401c4fb5afdcef4e6bfe69c4f797d3895ee7b4c82bf1b890cfe5923bc1c927b3f5ef5308b81af4",
+    "sha1": "2499c4fb1c18638206f230d55b7c8335e621ee78",
+    "file_size": 3396620,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/iglee42/CreateCasing/blob/1.20.1/main/LICENSE"
+    },
+    "source_url": "https://github.com/iglee42/CreateCasing",
+    "dependencies": [
+      {
+        "version_id": "UjX6dr61",
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "u6dRKJwZ",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": "cV2GZBSJ",
+        "project_id": "GmjmRQ0A",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "umyGl7zF",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Applies Create casings to functional machinery. Requires the pinned Create 6.0.10. Optional KubeJS and Slice & Dice integrations are outside this release."
+  },
+  {
     "slug": "create-food",
     "name": "Create: Food",
     "project_id": "4HnO3el1",
@@ -3664,6 +3980,54 @@
     ],
     "sha1": "6a084610f0abe0463a5029ac9f33c1985864e84b",
     "file_size": 8146514
+  },
+  {
+    "slug": "create-framed",
+    "name": "Create: Framed",
+    "project_id": "15fFZ3f4",
+    "version_id": "yioQUGiO",
+    "version": "1.8.2+1.21.1",
+    "filename": "createframed-1.21.1-1.8.2.jar",
+    "sha512": "38a3ad408a563543ebee89da2e3dd624188864d42d2d208ac695f2fc2240f6a3c26746ec516aa4b1e0ff45ced8de97317328dbae594bb18f914003680bceaf00",
+    "sha1": "222c998ffc62cd734e1318134c7f182c68f2b527",
+    "file_size": 2871366,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21",
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/DakotaPride/create-framed",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "dl88rsIq",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 hull and cabin work; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "NeoForge 21.1.213+ and Create 6.0.9+ on both sides. The native stained glazing, door and trapdoor recipes retain the installed clear glass routes."
   },
   {
     "slug": "create-liquid-fuel",
@@ -3794,6 +4158,53 @@
     "file_size": 917618
   },
   {
+    "slug": "create-simulated-additions",
+    "name": "Create Simulated Additions",
+    "project_id": "rlv7S1aF",
+    "version_id": "tP7OCy3K",
+    "version": "0.2.3",
+    "filename": "create_simulated_additions-0.2.3-neoforge-1.21.1.jar",
+    "sha512": "b67e62a4e6e5e090e4aa668195a9d7feb3f16f72ebd1199e47dbcd52929de58a2456b2ab779c7f23f220f6858f92611995e6a0ea0a29995665ea98cf01209bc7",
+    "sha1": "6f622a8fb81fdcfc0c6e9f692c089eb534f868d4",
+    "file_size": 696072,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "oWaK0Q19",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "The I2 engine mounts vertically and offers clockwise, neutral and counterclockwise output. The artifact lists two client GUI mixins in its common configuration; verify the actual dedicated-server startup."
+  },
+  {
     "slug": "create-sophisticated-backpacks",
     "name": "Create Style Sophisticated Backpacks",
     "project_id": "srJbhHkf",
@@ -3899,6 +4310,36 @@
     ],
     "sha1": "8d6e637d9f9dcad4a693c9c3c460b8aef8ed5de0",
     "file_size": 150044
+  },
+  {
+    "slug": "createaddition",
+    "name": "Create Crafts & Additions",
+    "project_id": "kU1G12Nn",
+    "version_id": "hsjVajlP",
+    "version": "neoforge-1.21.1-1.7.2",
+    "filename": "createaddition-1.7.2.jar",
+    "sha512": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff",
+    "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+    "file_size": 1772844,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": "https://github.com/mrh0/createaddition/blob/main/LICENSE"
+    },
+    "source_url": "https://github.com/mrh0/createaddition",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Aeroscapes Reimagine 0.18.0 wired island workshop",
+    "native_route_note": "Exact native JAR requires Minecraft [1.21.1], NeoForge [21.1.248,) and Create [6.0.7,6.1.0) on both sides. Bundled Sable Companion 1.6.0 matches the installed copies byte for byte."
   },
   {
     "slug": "createbetterfps",
@@ -4808,6 +5249,53 @@
       "integration_decision": "metadata/README.md",
       "local_repairs": "Complete modified templates/JSON are replaced by local field-edit and wrapper recipes; original JAR bytes and authorship remain intact."
     }
+  },
+  {
+    "slug": "dyeable-ropes-for-create-aeronautics",
+    "name": "Dyeable Ropes for Create Aeronautics",
+    "project_id": "dfrdhOy5",
+    "version_id": "LzrpQ1uK",
+    "version": "1.2.4",
+    "filename": "dyeable_ropes-1.2.4.jar",
+    "sha512": "ec765a0f8d8ae29f805fdc8be91d2394f7a33d2d99b1ced593edf527cf02b8dc7b841858a4a6f97bcc20103782dc2c9917832feeee6d30a285a8930036a397ba",
+    "sha1": "8401d588d381badc6ad724d0f7f2acc8191e635c",
+    "file_size": 82778,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/matejhozlar/Create-Aeronautics-Dyeable-Ropes",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "T9PomCSv",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Targets Simulated 1.3.x and Sable 2.x. The throwable connector first completes an ordinary strand. The strand can then be dyed and its color is saved by UUID."
   },
   {
     "slug": "dynamic-fps",
@@ -6944,6 +7432,47 @@
     }
   },
   {
+    "slug": "hots-aerostuff",
+    "name": "Hot's Aerostuff",
+    "project_id": "UFCtLrRv",
+    "version_id": "p1qiZ6zk",
+    "version": "1.1.7",
+    "filename": "hotstuff-1.1.7.jar",
+    "sha512": "9bfaa27a2640a6d183470ce61b8cb931302fc4da3e928d81a71eab1752b69eb5e4803f2c9477b96013602d44a195d359f646c310b4692eb0badfda371933856d",
+    "sha1": "8e93381dae43d8505f17c50dfa699e259e1dd463",
+    "file_size": 230310,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "LicenseRef-All-Rights-Reserved",
+      "name": "",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "oWaK0Q19",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Analogue torsion spring and wireless frequency relays. The descriptor requires Create, Aeronautics, Simulated and Sable on both sides, supplied by the existing exact pins."
+  },
+  {
     "slug": "hybrid-api",
     "name": "Hybrid API [HAPI]",
     "project_id": "yv9f5EAG",
@@ -8148,6 +8677,71 @@
     "status": "included",
     "origin": "Owner-selected QoL batches 1A/1B for 0.2.2",
     "native_route_note": "Keep native tooltip scrolling NEVER and width/height limits0; Smart Tooltip Scroll owns scrolling. Provider JAR is unchanged; independently authored UI supplements and the shared display adapter belong to the owned mod."
+  },
+  {
+    "slug": "lever-drugster",
+    "name": "Lever drugster",
+    "project_id": "GQNtImhh",
+    "version_id": "epR68IoB",
+    "version": "1.8.8",
+    "filename": "lever-drugster-1.8.8.jar",
+    "sha512": "e2e5c645bc88636a33eba02c02c3f40617b81585875243f1c543d637de4ac703c610f4d55dc68e90eddc480f267e55b844e949773cb44856d59af2bca0dcb947",
+    "sha1": "5a523e3966260bc85b3e4e0b3af966d0019126cb",
+    "file_size": 477209,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": null,
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "x49wilh8",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "Vg5TIO6d",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "KsqvI0hD",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "fFEIiSDQ",
+        "file_name": null,
+        "dependency_type": "optional"
+      },
+      {
+        "version_id": null,
+        "project_id": "LNytGWDc",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "Owner-selected 0.18.0 engineering additions; unchanged official provider file.",
+    "provider_environment": {
+      "client": "required",
+      "server": "required"
+    },
+    "native_route_note": "Adds drag input to existing analogue controls, including the Create, Create: Connected and Design n’ Decor integrations. Requires NeoForge 21.1.219+."
   },
   {
     "slug": "libipn",

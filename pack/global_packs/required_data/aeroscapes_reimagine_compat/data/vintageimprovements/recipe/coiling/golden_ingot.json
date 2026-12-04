@@ -1,0 +1,16 @@
+{
+  "type": "vintageimprovements:coiling",
+  "spring_color": "FAD64A",
+  "ingredients": [
+    {
+      "tag": "c:ingots/gold"
+    }
+  ],
+  "results": [
+    {
+      "count": 2,
+      "id": "vintageimprovements:golden_spring"
+    }
+  ],
+  "processing_time": 120
+}

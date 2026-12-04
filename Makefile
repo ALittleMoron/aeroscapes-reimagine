@@ -69,16 +69,18 @@ model-preview:
 	cd $(MOD_PROJECT) && ./gradlew --console plain modelPreview "-PpreviewSubject=$(SUBJECT)" "-PpreviewOutput=$(abspath $(PREVIEW_OUT))" "-PpreviewSize=$(PREVIEW_SIZE)" "-PpreviewFov=$(PREVIEW_FOV)" "-PpreviewTick=$(PREVIEW_TICK)" "-PpreviewTint=$(PREVIEW_TINT)" "-PpreviewKind=$(PREVIEW_KIND)" "-PpreviewRefined=$(PREVIEW_REFINED)" "-PpreviewArm=$(PREVIEW_ARM)" "-PpreviewAssets=$(abspath $(PREVIEW_ASSETS))"
 
 companion:
-	cd $(MOD_PROJECT) && ./gradlew --no-daemon check jar
+	cd $(MOD_PROJECT) && ./gradlew --no-daemon check jar simulatedAdditionsLocatorJar
 	cp $(MOD_PROJECT)/build/libs/aeroscapes-reimagine-0.1.0.jar pack/mods/aeroscapes-reimagine-0.1.0.jar
+	cp $(MOD_PROJECT)/build/libs/aeroscapes-simulated-additions-locator-0.1.0.jar pack/mods/aeroscapes-simulated-additions-locator-0.1.0.jar
 	$(UV_RUN) aeroscapes-pack source-archive
 
 source-archive:
 	$(UV_RUN) aeroscapes-pack source-archive
 
 companion-check:
-	cd $(MOD_PROJECT) && ./gradlew --no-daemon check jar
+	cd $(MOD_PROJECT) && ./gradlew --no-daemon check jar simulatedAdditionsLocatorJar
 	cmp $(MOD_PROJECT)/build/libs/aeroscapes-reimagine-0.1.0.jar pack/mods/aeroscapes-reimagine-0.1.0.jar
+	cmp $(MOD_PROJECT)/build/libs/aeroscapes-simulated-additions-locator-0.1.0.jar pack/mods/aeroscapes-simulated-additions-locator-0.1.0.jar
 
 typecheck:
 	cd $(PACK_TOOLS) && $(UV) run --locked ty check

@@ -31,3 +31,6 @@ castIronFlywheelSteamConsumptionPerTick = 24
 steelFlywheelCapacity = 2048
 steelFlywheelSpeed = 32
 steelFlywheelSteamConsumptionPerTick = 48
+
+[dynamo]
+dynamoEfficiency = 0.4

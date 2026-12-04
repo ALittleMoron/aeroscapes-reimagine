@@ -14,6 +14,10 @@
         "path": "physics_block_properties/joystick\\.json"
       },
       {
+        "namespace": "copycats",
+        "path": "physics_block_properties/copycat_catwalk\\.json"
+      },
+      {
         "namespace": "vintageimprovements",
         "path": "recipe/curving/diamond\\.json"
       },
@@ -76,6 +80,18 @@
       {
         "namespace": "immersiveenchanting",
         "path": "worldgen/structure_set/ancient_library_(desert|end|jungle)\\.json"
+      },
+      {
+        "namespace": "dndecor",
+        "path": "loot_table/blocks/(?:solid_)?(?:amber|aqua|beige|coral|forest|ginger|indigo|maroon|mint|navy|olive|rose|slate|tan|teal|verdant)_[^/]+\\.json"
+      },
+      {
+        "namespace": "createcasing",
+        "path": "loot_table/blocks/[^/]+_slicer\\.json"
+      },
+      {
+        "namespace": "^createaddition$",
+        "path": "^recipe/(?:compacting/(?:seed_oil|biomass_pellet)|mixing/bioethanol|liquid_burning/(?:biofuel|crude_oil)|pressing/zinc_ingot)\\.json$"
       }
     ]
   }

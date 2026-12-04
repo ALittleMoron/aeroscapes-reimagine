@@ -248,6 +248,11 @@ issue. Software rendering is suitable for UI and resource loading checks.
 Measure GPU performance and driver-specific behavior on the affected graphics
 stack.
 
+The 0.18.0 suite checks Sable plot lighting during native ship assembly and
+boarding with ScalableLux installed. Map `sable-lighting.world` to a disposable
+overworld save with the fixture chunks at x=0..2 and z=-1..1 available. The
+case clears its test area above y=82 and builds the stock test airship there.
+
 The 0.15.0 suite uses one client for four independent journeys: accepting and
 resolving a rescue, completing an MCA resident errand, adding a waypoint to
 Xaero through the keeper's dialogue, and handling freight through the board,

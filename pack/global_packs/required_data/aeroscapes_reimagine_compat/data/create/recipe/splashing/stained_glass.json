@@ -1,0 +1,13 @@
+{
+  "type": "create:splashing",
+  "ingredients": [
+    {
+      "tag": "aeroscapes_reimagine:washable_glass_blocks"
+    }
+  ],
+  "results": [
+    {
+      "id": "minecraft:glass"
+    }
+  ]
+}

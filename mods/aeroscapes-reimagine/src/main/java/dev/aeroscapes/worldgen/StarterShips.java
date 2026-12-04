@@ -56,7 +56,7 @@ public final class StarterShips {
             "sable",
             "2.0.6",
             "neoforge",
-            "21.1.244")
+            "21.1.248")
         .forEach(
             (id, expected) -> {
               String actual =

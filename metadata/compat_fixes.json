@@ -171,12 +171,25 @@
       "VsM5EDoI": "LMGtMapI",
       "JcEFpckH": "9P9dNVUn",
       "T9PomCSv": "fg9dTRz9",
-      "ZM3tt6p1": "UoPH8lO1"
+      "ZM3tt6p1": "UoPH8lO1",
+      "UT2M39wf": "zLlVJXf0",
+      "x49wilh8": "uQsIRky8",
+      "hSSqdyU1": "tFR79nyG"
     },
     "files": [
       "pack.mcmeta"
     ],
-    "reason": "Filter Blueprint's invalid example data map and Gyro 1.2.2's obsolete physics_block_properties/joystick.json. Gyro's selector names the unregistered gyro:removed_block_placeholder; no registered block uses it, and Sable 2.0.6 correctly rejects it. Blueprint 8.1.1 still ships the unregistered modid:example entry. The filter leaves Luminous biome slices available. Diesel Generators 1.3.15 also ships an unguarded andesite-girder-strut loot table while its item is registered only with absent Strut Your Stuff; filter that inactive loot resource."
+    "reason": "Filter Blueprint's invalid example data map and Gyro 1.2.2's obsolete physics_block_properties/joystick.json. Gyro's selector names the unregistered gyro:removed_block_placeholder; no registered block uses it, and Sable 2.0.6 correctly rejects it. Blueprint 8.1.1 still ships the unregistered modid:example entry. The filter leaves Luminous biome slices available. Diesel Generators 1.3.15 also ships an unguarded andesite-girder-strut loot table while its item is registered only with absent Strut Your Stuff; filter that inactive loot resource. Copycats+ 3.0.11 gives the Catwalk item a block selector even though it places Copycat Board. Filter the invalid selector and retain the Board rule. Filter the 256 Design n’ Decor loot tables for unregistered Dye Depot colors and the nine Create Encased slicer loot tables that require Slice & Dice. The two optional mods are absent and the filters leave all registered workshop blocks available."
+  },
+  {
+    "targets": {
+      "UT2M39wf": "zLlVJXf0",
+      "T9PomCSv": "fg9dTRz9"
+    },
+    "files": [
+      "data/copycats/physics_block_properties/copycat_half_panel.json"
+    ],
+    "reason": "The upstream half panel assigns zero mass and volume to a solid 16-by-8-by-3 pixel shape. Use half the native full Create copycat panel values for the fixed half-panel shape."
   },
   {
     "targets": {
@@ -1205,5 +1218,149 @@
       "data/aeroscapes_reimagine/tags/item/recyclable_boats_without_chests.json"
     ],
     "reason": "Exact-version recipe integration: one FD cooked-egg result from fourteen physical eggs, excluding egg powder; legacy cooked IDs remain valid kitchen ingredients without recreating obsolete outputs. Hash-guarded field edits redirect recipe awards, disable the erroneous DC dough-to-pie producer while preserving native CreateFood whole-pie cutting and saved DC-slice recombination; repair copied food ingredients, batch 1000mB cream cheese into three portions, assign distinct cocoa/drain/board routes, separate broad Create processing tags from specific materials/chest boats, and separate the vertical package-filter and L-shaped item-silo patterns at unchanged material cost, preserving the native vertical item-vault and horizontal oil-barrel patterns. Preserve Polymorph/manual alternatives and native basin output filters; no fluid identities or cheese-wheel ratios merge. Runtime edits and provider hashes are inventoried in metadata/runtime_data_patches.json. Delightful Creators hot cocoa, glow-berry custard, melon juice and apple cider now empty to250mB, matching their unchanged native250mB bottle filling;333mB soup routes remain unchanged."
+  },
+  {
+    "targets": {
+      "Se3H3xEe": "o6WSuJTg",
+      "oWaK0Q19": "44pLdPGg",
+      "LNytGWDc": "UjX6dr61"
+    },
+    "files": [
+      "data/aerocompact/recipe/small_airplane_engine.json"
+    ],
+    "reason": "Compact Controls expects the retired aeronautics:portable_engine item. The native survival recipe now produces simulated:red_portable_engine."
+  },
+  {
+    "targets": {
+      "UT2M39wf": "zLlVJXf0",
+      "Vg5TIO6d": "Xe7EqzfQ",
+      "LNytGWDc": "UjX6dr61"
+    },
+    "files": [
+      "data/copycats/recipe/crafting/copycat_step_from_conversion.json",
+      "data/create_connected/recipe/crafting/palettes/copycat_step_from_conversion.json",
+      "data/create_connected/advancement/recipes/misc/crafting/palettes/copycat_step_from_conversion.json"
+    ],
+    "reason": "A legacy Connected vertical step migrates to a Copycats+ vertical step while that feature is available. The optional legacy conversion to a Create horizontal step returns when the Copycats+ feature is off. The current Copycats+ vertical step can still convert to a Create horizontal step."
+  },
+  {
+    "targets": {
+      "15fFZ3f4": "yioQUGiO",
+      "LNytGWDc": "UjX6dr61"
+    },
+    "files": [
+      "data/create/recipe/splashing/stained_glass.json",
+      "data/aeroscapes_reimagine/tags/item/washable_glass_blocks.json"
+    ],
+    "reason": "Create's general glass-block washing overlaps four Create: Framed washing recipes. Subtract those four recipe input tags to preserve the framed shape and retain general washing for all other installed glass blocks. The base pane recipe is already restricted by the pack's washable_glass_panes tag."
+  },
+  {
+    "targets": {
+      "kU1G12Nn": "hsjVajlP",
+      "curseforge:1255448": "8941692",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Keep the shaft-powered Vintage SSW laser when Create Crafts & Additions joins the pack. Preserve other native power-provider lookups and the server force-energy setting."
+  },
+  {
+    "targets": {
+      "LNytGWDc": "UjX6dr61",
+      "kU1G12Nn": "hsjVajlP"
+    },
+    "files": [
+      "data/create/recipe/crushing/ochrum.json",
+      "data/create/recipe/crushing/ochrum_recycling.json"
+    ],
+    "reason": "Restore Create's native Ochrum crushing and recycling outputs so the new electrum route stays within the wired workshop."
+  },
+  {
+    "targets": {
+      "kU1G12Nn": "hsjVajlP"
+    },
+    "files": [
+      "data/createaddition/recipe/liquid_burning/biodiesel.json",
+      "data/createaddition/recipe/liquid_burning/diesel.json",
+      "data/createaddition/recipe/liquid_burning/ethanol.json",
+      "data/createaddition/recipe/liquid_burning/gasoline.json",
+      "data/createaddition/recipe/liquid_burning/plantoil.json"
+    ],
+    "reason": "Use the established refinery fuel rates in the straw-converted burner; the provider burns 100 mB at one tenth of the recipe's per-bucket burn time."
+  },
+  {
+    "targets": {
+      "curseforge:1255448": "8941692",
+      "kU1G12Nn": "hsjVajlP"
+    },
+    "files": [
+      "data/vintageimprovements/recipe/coiling/brass_ingot.json",
+      "data/vintageimprovements/recipe/coiling/copper_ingot.json",
+      "data/vintageimprovements/recipe/coiling/copper_plate.json",
+      "data/vintageimprovements/recipe/coiling/golden_ingot.json",
+      "data/vintageimprovements/recipe/coiling/golden_plate.json",
+      "data/vintageimprovements/recipe/coiling/iron_ingot.json",
+      "data/vintageimprovements/recipe/coiling/iron_plate.json",
+      "data/vintageimprovements/recipe/craft/andesite_rod.json",
+      "data/vintageimprovements/recipe/craft/andesite_wire.json",
+      "data/vintageimprovements/recipe/craft/brass_wire.json",
+      "data/vintageimprovements/recipe/craft/bronze_rod.json",
+      "data/vintageimprovements/recipe/craft/cast_iron_rod.json",
+      "data/vintageimprovements/recipe/craft/cast_iron_wire.json",
+      "data/vintageimprovements/recipe/craft/netherite_rod.json",
+      "data/vintageimprovements/recipe/craft/nethersteel_rod.json",
+      "data/vintageimprovements/recipe/craft/nethersteel_wire.json",
+      "data/vintageimprovements/recipe/craft/palladium_rod.json",
+      "data/vintageimprovements/recipe/craft/palladium_wire.json",
+      "data/vintageimprovements/recipe/craft/refined_radiance_rod.json",
+      "data/vintageimprovements/recipe/craft/refined_radiance_wire.json",
+      "data/vintageimprovements/recipe/craft/shadow_steel_rod.json",
+      "data/vintageimprovements/recipe/craft/shadow_steel_wire.json",
+      "data/vintageimprovements/recipe/craft/steel_rod.json",
+      "data/vintageimprovements/recipe/craft/vanadium_rod.json",
+      "data/vintageimprovements/recipe/craft/vanadium_wire.json",
+      "data/vintageimprovements/recipe/craft/zinc_rod.json",
+      "data/vintageimprovements/recipe/pressing/zinc_ingot.json",
+      "data/vintageimprovements/recipe/rolling/netherite_rod.json"
+    ],
+    "reason": "Retain Vintage SSW's manual metalworking, coiling and zinc pressing after adding Crafts & Additions. Limit the newly enabled netherite rolling route to its original metal mass."
+  },
+  {
+    "targets": {
+      "kU1G12Nn": "hsjVajlP"
+    },
+    "files": [
+      "data/c/tags/fluid/ignites.json"
+    ],
+    "reason": "Remove only the ignition entries added by Create Crafts & Additions for the existing refinery fluids. Vanilla pack filters combine namespace and path predicates across all rows, so tagging c here preserves the vanilla structure sets."
+  },
+  {
+    "targets": {
+      "Soft45xC": "4RhIMmaJ",
+      "SQL3X2Ky": "WTCXb5BM",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/createmetallurgy/recipe/casting_in_table/steel/plate.json"
+    ],
+    "reason": "Cast the same pack steel sheet that mechanical pressing produces. Both it and the Overgeared steel plate belong to c:plates/steel, so a tag-valued casting result could select the Overgeared item."
+  },
+  {
+    "targets": {
+      "T9PomCSv": "fg9dTRz9",
+      "Ps1zyz6x": "j10HNoNf",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Sable returns an EmptyLevelChunk at the origin for an unloaded client plot. Treat it as absent at the two lighting lookups so ScalableLux cannot cache it at the plot coordinates or apply plot light to it. Loaded plot chunks keep their normal lighting and packet data."
+  },
+  {
+    "targets": {
+      "curseforge:1619610": "8511680",
+      "oWaK0Q19": "44pLdPGg"
+    },
+    "files": [
+      "data/absolute_kinematics/recipe/hinge.json"
+    ],
+    "reason": "Absolute Kinematics and the bundled Create Offroad both use the same three-ingredient column. Move the hinge to a two-row pattern with the same ingredients and retain Offroad's borehead bearing."
   }
 ]

@@ -93,7 +93,7 @@ final class ChangeSuppliesRegression {
   private static AddTableLootModifier registeredSealModifier() {
     LootModifierManager manager;
     try {
-      // NeoForge 21.1.244 exposes native registered modifiers but keeps their manager
+      // NeoForge 21.1.248 exposes native registered modifiers but keeps their manager
       // package-private.
       var getter = NeoForgeEventHandler.class.getDeclaredMethod("getLootModifierManager");
       getter.setAccessible(true);

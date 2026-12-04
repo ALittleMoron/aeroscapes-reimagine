@@ -1,0 +1,4 @@
+{
+  "hotstuff.configuration.linkRelayRange": "Link Relay Range",
+  "hotstuff.configuration.linkRelayRange.tooltip": "The maximum range of the Link Relay."
+}
