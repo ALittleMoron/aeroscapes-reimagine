@@ -110,6 +110,11 @@
     "y": -27,
     "definition": "triple_shot"
   },
+  "smoke_arrow": {
+    "x": -306,
+    "y": -30,
+    "definition": "smoke_arrow"
+  },
   "beastmaster_fox": {
     "x": -160,
     "y": 304,

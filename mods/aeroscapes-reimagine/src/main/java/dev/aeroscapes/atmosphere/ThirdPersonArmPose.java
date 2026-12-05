@@ -1,5 +1,6 @@
 package dev.aeroscapes.atmosphere;
 
+import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
 import java.util.List;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -25,6 +26,8 @@ import traben.entity_model_features.models.animation.state.EMFEntityRenderState;
 public final class ThirdPersonArmPose {
   private static final ResourceLocation TINCTURE =
       ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "netherward_tincture");
+  private static final ResourceLocation STAFF_OF_LIFE =
+      ResourceLocation.fromNamespaceAndPath("mca", "staff_of_life");
   private static final ThreadLocal<Frame> ACTIVE = new ThreadLocal<>();
 
   private ThirdPersonArmPose() {}
@@ -54,6 +57,23 @@ public final class ThirdPersonArmPose {
         : player.getMainArm();
   }
 
+  public static HumanoidArm staffSwingArm(AbstractClientPlayer player, float partialTick) {
+    InteractionHand hand = player.swingingArm;
+    if (hand == null
+        || !player.isAlive()
+        || player.isSpectator()
+        || player.isSleeping()
+        || player.isUsingItem()
+        || player.getAttackAnim(partialTick) <= 0
+        || !STAFF_OF_LIFE.equals(
+            BuiltInRegistries.ITEM.getKey(player.getItemInHand(hand).getItem()))
+        || (ModList.get().isLoaded("playeranimator") && FirstPersonMode.isFirstPersonPass()))
+      return null;
+    return hand == InteractionHand.OFF_HAND
+        ? player.getMainArm().getOpposite()
+        : player.getMainArm();
+  }
+
   public static void render(
       AbstractClientPlayer player,
       HumanoidArm arm,
@@ -62,11 +82,16 @@ public final class ThirdPersonArmPose {
       float partialTick,
       Runnable render) {
     renderFrame(
-        new Frame(player, arm, attackWeight, nativeCombatAttack, partialTick, false), render);
+        new Frame(player, arm, attackWeight, nativeCombatAttack, partialTick, false, false),
+        render);
   }
 
   public static void renderCarry(AbstractClientPlayer player, Runnable render) {
-    renderFrame(new Frame(player, null, 0, false, 0, true), render);
+    renderFrame(new Frame(player, null, 0, false, 0, true, false), render);
+  }
+
+  public static void renderScythe(AbstractClientPlayer player, float partialTick, Runnable render) {
+    renderFrame(new Frame(player, null, 0, false, partialTick, false, true), render);
   }
 
   private static void renderFrame(Frame frame, Runnable render) {
@@ -75,7 +100,7 @@ public final class ThirdPersonArmPose {
     try {
       render.run();
     } finally {
-      frame.restore();
+      frame.restoreFrame();
       if (previous == null) ACTIVE.remove();
       else ACTIVE.set(previous);
     }
@@ -86,7 +111,10 @@ public final class ThirdPersonArmPose {
     var frame = ACTIVE.get();
     if (frame != null && frame.player == player && !frame.carry && frame.attacking() == attacking) {
       frame.model = model;
-      if (attacking) frame.capture();
+      if (attacking) {
+        frame.capture();
+        if (frame.authoredWeapon) frame.installNativeParts();
+      }
     }
   }
 
@@ -96,6 +124,25 @@ public final class ThirdPersonArmPose {
       frame.model = model;
       frame.capture();
     }
+  }
+
+  public static void usedScythePose(AbstractClientPlayer player, PlayerModel<?> model) {
+    var frame = ACTIVE.get();
+    if (frame != null && frame.player == player && frame.idleScythe) {
+      frame.model = model;
+      frame.capture();
+      frame.installNativeParts();
+    }
+  }
+
+  public static boolean needsVanillaActionPose(AbstractClientPlayer player) {
+    var frame = ACTIVE.get();
+    return frame != null
+        && frame.player == player
+        && !frame.carry
+        && !frame.attacking()
+        && (PharaohScepterPresentation.arm(player) != null
+            || staffSwingArm(player, frame.partialTick) != null);
   }
 
   public static boolean hasAttackPose(AbstractClientPlayer player) {
@@ -110,9 +157,12 @@ public final class ThirdPersonArmPose {
     final boolean nativeCombatAttack;
     final float partialTick;
     final boolean carry;
+    final boolean idleScythe;
+    boolean authoredWeapon;
     PlayerModel<?> model;
     List<Part> nativePose = List.of();
     List<Part> beforePose = List.of();
+    List<Part> setupPose = List.of();
     EMFEntityRenderState state;
     EMFBipedPose beforeBiped;
 
@@ -122,13 +172,15 @@ public final class ThirdPersonArmPose {
         float attackWeight,
         boolean nativeCombatAttack,
         float partialTick,
-        boolean carry) {
+        boolean carry,
+        boolean idleScythe) {
       this.player = player;
       this.side = side;
       this.attackWeight = attackWeight;
       this.nativeCombatAttack = nativeCombatAttack;
       this.partialTick = partialTick;
       this.carry = carry;
+      this.idleScythe = idleScythe;
     }
 
     boolean attacking() {
@@ -145,8 +197,13 @@ public final class ThirdPersonArmPose {
                 new Part(model.rightSleeve, right),
                 new Part(model.leftArm, left),
                 new Part(model.leftSleeve, left));
-      } else if (nativeCombatAttack) {
-        nativePose = captureUpperBody(model);
+      } else if (nativeCombatAttack || idleScythe) {
+        var weapon = BetterCombatThirdPerson.weaponPose(player, partialTick, idleScythe);
+        authoredWeapon = weapon != null;
+        nativePose =
+            weapon == null
+                ? captureUpperBody(model)
+                : upperBody(model, weapon.torso(), weapon.rightArm(), weapon.leftArm());
       } else if (attacking()) {
         // NEA smooths the model arms during setupAnim. Sample the action layer directly so
         // that its sharpest movement uses the same clock as the held item's grip rotation.
@@ -173,8 +230,8 @@ public final class ThirdPersonArmPose {
       beforePose = nativePose.stream().map(part -> part.captureCurrent()).toList();
       state = activeState;
       beforeBiped = state.getBipedPose();
-      if (nativeCombatAttack) {
-        for (Part part : nativePose) part.restore();
+      if (nativeCombatAttack || idleScythe) {
+        restoreNativeParts();
       } else if (attacking()) {
         // Keep the current torso height and translation from locomotion. Move the shoulders
         // with it while taking over the arm and torso angles from the action clip.
@@ -188,6 +245,20 @@ public final class ThirdPersonArmPose {
       activeState.setBipedPose(new EMFBipedPose(model));
     }
 
+    void installNativeParts() {
+      setupPose = nativePose.stream().map(part -> part.captureCurrent()).toList();
+      restoreNativeParts();
+    }
+
+    void restoreFrame() {
+      restore();
+      for (Part part : setupPose) part.restore();
+    }
+
+    void restoreNativeParts() {
+      for (Part part : nativePose) part.restore();
+    }
+
     void restore() {
       if (beforePose.isEmpty()) return;
       for (Part part : beforePose) part.restore();
@@ -197,9 +268,12 @@ public final class ThirdPersonArmPose {
   }
 
   static List<Part> captureUpperBody(PlayerModel<?> model) {
-    var body = model.body.storePose();
-    var right = model.rightArm.storePose();
-    var left = model.leftArm.storePose();
+    return upperBody(
+        model, model.body.storePose(), model.rightArm.storePose(), model.leftArm.storePose());
+  }
+
+  private static List<Part> upperBody(
+      PlayerModel<?> model, PartPose body, PartPose right, PartPose left) {
     return List.of(
         new Part(model.body, body),
         new Part(model.jacket, body),

@@ -40,12 +40,16 @@ public final class ItemModelResources {
     var leaves =
         manager.listResources(
             "models/item/equipment/held",
-            id -> id.getNamespace().equals("hexcasting") && id.getPath().endsWith(".json"));
+            id ->
+                id.getPath().endsWith(".json")
+                    && (id.getNamespace().equals("hexcasting")
+                        || id.getNamespace().equals("hybrid_aquatic")
+                        || id.getNamespace().equals("mca")));
     leaves.forEach(
         (id, mesh) -> {
           String name = id.getPath().substring(directory.length(), id.getPath().length() - 5);
-          var stack = HeldEquipmentGrip.hexStackId(id.withPath(name));
-          if (!HeldEquipmentGrip.separateHexDisplay(stack)) return;
+          var stack = HeldEquipmentGrip.heldDisplayStack(id.withPath(name));
+          if (!HeldEquipmentGrip.separateRefinedDisplay(stack)) return;
           var wrapper = id.withPath("models/item/" + name + ".json");
           if (REFINED_COMPAT.equals(mesh.sourcePackId())
               && manager

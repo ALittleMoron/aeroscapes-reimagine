@@ -238,6 +238,66 @@ Ka 0 0 0
 Kd 1 1 1
 map_Kd aeroscapes_reimagine:item/create_equipment/create_red_sand_paper
 
+newmtl createaddition_diamond_grit_sandpaper_body
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_edge
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_paper
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_metal
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_dark
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_feather
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_shaft
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_rope
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_label
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_backing
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_grit
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
+newmtl createaddition_diamond_grit_sandpaper_honey
+Ka 0 0 0
+Kd 1 1 1
+map_Kd aeroscapes_reimagine:item/create_equipment/createaddition_diamond_grit_sandpaper
+
 newmtl create_clipboard_body
 Ka 0 0 0
 Kd 1 1 1

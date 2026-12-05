@@ -46,7 +46,8 @@ public enum CombatDirection {
       "slowing_shot",
       "marking_shot",
       "quick_shot",
-      "triple_shot"),
+      "triple_shot",
+      "smoke_arrow"),
   LIGHT_WEAPONS(
       ProgressionBridge.RANGER_CATEGORY,
       "light_weapons",

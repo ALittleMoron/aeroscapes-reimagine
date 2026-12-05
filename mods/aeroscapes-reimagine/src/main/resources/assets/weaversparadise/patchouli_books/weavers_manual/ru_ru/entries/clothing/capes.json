@@ -1,0 +1,42 @@
+{
+  "name": "Плащи",
+  "icon": "weaversparadise:cotton_cape",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте хлопковые, шёлковые и шерстяные плащи в ячейку «Плащ» в Curios. Перед окраской можно примерить плащ."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_cape",
+      "text": "Рецепт на следующей странице.",
+      "title": "Хлопковый плащ"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_cotton_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:silk_cape",
+      "text": "Рецепт на следующей странице.",
+      "title": "Шёлковый плащ"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wool_cape",
+      "text": "Рецепт на следующей странице.",
+      "title": "Шерстяной плащ"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_wool_recipe"
+    }
+  ]
+}

@@ -14,10 +14,20 @@ public abstract class EmiReloadStepLanguageMixin {
       at = @At("HEAD"),
       argsOnly = true)
   @SuppressWarnings("PMD.UnusedPrivateMethod") // Invoked by the exact EMI reload hook.
-  private static Component aeroscapes$translateJemiProgress(Component original) {
+  private static Component aeroscapes$translateProgress(Component original) {
     if (!(original.getContents() instanceof PlainTextContents literal)) return original;
+    String message = literal.text();
     String key =
-        switch (literal.text()) {
+        switch (message) {
+          case "Starting Reload" -> "aeroscapes_reimagine.emi_reload.start";
+          case "Clearing data" -> "aeroscapes_reimagine.emi_reload.clear";
+          case "Processing tags" -> "aeroscapes_reimagine.emi_reload.tags";
+          case "Constructing index" -> "aeroscapes_reimagine.emi_reload.index_build";
+          case "Baking index" -> "aeroscapes_reimagine.emi_reload.index_bake";
+          case "Registering late recipes" -> "aeroscapes_reimagine.emi_reload.late_recipes";
+          case "Baking recipes" -> "aeroscapes_reimagine.emi_reload.recipes";
+          case "Baking search" -> "aeroscapes_reimagine.emi_reload.search";
+          case "Finishing up" -> "aeroscapes_reimagine.emi_reload.finish";
           case "Waiting for JEI to finish..." -> "aeroscapes_reimagine.emi_reload.jei_wait";
           case "Loading information from JEI..." ->
               "aeroscapes_reimagine.emi_reload.jei_information";
@@ -27,9 +37,25 @@ public abstract class EmiReloadStepLanguageMixin {
           case "Loading JEI data for " -> "aeroscapes_reimagine.emi_reload.jei_category";
           default -> null;
         };
-    if (key == null) return original;
-    MutableComponent translated =
-        Component.translatableWithFallback(key, literal.text()).setStyle(original.getStyle());
+    MutableComponent translated;
+    if (key != null) {
+      translated = Component.translatableWithFallback(key, message);
+    } else if (message.startsWith("Initializing plugin from ")) {
+      translated =
+          Component.translatableWithFallback(
+              "aeroscapes_reimagine.emi_reload.plugin_initializing",
+              "Initializing plugin from %s",
+              message.substring("Initializing plugin from ".length()));
+    } else if (message.startsWith("Loading plugin from ")) {
+      translated =
+          Component.translatableWithFallback(
+              "aeroscapes_reimagine.emi_reload.plugin_loading",
+              "Loading plugin from %s",
+              message.substring("Loading plugin from ".length()));
+    } else {
+      return original;
+    }
+    translated.setStyle(original.getStyle());
     original.getSiblings().forEach(translated::append);
     return translated;
   }

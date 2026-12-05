@@ -1,0 +1,42 @@
+{
+  "name": "Shirts",
+  "icon": "weaversparadise:shirt_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear shirts and sweaters in the Upperwear slot in Curios. Use $(l:weaversparadise:getting_started/advanced_materials)bases and sleeves$(/l) to make them."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:shirt_cotton",
+      "text": "See the next page for the recipe.",
+      "title": "Cotton Shirt"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/shirt_cotton_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:shirt_silk",
+      "text": "See the next page for the recipe.",
+      "title": "Silk Shirt"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/shirt_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:sweater_wool",
+      "text": "See the next page for the recipe.",
+      "title": "Wool Sweater"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/sweater_wool_recipe"
+    }
+  ]
+}

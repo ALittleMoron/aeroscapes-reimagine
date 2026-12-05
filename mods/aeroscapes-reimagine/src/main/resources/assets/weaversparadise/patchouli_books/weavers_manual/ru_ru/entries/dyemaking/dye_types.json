@@ -1,0 +1,162 @@
+{
+  "name": "Типы Красителей",
+  "icon": "weaversparadise:dye_core",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Обычный краситель окрашивает поверхность равномерно. Ядра меняют вид надетой одежды или поставленной вещи. Рецепты ядер ищите в EMI. Некоторые ядра используют $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)второй цвет$(/l)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:bottled_dye",
+      "text": "Смешайте краситель или пигмент с водой на станции, чтобы получить обычный цвет.",
+      "title": "Обычный цвет"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:redstone",
+      "text": "Оттенок красного зависит от сохранённого уровня сигнала.",
+      "title": "Редстоун"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:glowstone",
+      "text": "Выбранный цвет остаётся ярким в темноте.",
+      "title": "Светокамень"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:redstone_lamp",
+      "text": "Соедините редстоуновое ядро со светокамнем или ядро светокамня с редстоуном. Яркость зависит от уровня сигнала.",
+      "title": "Лампа"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sculk",
+      "text": "Пульсирует в ответ на звуки поблизости.",
+      "title": "Скалк"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:echo_shard",
+      "text": "При звуках поблизости пульсирует между двумя выбранными цветами.",
+      "title": "Цветной скалк"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:rotten_flesh",
+      "text": "Смешивает два выбранных цвета в зависимости от сытости.",
+      "title": "Голод"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sunflower",
+      "text": "Меняет цвет в течение суток.",
+      "title": "Время суток"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:clock",
+      "text": "Переходит между двумя выбранными цветами в течение суток.",
+      "title": "Цветное время суток"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_bloom_fruit",
+      "text": "Переливается всеми цветами радуги.",
+      "title": "Радуга"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:moss_block",
+      "text": "Принимает цвет листвы текущего биома.",
+      "title": "Биом"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:ender_eye",
+      "text": "Придаёт поверхности вид портала в Край.",
+      "title": "Край"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sugar",
+      "text": "Смешивает два выбранных цвета при изменении скорости.",
+      "title": "Скорость"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:phantom_membrane",
+      "text": "Смешивает два выбранных цвета в зависимости от высоты над бедроком.",
+      "title": "Высота над бедроком"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:prismarine_crystals",
+      "text": "Смешивает два выбранных цвета в зависимости от расстояния до уровня моря.",
+      "title": "Высота над уровнем моря"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:glass",
+      "text": "Скрывает окрашенную поверхность при отображении.",
+      "title": "Невидимость"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:powder_snow_bucket",
+      "text": "Покрывает поверхность движущимися помехами.",
+      "title": "Помехи"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:amethyst_shard",
+      "text": "Разбивает выбранный цвет на кристаллический узор.",
+      "title": "Кристалл"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot_fruit",
+      "text": "Обращает цвета после наложения освещения.",
+      "title": "Негатив"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot_fruit_cooked",
+      "text": "Обращает цвета перед наложением освещения.",
+      "title": "Истинный негатив"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:dragon_breath",
+      "text": "Покрывает поверхность фиолетовой туманностью.",
+      "title": "Туманность"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_dust",
+      "text": "Меняет оттенок в зависимости от угла обзора и положения наблюдателя.",
+      "title": "Полихромный"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chroma_flower",
+      "text": "Для этого ядра нужен хрома-цветок.",
+      "title": "Хроматическая аберрация"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:starbloom_fruit",
+      "text": "Сделайте ядро «Звездопад» из плода звездоцвета.",
+      "title": "Звездопад"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:flag_pride",
+      "text": "Из флага можно сделать ядро с таким же узором. Смотрите $(l:weaversparadise:other/pride_flags)каталог флагов$(/l).",
+      "title": "Узоры флагов"
+    }
+  ]
+}

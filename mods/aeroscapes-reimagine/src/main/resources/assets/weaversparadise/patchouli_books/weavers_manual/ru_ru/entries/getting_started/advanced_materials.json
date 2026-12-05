@@ -1,0 +1,88 @@
+{
+  "name": "Продвинутые Материалы",
+  "icon": "weaversparadise:needle_with_thread",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Сделайте иглу из трёх кусочков железа и вденьте нить. Из ткани можно сделать основы, рукава и штанины для одежды Weavers Paradise. Как шить снаряжение сборки по выкройкам, читайте в главе «Пошив снаряжения» Полевого справочника воздухоплавателя."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/needle_recipe",
+      "recipe2": "weaversparadise:misc/needle_threading_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/button_recipe",
+      "recipe2": "weaversparadise:misc/weavers_shears_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_cotton_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_cotton_recipe",
+      "anchor": "cotton_base",
+      "title": "Основа из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_cotton_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_cotton_recipe",
+      "anchor": "cotton_sleeves",
+      "title": "Рукава из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_cotton_recipe",
+      "anchor": "cotton_pant_legs",
+      "title": "Штанины из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_silk_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_silk_recipe",
+      "anchor": "silk_base",
+      "title": "Основа из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_silk_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_silk_recipe",
+      "anchor": "silk_sleeves",
+      "title": "Рукава из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_silk_recipe",
+      "anchor": "silk_pant_legs",
+      "title": "Штанины из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_wool_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_wool_recipe",
+      "anchor": "wool_base",
+      "title": "Основа из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_wool_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_wool_recipe",
+      "anchor": "wool_sleeves",
+      "title": "Рукава из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_wool_recipe",
+      "anchor": "wool_pant_legs",
+      "title": "Штанины из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_jeans_recipe",
+      "anchor": "jeans_pant_legs",
+      "title": "Джинсовые штанины"
+    }
+  ]
+}

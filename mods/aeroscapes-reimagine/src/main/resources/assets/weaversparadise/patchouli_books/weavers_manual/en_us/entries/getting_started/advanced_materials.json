@@ -1,0 +1,88 @@
+{
+  "name": "Advanced Materials",
+  "icon": "weaversparadise:needle_with_thread",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Make a needle from three iron nuggets and thread it with string. Make bases, sleeves and pant legs from fabric for Weavers Paradise garments. For sewing the pack’s equipment from cut pieces, see Tailoring in the Skyfarer’s Field Guide."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/needle_recipe",
+      "recipe2": "weaversparadise:misc/needle_threading_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/button_recipe",
+      "recipe2": "weaversparadise:misc/weavers_shears_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_cotton_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_cotton_recipe",
+      "anchor": "cotton_base",
+      "title": "Cotton Base"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_cotton_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_cotton_recipe",
+      "anchor": "cotton_sleeves",
+      "title": "Cotton Sleeves"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_cotton_recipe",
+      "anchor": "cotton_pant_legs",
+      "title": "Cotton Pant Legs"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_silk_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_silk_recipe",
+      "anchor": "silk_base",
+      "title": "Silk Base"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_silk_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_silk_recipe",
+      "anchor": "silk_sleeves",
+      "title": "Silk Sleeves"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_silk_recipe",
+      "anchor": "silk_pant_legs",
+      "title": "Silk Pant Legs"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/upperwear_base_wool_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/upperwear_base_buttons_wool_recipe",
+      "anchor": "wool_base",
+      "title": "Wool Base"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/sleeve_long_wool_recipe",
+      "recipe2": "weaversparadise:quality/materials/craft/sleeve_short_wool_recipe",
+      "anchor": "wool_sleeves",
+      "title": "Wool Sleeves"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_wool_recipe",
+      "anchor": "wool_pant_legs",
+      "title": "Wool Pant Legs"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/materials/craft/pant_leg_jeans_recipe",
+      "anchor": "jeans_pant_legs",
+      "title": "Denim Pant Legs"
+    }
+  ]
+}

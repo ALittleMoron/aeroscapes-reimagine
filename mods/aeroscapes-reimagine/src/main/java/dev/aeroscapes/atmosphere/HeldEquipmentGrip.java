@@ -41,11 +41,24 @@ public final class HeldEquipmentGrip {
       boolean atPalm,
       boolean refined) {
     // Punchy normally requests the third-person model even from the player's own camera.
-    boolean separate = studyScroll(item) || refined && separateHexDisplay(item);
+    boolean separate = studyScroll(item) || refined && separateRefinedDisplay(item);
     if (!separate && !atPalm) return original;
     return left
         ? ItemDisplayContext.FIRST_PERSON_LEFT_HAND
         : ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
+  }
+
+  static boolean separateRefinedDisplay(ResourceLocation item) {
+    return separateHexDisplay(item)
+        || item.getNamespace().equals("hybrid_aquatic") && item.getPath().equals("ominous_conch")
+        || item.getNamespace().equals("mca")
+            && (item.getPath().equals("staff_of_life") || item.getPath().equals("scythe"));
+  }
+
+  static ResourceLocation heldDisplayStack(ResourceLocation model) {
+    if (model.getNamespace().equals("hybrid_aquatic")
+        && model.getPath().equals("ominous_conch_tooting")) return model.withPath("ominous_conch");
+    return hexStackId(model);
   }
 
   static boolean separateHexDisplay(ResourceLocation item) {

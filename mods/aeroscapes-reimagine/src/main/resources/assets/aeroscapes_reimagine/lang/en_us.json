@@ -1,4 +1,8 @@
 {
+  "item.aeroscapes_reimagine.smoke_arrow": "Smoke Arrow",
+  "item.aeroscapes_reimagine.smoke_arrow.tooltip": "Requires the Smoke Arrow talent. Hold opposite a regular bow to fire.",
+  "aeroscapes_reimagine.smoke_arrow.talent_required": "Learn Smoke Arrow under Ranger → Ranged.",
+  "aeroscapes_reimagine.progression.practice_notice": "%1$s  •  Level %2$s  •  +%3$s practice",
   "aeroscapes_reimagine.forging.emi.anvil": "Anvil required:",
   "aeroscapes_reimagine.forging.emi.tier.stone": "Stone",
   "aeroscapes_reimagine.forging.emi.tier.iron": "Iron",

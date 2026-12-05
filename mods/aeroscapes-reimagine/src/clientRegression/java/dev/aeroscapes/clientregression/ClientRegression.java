@@ -32,6 +32,10 @@ public final class ClientRegression {
   private static final List<Scenario> SCENARIOS =
       List.of(
           new Scenario(
+              "1.0.0", "smoke-pursuit-network", SmokeNetworkClientCase::add, Scope.EXPLICIT),
+          new Scenario(
+              "1.0.0", "moving-ship-tracking", MovingShipTrackingClientCase::add, Scope.RELEASE),
+          new Scenario(
               "0.18.0", "sable-client-lighting", SableLightingClientCase::add, Scope.RELEASE),
           new Scenario("0.17.0", "survival-talents", SurvivalTalentClientCase::add, Scope.RELEASE),
           new Scenario("0.15.0", "rescue-journal", RescueClientCase::add, Scope.RELEASE),
@@ -157,6 +161,7 @@ public final class ClientRegression {
   private enum Scope {
     RELEASE,
     MILESTONE,
+    EXPLICIT,
     REPLAY
   }
 

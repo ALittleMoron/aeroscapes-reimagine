@@ -248,6 +248,10 @@ public final class SurvivalRegression {
     }
     var hidden =
         TagKey.create(Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"));
+    var unavailable =
+        TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.parse("aeroscapes_reimagine:unavailable_in_survival"));
     for (String name :
         List.of(
             "bandage",
@@ -262,7 +266,9 @@ public final class SurvivalRegression {
             "shield_container")) {
       var id = ResourceLocation.parse("legendarysurvivaloverhaul:" + name);
       var item = BuiltInRegistries.ITEM.getOptional(id).orElseThrow();
-      require(new ItemStack(item).is(hidden), "Disabled health/limb item remains visible: " + id);
+      var stack = new ItemStack(item);
+      require(stack.is(unavailable), "Disabled health/limb item has no unavailable status: " + id);
+      require(!stack.is(hidden), "Disabled health/limb item cannot appear in EMI: " + id);
     }
     for (String name :
         List.of(

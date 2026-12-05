@@ -7,18 +7,18 @@
     {
       "type": "patchouli:crafting",
       "recipe": "weaversparadise:misc/clothcrafting_table_recipe",
-      "text": "Use the clothcrafting station to turn spools of thread into fabric."
+      "text": "Weave wool, silk, cotton or denim spools into fabric at the clothcrafting station."
     },
     {
       "type": "patchouli:text",
-      "title": "Working at the station",
-      "text": "Put a spool in the station. Follow the arrow sequences until time runs out. The more stitches you finish, the higher the $(l:weaversparadise:getting_started/clothcrafting#quality)quality of the fabric$(/l)."
+      "text": "Put a spool in the station and follow the arrow sequences until time runs out. Finish more stitches to raise the $(l:weaversparadise:getting_started/clothcrafting#quality)quality of the fabric$(/l).",
+      "title": "Working at the station"
     },
     {
       "type": "patchouli:text",
-      "title": "Quality",
       "anchor": "quality",
-      "text": "For Weavers Paradise clothing, the type and amount of fabric determine base durability. Higher-quality fabric makes the garment last longer.$(br2)For sewing equipment from patterns, see the tailoring chapter in the Skyfarer’s Field Guide."
+      "text": "Check the finished fabric’s quality in its tooltip. Better fabric can make native garments more durable. For equipment made from pack patterns, read Tailoring in the Skyfarer’s Field Guide.",
+      "title": "Quality"
     }
   ]
 }

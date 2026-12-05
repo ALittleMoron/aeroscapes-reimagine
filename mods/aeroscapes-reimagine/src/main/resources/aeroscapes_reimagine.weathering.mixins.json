@@ -21,7 +21,9 @@
     "EarthenPathWearMixin",
     "CampfireSootSourcesMixin",
     "PinkSandstoneErosionMixin",
-    "SnowyScoriaMappingMixin"
+    "SnowyScoriaMappingMixin",
+    "CharredWoodStateMixin",
+    "CharredWoodSourceMixin"
   ],
   "client": ["WeatheringPackTextMixin", "WeatheringTextureMixin"],
   "injectors": { "defaultRequire": 1 }

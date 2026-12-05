@@ -1,0 +1,185 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_ceiling",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_ceiling",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_ceiling"
+      }
+    },
+    {
+      "when": {
+        "face": "ceiling",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_ceiling",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_floor",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_floor"
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_floor",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "floor",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_floor",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "east"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_wall",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "north"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_wall"
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "south"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_wall",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "face": "wall",
+        "facing": "west"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_wall",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "fill_level": "1"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_1"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "2"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_2"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "3"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_3"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "4"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_4"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "5"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_5"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "6"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_6"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "7"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_7"
+      }
+    },
+    {
+      "when": {
+        "fill_level": "8"
+      },
+      "apply": {
+        "model": "fowlplay:block/bird_feeder_fill_8"
+      }
+    }
+  ]
+}

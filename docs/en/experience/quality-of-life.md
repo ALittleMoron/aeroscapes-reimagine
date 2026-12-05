@@ -66,7 +66,7 @@ Travel requires standing at another activated stone. The fare is 100 experience 
 
 Natural stones can be destroyed but do not drop themselves. Player-placed stones retain their normal drops. [Waystones: Sable](https://modrinth.com/mod/waystones-sable) provides the connection to stones on Aeronautics ships; distance pricing uses their position in the world.
 
-Twinbound Feathers create player destinations, Epitaphs create one-use death-site return points, and Dormant Shards belong to warp plates. These routes are disabled here, so the three items cannot be crafted and are hidden from item catalogs. Existing epitaphs are not automatically spent on death.
+Twinbound Feathers create player destinations, Epitaphs create one-use death-site return points, and Dormant Shards belong to warp plates. These routes are disabled. The three items cannot be crafted, and EMI marks them as unavailable in survival. Existing epitaphs are not automatically spent on death.
 
 ## Anvils and enchanting
 
@@ -94,7 +94,7 @@ By default, **Z** activates spyglass zoom. Xaero’s enlarged minimap has no def
 
 [Nature’s Compass](https://modrinth.com/mod/natures-compass) locates biomes, and [Explorer’s Compass](https://modrinth.com/mod/explorers-compass) locates structures. Both search for free within 5,000 blocks of the search origin. Extended search requires one available experience level to start, reaches 10,000 blocks and charges it only when a result beyond 5,000 blocks is found. Failed or cancelled searches are free. A search that reaches its sample limit is incomplete; a biome result can also miss small patches and does not guarantee a dry landing place.
 
-Corpse provides inventory recovery through a body after death. Recovery after a fall into the void and interactions with moving ships remain unresolved.
+Use Corpse to recover your inventory after death. If you fall into the void, look for your body by your bed, respawn anchor or the Overworld spawn. If you die aboard a moving ship, your body stays aboard. Open the body’s additional items to recover equipped accessories.
 
 [Simple Backups](https://modrinth.com/mod/simple-backups) saves a full world copy after each hour of active play, without routine start and finish messages. Up to five copies per world share a soft 2 GiB storage budget. The newest complete copy of every world is kept even if those minimum copies exceed the budget. Compression is light, and creating the snapshot can pause play while copying saved files and needs temporary space for an uncompressed copy. The distant-terrain cache is regenerated after restoration. Unrelated and older unmanaged archives remain untouched.
 

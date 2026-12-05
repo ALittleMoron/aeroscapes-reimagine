@@ -1,0 +1,18 @@
+{
+  "name": "Plushies!",
+  "icon": "weaversparadise:player_plushie",
+  "category": "weaversparadise:interesting_stuff",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:player_plushie",
+      "text": "Find player plushies in loot chests. Place one for decoration. To change its skin, name a Plushie Rename Token after a player in an anvil, then craft the token together with the plushie.",
+      "title": "Player Plushies"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/player_plushie_rename_token_recipe",
+      "recipe2": "weaversparadise:misc/plushie_renaming_recipe"
+    }
+  ]
+}

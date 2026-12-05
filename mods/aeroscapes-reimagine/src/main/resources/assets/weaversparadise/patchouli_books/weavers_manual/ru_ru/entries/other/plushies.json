@@ -1,0 +1,18 @@
+{
+  "name": "Плюшевые игрушки!",
+  "icon": "weaversparadise:player_plushie",
+  "category": "weaversparadise:interesting_stuff",
+  "pages": [
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:player_plushie",
+      "text": "Ищите плюшевые фигурки в сундуках с добычей. Фигурку можно поставить. Чтобы изменить её облик, напишите на бирке имя игрока с помощью наковальни и соедините бирку с фигуркой на верстаке.",
+      "title": "Плюшевые фигурки"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/player_plushie_rename_token_recipe",
+      "recipe2": "weaversparadise:misc/plushie_renaming_recipe"
+    }
+  ]
+}

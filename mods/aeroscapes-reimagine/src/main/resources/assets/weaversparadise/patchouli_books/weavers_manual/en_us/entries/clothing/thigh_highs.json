@@ -1,0 +1,42 @@
+{
+  "name": "Thigh Highs",
+  "icon": "weaversparadise:thigh_highs_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear stockings in the Legwear slot in Curios. Use the Dyeing Barrel to give them different colors and patterns."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_cotton",
+      "text": "See the next page for the recipe.",
+      "title": "Cotton Stockings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_cotton_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_silk",
+      "text": "See the next page for the recipe.",
+      "title": "Silk Stockings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_wool",
+      "text": "See the next page for the recipe.",
+      "title": "Wool Stockings"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_wool_recipe"
+    }
+  ]
+}

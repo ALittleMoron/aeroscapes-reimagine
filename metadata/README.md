@@ -747,6 +747,21 @@ corresponding-source archive. Run
 repository to regenerate the equipment resources; `equipmentModelsCheck` verifies
 their exact bytes through `check`.
 
+The Better End and Better Nether tools and forging hammers, Luminous Nether's
+Gold Cultist Axe, and the companion's Poison Dart and Field Repair Kit use
+independently authored meshes from `ForgedHeldModels.java` and
+`CompanionHeldModels.java`. The hand models reference installed material
+textures and the other display contexts use the pinned providers' sprites.
+`UtilityHeldModels.java` applies the same approach to Structurize's Build
+Tool, Scan Tool and Calipers and Luminous Nether's Ritual Tome.
+The original Fowl Play feeder model uses installed Minecraft material textures.
+
+The Iron's Spells 'n Spellbooks guide supplement supplies authored Russian text
+and English explanations for this pack's spell study, recipes and tailoring.
+Patchouli loads the installed provider book and the companion applies the
+supplement to matching entries. The source archive carries the supplement
+and no provider pages or art.
+
 The additional native lunch-box model keeps the provider's custom renderer and
 its food planes. Deployed grappling heads compensate for the native rotation and
 retain the rope anchor. Exact-version client adapters select the actual cast rod,

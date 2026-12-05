@@ -8,7 +8,8 @@
     "ClientChunkAttachmentsMixin",
     "CreateWorldSeasonMixin",
     "EclipticCalendarDataMixin",
-    "EmiCalendarInputMixin"
+    "EmiCalendarInputMixin",
+    "SeasonsChronicleCoverMixin"
   ],
   "injectors": {
     "defaultRequire": 1

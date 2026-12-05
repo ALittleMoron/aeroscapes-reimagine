@@ -1,0 +1,42 @@
+{
+  "name": "Capes",
+  "icon": "weaversparadise:cotton_cape",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear cotton, silk and wool capes in the Cape slot in Curios. Preview one in your inventory before dyeing it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_cape",
+      "text": "See the next page for the recipe.",
+      "title": "Cotton Cape"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_cotton_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:silk_cape",
+      "text": "See the next page for the recipe.",
+      "title": "Silk Cape"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wool_cape",
+      "text": "See the next page for the recipe.",
+      "title": "Wool Cape"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/cape_wool_recipe"
+    }
+  ]
+}

@@ -37,6 +37,27 @@ final class HeldItemModels {
     return display;
   }
 
+  static JsonObject boundBookDisplay(float lowX, float highX, float y, float z, float scale) {
+    var display = new JsonObject();
+    for (String context : IronHeldMesh.HANDS) {
+      boolean left = context.endsWith("lefthand");
+      boolean first = context.startsWith("firstperson");
+      var transform = new JsonObject();
+      // Punchy selects the third-person transform in the player's own camera.
+      transform.add(
+          "rotation",
+          first
+              ? IronHeldMesh.vector(-7, left ? -39 : -42, -3)
+              : IronHeldMesh.vector(8, left ? -42 : -53, -3));
+      transform.add("scale", IronHeldMesh.vector(scale, scale, scale));
+      var slot = new JsonObject();
+      slot.add(context, transform);
+      anchorHeld(slot, new Vector3f(left ? lowX : highX, y, z), new Vector3f(0, -1.2f, 1.2f));
+      display.add(context, transform);
+    }
+    return display;
+  }
+
   static void anchorHeld(JsonObject display, Vector3f grip) {
     anchorHeld(display, grip, new Vector3f());
   }

@@ -26,5 +26,11 @@
     "x": 46,
     "y": 122,
     "definition": "animal_lure_duration"
+  },
+  "crop_comparison": {
+    "x": 0,
+    "y": -58,
+    "definition": "crop_comparison",
+    "root": true
   }
 }

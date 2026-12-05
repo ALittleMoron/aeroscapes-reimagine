@@ -50,8 +50,7 @@ public final class EndExpeditionCache extends LootModifier {
       Set.of(
           ResourceLocation.parse("betterend:chests/end_village_bonus_loot"),
           ResourceLocation.parse("tide:chests/crates/end"));
-  private static final ResourceLocation WAX_WINGS =
-      ResourceLocation.parse("nova_structures:wax_wings");
+  static final ResourceLocation WAX_WINGS = ResourceLocation.parse("nova_structures:wax_wings");
   private static final MapCodec<EndExpeditionCache> CODEC =
       RecordCodecBuilder.mapCodec(
           instance -> codecStart(instance).apply(instance, EndExpeditionCache::new));
@@ -98,8 +97,8 @@ public final class EndExpeditionCache extends LootModifier {
   protected ObjectArrayList<ItemStack> doApply(
       ObjectArrayList<ItemStack> loot, LootContext context) {
     ResourceLocation table = context.getQueriedLootTableId();
-    boolean castle = CASTLE_VAULTS.contains(table);
-    if (!castle && !OTHER_ELYTRA_LOOT.contains(table)) return loot;
+    if (!replacesElytra(table)) return loot;
+    boolean castle = isCastleVault(table);
     for (int index = 0; index < loot.size(); index++) {
       ItemStack stack = loot.get(index);
       if (stack.is(Items.ELYTRA)) {
@@ -112,7 +111,19 @@ public final class EndExpeditionCache extends LootModifier {
     return loot;
   }
 
-  private static boolean isWaxWingsBook(ItemStack stack) {
+  static boolean isCastleVault(ResourceLocation table) {
+    return CASTLE_VAULTS.contains(table);
+  }
+
+  static boolean replacesElytra(ResourceLocation table) {
+    return isCastleVault(table) || OTHER_ELYTRA_LOOT.contains(table);
+  }
+
+  List<LootItemCondition> lootConditions() {
+    return List.of(conditions);
+  }
+
+  static boolean isWaxWingsBook(ItemStack stack) {
     return stack.is(Items.ENCHANTED_BOOK)
         && stack
             .getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY)

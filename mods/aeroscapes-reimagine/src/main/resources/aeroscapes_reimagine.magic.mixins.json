@@ -23,6 +23,7 @@
     "BookFocusTooltipMixin",
     "InscriptionStudyMixin",
     "TeleportationAmuletMixin",
+    "IronCurioTradeMixin",
     "travel.PortalSpellAccess",
     "travel.PocketDimensionManagerAccess",
     "travel.AngelWingsSpellMixin",
@@ -30,6 +31,6 @@
     "travel.PortalEntityMixin",
     "travel.PortalManagerMixin"
   ],
-  "client": [ "NativeAbilityControlsMixin", "AbilityWheelKeyboardMixin", "SpellTooltipCostsMixin", "DwarfNightVisionMixin" ],
+  "client": [ "NativeAbilityControlsMixin", "AbilityWheelKeyboardMixin", "SpellTooltipCostsMixin", "DwarfNightVisionMixin", "IronGuideTextMixin", "IronGuideLandingMixin" ],
   "injectors": { "defaultRequire": 1 }
 }

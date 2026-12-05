@@ -5,7 +5,7 @@
     "two_handed": false,
     "attacks": [
       {
-        "animation": "bettercombat:one_handed_slam"
+        "animation": "aeroscapes_reimagine:forging_hammer_f5"
       }
     ]
   }

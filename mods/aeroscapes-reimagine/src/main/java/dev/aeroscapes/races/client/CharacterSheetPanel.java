@@ -43,6 +43,7 @@ final class CharacterSheetPanel extends AbstractWidget {
   private static final int BACK = 0xff162333;
   private static final int DETAIL = 0xff22364b;
   private static final int ROW = 11;
+  private static final int COMPACT_HEIGHT = 134;
   private static final ResourceLocation HEART =
       ResourceLocation.withDefaultNamespace("hud/heart/container");
   private static final ResourceLocation HALF_HEART =
@@ -202,16 +203,22 @@ final class CharacterSheetPanel extends AbstractWidget {
     };
   }
 
+  private boolean compactGraph() {
+    return height < COMPACT_HEIGHT;
+  }
+
   private int graphTop() {
+    if (compactGraph()) return getY() + 80;
     return getY() + (height >= 164 ? 115 : 86);
   }
 
   private int rowsTop() {
-    return graphTop() + 25;
+    return graphTop() + (compactGraph() ? 14 : 25);
   }
 
   private int rowsHeight() {
-    return Math.max(1, getBottom() - rowsTop() - 5);
+    int available = Math.max(1, getBottom() - rowsTop() - 5);
+    return compactGraph() && available >= ROW ? available - available % ROW : available;
   }
 
   @Override
@@ -354,15 +361,25 @@ final class CharacterSheetPanel extends AbstractWidget {
   private void drawGraph(GuiGraphics graphics, int mouseX, int mouseY) {
     int x = getX(), right = getRight(), top = graphTop(), rows = rowsTop();
     box(graphics, x, top, right, getBottom(), BACK);
-    centered(graphics, font, getMessage(), x + width / 2, top + 5, width - 12, GOLD);
+    boolean compact = compactGraph();
+    int headingWidth = compact ? width - 54 : width - 12;
+    centered(graphics, font, getMessage(), x + 6 + headingWidth / 2, top + 5, headingWidth, GOLD);
     int start = x + width * 46 / 100;
     int end = right - 43;
     int baseline = start + (end - start) * 100 / 160;
-    centered(graphics, font, Component.literal("100%"), baseline, top + 15, 30, MUTED);
+    centered(
+        graphics,
+        font,
+        Component.literal("100%"),
+        compact ? right - 24 : baseline,
+        top + (compact ? 5 : 15),
+        30,
+        MUTED);
     scroll.resize(skills.size() * ROW, rowsHeight());
     graphics.enableScissor(x + 4, rows, right - 8, rows + rowsHeight());
     graphics.fill(baseline, rows, baseline + 1, rows + rowsHeight(), LINE);
-    int y = rows - (int) scroll.offset();
+    int offset = (int) scroll.offset();
+    int y = rows - (compact ? offset - offset % ROW : offset);
     String hovered = null;
     for (String skill : skills) {
       if (y + ROW > rows && y < rows + rowsHeight()) {

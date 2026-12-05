@@ -1,0 +1,52 @@
+{
+  "name": "Штаны",
+  "icon": "weaversparadise:pants_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте эти вещи в ячейку «Штаны» в Curios. Как сделать детали, смотрите в разделе $(l:weaversparadise:getting_started/advanced_materials)«Продвинутые материалы»$(/l)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_cotton",
+      "text": "Рецепт на следующей странице.",
+      "title": "Штаны из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_cotton_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_silk",
+      "text": "Рецепт на следующей странице.",
+      "title": "Штаны из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_wool",
+      "text": "Рецепт на следующей странице.",
+      "title": "Штаны из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_wool_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_jeans",
+      "text": "Рецепт на следующей странице.",
+      "title": "Джинсы"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_jeans_recipe"
+    }
+  ]
+}

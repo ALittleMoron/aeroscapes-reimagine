@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import Protocol
 
 from aeroscapes_pack.data import PackError
+from aeroscapes_pack.files import digest
 from aeroscapes_pack.release import archive_fingerprint, release_decision, version_key
 
 
@@ -27,6 +28,8 @@ class ReleaseStore(Protocol):
     def create_draft(self, tag: str, body: str, prerelease: bool, commit: str, /) -> Release: ...
     def asset(self, release: Release, name: str, /) -> bytes | None: ...
     def upload(self, release: Release, name: str, content: bytes, /) -> None: ...
+    def asset_digest(self, release: Release, name: str, /) -> str | None: ...
+    def upload_file(self, release: Release, path: Path, sha256: str, /) -> None: ...
     def publish(self, release: Release) -> None: ...
 
 
@@ -38,11 +41,41 @@ def content_fingerprint(content: bytes) -> str:
 
 
 def checksum(name: str, content: bytes) -> bytes:
-    return f"{hashlib.sha256(content).hexdigest()}  {name}\n".encode()
+    return checksum_line(name, hashlib.sha256(content).hexdigest())
+
+
+def checksum_line(name: str, sha256: str) -> bytes:
+    return f"{sha256}  {name}\n".encode()
+
+
+def file_checksum(path: Path) -> bytes:
+    return checksum_line(path.name, digest(path))
+
+
+def ensure_client_zip_assets(store: ReleaseStore, release: Release, archive: Path) -> None:
+    sha256 = digest(archive)
+    remote = store.asset_digest(release, archive.name)
+    if remote is None and release.draft:
+        store.upload_file(release, archive, sha256)
+    elif remote != sha256:
+        raise PackError(f"Release {release.tag} has no matching client ZIP")
+    checksum_name = archive.name + ".sha256"
+    expected = checksum_line(archive.name, sha256)
+    current = store.asset(release, checksum_name)
+    if current is None and release.draft:
+        store.upload(release, checksum_name, expected)
+    elif current != expected:
+        raise PackError(f"Release {release.tag} has no matching client ZIP checksum")
 
 
 def publish_release(
-    store: ReleaseStore, version: str, commit: str, artifact: Path, body: str
+    store: ReleaseStore,
+    version: str,
+    commit: str,
+    artifact: Path,
+    body: str,
+    *,
+    client_zip: Path | None = None,
 ) -> str:
     version_key(version)
     tag = f"v{version}"
@@ -71,6 +104,8 @@ def publish_release(
             raise PackError(f"Published release {tag} is missing a valid artifact or checksum")
         matches = content_fingerprint(original) == archive_fingerprint(artifact)
         release_decision(version, published, matches)
+        if client_zip is not None:
+            ensure_client_zip_assets(store, current, client_zip)
         return "skipped"
     release_decision(version, published, None)
     tagged = store.tag_commit(tag)
@@ -95,6 +130,8 @@ def publish_release(
         store.upload(current, name, original_checksum)
     elif existing_checksum != original_checksum:
         raise PackError(f"Draft {tag} contains an invalid checksum; do not overwrite it")
+    if client_zip is not None:
+        ensure_client_zip_assets(store, current, client_zip)
     tagged = store.tag_commit(tag)
     if tagged is None:
         store.create_tag(tag, commit)

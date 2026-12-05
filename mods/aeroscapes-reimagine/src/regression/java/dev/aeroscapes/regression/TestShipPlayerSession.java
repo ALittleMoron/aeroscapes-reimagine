@@ -1,6 +1,7 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.authlib.GameProfile;
+import dev.aeroscapes.equipment.combat.SmokeArrows;
 import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.testship.TestShipNetwork;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
@@ -355,7 +356,8 @@ final class TestShipPlayerSession implements AutoCloseable {
           volleyLaunchPackets++;
         if (particles.getParticle() == ParticleTypes.CRIT && particles.getCount() == 3)
           volleyTrailPackets++;
-        if (particles.getParticle() == ParticleTypes.LARGE_SMOKE) smokeParticles = particles;
+        if (particles.getParticle().getType() == SmokeArrows.SMOKE_SCREEN.get())
+          smokeParticles = particles;
         if (particles.getParticle() instanceof DustParticleOptions && particles.getCount() == 14)
           rescueFlare = particles;
       }

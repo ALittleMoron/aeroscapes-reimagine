@@ -10,9 +10,11 @@ from aeroscapes_pack.artifacts import REQUIRED_DATA, audit_jars, fetch_artifacts
 from aeroscapes_pack.data import PackError
 from aeroscapes_pack.errors import EXPECTED_ERRORS, error_message
 from aeroscapes_pack.files import digest
+from aeroscapes_pack.local_client_zip import build_local_client_zip
 from aeroscapes_pack.models import Artifact, Project, load_artifacts
 from aeroscapes_pack.pack import SourcePack, check_project, verify_mrpack
 from aeroscapes_pack.release import archive_fingerprint
+from aeroscapes_pack.release_client_zip import build_release_zip
 from aeroscapes_pack.runtime import install_server, packwiz, run_packwiz
 from aeroscapes_pack.source_archive import write_source_archive
 
@@ -25,6 +27,7 @@ class Options(argparse.Namespace):
     directory: Path | None = None
     fetch: bool = False
     file: Path | None = None
+    client_format: str = "game-directory"
 
 
 def arguments(argv: Sequence[str] | None) -> Options:
@@ -42,6 +45,15 @@ def arguments(argv: Sequence[str] | None) -> Options:
     location.add_argument("--fetch", action="store_true")
     exported = commands.add_parser("verify-mrpack", help="Compare an export with source locks")
     exported.add_argument("file", type=Path)
+    commands.add_parser("build-release-client-zip", help="Build the selected public client ZIP")
+    client_zip = commands.add_parser(
+        "local-client-zip", help="Build a ZIP for a local client install"
+    )
+    client_zip.add_argument(
+        "--format", dest="client_format", choices=("game-directory", "curseforge")
+    )
+    client_zip.set_defaults(client_format="game-directory")
+    client_zip.add_argument("--output", dest="file", type=Path, required=True)
     options = Options()
     parser.parse_args(argv, namespace=options)
     return options
@@ -94,6 +106,10 @@ def execute(options: Options, project: Project) -> None:
     match options.command:
         case "build":
             build(project, source)
+        case "build-release-client-zip":
+            archive = build_release_zip(project, source)
+            if archive is not None:
+                print(f"Verified release client ZIP: {archive}")
         case "test-server" if options.target is not None:
             target = install_server(project, options.target, options.java)
             print(
@@ -109,6 +125,12 @@ def execute(options: Options, project: Project) -> None:
                 f"OK: exported archive, {len(source.dependencies)} dependencies "
                 f"and {len(source.overrides)} exact overrides"
             )
+        case "local-client-zip" if options.file is not None:
+            output = options.file.expanduser().absolute()
+            build_local_client_zip(
+                project, source, output, curseforge=options.client_format == "curseforge"
+            )
+            print(f"Built local client ZIP: {output}\nSHA-256: {digest(output)}")
 
 
 def audit_installations(

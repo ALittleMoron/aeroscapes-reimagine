@@ -37,6 +37,9 @@ repositories {
     filter {
       includeModule("maven.modrinth", "c2me-neoforge")
       includeModule("maven.modrinth", "sable")
+      includeModule("maven.modrinth", "corpse")
+      includeModule("maven.modrinth", "advanced-core-info")
+      includeModule("maven.modrinth", "advanced-loot-info")
       includeModule("maven.modrinth", "particle-rain")
       includeModule("maven.modrinth", "Gj6Yce3v")
       includeModule("maven.modrinth", "Q5xngUCT")
@@ -104,6 +107,7 @@ repositories {
       includeModule("maven.modrinth", "hybrid-api")
       includeModule("maven.modrinth", "geckolib")
       includeModule("maven.modrinth", "tide")
+      includeModule("maven.modrinth", "chalk-mod")
       includeModule("maven.modrinth", "yori3os-grappling-hooks")
       includeModule("maven.modrinth", "heros-tiered")
       includeModule("maven.modrinth", "spawn-mod")
@@ -230,6 +234,8 @@ dependencies {
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
   compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }
   compileOnly("maven.modrinth:immersive-enchanting:1axWAPS7") { isTransitive = false }
+  compileOnly("maven.modrinth:advanced-core-info:xaWwatoU") { isTransitive = false }
+  compileOnly("maven.modrinth:advanced-loot-info:adxS0PUF") { isTransitive = false }
   compileOnly("maven.modrinth:toil-and-trouble:cweMFXSb") { isTransitive = false }
   compileOnly("maven.modrinth:aspect-alchemy:MVAFcYOT") { isTransitive = false }
   compileOnly("maven.modrinth:alfinolib:T3iUMjhn") { isTransitive = false }
@@ -240,6 +246,7 @@ dependencies {
   compileOnly("maven.modrinth:sky-whales:bDTUgqZ5") { isTransitive = false }
   compileOnly("maven.modrinth:ecliptic-seasons:ReqQpW6c") { isTransitive = false }
   compileOnly("maven.modrinth:project-mmo:9lu4zNd1") { isTransitive = false }
+  compileOnly("maven.modrinth:corpse:SElnDbg1") { isTransitive = false }
   compileOnly("maven.modrinth:better-combat:VhIOvcXP") { isTransitive = false }
   compileOnly("maven.modrinth:neo-origins:XGLQQPkP") { isTransitive = false }
   compileOnly("maven.modrinth:pehkui-rebuilt:pQdozoO0") { isTransitive = false }
@@ -272,6 +279,12 @@ dependencies {
   equipmentAssets(ropeLauncherArtifact)
   compileOnly(ropeLauncherArtifact) { isTransitive = false }
   equipmentAssets("maven.modrinth:exposure:iBvaR6AK")
+  equipmentAssets("maven.modrinth:irons-spells-n-spellbooks:slKLosTb")
+  equipmentAssets("maven.modrinth:Q5xngUCT:ua1037dF")
+  equipmentAssets("maven.modrinth:createaddition:hsjVajlP")
+  equipmentAssets("maven.modrinth:hybrid-aquatic:jdOU7Pzu")
+  equipmentAssets("maven.modrinth:chalk-mod:Cw4mfhCD")
+  equipmentAssets("maven.modrinth:tide:1ki6UyqV")
   equipmentAssets("maven.modrinth:littletiles:c2SowFEz")
   equipmentAssets("maven.modrinth:theurgy:EBO0aQOY")
   equipmentAssets("maven.modrinth:GWp4jCJj:bOiDu0LS")

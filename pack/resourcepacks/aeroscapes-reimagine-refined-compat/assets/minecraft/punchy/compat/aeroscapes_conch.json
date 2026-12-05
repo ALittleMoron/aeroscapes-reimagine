@@ -1,0 +1,23 @@
+{
+  "itemSpecific": {
+    "hybrid_aquatic:ominous_conch": {
+      "armTransforms": {
+        "right": {
+          "scale": 1.0,
+          "offY": -0.14
+        },
+        "left": {
+          "scale": 1.0,
+          "offY": -0.14
+        }
+      },
+      "customAnimation": [
+        {
+          "type": "useItem",
+          "name": "aeroscapes_ominous_conch",
+          "stop_immediate": true
+        }
+      ]
+    }
+  }
+}

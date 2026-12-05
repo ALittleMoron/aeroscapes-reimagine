@@ -1,0 +1,51 @@
+{
+  "name": "Материалы",
+  "icon": "weaversparadise:wool_spool",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Положите сырьё и пустую катушку в прялку Дженни. Готовую катушку отнесите на $(l:weaversparadise:getting_started/clothcrafting)станцию тканеделия$(/l) и сотките ткань."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/spinning_jenny_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/empty_spool_recipe",
+      "title": "Пустая катушка"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wool_spool",
+      "text": "Положите в прялку блок шерсти любого цвета и пустую катушку.",
+      "title": "Катушка шерстяных нитей"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:silk_spool",
+      "text": "Положите в прялку пять нитей и пустую катушку.",
+      "title": "Катушка шёлковых нитей"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_spool",
+      "text": "Положите в прялку четыре единицы хлопка-сырца и пустую катушку. Подробнее о сырье читайте в разделе $(l:weaversparadise:getting_started/plants#cotton)«Хлопковый куст»$(/l).",
+      "title": "Катушка хлопковых нитей"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:jeans_spool",
+      "text": "Положите в прялку четыре катушки хлопковых нитей и пустую катушку.",
+      "title": "Катушка джинсовых нитей"
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:legendarysurvivaloverhaul",
+      "text": "Наденьте одежду в подходящую ячейку Curios. Шерсть и кожаные перчатки помогают при холоде, а шёлк при жаре. Хлопок и джинсовая ткань могут помочь в обоих случаях. Смотрите температурные свойства в подсказке вещи.",
+      "title": "Температура"
+    }
+  ]
+}

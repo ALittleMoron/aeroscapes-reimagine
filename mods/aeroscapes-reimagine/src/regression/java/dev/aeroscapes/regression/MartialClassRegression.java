@@ -52,6 +52,8 @@ import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -116,6 +118,7 @@ final class MartialClassRegression {
             verifyTripleShot(session);
             verifyTripleShotAmmo(session);
             verifyPoisonerBow(session);
+            verifySmokeEquipment(session);
           }
           if (role == CharacterClass.WARRIOR) {
             verifyShieldShove(session);
@@ -262,7 +265,7 @@ final class MartialClassRegression {
   private static void verifyDash(ServerLevel level, Vec3 position) {
     try (var session =
         TestShipPlayerSession.create(level, UUID.randomUUID(), "DashFixture", position, null)) {
-      chooseFootworkRanger(level, session.player);
+      chooseFixtureRanger(level, session.player);
       verifyDash(session);
     }
   }
@@ -344,7 +347,7 @@ final class MartialClassRegression {
         .orElseThrow();
   }
 
-  private static void chooseFootworkRanger(ServerLevel level, ServerPlayer player) {
+  private static void chooseFixtureRanger(ServerLevel level, ServerPlayer player) {
     ProgressionRegression.listPlayer(level, player, true);
     try {
       PlayerLifecycleEvents.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
@@ -357,7 +360,7 @@ final class MartialClassRegression {
               CharacterClass.RANGER.starters().getFirst(),
               Profession.BLACKSMITH,
               "material_repair"),
-          "The footwork fixture completes character creation before sending movement");
+          "The fixture completes Ranger character creation");
     } finally {
       ProgressionRegression.listPlayer(level, player, false);
     }
@@ -368,7 +371,7 @@ final class MartialClassRegression {
         TestShipPlayerSession.create(
             level, UUID.randomUUID(), "DisengageFixture", requestedStart, null)) {
       ServerPlayer player = session.player;
-      chooseFootworkRanger(level, player);
+      chooseFixtureRanger(level, player);
       Vec3 start = player.position();
       BlockPos origin = player.blockPosition();
       for (int index = 0; index <= floorLength; index++)
@@ -1198,7 +1201,12 @@ final class MartialClassRegression {
   }
 
   private static List<AbstractArrow> fullDraw(ServerPlayer player, ItemStack bow) {
-    player.startUsingItem(InteractionHand.MAIN_HAND);
+    return fullDraw(player, bow, InteractionHand.MAIN_HAND);
+  }
+
+  private static List<AbstractArrow> fullDraw(
+      ServerPlayer player, ItemStack bow, InteractionHand hand) {
+    player.startUsingItem(hand);
     Items.BOW.releaseUsing(
         bow, player.serverLevel(), player, bow.getUseDuration(player) - BowItem.MAX_DRAW_DURATION);
     player.stopUsingItem();
@@ -1214,12 +1222,99 @@ final class MartialClassRegression {
             arrow -> arrow.getOwner() == player);
   }
 
+  static ItemStack craftSmokeArrow(ServerLevel level) {
+    var recipeId = ResourceLocation.parse("aeroscapes_reimagine:smoke_arrow");
+    var packing =
+        CraftingInput.of(
+            2,
+            2,
+            List.of(
+                new ItemStack(Items.ARROW),
+                new ItemStack(Items.PAPER),
+                new ItemStack(Items.GUNPOWDER),
+                ItemStack.EMPTY));
+    var recipes = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, packing, level);
+    require(
+        recipes.size() == 1 && recipes.getFirst().id().equals(recipeId),
+        "Exactly one native crafting recipe uses one arrow, paper and gunpowder");
+    var recipe = recipes.getFirst().value();
+    var result = recipe.assemble(packing, level.registryAccess());
+    require(
+        recipeId.equals(BuiltInRegistries.ITEM.getKey(result.getItem())) && result.getCount() == 1,
+        "Craft one registered Smoke Arrow");
+    require(
+        recipe.getRemainingItems(packing).stream().allMatch(ItemStack::isEmpty),
+        "The Smoke Arrow recipe leaves no ingredient remainder");
+    return result;
+  }
+
+  static void learnSmokeArrow(ServerPlayer player) {
+    var provider = SkillsMod.getInstance();
+    provider.setPoints(
+        player, RANGER, ResourceLocation.parse("aeroscapes_reimagine:smoke_fixture"), 20, true);
+    for (String node : List.of("steady_aim", "triple_shot", "smoke_arrow")) {
+      if (provider.getSkillState(player, RANGER, node).orElseThrow() != Skill.State.UNLOCKED)
+        provider.tryUnlockSkill(player, RANGER, node, false);
+      require(
+          provider.getSkillState(player, RANGER, node).orElseThrow() == Skill.State.UNLOCKED,
+          "A Ranger can buy the Smoke Arrow prerequisite path: " + node);
+    }
+  }
+
+  private static void verifySmokeEquipment(TestShipPlayerSession session) {
+    var player = session.player;
+    var level = player.serverLevel();
+    var smoke = craftSmokeArrow(level);
+    var bow = Items.BOW.getDefaultInstance();
+    player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+    player.setItemInHand(InteractionHand.OFF_HAND, smoke);
+    require(player.getProjectile(bow) == smoke, "The ordinary bow selects the crafted arrow");
+    require(
+        player.getProjectile(Items.CROSSBOW.getDefaultInstance()) != smoke,
+        "A crossbow does not select bow-only smoke ammo");
+    require(
+        fullDraw(player, bow).isEmpty() && smoke.getCount() == 1 && bow.getDamageValue() == 0,
+        "A Ranger without the smoke talent does not spend the arrow or bow durability");
+
+    learnSmokeArrow(player);
+    bow.enchant(
+        level
+            .registryAccess()
+            .lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(Enchantments.INFINITY),
+        1);
+    for (var hand : InteractionHand.values()) {
+      var other =
+          hand == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+      player.setItemInHand(hand, bow);
+      player.setItemInHand(other, craftSmokeArrow(level));
+      var arrows = fullDraw(player, bow, hand);
+      require(
+          arrows.size() == 1 && player.getItemInHand(other).isEmpty(),
+          "A shot from either hand consumes its physical smoke ammo despite Infinity");
+      require(
+          arrows.getFirst().pickup == AbstractArrow.Pickup.DISALLOWED,
+          "A spent smoke arrow cannot be picked up");
+      arrows.forEach(AbstractArrow::discard);
+    }
+    player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+    var ordinary = new ItemStack(Items.ARROW);
+    player.setItemInHand(InteractionHand.OFF_HAND, ordinary);
+    var arrows = fullDraw(player, bow);
+    require(
+        arrows.size() == 1 && ordinary.getCount() == 1, "Infinity still preserves ordinary arrows");
+    arrows.forEach(AbstractArrow::discard);
+  }
+
   private static void verifySmokeArrow(ServerLevel level, Vec3 position) {
     try (var archer =
             TestShipPlayerSession.create(level, UUID.randomUUID(), "SmokeArcher", position, null);
         var retreat =
             TestShipPlayerSession.create(
                 level, UUID.randomUUID(), "SmokeRetreat", position.add(1.5, 0, 0), null)) {
+      chooseFixtureRanger(level, archer.player);
+      learnSmokeArrow(archer.player);
+      chooseFixtureRanger(level, retreat.player);
       verifySmokePursuit(archer, retreat);
     }
   }
@@ -1256,12 +1351,16 @@ final class MartialClassRegression {
       // The block catches the smoke arrow beside, rather than on, the mobs' sight lines.
       setStone(level, BlockPos.containing(player.getEyePosition().add(0, 0, 4)), restored);
       skeleton.setPos(position.add(1.25, 0, 8));
-      skeleton.setItemInHand(InteractionHand.MAIN_HAND, Items.BOW.getDefaultInstance());
-      skeleton.setTarget(covered);
       zombie.setPos(position.add(2, 0, 7));
-      zombie.setTarget(covered);
       require(
           level.addFreshEntity(skeleton) && level.addFreshEntity(zombie), "Spawn pursuing mobs");
+      skeleton.setItemInHand(InteractionHand.MAIN_HAND, Items.BOW.getDefaultInstance());
+      skeleton.setTarget(covered);
+      zombie.setTarget(covered);
+      require(
+          skeleton.getTarget() == covered && zombie.getTarget() == covered,
+          "Both registered mobs target the initialized retreating player");
+      require(skeleton.isHolding(Items.BOW), "The registered skeleton holds the fixture bow");
       // This fixture calls the goals directly before an entity tick sets ground contact.
       skeleton.setOnGround(true);
       zombie.setOnGround(true);
@@ -1289,7 +1388,7 @@ final class MartialClassRegression {
       double rangedAim = skeleton.getLookControl().getWantedX();
       double meleeAim = zombie.getLookControl().getWantedX();
 
-      player.setItemInHand(InteractionHand.OFF_HAND, smokeAmmo());
+      player.setItemInHand(InteractionHand.OFF_HAND, craftSmokeArrow(level));
       var bow = Items.BOW.getDefaultInstance();
       player.setItemInHand(InteractionHand.MAIN_HAND, bow);
       var outbound = fullDraw(player, bow);

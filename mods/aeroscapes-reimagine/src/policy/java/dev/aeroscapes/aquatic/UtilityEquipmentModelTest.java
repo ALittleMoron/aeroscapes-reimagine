@@ -30,6 +30,7 @@ public final class UtilityEquipmentModelTest {
           "create:clipboard",
           "create:sand_paper",
           "create:red_sand_paper",
+          "createaddition:diamond_grit_sandpaper",
           "create:schematic_and_quill",
           "create:super_glue",
           "simulated:honey_glue",
@@ -172,7 +173,8 @@ public final class UtilityEquipmentModelTest {
             + ROOTS.size()
             + " roots, "
             + count
-            + " native states baked; source skins, readable hand faces, non-overlapping surfaces and connector placement passed");
+            + " native states baked; source skins, readable hand faces, non-overlapping surfaces"
+            + " and connector placement passed");
   }
 
   private static void clawStates(Path assets) throws IOException {

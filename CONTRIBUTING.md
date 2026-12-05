@@ -43,7 +43,7 @@ make verify
 | `make format`          | Apply the supported formatters; verify again afterward                                               |
 | `make bootstrap`       | Obtain/check the pinned packwiz tool                                                                 |
 | `make refresh`         | Refresh the packwiz index after an intentional pack edit                                             |
-| `make build`           | Export and verify a local `.mrpack`                                                                  |
+| `make build`           | Export and verify a local `.mrpack` in `dist/`                                                       |
 | `make release-check`   | CI integration gate after export; uses the GitHub event and read-only release metadata              |
 
 For a direct uv call in a restricted work directory, preserve the same project/cache selection:
@@ -56,6 +56,8 @@ uv run --locked --project tools/pack aeroscapes-pack check
 ```
 
 Checks prove their own boundaries. Static compilation/style/policy tests do not start Minecraft, establish real generation, validate access transformations at runtime, measure FPS or prove visual acceptance. Python analyzers cover the owned tooling, not third-party code or generated worlds.
+
+When an export is built in a disposable checkout, place the verified archive and its SHA-256 file in the project's `dist/` directory before handing the archive to the owner. Keep the versioned filename used by `make build` and run `sha256sum -c` on the delivered pair.
 
 ## Change dependencies and source
 

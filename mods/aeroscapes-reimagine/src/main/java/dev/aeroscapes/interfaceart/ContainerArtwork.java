@@ -35,6 +35,9 @@ public final class ContainerArtwork {
   private static final ResourceLocation REFORGE =
       ResourceLocation.fromNamespaceAndPath("tieredneo", "textures/gui/reforging_screen.png");
 
+  private static final ResourceLocation END_STONE_SMELTER =
+      ResourceLocation.fromNamespaceAndPath("betterend", "textures/gui/smelter_gui.png");
+
   private static final Map<Class<? extends Screen>, ResourceLocation> VANILLA_PANELS =
       Map.ofEntries(
           Map.entry(ContainerScreen.class, texture("generic_54")),
@@ -59,6 +62,7 @@ public final class ContainerArtwork {
   private static final Map<String, ResourceLocation> PROVIDER_PANELS =
       Map.of(
           "com.herobrot.tieredneo.reforge.ReforgeScreen", REFORGE,
+          "org.betterx.betterend.client.gui.EndStoneSmelterScreen", END_STONE_SMELTER,
           "com.tom.storagemod.screen.FilingCabinetScreen", texture("generic_54"),
           "com.tom.storagemod.screen.ItemFilterScreen", texture("dispenser"),
           "com.ninni.spawn.client.inventory.OctoductScreen", texture("dispenser"),

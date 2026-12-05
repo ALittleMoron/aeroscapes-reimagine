@@ -1,0 +1,37 @@
+{
+  "textures": {
+    "grain": "minecraft:block/hay_block_top",
+    "particle": "minecraft:block/spruce_planks"
+  },
+  "elements": [
+    {
+      "from": [
+        4.75,
+        6,
+        4.75
+      ],
+      "to": [
+        11.25,
+        7.25,
+        11.25
+      ],
+      "faces": {
+        "up": {
+          "texture": "#grain"
+        },
+        "north": {
+          "texture": "#grain"
+        },
+        "south": {
+          "texture": "#grain"
+        },
+        "west": {
+          "texture": "#grain"
+        },
+        "east": {
+          "texture": "#grain"
+        }
+      }
+    }
+  ]
+}

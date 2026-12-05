@@ -1,4 +1,9 @@
 {
+  "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.title": "Smoke Arrow",
+  "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.description": "Fire a crafted Smoke Arrow from a regular bow. On block impact, smoke cuts off the sight of enemies pursuing you.",
+  "puffish_skills.aeroscapes_reimagine.farming.crop_comparison.title": "Crop Comparison",
+  "puffish_skills.aeroscapes_reimagine.farming.crop_comparison.description": "Sneak and use an AgriCraft Magnifying Glass on a crop to mark nearby plants of the same species with higher Growth.",
+  "aeroscapes_reimagine.farming.crop_comparison": "Growth %1$s  •  Stronger crops nearby: %2$s",
   "aeroscapes_reimagine.progression.page.classes": "Classes",
   "aeroscapes_reimagine.progression.all_points": "All Points",
   "aeroscapes_reimagine.progression.point_overview": "All Talent Points",

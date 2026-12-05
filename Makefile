@@ -138,3 +138,7 @@ curseforge-check:
 
 release-curseforge:
 	$(UV_RUN) python -m aeroscapes_pack.curseforge_release
+
+.PHONY: build-release-client-zip
+build-release-client-zip:
+	$(UV_RUN) aeroscapes-pack build-release-client-zip

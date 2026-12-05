@@ -40,10 +40,14 @@ final class RemovedHookRegression {
                 .get(ResourceLocation.parse("crittersandcompanions:recipes/tools/grappling_hook"))
             == null,
         "Removed recipe advancement has no dangling reward");
-    require(
-        removed.is(
-            TagKey.create(Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"))),
-        "Removed hook is hidden from recipe viewers");
+    var hidden =
+        TagKey.create(Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"));
+    var unavailable =
+        TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.parse("aeroscapes_reimagine:unavailable_in_survival"));
+    require(removed.is(unavailable), "Removed hook has no unavailable status");
+    require(!removed.is(hidden), "Removed hook cannot appear in EMI");
     var player =
         new FakePlayer(
             level,

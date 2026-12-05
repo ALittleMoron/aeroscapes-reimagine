@@ -1,0 +1,22 @@
+{
+  "name": "Choker",
+  "icon": "weaversparadise:choker",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear the choker in the Necklace slot in Curios. Cut leather into strips at a stonecutter to make it."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:choker",
+      "text": "See the next page for the recipe.",
+      "title": "Choker"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/choker_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    }
+  ]
+}

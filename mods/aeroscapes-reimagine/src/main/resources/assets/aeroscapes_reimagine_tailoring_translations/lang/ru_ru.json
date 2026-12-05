@@ -1,4 +1,10 @@
 {
   "Weavers Manual": "Руководство ткача",
-  "Welcome to Weavers Paradise": "Добро пожаловать в Weavers Paradise!"
+  "Welcome to Weavers Paradise": "Добро пожаловать в Weavers Paradise!",
+  "aeroscapes_reimagine.acquisition.weavers.surface_plants": "Ищите эти растения на земле и траве на новых островах. Из дикого хлопка выпадают семена для посадки.",
+  "aeroscapes_reimagine.acquisition.weavers.cotton_crop": "Соберите семена дикого хлопка, посадите их на грядке и дождитесь, пока созреют хлопковые коробочки.",
+  "aeroscapes_reimagine.acquisition.weavers.cave_bloom": "Ищите хроматоцвет на глубинном сланце в пещерах. Из его плодов и пыли делают особые красители.",
+  "aeroscapes_reimagine.acquisition.weavers.witchroot": "Ищите ведьмовской корень под потолками в Нижнем мире.",
+  "aeroscapes_reimagine.acquisition.weavers.dyeing": "Положите одежду и флакон с красителем в красильную бочку. Подходящий трафарет позволяет нанести узор двумя красителями.",
+  "aeroscapes_reimagine.acquisition.weavers.chest_loot": "Ищите коробки с декоративной бронёй и плюшевые игрушки в сундуках с добычей. В каждой коробке один случайный костюм."
 }

@@ -519,6 +519,32 @@
     "rewards": [],
     "cost": 1
   },
+  "smoke_arrow": {
+    "title": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.title"
+    },
+    "description": {
+      "translate": "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.description"
+    },
+    "icon": {
+      "type": "texture",
+      "data": {
+        "texture": "aeroscapes_reimagine:textures/gui/skills/talents/smoke_arrow.png"
+      }
+    },
+    "frame": {
+      "type": "texture",
+      "data": {
+        "locked": "aeroscapes_reimagine:textures/gui/skills/frame_locked.png",
+        "available": "aeroscapes_reimagine:textures/gui/skills/frame_available.png",
+        "affordable": "aeroscapes_reimagine:textures/gui/skills/frame_affordable.png",
+        "unlocked": "aeroscapes_reimagine:textures/gui/skills/frame_unlocked.png",
+        "excluded": "aeroscapes_reimagine:textures/gui/skills/frame_excluded.png"
+      }
+    },
+    "rewards": [],
+    "cost": 1
+  },
   "beastmaster_fox": {
     "title": {
       "translate": "aeroscapes_reimagine.technique.beastmaster_fox.name"

@@ -104,6 +104,15 @@ public final class WorldgenRegression {
   private static void verify(ServerStartedEvent event) {
     ServerLevel level = event.getServer().overworld();
     require(event.getServer().isDedicatedServer(), "Use only a disposable dedicated server");
+    if (Boolean.getBoolean("aeroscapes.regression.ironCurioTrade")) {
+      IronCurioTradeRegression.verify(level);
+      return;
+    }
+    String smokeExchange = System.getProperty("aeroscapes.regression.smokeExchange");
+    if (smokeExchange != null) {
+      SmokeNetworkRegression.start(event.getServer(), Path.of(smokeExchange));
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.homeLife")
         || Boolean.getBoolean("aeroscapes.regression.seasonData")
         || Boolean.getBoolean("aeroscapes.regression.habitats")
@@ -115,6 +124,11 @@ public final class WorldgenRegression {
               new TickTask(
                   event.getServer().getTickCount(),
                   () -> NetherExpeditionRegression.start(event.getServer())));
+      return;
+    }
+    String recovery = System.getProperty("aeroscapes.regression.playerRecovery");
+    if (recovery != null) {
+      PlayerRecoveryRegression.start(level, "baseline".equals(recovery));
       return;
     }
     String netherFlight = System.getProperty("aeroscapes.regression.netherFlight");

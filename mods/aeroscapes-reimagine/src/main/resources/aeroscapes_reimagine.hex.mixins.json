@@ -5,6 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
   "mixins": ["BoundedSpellMixin"],
-  "client": ["CastingGridPaletteMixin", "QuenchedBlockModelsMixin"],
+  "client": ["CastingGridPaletteMixin", "QuenchedBlockModelsMixin", "HexGuidePotionIconsMixin"],
   "injectors": { "defaultRequire": 1 }
 }

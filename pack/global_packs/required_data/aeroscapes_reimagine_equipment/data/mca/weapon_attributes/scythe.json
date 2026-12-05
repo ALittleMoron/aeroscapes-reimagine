@@ -1,3 +1,14 @@
 {
-  "parent": "bettercombat:scythe"
+  "parent": "bettercombat:scythe",
+  "attributes": {
+    "attacks": [
+      {
+        "animation": "aeroscapes_reimagine:mca_scythe_sweep_right"
+      },
+      {
+        "animation": "aeroscapes_reimagine:mca_scythe_sweep_left"
+      }
+    ],
+    "pose": "aeroscapes_reimagine:mca_scythe_ready"
+  }
 }

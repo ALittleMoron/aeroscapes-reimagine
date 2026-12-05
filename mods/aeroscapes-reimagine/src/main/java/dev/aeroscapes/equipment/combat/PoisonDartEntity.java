@@ -1,6 +1,6 @@
 package dev.aeroscapes.equipment.combat;
 
-import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import dev.aeroscapes.equipment.combat.client.PoisonDartRenderer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -52,7 +52,7 @@ public final class PoisonDartEntity extends ThrowableItemProjectile {
 
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-      event.registerEntityRenderer(Poisoner.DART_ENTITY.get(), ThrownItemRenderer::new);
+      event.registerEntityRenderer(Poisoner.DART_ENTITY.get(), PoisonDartRenderer::new);
     }
   }
 }

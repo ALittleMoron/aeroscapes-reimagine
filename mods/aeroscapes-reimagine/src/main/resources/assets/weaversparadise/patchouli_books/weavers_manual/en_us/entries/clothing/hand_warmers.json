@@ -1,0 +1,42 @@
+{
+  "name": "Hand Warmers",
+  "icon": "weaversparadise:hand_warmers_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear hand warmers in the Gloves slot in Curios. Choose a material for the conditions you travel in."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_cotton",
+      "text": "See the next page for the recipe.",
+      "title": "Cotton Hand Warmers"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_cotton_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_silk",
+      "text": "See the next page for the recipe.",
+      "title": "Silk Hand Warmers"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_wool",
+      "text": "See the next page for the recipe.",
+      "title": "Wool Hand Warmers"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_wool_recipe"
+    }
+  ]
+}

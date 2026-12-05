@@ -82,7 +82,12 @@ final class NativeEquipmentModels {
     add(designs, EquipmentStyle.CAPTURE_NET, "naturalist:capture_net");
     add(designs, EquipmentStyle.GRAPPLE, "crittersandcompanions:grappling_hook");
     add(designs, EquipmentStyle.CLAW, "spawn:coastal_crab_claw");
-    add(designs, EquipmentStyle.PAPER, "create:sand_paper", "create:red_sand_paper");
+    add(
+        designs,
+        EquipmentStyle.PAPER,
+        "create:sand_paper",
+        "create:red_sand_paper",
+        "createaddition:diamond_grit_sandpaper");
     add(designs, EquipmentStyle.PAPER, "immersive_weathering:steel_wool");
     add(designs, EquipmentStyle.BOOK, "chipped:alchemy_book");
     add(designs, EquipmentStyle.MULTIMETER, "chipped:multimeter");

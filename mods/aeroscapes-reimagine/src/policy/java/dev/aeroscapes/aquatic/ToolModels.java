@@ -12,12 +12,12 @@ import org.joml.Vector3f;
 final class ToolModels {
   private static final String ROPE_CONNECTOR =
       """
-        {"parent":"simulated:block/rope_connector/item","display":{
-          "thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,3.033814,1.992222],"scale":[0.375,0.375,0.375]},
-          "thirdperson_lefthand":{"rotation":[75,45,0],"translation":[0,3.033814,1.992222],"scale":[0.375,0.375,0.375]},
-          "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,2.2,0],"scale":[0.4,0.4,0.4]},
-          "firstperson_lefthand":{"rotation":[0,225,0],"translation":[0,2.2,0],"scale":[0.4,0.4,0.4]}}}
-        """;
+      {"parent":"simulated:block/rope_connector/item","display":{
+        "thirdperson_righthand":{"rotation":[75,45,0],"translation":[0,3.033814,1.992222],"scale":[0.375,0.375,0.375]},
+        "thirdperson_lefthand":{"rotation":[75,45,0],"translation":[0,3.033814,1.992222],"scale":[0.375,0.375,0.375]},
+        "firstperson_righthand":{"rotation":[0,45,0],"translation":[0,2.2,0],"scale":[0.4,0.4,0.4]},
+        "firstperson_lefthand":{"rotation":[0,225,0],"translation":[0,2.2,0],"scale":[0.4,0.4,0.4]}}}
+      """;
 
   private ToolModels() {}
 
@@ -44,6 +44,7 @@ final class ToolModels {
     DieselEquipmentModels.addResources(assets, output);
     HeldItemModels.add(assets, output, generated.models());
     FieldEquipmentModels.addResources(assets, output);
+    FieldUtilityHeldModels.addResources(assets, output);
     IronHeldModels.addResources(assets, output);
     HexHeldModels.addResources(assets, output);
     TheurgyHeldModels.addResources(assets, output);
@@ -53,6 +54,12 @@ final class ToolModels {
     FarmingEquipmentModels.addResources(assets, output);
     PaintingEquipmentModels.addResources(assets, output);
     MineColoniesEquipmentModels.addResources(assets, output);
+    ForgedHeldModels.addResources(assets, output);
+    CompanionHeldModels.addResources(assets, output);
+    UtilityHeldModels.addResources(assets, output);
+    PhotographyHeldModels.addResources(assets, output);
+    McaHeldModels.addResources(assets, output);
+    McaUtilityHeldModels.addResources(assets.resolve("mca"), output);
     brushScale(assets, output);
     ArchaeologyBrushModels.addPalettes(assets, output, generated.textures());
     EquipmentModels.text(
@@ -67,16 +74,16 @@ final class ToolModels {
     JsonObject net =
         JsonParser.parseString(
                 """
-        {
-          "parent": "hapi:item/creature_net",
-          "display": {
-            "thirdperson_righthand": {"rotation": [65, 0, 180], "translation": [0, 0.4, 1.6], "scale": [0.8, 0.8, 0.8]},
-            "thirdperson_lefthand": {"rotation": [65, 0, 180], "translation": [0, 0.4, 1.6], "scale": [0.8, 0.8, 0.8]},
-            "firstperson_righthand": {"rotation": [90, -15, 180], "scale": [0.65, 0.65, 0.65]},
-            "firstperson_lefthand": {"rotation": [90, -15, 180], "scale": [0.65, 0.65, 0.65]}
-          }
-        }
-        """)
+                {
+                  "parent": "hapi:item/creature_net",
+                  "display": {
+                    "thirdperson_righthand": {"rotation": [65, 0, 180], "translation": [0, 0.4, 1.6], "scale": [0.8, 0.8, 0.8]},
+                    "thirdperson_lefthand": {"rotation": [65, 0, 180], "translation": [0, 0.4, 1.6], "scale": [0.8, 0.8, 0.8]},
+                    "firstperson_righthand": {"rotation": [90, -15, 180], "scale": [0.65, 0.65, 0.65]},
+                    "firstperson_lefthand": {"rotation": [90, -15, 180], "scale": [0.65, 0.65, 0.65]}
+                  }
+                }
+                """)
             .getAsJsonObject();
     HeldItemModels.anchorHeld(
         net.getAsJsonObject("display"), new Vector3f(8, 8.5f, 11), new Vector3f(0, -2, 2));

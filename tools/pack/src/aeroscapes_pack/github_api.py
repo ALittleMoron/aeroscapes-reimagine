@@ -1,11 +1,14 @@
 """Bounded GitHub REST operations for release publication."""
 
 import json
+import os
 import re
+import shutil
 import urllib.error
 import urllib.parse
 import urllib.request
 from http.client import HTTPMessage
+from pathlib import Path
 from typing import IO, override
 
 from aeroscapes_pack.data import PackError, array, field, integer, json_value, table
@@ -49,29 +52,32 @@ class GitHub:
         self,
         method: str,
         path: str,
-        data: bytes | None = None,
+        data: bytes | IO[bytes] | None = None,
         *,
         accept: str = "application/vnd.github+json",
         content_type: str = "application/json",
         upload: bool = False,
         allow_missing: bool = False,
+        destination: Path | None = None,
     ) -> bytes | None:
         host = "uploads.github.com" if upload else "api.github.com"
         url = f"https://{host}/repos/{self.repository}{path}"
-        request = urllib.request.Request(
-            url,
-            data=data,
-            method=method,
-            headers={
-                "Accept": accept,
-                "Authorization": f"Bearer {self.token}",
-                "Content-Type": content_type,
-                "X-GitHub-Api-Version": "2026-03-10",
-                "User-Agent": "aeroscapes-release",
-            },
-        )
+        headers = {
+            "Accept": accept,
+            "Authorization": f"Bearer {self.token}",
+            "Content-Type": content_type,
+            "X-GitHub-Api-Version": "2026-03-10",
+            "User-Agent": "aeroscapes-release",
+        }
+        if data is not None and not isinstance(data, bytes):
+            headers["Content-Length"] = str(os.fstat(data.fileno()).st_size)
+        request = urllib.request.Request(url, data=data, method=method, headers=headers)
         try:
             with self.opener.open(request, timeout=60) as response:
+                if destination is not None:
+                    with destination.open("xb") as output:
+                        shutil.copyfileobj(response, output)
+                    return b""
                 result: object = response.read()
                 if not isinstance(result, bytes):
                     raise PackError("Invalid GitHub response")
@@ -177,7 +183,7 @@ class GitHub:
             target=commit,
         )
 
-    def asset(self, release: Release, name: str) -> bytes | None:
+    def uploaded_asset(self, release: Release, name: str) -> dict[str, object] | None:
         record = table(self.json("GET", f"/releases/{release.id}"), "release")
         matches = [table(item, "asset") for item in array(record.get("assets"), "assets")]
         matches = [item for item in matches if item.get("name") == name]
@@ -185,20 +191,33 @@ class GitHub:
             raise PackError(f"Duplicate release asset {name}")
         if not matches:
             return None
-        asset_id = integer(matches[0].get("id"), "asset.id")
-        state = field(matches[0], "state", "asset")
-        if (
-            state == "starter"
-            and release.draft
-            and integer(matches[0].get("size"), "asset.size") == 0
-        ):
+        asset = matches[0]
+        state = field(asset, "state", "asset")
+        if state == "starter" and release.draft and integer(asset.get("size"), "asset.size") == 0:
+            asset_id = integer(asset.get("id"), "asset.id")
             self.request("DELETE", f"/releases/assets/{asset_id}")
             return None
         if state != "uploaded":
             raise PackError(f"Release asset {name} has unexpected state {state}")
+        return asset
+
+    def asset(self, release: Release, name: str) -> bytes | None:
+        asset = self.uploaded_asset(release, name)
+        if asset is None:
+            return None
+        asset_id = integer(asset.get("id"), "asset.id")
         return self.request(
             "GET", f"/releases/assets/{asset_id}", accept="application/octet-stream"
         )
+
+    def asset_digest(self, release: Release, name: str) -> str | None:
+        asset = self.uploaded_asset(release, name)
+        if asset is None:
+            return None
+        value = field(asset, "digest", "asset")
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", value):
+            raise PackError(f"GitHub did not provide the SHA-256 digest for {name}")
+        return value.removeprefix("sha256:")
 
     def upload(self, release: Release, name: str, content: bytes) -> None:
         query = urllib.parse.urlencode({"name": name})
@@ -211,6 +230,19 @@ class GitHub:
         )
         if self.asset(release, name) != content:
             raise PackError(f"Uploaded asset {name} does not match verified bytes")
+
+    def upload_file(self, release: Release, path: Path, sha256: str) -> None:
+        query = urllib.parse.urlencode({"name": path.name})
+        with path.open("rb") as source:
+            self.request(
+                "POST",
+                f"/releases/{release.id}/assets?{query}",
+                source,
+                content_type="application/zip",
+                upload=True,
+            )
+        if self.asset_digest(release, path.name) != sha256:
+            raise PackError(f"Uploaded asset {path.name} does not match verified bytes")
 
     def publish(self, release: Release) -> None:
         self.json(

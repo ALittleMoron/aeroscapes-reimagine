@@ -12,7 +12,7 @@ public enum ProfessionDiscipline {
   BUILDING("building", 3, "long_reach", "quick_dismantling", "careful_dismantling"),
   FARMING(
       "farming",
-      5,
+      6,
       "extra_harvest",
       "careful_tilling",
       "animal_lure",

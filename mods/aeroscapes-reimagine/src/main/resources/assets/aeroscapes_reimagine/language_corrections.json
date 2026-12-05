@@ -20605,5 +20605,2286 @@
     "key": "widget.dashpanels.stripped_cable.scrollbar",
     "expected": "Скролл-бар",
     "replacement": "Полоса прокрутки"
+  },
+  {
+    "key": "block.betternether.nether_reed_composter",
+    "expected": "Тростниковый компостница",
+    "replacement": "Тростниковая компостница"
+  },
+  {
+    "key": "block.dramaticdoors.short_anchor_tree_door",
+    "expected": "Низкая Anchor Tree дверь",
+    "replacement": "Низкая дверь из якорного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.short_andesite_door",
+    "expected": "Низкая Andesite дверь",
+    "replacement": "Низкая андезитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_bone_cin_door",
+    "expected": "Низкая Bone-Cincinnasite дверь",
+    "replacement": "Низкая костяно-цинцинназитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_bone_reed_door",
+    "expected": "Низкая Bone-Reed дверь",
+    "replacement": "Низкая костяно-тростниковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_brass_door",
+    "expected": "Низкая Brass дверь",
+    "replacement": "Низкая латунная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_dragon_tree_door",
+    "expected": "Низкая Dragon Tree дверь",
+    "replacement": "Низкая дверь из драконова древа"
+  },
+  {
+    "key": "block.dramaticdoors.short_edified_door",
+    "expected": "Низкая Edified дверь",
+    "replacement": "Низкая дверь созидания"
+  },
+  {
+    "key": "block.dramaticdoors.short_end_lotus_door",
+    "expected": "Низкая End Lotus дверь",
+    "replacement": "Низкая дверь из лотоса Края"
+  },
+  {
+    "key": "block.dramaticdoors.short_helix_tree_door",
+    "expected": "Низкая Helix Tree дверь",
+    "replacement": "Низкая дверь из закрученного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.short_honeycomb_door",
+    "expected": "Низкая Honeycomb дверь",
+    "replacement": "Низкая сотовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_jellyshroom_door",
+    "expected": "Низкая Jellyshroom дверь",
+    "replacement": "Низкая дверь из желейного гриба"
+  },
+  {
+    "key": "block.dramaticdoors.short_lacugrove_door",
+    "expected": "Низкая Lacugrove дверь",
+    "replacement": "Низкая дверь из озерного мангра"
+  },
+  {
+    "key": "block.dramaticdoors.short_locked_andesite_door",
+    "expected": "Низкая Locked Andesite дверь",
+    "replacement": "Низкая запертая андезитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_locked_brass_door",
+    "expected": "Низкая Locked Brass дверь",
+    "replacement": "Низкая запертая латунная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_locked_zinc_door",
+    "expected": "Низкая Locked Zinc дверь",
+    "replacement": "Низкая запертая цинковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_lucernia_door",
+    "expected": "Низкая Lucernia дверь",
+    "replacement": "Низкая дверь из люцернии"
+  },
+  {
+    "key": "block.dramaticdoors.short_mossy_glowshroom_door",
+    "expected": "Низкая Mossy Glowshroom дверь",
+    "replacement": "Низкая дверь из мшистого светогриба"
+  },
+  {
+    "key": "block.dramaticdoors.short_mushroom_fir_door",
+    "expected": "Низкая Mushroom пихтовая дверь",
+    "replacement": "Низкая дверь из грибной ели"
+  },
+  {
+    "key": "block.dramaticdoors.short_nether_mushroom_door",
+    "expected": "Низкая Nether Mushroom дверь",
+    "replacement": "Низкая грибная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_nether_reed_door",
+    "expected": "Низкая Reeds дверь",
+    "replacement": "Низкая тростниковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_nether_sakura_door",
+    "expected": "Низкая Nether Sakura дверь",
+    "replacement": "Низкая дверь из сакуры"
+  },
+  {
+    "key": "block.dramaticdoors.short_pythadendron_door",
+    "expected": "Низкая Pythadendron дверь",
+    "replacement": "Низкая дверь из пифадендрона"
+  },
+  {
+    "key": "block.dramaticdoors.short_quark_blossom_door",
+    "expected": "Низкая Blossom дверь",
+    "replacement": "Низкая дверь из табебуйи"
+  },
+  {
+    "key": "block.dramaticdoors.short_rotten_door",
+    "expected": "Низкая Rotten дверь",
+    "replacement": "Низкая прогнившая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_rubeus_door",
+    "expected": "Низкая Rubeus дверь",
+    "replacement": "Низкая рубейсовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_stalagnate_door",
+    "expected": "Низкая Stalagnate дверь",
+    "replacement": "Низкая сталагнатовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_tenanea_door",
+    "expected": "Низкая Tenanea дверь",
+    "replacement": "Низкая дверь из тенанеи"
+  },
+  {
+    "key": "block.dramaticdoors.short_terminite_door",
+    "expected": "Низкая Terminite дверь",
+    "replacement": "Низкая терминитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_thallasium_door",
+    "expected": "Низкая Thallasium дверь",
+    "replacement": "Низкая талласиевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.short_umbrella_tree_door",
+    "expected": "Низкая Umbrella Tree дверь",
+    "replacement": "Низкая дверь из зонтичного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.short_wart_door",
+    "expected": "Низкая Wart дверь",
+    "replacement": "Низкая дверь из нароста"
+  },
+  {
+    "key": "block.dramaticdoors.short_zinc_door",
+    "expected": "Низкая Zinc дверь",
+    "replacement": "Низкая цинковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_anchor_tree_door",
+    "expected": "Высокая Anchor Tree дверь",
+    "replacement": "Высокая дверь из якорного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_andesite_door",
+    "expected": "Высокая Andesite дверь",
+    "replacement": "Высокая андезитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_bone_cin_door",
+    "expected": "Высокая Bone-Cincinnasite дверь",
+    "replacement": "Высокая костяно-цинцинназитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_bone_reed_door",
+    "expected": "Высокая Bone-Reed дверь",
+    "replacement": "Высокая костяно-тростниковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_brass_door",
+    "expected": "Высокая Brass дверь",
+    "replacement": "Высокая латунная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_birch_door",
+    "expected": "Высокая Barred берёзовая дверь",
+    "replacement": "Высокая отгораживающая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_crimson_door",
+    "expected": "Высокая Barred багровая дверь",
+    "replacement": "Высокая отгораживающая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_dark_oak_door",
+    "expected": "Высокая Barred дверь из тёмного дуба",
+    "replacement": "Высокая отгораживающая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_jungle_door",
+    "expected": "Высокая Barred дверь из тропического дерева",
+    "replacement": "Высокая отгораживающая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_mangrove_door",
+    "expected": "Высокая Barred мангровая дверь",
+    "replacement": "Высокая отгораживающая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_oak_door",
+    "expected": "Высокая Barred дубовая дверь",
+    "replacement": "Высокая отгораживающая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_spruce_door",
+    "expected": "Высокая Barred еловая дверь",
+    "replacement": "Высокая отгораживающая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_barred_warped_door",
+    "expected": "Высокая Barred искажённая дверь",
+    "replacement": "Высокая отгораживающая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_acacia_door",
+    "expected": "Высокая Beach акациевая дверь",
+    "replacement": "Высокая пляжная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_birch_door",
+    "expected": "Высокая Beach берёзовая дверь",
+    "replacement": "Высокая пляжная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_crimson_door",
+    "expected": "Высокая Beach багровая дверь",
+    "replacement": "Высокая пляжная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_dark_oak_door",
+    "expected": "Высокая Beach дверь из тёмного дуба",
+    "replacement": "Высокая пляжная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_mangrove_door",
+    "expected": "Высокая Beach мангровая дверь",
+    "replacement": "Высокая пляжная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_oak_door",
+    "expected": "Высокая Beach дубовая дверь",
+    "replacement": "Высокая пляжная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_spruce_door",
+    "expected": "Высокая Beach еловая дверь",
+    "replacement": "Высокая пляжная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_beach_warped_door",
+    "expected": "Высокая Beach искажённая дверь",
+    "replacement": "Высокая пляжная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_acacia_door",
+    "expected": "Высокая Boarded акациевая дверь",
+    "replacement": "Высокая обшитая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_birch_door",
+    "expected": "Высокая Boarded берёзовая дверь",
+    "replacement": "Высокая обшитая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_crimson_door",
+    "expected": "Высокая Boarded багровая дверь",
+    "replacement": "Высокая обшитая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_dark_oak_door",
+    "expected": "Высокая Boarded дверь из тёмного дуба",
+    "replacement": "Высокая обшитая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_jungle_door",
+    "expected": "Высокая Boarded дверь из тропического дерева",
+    "replacement": "Высокая обшитая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_mangrove_door",
+    "expected": "Высокая Boarded мангровая дверь",
+    "replacement": "Высокая обшитая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_oak_door",
+    "expected": "Высокая Boarded дубовая дверь",
+    "replacement": "Высокая обшитая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_boarded_warped_door",
+    "expected": "Высокая Boarded искажённая дверь",
+    "replacement": "Высокая обшитая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_acacia_door",
+    "expected": "Высокая Dual Paneled акациевая дверь",
+    "replacement": "Высокая двухпанельная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_birch_door",
+    "expected": "Высокая Dual Paneled берёзовая дверь",
+    "replacement": "Высокая двухпанельная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_crimson_door",
+    "expected": "Высокая Dual Paneled багровая дверь",
+    "replacement": "Высокая двухпанельная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_dark_oak_door",
+    "expected": "Высокая Dual Paneled дверь из тёмного дуба",
+    "replacement": "Высокая двухпанельная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_jungle_door",
+    "expected": "Высокая Dual Paneled дверь из тропического дерева",
+    "replacement": "Высокая двухпанельная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_mangrove_door",
+    "expected": "Высокая Dual Paneled мангровая дверь",
+    "replacement": "Высокая двухпанельная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_oak_door",
+    "expected": "Высокая Dual Paneled дубовая дверь",
+    "replacement": "Высокая двухпанельная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_spruce_door",
+    "expected": "Высокая Dual Paneled еловая дверь",
+    "replacement": "Высокая двухпанельная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_dual_paneled_warped_door",
+    "expected": "Высокая Dual Paneled искажённая дверь",
+    "replacement": "Высокая двухпанельная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_acacia_door",
+    "expected": "Высокая Fortified акациевая дверь",
+    "replacement": "Высокая укреплённая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_birch_door",
+    "expected": "Высокая Fortified берёзовая дверь",
+    "replacement": "Высокая укреплённая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_crimson_door",
+    "expected": "Высокая Fortified багровая дверь",
+    "replacement": "Высокая укреплённая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_dark_oak_door",
+    "expected": "Высокая Fortified дверь из тёмного дуба",
+    "replacement": "Высокая укреплённая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_jungle_door",
+    "expected": "Высокая Fortified дверь из тропического дерева",
+    "replacement": "Высокая укреплённая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_mangrove_door",
+    "expected": "Высокая Fortified мангровая дверь",
+    "replacement": "Высокая укреплённая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_oak_door",
+    "expected": "Высокая Fortified дубовая дверь",
+    "replacement": "Высокая укреплённая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_spruce_door",
+    "expected": "Высокая Fortified еловая дверь",
+    "replacement": "Высокая укреплённая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_fortified_warped_door",
+    "expected": "Высокая Fortified искажённая дверь",
+    "replacement": "Высокая укреплённая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_acacia_door",
+    "expected": "Высокая Gated акациевая дверь",
+    "replacement": "Высокая сквозная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_birch_door",
+    "expected": "Высокая Gated берёзовая дверь",
+    "replacement": "Высокая сквозная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_crimson_door",
+    "expected": "Высокая Gated багровая дверь",
+    "replacement": "Высокая сквозная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_dark_oak_door",
+    "expected": "Высокая Gated дверь из тёмного дуба",
+    "replacement": "Высокая сквозная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_jungle_door",
+    "expected": "Высокая Gated дверь из тропического дерева",
+    "replacement": "Высокая сквозная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_mangrove_door",
+    "expected": "Высокая Gated мангровая дверь",
+    "replacement": "Высокая сквозная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_oak_door",
+    "expected": "Высокая Gated дубовая дверь",
+    "replacement": "Высокая сквозная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_spruce_door",
+    "expected": "Высокая Gated еловая дверь",
+    "replacement": "Высокая сквозная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_gated_warped_door",
+    "expected": "Высокая Gated искажённая дверь",
+    "replacement": "Высокая сквозная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_acacia_door",
+    "expected": "Высокая Heavy акациевая дверь",
+    "replacement": "Высокая тяжёлая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_birch_door",
+    "expected": "Высокая Heavy берёзовая дверь",
+    "replacement": "Высокая тяжёлая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_crimson_door",
+    "expected": "Высокая Heavy багровая дверь",
+    "replacement": "Высокая тяжёлая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_dark_oak_door",
+    "expected": "Высокая Heavy дверь из тёмного дуба",
+    "replacement": "Высокая тяжёлая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_jungle_door",
+    "expected": "Высокая Heavy дверь из тропического дерева",
+    "replacement": "Высокая тяжёлая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_mangrove_door",
+    "expected": "Высокая Heavy мангровая дверь",
+    "replacement": "Высокая тяжёлая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_oak_door",
+    "expected": "Высокая Heavy дубовая дверь",
+    "replacement": "Высокая тяжёлая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_spruce_door",
+    "expected": "Высокая Heavy еловая дверь",
+    "replacement": "Высокая тяжёлая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_heavy_warped_door",
+    "expected": "Высокая Heavy искажённая дверь",
+    "replacement": "Высокая тяжёлая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_acacia_door",
+    "expected": "Высокая Modern акациевая дверь",
+    "replacement": "Высокая акациевая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_birch_door",
+    "expected": "Высокая Modern берёзовая дверь",
+    "replacement": "Высокая берёзовая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_crimson_door",
+    "expected": "Высокая Modern багровая дверь",
+    "replacement": "Высокая багровая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_dark_oak_door",
+    "expected": "Высокая Modern дверь из тёмного дуба",
+    "replacement": "Высокая дверь из тёмного дуба с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_jungle_door",
+    "expected": "Высокая Modern дверь из тропического дерева",
+    "replacement": "Высокая дверь из джунглевого дерева с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_mangrove_door",
+    "expected": "Высокая Modern мангровая дверь",
+    "replacement": "Высокая мангровая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_spruce_door",
+    "expected": "Высокая Modern еловая дверь",
+    "replacement": "Высокая еловая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_modern_warped_door",
+    "expected": "Высокая Modern искажённая дверь",
+    "replacement": "Высокая искажённая дверь с окошком"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_acacia_door",
+    "expected": "Высокая Overgrown акациевая дверь",
+    "replacement": "Высокая заросшая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_birch_door",
+    "expected": "Высокая Overgrown берёзовая дверь",
+    "replacement": "Высокая заросшая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_crimson_door",
+    "expected": "Высокая Overgrown багровая дверь",
+    "replacement": "Высокая заросшая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_dark_oak_door",
+    "expected": "Высокая Overgrown дверь из тёмного дуба",
+    "replacement": "Высокая заросшая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_jungle_door",
+    "expected": "Высокая Overgrown дверь из тропического дерева",
+    "replacement": "Высокая заросшая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_mangrove_door",
+    "expected": "Высокая Overgrown мангровая дверь",
+    "replacement": "Высокая заросшая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_oak_door",
+    "expected": "Высокая Overgrown дубовая дверь",
+    "replacement": "Высокая заросшая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_overgrown_spruce_door",
+    "expected": "Высокая Overgrown еловая дверь",
+    "replacement": "Высокая заросшая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_acacia_door",
+    "expected": "Высокая Paneled акациевая дверь",
+    "replacement": "Высокая панельная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_birch_door",
+    "expected": "Высокая Paneled берёзовая дверь",
+    "replacement": "Высокая панельная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_crimson_door",
+    "expected": "Высокая Paneled багровая дверь",
+    "replacement": "Высокая панельная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_jungle_door",
+    "expected": "Высокая Paneled дверь из тропического дерева",
+    "replacement": "Высокая панельная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_mangrove_door",
+    "expected": "Высокая Paneled мангровая дверь",
+    "replacement": "Высокая панельная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_oak_door",
+    "expected": "Высокая Paneled дубовая дверь",
+    "replacement": "Высокая панельная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_spruce_door",
+    "expected": "Высокая Paneled еловая дверь",
+    "replacement": "Высокая панельная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_paneled_warped_door",
+    "expected": "Высокая Paneled искажённая дверь",
+    "replacement": "Высокая панельная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_acacia_door",
+    "expected": "Высокая Pressed акациевая дверь",
+    "replacement": "Высокая тиснённая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_birch_door",
+    "expected": "Высокая Pressed берёзовая дверь",
+    "replacement": "Высокая тиснённая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_crimson_door",
+    "expected": "Высокая Pressed багровая дверь",
+    "replacement": "Высокая тиснённая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_dark_oak_door",
+    "expected": "Высокая Pressed дверь из тёмного дуба",
+    "replacement": "Высокая тиснённая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_jungle_door",
+    "expected": "Высокая Pressed дверь из тропического дерева",
+    "replacement": "Высокая тиснённая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_mangrove_door",
+    "expected": "Высокая Pressed мангровая дверь",
+    "replacement": "Высокая тиснённая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_oak_door",
+    "expected": "Высокая Pressed дубовая дверь",
+    "replacement": "Высокая тиснённая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_spruce_door",
+    "expected": "Высокая Pressed еловая дверь",
+    "replacement": "Высокая тиснённая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_pressed_warped_door",
+    "expected": "Высокая Pressed искажённая дверь",
+    "replacement": "Высокая тиснённая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_acacia_door",
+    "expected": "Высокая Screen акациевая дверь",
+    "replacement": "Высокая прикрывающая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_birch_door",
+    "expected": "Высокая Screen берёзовая дверь",
+    "replacement": "Высокая прикрывающая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_crimson_door",
+    "expected": "Высокая Screen багровая дверь",
+    "replacement": "Высокая прикрывающая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_dark_oak_door",
+    "expected": "Высокая Screen дверь из тёмного дуба",
+    "replacement": "Высокая прикрывающая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_jungle_door",
+    "expected": "Высокая Screen дверь из тропического дерева",
+    "replacement": "Высокая прикрывающая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_mangrove_door",
+    "expected": "Высокая Screen мангровая дверь",
+    "replacement": "Высокая мангровая дверь с сеткой"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_oak_door",
+    "expected": "Высокая Screen дубовая дверь",
+    "replacement": "Высокая прикрывающая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_spruce_door",
+    "expected": "Высокая Screen еловая дверь",
+    "replacement": "Высокая прикрывающая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_screen_warped_door",
+    "expected": "Высокая Screen искажённая дверь",
+    "replacement": "Высокая прикрывающая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_acacia_door",
+    "expected": "Высокая Secret акациевая дверь",
+    "replacement": "Высокая скрытая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_birch_door",
+    "expected": "Высокая Secret берёзовая дверь",
+    "replacement": "Высокая скрытая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_crimson_door",
+    "expected": "Высокая Secret багровая дверь",
+    "replacement": "Высокая скрытая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_dark_oak_door",
+    "expected": "Высокая Secret дверь из тёмного дуба",
+    "replacement": "Высокая скрытая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_jungle_door",
+    "expected": "Высокая Secret дверь из тропического дерева",
+    "replacement": "Высокая скрытая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_mangrove_door",
+    "expected": "Высокая Secret мангровая дверь",
+    "replacement": "Высокая скрытая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_oak_door",
+    "expected": "Высокая Secret дубовая дверь",
+    "replacement": "Высокая скрытая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_spruce_door",
+    "expected": "Высокая Secret еловая дверь",
+    "replacement": "Высокая скрытая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_secret_warped_door",
+    "expected": "Высокая Secret искажённая дверь",
+    "replacement": "Высокая скрытая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_acacia_door",
+    "expected": "Высокая Shack акациевая дверь",
+    "replacement": "Высокая крепкая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_birch_door",
+    "expected": "Высокая Shack берёзовая дверь",
+    "replacement": "Высокая крепкая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_crimson_door",
+    "expected": "Высокая Shack багровая дверь",
+    "replacement": "Высокая крепкая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_dark_oak_door",
+    "expected": "Высокая Shack дверь из тёмного дуба",
+    "replacement": "Высокая крепкая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_jungle_door",
+    "expected": "Высокая Shack дверь из тропического дерева",
+    "replacement": "Высокая крепкая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_mangrove_door",
+    "expected": "Высокая Shack мангровая дверь",
+    "replacement": "Высокая мангровая дверь из грубых досок"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_oak_door",
+    "expected": "Высокая Shack дубовая дверь",
+    "replacement": "Высокая крепкая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_spruce_door",
+    "expected": "Высокая Shack еловая дверь",
+    "replacement": "Высокая крепкая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_shack_warped_door",
+    "expected": "Высокая Shack искажённая дверь",
+    "replacement": "Высокая крепкая искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_acacia_door",
+    "expected": "Высокая Sliding акациевая дверь",
+    "replacement": "Высокая скользящая акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_birch_door",
+    "expected": "Высокая Sliding берёзовая дверь",
+    "replacement": "Высокая скользящая берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_crimson_door",
+    "expected": "Высокая Sliding багровая дверь",
+    "replacement": "Высокая скользящая багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_dark_oak_door",
+    "expected": "Высокая Sliding дверь из тёмного дуба",
+    "replacement": "Высокая скользящая дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_jungle_door",
+    "expected": "Высокая Sliding дверь из тропического дерева",
+    "replacement": "Высокая скользящая дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_mangrove_door",
+    "expected": "Высокая Sliding мангровая дверь",
+    "replacement": "Высокая скользящая мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_oak_door",
+    "expected": "Высокая Sliding дубовая дверь",
+    "replacement": "Высокая скользящая дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_spruce_door",
+    "expected": "Высокая Sliding еловая дверь",
+    "replacement": "Высокая скользящая еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_sliding_warped_door",
+    "expected": "Высокая Sliding искажённая дверь",
+    "replacement": "Высокая искажённая дверь раздвижная"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_acacia_door",
+    "expected": "Высокая Supported акациевая дверь",
+    "replacement": "Высокая усиленная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_birch_door",
+    "expected": "Высокая Supported берёзовая дверь",
+    "replacement": "Высокая усиленная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_dark_oak_door",
+    "expected": "Высокая Supported дверь из тёмного дуба",
+    "replacement": "Высокая усиленная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_jungle_door",
+    "expected": "Высокая Supported дверь из тропического дерева",
+    "replacement": "Высокая усиленная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_mangrove_door",
+    "expected": "Высокая Supported мангровая дверь",
+    "replacement": "Высокая усиленная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_oak_door",
+    "expected": "Высокая Supported дубовая дверь",
+    "replacement": "Высокая усиленная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_spruce_door",
+    "expected": "Высокая Supported еловая дверь",
+    "replacement": "Высокая усиленная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_supported_warped_door",
+    "expected": "Высокая Supported искажённая дверь",
+    "replacement": "Высокая усиленная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_acacia_door",
+    "expected": "Высокая Tile Windowed акациевая дверь",
+    "replacement": "Высокая многооконная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_birch_door",
+    "expected": "Высокая Tile Windowed берёзовая дверь",
+    "replacement": "Высокая многооконная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_crimson_door",
+    "expected": "Высокая Tile Windowed багровая дверь",
+    "replacement": "Высокая многооконная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_dark_oak_door",
+    "expected": "Высокая Tile Windowed дверь из тёмного дуба",
+    "replacement": "Высокая многооконная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_jungle_door",
+    "expected": "Высокая Tile Windowed дверь из тропического дерева",
+    "replacement": "Высокая многооконная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_mangrove_door",
+    "expected": "Высокая Tile Windowed мангровая дверь",
+    "replacement": "Высокая многооконная мангровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_oak_door",
+    "expected": "Высокая Tile Windowed дубовая дверь",
+    "replacement": "Высокая многооконная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_spruce_door",
+    "expected": "Высокая Tile Windowed еловая дверь",
+    "replacement": "Высокая многооконная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tile_windowed_warped_door",
+    "expected": "Высокая Tile Windowed искажённая дверь",
+    "replacement": "Высокая многооконная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_acacia_door",
+    "expected": "Высокая Tiled акациевая дверь",
+    "replacement": "Высокая многопанельная акациевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_birch_door",
+    "expected": "Высокая Tiled берёзовая дверь",
+    "replacement": "Высокая многопанельная берёзовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_crimson_door",
+    "expected": "Высокая Tiled багровая дверь",
+    "replacement": "Высокая многопанельная багровая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_dark_oak_door",
+    "expected": "Высокая Tiled дверь из тёмного дуба",
+    "replacement": "Высокая многопанельная дверь из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_jungle_door",
+    "expected": "Высокая Tiled дверь из тропического дерева",
+    "replacement": "Высокая многопанельная дверь из тропического дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_mangrove_door",
+    "expected": "Высокая Tiled мангровая дверь",
+    "replacement": "Высокая мангровая дверь с квадратными вставками"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_oak_door",
+    "expected": "Высокая Tiled дубовая дверь",
+    "replacement": "Высокая многопанельная дубовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_spruce_door",
+    "expected": "Высокая Tiled еловая дверь",
+    "replacement": "Высокая многопанельная еловая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_tiled_warped_door",
+    "expected": "Высокая Tiled искажённая дверь",
+    "replacement": "Высокая многопанельная искажённая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_acacia_door",
+    "expected": "Высокая Windowed акациевая дверь",
+    "replacement": "Высокая акациевая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_birch_door",
+    "expected": "Высокая Windowed берёзовая дверь",
+    "replacement": "Высокая берёзовая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_crimson_door",
+    "expected": "Высокая Windowed багровая дверь",
+    "replacement": "Высокая багровая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_dark_oak_door",
+    "expected": "Высокая Windowed дверь из тёмного дуба",
+    "replacement": "Высокая дверь с окном из тёмного дуба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_jungle_door",
+    "expected": "Высокая Windowed дверь из тропического дерева",
+    "replacement": "Высокая дверь из тропического дерева с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_mangrove_door",
+    "expected": "Высокая Windowed мангровая дверь",
+    "replacement": "Высокая мангровая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_oak_door",
+    "expected": "Высокая Windowed дубовая дверь",
+    "replacement": "Высокая дубовая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_spruce_door",
+    "expected": "Высокая Windowed еловая дверь",
+    "replacement": "Высокая еловая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_chipped_windowed_warped_door",
+    "expected": "Высокая Windowed искажённая дверь",
+    "replacement": "Высокая искажённая дверь с окном"
+  },
+  {
+    "key": "block.dramaticdoors.tall_create_andesite_door",
+    "expected": "Высокая Andesite дверь",
+    "replacement": "Высокая андезитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_create_brass_door",
+    "expected": "Высокая Brass дверь",
+    "replacement": "Высокая латунная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_create_framed_glass_door",
+    "expected": "Высокая Framed стеклянная дверь",
+    "replacement": "Высокая обрамлённая стеклянная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_create_train_door",
+    "expected": "Высокая Train дверь",
+    "replacement": "Высокая дверь поезда"
+  },
+  {
+    "key": "block.dramaticdoors.tall_dragon_tree_door",
+    "expected": "Высокая Dragon Tree дверь",
+    "replacement": "Высокая дверь из драконова древа"
+  },
+  {
+    "key": "block.dramaticdoors.tall_edified_door",
+    "expected": "Высокая Edified дверь",
+    "replacement": "Высокая дверь созидания"
+  },
+  {
+    "key": "block.dramaticdoors.tall_end_lotus_door",
+    "expected": "Высокая End Lotus дверь",
+    "replacement": "Высокая дверь из лотоса Края"
+  },
+  {
+    "key": "block.dramaticdoors.tall_helix_tree_door",
+    "expected": "Высокая Helix Tree дверь",
+    "replacement": "Высокая дверь из закрученного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_honeycomb_door",
+    "expected": "Высокая Honeycomb дверь",
+    "replacement": "Высокая сотовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_jellyshroom_door",
+    "expected": "Высокая Jellyshroom дверь",
+    "replacement": "Высокая дверь из желейного гриба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_lacugrove_door",
+    "expected": "Высокая Lacugrove дверь",
+    "replacement": "Высокая дверь из озерного мангра"
+  },
+  {
+    "key": "block.dramaticdoors.tall_locked_andesite_door",
+    "expected": "Высокая Locked Andesite дверь",
+    "replacement": "Высокая запертая андезитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_locked_brass_door",
+    "expected": "Высокая Locked Brass дверь",
+    "replacement": "Высокая запертая латунная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_locked_zinc_door",
+    "expected": "Высокая Locked Zinc дверь",
+    "replacement": "Высокая запертая цинковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_lucernia_door",
+    "expected": "Высокая Lucernia дверь",
+    "replacement": "Высокая дверь из люцернии"
+  },
+  {
+    "key": "block.dramaticdoors.tall_mossy_glowshroom_door",
+    "expected": "Высокая Mossy Glowshroom дверь",
+    "replacement": "Высокая дверь из мшистого светогриба"
+  },
+  {
+    "key": "block.dramaticdoors.tall_mushroom_fir_door",
+    "expected": "Высокая Mushroom пихтовая дверь",
+    "replacement": "Высокая дверь из грибной ели"
+  },
+  {
+    "key": "block.dramaticdoors.tall_nether_mushroom_door",
+    "expected": "Высокая Nether Mushroom дверь",
+    "replacement": "Высокая грибная дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_nether_reed_door",
+    "expected": "Высокая Reeds дверь",
+    "replacement": "Высокая тростниковая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_nether_sakura_door",
+    "expected": "Высокая Nether Sakura дверь",
+    "replacement": "Высокая дверь из сакуры"
+  },
+  {
+    "key": "block.dramaticdoors.tall_pythadendron_door",
+    "expected": "Высокая Pythadendron дверь",
+    "replacement": "Высокая дверь из пифадендрона"
+  },
+  {
+    "key": "block.dramaticdoors.tall_quark_blossom_door",
+    "expected": "Высокая Blossom дверь",
+    "replacement": "Высокая дверь из табебуйи"
+  },
+  {
+    "key": "block.dramaticdoors.tall_rotten_door",
+    "expected": "Высокая Rotten дверь",
+    "replacement": "Высокая прогнившая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_rubeus_door",
+    "expected": "Высокая Rubeus дверь",
+    "replacement": "Высокая рубейсовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_stalagnate_door",
+    "expected": "Высокая Stalagnate дверь",
+    "replacement": "Высокая сталагнатовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_tenanea_door",
+    "expected": "Высокая Tenanea дверь",
+    "replacement": "Высокая дверь из тенанеи"
+  },
+  {
+    "key": "block.dramaticdoors.tall_terminite_door",
+    "expected": "Высокая Terminite дверь",
+    "replacement": "Высокая терминитовая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_thallasium_door",
+    "expected": "Высокая Thallasium дверь",
+    "replacement": "Высокая талласиевая дверь"
+  },
+  {
+    "key": "block.dramaticdoors.tall_umbrella_tree_door",
+    "expected": "Высокая Umbrella Tree дверь",
+    "replacement": "Высокая дверь из зонтичного дерева"
+  },
+  {
+    "key": "block.dramaticdoors.tall_wart_door",
+    "expected": "Высокая Wart дверь",
+    "replacement": "Высокая дверь из нароста"
+  },
+  {
+    "key": "block.dramaticdoors.tall_zinc_door",
+    "expected": "Высокая Zinc дверь",
+    "replacement": "Высокая цинковая дверь"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.digestion_vat.intro.text",
+    "expected": "КОНС расщепления необходимы для алхимического пищеварения, при котором алхимические нитеры могут быть преобразованы в более высокие или нижние уровни. \\\nЭто необходимо для преобразования объектов различного значения в друг друга, таких как железо в золото, также известное как [#] (AD03FC) Exaltation [#] ().",
+    "replacement": "В чане для созревания можно менять редкость алхимической селитры. Так обычные металлы служат сырьём для редких, например железо можно превратить в золото. Этот процесс называется [#](ad03fc)возвышением[#]()."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.distiller.intro.text",
+    "expected": "Дистилляция позволяет получить очищенную [#] (AD03FC) Алхимический ртуть [#] () из материи. С этой целью объект нагревается до тех пор, пока он не растворяется в газообразной форме, а результирующий пары конденсируется в кристаллах. ртуть, полученный таким образом, является стабильным и может использоваться в алхимических рецептах.",
+    "replacement": "Перегонный аппарат извлекает [#](ad03fc)алхимическую ртуть[#](). Нагретое вещество испаряется. Пар оседает кристаллами, которые можно использовать в алхимических рецептах."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.fermentation_vat.intro.text",
+    "expected": "Ферментационные чаны обеспечивают процесс, называемый алхимическим ферментацией. Это позволяет преобразовать алхимическую серу в алхимический нитер, что позволяет трансмутация [#] (ad03fc) [#] ().",
+    "replacement": "В чане для брожения алхимическая сера превращается в селитру. Это первый шаг [#](ad03fc)трансмутации[#]()."
+  },
+  {
+    "language": "en_us",
+    "key": "book.theurgy.the_hermetica.apparatus.liquefaction_cauldron.intro.text",
+    "expected": " Liquefaction allows the extraction of [#](ad03fc)Alchemical Sulfur[#]() from matter. In the this cauldron a [#](ad03fc)Solvent[#](), usually a type of acid, is used to dissolve the target object, then the resulting solution is heated to evaporate the solvent and leave behind the Sulfur.\n",
+    "replacement": "Liquefaction extracts [#](ad03fc)Alchemical Sulfur[#]() from matter. A [#](ad03fc)Solvent[#](), usually an acid, dissolves the material in the cauldron. Heating the solution evaporates the solvent and leaves the sulfur behind."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.liquefaction_cauldron.intro.text",
+    "expected": "Разжижение позволяет извлекать [#] (AD03FC) алхимическую серу [#] () из материи. В этом растворителе [#] (ad03fc) [#] (#] (#] (#] (#] (#] (#] обычно используется для растворения целевого объекта [#] (#] (ad03fc), затем полученный раствор нагревается для испарения растворителя и оставления серы.",
+    "replacement": "Котёл для экстракции извлекает [#](ad03fc)алхимическую серу[#](). Вещество растворяется в [#](ad03fc)растворителе[#](). При нагреве растворитель испаряется, в котле остаётся сера."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.reformation_array.about.title",
+    "expected": "Реформационный массив",
+    "replacement": "Установка с пьедесталами"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.reformation_array.about2.text",
+    "expected": "Массив Реформации обеспечивает необходимую основу для выполнения этого процесса.",
+    "replacement": "Для реформации нужна установка с пьедесталами."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.reformation_array.about2.title",
+    "expected": "Реформационный массив",
+    "replacement": "Установка с пьедесталами"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.reformation_array.placement.text",
+    "expected": "Пример настройки для массива Реформации. Обратите внимание, что другие размещения возможны.",
+    "replacement": "Один из вариантов размещения пьедесталов и излучателя."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.sal_ammoniac_accumulator.name",
+    "expected": "Аккумулятор SAL Ammoniac",
+    "replacement": "Накопитель нашатыря"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.sal_ammoniac_accumulator.working.text",
+    "expected": "При правильной работе он будет показывать синие или желтые (при использовании кристаллов SAL Ammoniac) пузырьки.",
+    "replacement": "Во время работы накопитель выпускает синие пузырьки. Если добавить кристаллы нашатыря, пузырьки станут жёлтыми."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.sal_ammoniac_tank.name",
+    "expected": "SAL Ammoniac Tank",
+    "replacement": "Резервуар для нашатыря"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.transmutation_and_exaltation.about.text",
+    "expected": "[#] (AD03FC) трансмутация [#] () - это процесс преобразования серы в другие типы (такие как драгоценные камни в металлы),\n[#] (AD03FC) Exaltation [#] () в разные уровни (такие как общие для редкого).",
+    "replacement": "[#](ad03fc)Трансмутация[#]() меняет тип вещества, например превращает драгоценные камни в металлы. [#](ad03fc)Возвышение[#]() меняет редкость, например превращает обычный металл в редкий."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.transmutation_and_exaltation.about.title",
+    "expected": "Трансмутация и экзальтационное аппарат",
+    "replacement": "Трансмутация и возвышение"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.apparatus.transmutation_and_exaltation.name",
+    "expected": "Экзальтационное аппарат",
+    "replacement": "Трансмутация и возвышение"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.alchemical_niter.niter.text",
+    "expected": "Решение состоит в том, чтобы создать алхимический нитер из серы.\n\\\n\\\nNiter представляет «концепцию», стоящую за типом материей (например, «общий металл» или «драгоценный драгоценный камень» вместо «железа» или «алмаза»), и гораздо более податлен.",
+    "replacement": "Из серы можно получить алхимическую селитру. Она представляет целую группу веществ, например обычные металлы или драгоценные камни, и проще поддаётся преобразованию."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.alchemical_niter.niter2.text",
+    "expected": "Например, алхимический нитр общих драгоценных камней может быть преобразован в любую общую серу драгоценных камней, но также в общий металлический нитранскую и с правильным процессом даже в редкий или обильный драгоценный камень. Короче говоря, Alchemical Niter является ключом к истинному мастерству над материей.",
+    "replacement": "Селитра обычных камней превращается в серу любого обычного камня или в селитру обычных металлов. Созревание позволяет менять и редкость селитры."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.alchemical_niter.processes.text",
+    "expected": "Все процессы алхимической трансформации работают на серу или NITE, в зависимости от желаемого результата, можно использовать и комбинированное одно или несколько из следующих.\n- Реформация\n- Ферментация\n- пищеварение",
+    "replacement": "Для преобразований берут серу или селитру. В зависимости от нужного результата выполняют один или несколько процессов:\n- Реформация\n- Брожение\n- Созревание"
+  },
+  {
+    "language": "en_us",
+    "key": "book.theurgy.the_hermetica.getting_started.convert_to_other_tier.process.text",
+    "expected": "Exaltation consists of three steps.\n\\\n\\\nFirst, the Sulfur to be transformed is fermented alchemically into Niter (e.g. Iron Sulfur into Common Metals Niter).\\\nThen that 4 of that Niter can be digested into 1 Niter of the desired type (e.g. Common Metals Niter into Rare Metals Niter).\n",
+    "replacement": "Exaltation has three steps. First, ferment the sulfur into niter, for example Iron Sulfur into Common Metals Niter. Then digest four portions of that niter into one portion of a higher tier, for example Rare Metals Niter."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.convert_to_other_tier.process.text",
+    "expected": "Экэкльтация состоит из трех шагов.\n\\\n\\\nВо -первых, сера, которая должна быть трансформирована, ферментируется алхимически в NITE (например, сера железа в общие металлы NITER). \\\nЗатем это 4 из этого нитра может быть переварена в 1 нитранскую от желаемого типа (например, общие металлы в NITER METALS NITER).",
+    "replacement": "Возвышение состоит из трёх шагов. Сначала сера превращается при брожении в селитру. Затем из четырёх порций селитры при созревании получается одна порция более высокой редкости."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.convert_to_other_type.limitations.text",
+    "expected": "В то время как ферментация в Niter преодолевает ограничение *типа *, ограничение *уровня *(обильное, общее, редкое, ...) остается.\n\\\nПреобразование железа в золото остается недоступным.\n\\\n\\\nЭтот процесс будет решен после того, как вы преуспели в трансмутации.",
+    "replacement": "Брожение позволяет изменить *тип* вещества. Его *редкость* остаётся прежней. Чтобы превратить железо в золото, понадобится следующий процесс, возвышение."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.convert_to_other_type.process.text",
+    "expected": "Трансмутация состоит из трех шагов.\n\\\n\\\nВо -первых, сера, которая должна быть трансформирована, ферментируется алхимически в NITE (например, кварцевая сера в общие драгоценные камни Niter). \\\nЗатем этот податливый нитер может быть реформирован в другой неровь желаемого типа (например, общие драгоценные камни в общие металлы).",
+    "replacement": "Трансмутация состоит из трёх шагов. Сначала кварцевая сера превращается при брожении в селитру обычных камней. Затем её можно превратить на пьедесталах в селитру обычных металлов."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.convert_to_other_type.process2.text",
+    "expected": "Наконец, этот NITE может быть снова реформирован в нужную серу (например, общие металлы в NITER в серу железа).",
+    "replacement": "Наконец, на пьедесталах превратите селитру в нужную серу. Например, из селитры обычных металлов можно получить железную серу."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.digestion_exaltation.description",
+    "expected": "Преобразовать общие металлы в Nite в редкие металлы Niter",
+    "replacement": "Превратите селитру обычных металлов в селитру редких металлов."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.digestion_vat.intro.title",
+    "expected": "Экзальтационное аппарат",
+    "replacement": "Чан для созревания"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.digestion_vat.reformation_array.title",
+    "expected": "Реформационный массив",
+    "replacement": "Установка с пьедесталами"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.fermentation_exaltation.description",
+    "expected": "Преобразовать серу железа в общие металлы Niter",
+    "replacement": "Получите селитру обычных металлов из железной серы."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.fermentation_transmutation.description",
+    "expected": "Преобразовать кварцевую серу в общие драгоценные камни Niter",
+    "replacement": "Получите селитру обычных камней из кварцевой серы."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.fermentation_vat.reformation_array.title",
+    "expected": "Реформационный массив",
+    "replacement": "Установка с пьедесталами"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.incubation_after_exaltation.description",
+    "expected": "Наконец -то создание наших золотых слитков",
+    "replacement": "Получите золотой слиток."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.incubation_after_exaltation.outro.text",
+    "expected": "Теперь вы завершили первый шаг из Magnum Opus, великой работы, вы освоили создание любого вопроса из любого другого вопроса.",
+    "replacement": "Вы сделали первый шаг в Великом делании: превратили одно вещество в другое. Теперь можно пробовать другие цепочки преобразований."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.incubation_after_exaltation.outro.title",
+    "expected": "Магнум Опус",
+    "replacement": "Великое делание"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.needed_apparatus_spagyrics.sal_ammoniac_accumulator.text",
+    "expected": "Аккумулятор SAL Ammoniac заполнит бак -аммиака SAL растворителем.",
+    "replacement": "Накопитель нашатыря наполняет резервуар растворителем."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.needed_apparatus_spagyrics.sal_ammoniac_tank.text",
+    "expected": "Аммический бак SAL хранит растворитель - SAL Ammoniac - для использования в котле сжижения.",
+    "replacement": "Резервуар хранит раствор нашатыря для котла экстракции."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_niter_reformation.description",
+    "expected": "Преобразовать общие драгоценные камни в NITER METAL",
+    "replacement": "Превратите селитру обычных камней в селитру обычных металлов."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_niter_reformation.intro.title",
+    "expected": "Реформация NITE",
+    "replacement": "Реформация селитры"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_niter_reformation.name",
+    "expected": "Оттекание до реформации",
+    "replacement": "Преобразование селитры"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_sulfur_reformation.name",
+    "expected": "Реформация с серной до серы",
+    "replacement": "Получение железной серы"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_sulfur_reformation_exaltation.description",
+    "expected": "Преобразовать редкие металлы в Niter в золотую серу",
+    "replacement": "Превратите селитру редких металлов в золотую серу."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.niter_to_sulfur_reformation_exaltation.name",
+    "expected": "Реформация с серной до серы",
+    "replacement": "Получение золотой серы"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.purified_gold.gold.text",
+    "expected": "Очищенное золото действует в качестве катализатора для пищеварения NITE, что делает уже податливый нитер. Это позволяет обрабатывать NITE в более высокий уровень, объединив его. Обратный процесс не нуждается в катализаторе.",
+    "replacement": "Очищенное золото служит катализатором созревания. С ним можно объединять селитру и повышать её редкость. Для обратного процесса катализатор не нужен."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.reformation_array.intro.title",
+    "expected": "Реформационный массив",
+    "replacement": "Установка с пьедесталами"
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.replication.intro2.text",
+    "expected": "В основе идеи трансформации лежит три различных процесса:\n1.\n2. *Трансмутация *, изменение типа Sulphur [#] (AD03FC) [#] () без изменения уровня\n3.",
+    "replacement": "У преобразований есть три разновидности:\n1. *Реформация* меняет серу в пределах одного типа и редкости.\n2. *Трансмутация* меняет её [#](ad03fc)тип[#](), сохраняя редкость.\n3. *Возвышение* меняет [#](ad03fc)редкость[#]()."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.required_items_exaltation.target.text",
+    "expected": "Поскольку мы преобразуем в одном и том же типе (металлы), вам нужна только * одна сера целевого типа.\n\\\n\\\nОн будет использоваться для окончательной реформации всего нашего NITER в целевую серу.",
+    "replacement": "Для преобразования внутри одного типа, например металлов, нужна *одна* порция целевой серы. Она задаёт результат при превращении готовой селитры."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.required_items_transmutation.target.text",
+    "expected": "Теперь вам нужно * два * сера целевого типа.\n\\\n\\\nОдна серная, которая будет преобразована в NITER для нашей промежуточной реформации, и одна серная?",
+    "replacement": "При смене типа нужны *две* порции целевой серы. Одну превратите в селитру для промежуточного шага. Вторая задаст результат при превращении селитры в серу."
+  },
+  {
+    "language": "en_us",
+    "key": "book.theurgy.the_hermetica.getting_started.source_pedestal.source.text",
+    "expected": " Generally only materials of the same type and similar value can be converted into each other. Depending on the mods you are using the materials available one each \"value level\" will vary. Use JEI or REI to look up recipes for your desired *target* sulfur to find which *source* sulfurs are available.\n",
+    "replacement": "Most conversions use materials of the same type and similar rarity. The available materials depend on the installed mods. Look up the target sulfur’s recipe in EMI to see which source sulfurs you can use."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.source_pedestal.source.text",
+    "expected": "Обычно только материалы одного типа и аналогичное значение могут быть преобразованы друг в друга. В зависимости от модов, которые вы используете, доступные материалы каждый «уровень значения» будет варьироваться. Используйте JEI или REI, чтобы найти рецепты для вашей желаемой * Target * Sulphur, чтобы найти, какой * источник * Sulfurs доступны.",
+    "replacement": "Обычно можно преобразовывать материалы одного типа и близкой редкости. Доступные материалы зависят от установленных модов. Найдите нужную серу в EMI и посмотрите, из какой исходной серы её получают."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.spagyrics.mercury.text",
+    "expected": "[#] (AD03FC) Алхимический ртуть [#] () - это ** энергия ** или жизненная сила вещи. Это самый неуловимый из трех принципов и позволяет функционировать два других принципа.",
+    "replacement": "[#](ad03fc)Алхимическая ртуть[#]() представляет **энергию**, или жизненную силу вещества. Это самое неуловимое из трёх начал. Без ртути два других начала не действуют."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.spagyrics.principles.text",
+    "expected": "Принципы [#] (ad03fc) [#] () или основные средства являются тремя основными элементами, из которых сделаны все вещи.\n\\\n\\\nНесмотря на название, они не связаны с общими материалами, часто связанными с этими словами, такими как столовая соль, металлическая ртуть и минеральная сера.",
+    "replacement": "[#](ad03fc)Начала[#]() составляют всякое вещество. Их три. Несмотря на названия, алхимические начала не имеют отношения к поваренной соли, металлической ртути или минеральной сере."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.spagyrics.salt.text",
+    "expected": "[#] (AD03FC) Алхимическая соль [#] () - это принцип, представляющий ** тело ** вещи. Он обеспечивает матрицу, в которой могут действовать сера и ртуть. Таким образом, это связано с материальностью, стабильностью и проявлением в физическом мире.",
+    "replacement": "[#](ad03fc)Алхимическая соль[#]() представляет **тело** вещества. Она придаёт ему устойчивость и служит основой, на которой могут действовать сера и ртуть."
+  },
+  {
+    "language": "ru_ru",
+    "key": "book.theurgy.the_hermetica.getting_started.spagyrics.sulfur.text",
+    "expected": "[#] (AD03FC) Алхимическая сера [#] () - это ** душа ** вещи. Он представляет собой уникальные свойства части материи, такие как то, как он будет выглядеть, чувствовать и то, как он взаимодействует с другими вещами.\n\\\n\\\nПреобразование серы одной вещи является основной идеей *трансмутации *.",
+    "replacement": "[#](ad03fc)Алхимическая сера[#]() представляет **душу** вещества, его облик и свойства. *Трансмутация* меняет свойства вещества через преобразование его серы."
+  },
+  {
+    "key": "config.mc2_interactivefoliage.title",
+    "expected": "MC2 - Интерактивная Листва",
+    "replacement": "MC2 - Interactive Foliage"
+  },
+  {
+    "key": "item.hybrid_aquatic.fishing_net.description",
+    "expected": "Рыба в сетке: %s",
+    "replacement": "В сети: %s"
+  },
+  {
+    "key": "item.hybrid_aquatic.fishing_net.function",
+    "expected": "Lets you catch and move aquatic creatures",
+    "replacement": "Позволяет ловить и переносить водных существ"
+  },
+  {
+    "key": "item.hybrid_aquatic.fishing_net.properties",
+    "expected": "Placed creatures become passive and don't despawn",
+    "replacement": "Выпущенные из сети существа становятся мирными и не исчезают"
+  },
+  {
+    "key": "item.hybrid_aquatic.sea_message_book",
+    "expected": "Sea Message",
+    "replacement": "Послание из моря"
+  },
+  {
+    "key": "item.immersive_weathering.betternether.nether_reed_scales",
+    "expected": "Кора Nether Reed",
+    "replacement": "Кора тростника Нижнего мира"
+  },
+  {
+    "key": "item.supplementaries.createdieselgenerators.way_sign_chip_wood",
+    "expected": "Указатель Chip Wood",
+    "replacement": "Указатель из древесной стружки"
+  },
+  {
+    "key": "item.mca.cyan_mangrove_crib",
+    "expected": "Голубая мангровая кроватка",
+    "replacement": "Бирюзовая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.cyan_oak_crib",
+    "expected": "Голубая деревянная кроватка",
+    "replacement": "Бирюзовая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.gray_birch_crib",
+    "expected": "Серая березовая кроватка",
+    "replacement": "Серая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.lime_dark_oak_crib",
+    "expected": "Лаймовая кроватка из тёмного дуба",
+    "replacement": "Лаймовая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.red_bamboo_crib",
+    "expected": "Красная бамбуковая кроватка",
+    "replacement": "Красная детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.white_jungle_crib",
+    "expected": "Белая тропическая кроватка",
+    "replacement": "Белая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "text.autoconfig.travelerstitles-fabric-1_21.title",
+    "expected": "Титулы Путешественника",
+    "replacement": "Traveler's Titles"
+  },
+  {
+    "key": "item.mca.brown_acacia_crib",
+    "expected": "Brown Acacia Crib",
+    "replacement": "Коричневая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.brown_bamboo_crib",
+    "expected": "Brown Bamboo Crib",
+    "replacement": "Коричневая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.brown_birch_crib",
+    "expected": "Brown Birch Crib",
+    "replacement": "Коричневая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.brown_cherry_crib",
+    "expected": "Brown Cherry Crib",
+    "replacement": "Коричневая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.brown_crimson_crib",
+    "expected": "Brown Crimson Crib",
+    "replacement": "Коричневая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.brown_dark_oak_crib",
+    "expected": "Brown Dark Oak Crib",
+    "replacement": "Коричневая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.brown_jungle_crib",
+    "expected": "Brown Jungle Crib",
+    "replacement": "Коричневая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.brown_mangrove_crib",
+    "expected": "Brown Mangrove Crib",
+    "replacement": "Коричневая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.brown_oak_crib",
+    "expected": "Brown Oak Crib",
+    "replacement": "Коричневая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.brown_spruce_crib",
+    "expected": "Brown Spruce Crib",
+    "replacement": "Коричневая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.brown_warped_crib",
+    "expected": "Brown Warped Crib",
+    "replacement": "Коричневая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.cyan_acacia_crib",
+    "expected": "Cyan Acacia Crib",
+    "replacement": "Бирюзовая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.cyan_bamboo_crib",
+    "expected": "Cyan Bamboo Crib",
+    "replacement": "Бирюзовая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.cyan_birch_crib",
+    "expected": "Cyan Birch Crib",
+    "replacement": "Бирюзовая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.cyan_cherry_crib",
+    "expected": "Cyan Cherry Crib",
+    "replacement": "Бирюзовая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.cyan_crimson_crib",
+    "expected": "Cyan Crimson Crib",
+    "replacement": "Бирюзовая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.cyan_dark_oak_crib",
+    "expected": "Cyan Dark Oak Crib",
+    "replacement": "Бирюзовая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.cyan_jungle_crib",
+    "expected": "Cyan Jungle Crib",
+    "replacement": "Бирюзовая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.cyan_spruce_crib",
+    "expected": "Cyan Spruce Crib",
+    "replacement": "Бирюзовая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.cyan_warped_crib",
+    "expected": "Cyan Warped Crib",
+    "replacement": "Бирюзовая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.gray_acacia_crib",
+    "expected": "Gray Acacia Crib",
+    "replacement": "Серая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.gray_bamboo_crib",
+    "expected": "Gray Bamboo Crib",
+    "replacement": "Серая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.gray_cherry_crib",
+    "expected": "Gray Cherry Crib",
+    "replacement": "Серая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.gray_crimson_crib",
+    "expected": "Gray Crimson Crib",
+    "replacement": "Серая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.gray_dark_oak_crib",
+    "expected": "Gray Dark Oak Crib",
+    "replacement": "Серая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.gray_jungle_crib",
+    "expected": "Gray Jungle Crib",
+    "replacement": "Серая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.gray_mangrove_crib",
+    "expected": "Gray Mangrove Crib",
+    "replacement": "Серая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.gray_oak_crib",
+    "expected": "Gray Oak Crib",
+    "replacement": "Серая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.gray_spruce_crib",
+    "expected": "Gray Spruce Crib",
+    "replacement": "Серая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.gray_warped_crib",
+    "expected": "Gray Warped Crib",
+    "replacement": "Серая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.green_acacia_crib",
+    "expected": "Green Acacia Crib",
+    "replacement": "Зелёная детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.green_bamboo_crib",
+    "expected": "Green Bamboo Crib",
+    "replacement": "Зелёная детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.green_birch_crib",
+    "expected": "Green Birch Crib",
+    "replacement": "Зелёная детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.green_cherry_crib",
+    "expected": "Green Cherry Crib",
+    "replacement": "Зелёная детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.green_crimson_crib",
+    "expected": "Green Crimson Crib",
+    "replacement": "Зелёная детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.green_dark_oak_crib",
+    "expected": "Green Dark Oak Crib",
+    "replacement": "Зелёная детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.green_jungle_crib",
+    "expected": "Green Jungle Crib",
+    "replacement": "Зелёная детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.green_mangrove_crib",
+    "expected": "Green Mangrove Crib",
+    "replacement": "Зелёная детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.green_oak_crib",
+    "expected": "Green Oak Crib",
+    "replacement": "Зелёная детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.green_spruce_crib",
+    "expected": "Green Spruce Crib",
+    "replacement": "Зелёная детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.green_warped_crib",
+    "expected": "Green Warped Crib",
+    "replacement": "Зелёная детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.light_blue_acacia_crib",
+    "expected": "Light Blue Acacia Crib",
+    "replacement": "Голубая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.light_blue_bamboo_crib",
+    "expected": "Light Blue Bamboo Crib",
+    "replacement": "Голубая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.light_blue_birch_crib",
+    "expected": "Light Blue Birch Crib",
+    "replacement": "Голубая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.light_blue_cherry_crib",
+    "expected": "Light Blue Cherry Crib",
+    "replacement": "Голубая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.light_blue_crimson_crib",
+    "expected": "Light Blue Crimson Crib",
+    "replacement": "Голубая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.light_blue_dark_oak_crib",
+    "expected": "Light Blue Dark Oak Crib",
+    "replacement": "Голубая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.light_blue_jungle_crib",
+    "expected": "Light Blue Jungle Crib",
+    "replacement": "Голубая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.light_blue_mangrove_crib",
+    "expected": "Light Blue Mangrove Crib",
+    "replacement": "Голубая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.light_blue_oak_crib",
+    "expected": "Light Blue Oak Crib",
+    "replacement": "Голубая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.light_blue_spruce_crib",
+    "expected": "Light Blue Spruce Crib",
+    "replacement": "Голубая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.light_blue_warped_crib",
+    "expected": "Light Blue Warped Crib",
+    "replacement": "Голубая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.light_gray_acacia_crib",
+    "expected": "Light Gray Acacia Crib",
+    "replacement": "Светло-серая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.light_gray_bamboo_crib",
+    "expected": "Light Gray Bamboo Crib",
+    "replacement": "Светло-серая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.light_gray_birch_crib",
+    "expected": "Light Gray Birch Crib",
+    "replacement": "Светло-серая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.light_gray_cherry_crib",
+    "expected": "Light Gray Cherry Crib",
+    "replacement": "Светло-серая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.light_gray_crimson_crib",
+    "expected": "Light Gray Crimson Crib",
+    "replacement": "Светло-серая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.light_gray_dark_oak_crib",
+    "expected": "Light Gray Dark Oak Crib",
+    "replacement": "Светло-серая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.light_gray_jungle_crib",
+    "expected": "Light Gray Jungle Crib",
+    "replacement": "Светло-серая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.light_gray_mangrove_crib",
+    "expected": "Light Gray Mangrove Crib",
+    "replacement": "Светло-серая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.light_gray_oak_crib",
+    "expected": "Light Gray Oak Crib",
+    "replacement": "Светло-серая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.light_gray_spruce_crib",
+    "expected": "Light Gray Spruce Crib",
+    "replacement": "Светло-серая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.light_gray_warped_crib",
+    "expected": "Light Gray Warped Crib",
+    "replacement": "Светло-серая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.lime_acacia_crib",
+    "expected": "Lime Acacia Crib",
+    "replacement": "Лаймовая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.lime_bamboo_crib",
+    "expected": "Lime Bamboo Crib",
+    "replacement": "Лаймовая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.lime_birch_crib",
+    "expected": "Lime Birch Crib",
+    "replacement": "Лаймовая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.lime_cherry_crib",
+    "expected": "Lime Cherry Crib",
+    "replacement": "Лаймовая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.lime_crimson_crib",
+    "expected": "Lime Crimson Crib",
+    "replacement": "Лаймовая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.lime_jungle_crib",
+    "expected": "Lime Jungle Crib",
+    "replacement": "Лаймовая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.lime_mangrove_crib",
+    "expected": "Lime Mangrove Crib",
+    "replacement": "Лаймовая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.lime_oak_crib",
+    "expected": "Lime Oak Crib",
+    "replacement": "Лаймовая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.lime_spruce_crib",
+    "expected": "Lime Spruce Crib",
+    "replacement": "Лаймовая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.lime_warped_crib",
+    "expected": "Lime Warped Crib",
+    "replacement": "Лаймовая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.magenta_acacia_crib",
+    "expected": "Magenta Acacia Crib",
+    "replacement": "Пурпурная детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.magenta_bamboo_crib",
+    "expected": "Magenta Bamboo Crib",
+    "replacement": "Пурпурная детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.magenta_birch_crib",
+    "expected": "Magenta Birch Crib",
+    "replacement": "Пурпурная детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.magenta_cherry_crib",
+    "expected": "Magenta Cherry Crib",
+    "replacement": "Пурпурная детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.magenta_crimson_crib",
+    "expected": "Magenta Crimson Crib",
+    "replacement": "Пурпурная детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.magenta_dark_oak_crib",
+    "expected": "Magenta Dark Oak Crib",
+    "replacement": "Пурпурная детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.magenta_jungle_crib",
+    "expected": "Magenta Jungle Crib",
+    "replacement": "Пурпурная детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.magenta_mangrove_crib",
+    "expected": "Magenta Mangrove Crib",
+    "replacement": "Пурпурная детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.magenta_oak_crib",
+    "expected": "Magenta Oak Crib",
+    "replacement": "Пурпурная детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.magenta_spruce_crib",
+    "expected": "Magenta Spruce Crib",
+    "replacement": "Пурпурная детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.magenta_warped_crib",
+    "expected": "Magenta Warped Crib",
+    "replacement": "Пурпурная детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.orange_acacia_crib",
+    "expected": "Orange Acacia Crib",
+    "replacement": "Оранжевая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.orange_bamboo_crib",
+    "expected": "Orange Bamboo Crib",
+    "replacement": "Оранжевая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.orange_birch_crib",
+    "expected": "Orange Birch Crib",
+    "replacement": "Оранжевая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.orange_cherry_crib",
+    "expected": "Orange Cherry Crib",
+    "replacement": "Оранжевая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.orange_crimson_crib",
+    "expected": "Orange Crimson Crib",
+    "replacement": "Оранжевая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.orange_dark_oak_crib",
+    "expected": "Orange Dark Oak Crib",
+    "replacement": "Оранжевая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.orange_jungle_crib",
+    "expected": "Orange Jungle Crib",
+    "replacement": "Оранжевая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.orange_mangrove_crib",
+    "expected": "Orange Mangrove Crib",
+    "replacement": "Оранжевая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.orange_oak_crib",
+    "expected": "Orange Oak Crib",
+    "replacement": "Оранжевая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.orange_spruce_crib",
+    "expected": "Orange Spruce Crib",
+    "replacement": "Оранжевая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.orange_warped_crib",
+    "expected": "Orange Warped Crib",
+    "replacement": "Оранжевая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.pink_acacia_crib",
+    "expected": "Pink Acacia Crib",
+    "replacement": "Розовая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.pink_bamboo_crib",
+    "expected": "Pink Bamboo Crib",
+    "replacement": "Розовая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.pink_birch_crib",
+    "expected": "Pink Birch Crib",
+    "replacement": "Розовая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.pink_cherry_crib",
+    "expected": "Pink Cherry Crib",
+    "replacement": "Розовая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.pink_crimson_crib",
+    "expected": "Pink Crimson Crib",
+    "replacement": "Розовая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.pink_dark_oak_crib",
+    "expected": "Pink Dark Oak Crib",
+    "replacement": "Розовая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.pink_jungle_crib",
+    "expected": "Pink Jungle Crib",
+    "replacement": "Розовая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.pink_mangrove_crib",
+    "expected": "Pink Mangrove Crib",
+    "replacement": "Розовая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.pink_oak_crib",
+    "expected": "Pink Oak Crib",
+    "replacement": "Розовая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.pink_spruce_crib",
+    "expected": "Pink Spruce Crib",
+    "replacement": "Розовая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.pink_warped_crib",
+    "expected": "Pink Warped Crib",
+    "replacement": "Розовая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.purple_acacia_crib",
+    "expected": "Purple Acacia Crib",
+    "replacement": "Фиолетовая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.purple_bamboo_crib",
+    "expected": "Purple Bamboo Crib",
+    "replacement": "Фиолетовая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.purple_birch_crib",
+    "expected": "Purple Birch Crib",
+    "replacement": "Фиолетовая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.purple_cherry_crib",
+    "expected": "Purple Cherry Crib",
+    "replacement": "Фиолетовая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.purple_crimson_crib",
+    "expected": "Purple Crimson Crib",
+    "replacement": "Фиолетовая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.purple_dark_oak_crib",
+    "expected": "Purple Dark Oak Crib",
+    "replacement": "Фиолетовая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.purple_jungle_crib",
+    "expected": "Purple Jungle Crib",
+    "replacement": "Фиолетовая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.purple_mangrove_crib",
+    "expected": "Purple Mangrove Crib",
+    "replacement": "Фиолетовая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.purple_oak_crib",
+    "expected": "Purple Oak Crib",
+    "replacement": "Фиолетовая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.purple_spruce_crib",
+    "expected": "Purple Spruce Crib",
+    "replacement": "Фиолетовая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.purple_warped_crib",
+    "expected": "Purple Warped Crib",
+    "replacement": "Фиолетовая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.red_acacia_crib",
+    "expected": "Red Acacia Crib",
+    "replacement": "Красная детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.red_birch_crib",
+    "expected": "Red Birch Crib",
+    "replacement": "Красная детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.red_cherry_crib",
+    "expected": "Red Cherry Crib",
+    "replacement": "Красная детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.red_crimson_crib",
+    "expected": "Red Crimson Crib",
+    "replacement": "Красная детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.red_dark_oak_crib",
+    "expected": "Red Dark Oak Crib",
+    "replacement": "Красная детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.red_jungle_crib",
+    "expected": "Red Jungle Crib",
+    "replacement": "Красная детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.red_mangrove_crib",
+    "expected": "Red Mangrove Crib",
+    "replacement": "Красная детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.red_oak_crib",
+    "expected": "Red Oak Crib",
+    "replacement": "Красная детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.red_spruce_crib",
+    "expected": "Red Spruce Crib",
+    "replacement": "Красная детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.red_warped_crib",
+    "expected": "Red Warped Crib",
+    "replacement": "Красная детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.white_acacia_crib",
+    "expected": "White Acacia Crib",
+    "replacement": "Белая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.white_bamboo_crib",
+    "expected": "White Bamboo Crib",
+    "replacement": "Белая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.white_birch_crib",
+    "expected": "White Birch Crib",
+    "replacement": "Белая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.white_cherry_crib",
+    "expected": "White Cherry Crib",
+    "replacement": "Белая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.white_crimson_crib",
+    "expected": "White Crimson Crib",
+    "replacement": "Белая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.white_dark_oak_crib",
+    "expected": "White Dark Oak Crib",
+    "replacement": "Белая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.white_mangrove_crib",
+    "expected": "White Mangrove Crib",
+    "replacement": "Белая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.white_oak_crib",
+    "expected": "White Oak Crib",
+    "replacement": "Белая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.white_spruce_crib",
+    "expected": "White Spruce Crib",
+    "replacement": "Белая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.white_warped_crib",
+    "expected": "White Warped Crib",
+    "replacement": "Белая детская кроватка из искажённого дерева"
+  },
+  {
+    "key": "item.mca.yellow_acacia_crib",
+    "expected": "Yellow Acacia Crib",
+    "replacement": "Жёлтая детская кроватка из акации"
+  },
+  {
+    "key": "item.mca.yellow_bamboo_crib",
+    "expected": "Yellow Bamboo Crib",
+    "replacement": "Жёлтая детская кроватка из бамбука"
+  },
+  {
+    "key": "item.mca.yellow_birch_crib",
+    "expected": "Yellow Birch Crib",
+    "replacement": "Жёлтая детская кроватка из берёзы"
+  },
+  {
+    "key": "item.mca.yellow_cherry_crib",
+    "expected": "Yellow Cherry Crib",
+    "replacement": "Жёлтая детская кроватка из вишни"
+  },
+  {
+    "key": "item.mca.yellow_crimson_crib",
+    "expected": "Yellow Crimson Crib",
+    "replacement": "Жёлтая детская кроватка из багрового дерева"
+  },
+  {
+    "key": "item.mca.yellow_dark_oak_crib",
+    "expected": "Yellow Dark Oak Crib",
+    "replacement": "Жёлтая детская кроватка из тёмного дуба"
+  },
+  {
+    "key": "item.mca.yellow_jungle_crib",
+    "expected": "Yellow Jungle Crib",
+    "replacement": "Жёлтая детская кроватка из тропического дерева"
+  },
+  {
+    "key": "item.mca.yellow_mangrove_crib",
+    "expected": "Yellow Mangrove Crib",
+    "replacement": "Жёлтая детская кроватка из мангрового дерева"
+  },
+  {
+    "key": "item.mca.yellow_oak_crib",
+    "expected": "Yellow Oak Crib",
+    "replacement": "Жёлтая детская кроватка из дуба"
+  },
+  {
+    "key": "item.mca.yellow_spruce_crib",
+    "expected": "Yellow Spruce Crib",
+    "replacement": "Жёлтая детская кроватка из ели"
+  },
+  {
+    "key": "item.mca.yellow_warped_crib",
+    "expected": "Yellow Warped Crib",
+    "replacement": "Жёлтая детская кроватка из искажённого дерева"
   }
 ]

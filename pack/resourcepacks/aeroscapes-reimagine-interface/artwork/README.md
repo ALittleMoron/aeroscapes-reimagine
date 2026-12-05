@@ -31,6 +31,11 @@ The four creative tab state SVGs each supply seven numbered 26 × 32 sprites und
 `gui/sprites/container/creative_inventory/`. The scroller sources render to the same
 sprite directory. [The EMI atlas](emi.md) has separate provenance and render instructions.
 
+Render `containers/end_stone_smelter.svg` into `assets/betterend/textures/gui/smelter_gui.png`.
+BetterEnd uses the furnace layout with a second ingredient slot, a wider gap before
+the result, and burning and progress strips starting at x176. Its recipe-book button
+uses the shared vanilla sprites.
+
 The reforging source preserves Hero’s Tiered’s 176 × 166 panel, its 18 × 18 button states
 at x176, x194 and x212, the occupied-slot tile at (8,84) and the transparent unique-item
 indicator at (0,166). Render it into `assets/tieredneo/textures/gui/reforging_screen.png`.

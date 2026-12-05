@@ -250,8 +250,13 @@ public final class MartialArchery {
   private static void draw(ArrowLooseEvent event) {
     if (!(event.getEntity() instanceof ServerPlayer player)
         || !event.getBow().is(Items.BOW)
-        || event.getCharge() <= 0
-        || !ordinaryArrow(player.getProjectile(event.getBow()))) return;
+        || event.getCharge() <= 0) return;
+    ItemStack ammo = player.getProjectile(event.getBow());
+    if (SmokeArrows.isCraftedSmoke(ammo)) {
+      if (!SmokeArrows.mayShoot(player)) event.setCanceled(true);
+      return;
+    }
+    if (!ordinaryArrow(ammo)) return;
     var archer = ARCHERS.get(player);
     if (archer != null && releasing(archer, event.getBow()) == MartialTechnique.QUICK_SHOT) {
       event.setCharge(quickCharge(event.getCharge()));
@@ -272,12 +277,12 @@ public final class MartialArchery {
     if (!(projectile instanceof AbstractArrow arrow)
         || arrow.getType() != EntityType.ARROW
         || !(arrow.getOwner() instanceof ServerPlayer player)
-        || !weapon.is(Items.BOW)
-        || !ammo.is(Items.ARROW)) return;
+        || !weapon.is(Items.BOW)) return;
     if (SmokeArrows.isSmoke(ammo)) {
-      SmokeArrows.launched(arrow, ammo);
+      SmokeArrows.launched(player, arrow, ammo);
       return;
     }
+    if (!ammo.is(Items.ARROW)) return;
     Archer archer = ARCHERS.get(player);
     if (archer == null) return;
     MartialTechnique technique = releasing(archer, weapon);

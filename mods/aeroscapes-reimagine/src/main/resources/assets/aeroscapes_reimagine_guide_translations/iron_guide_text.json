@@ -1,0 +1,456 @@
+{
+  "landing_sha256": "484ef94f3f2f92a5551b13548597e3580dbff718d8f877dc8d666bc4797e4dff",
+  "entries": {
+    "categories/root.json": {
+      "source_sha256": "e58ae85e2179d1ff473522b4b55104ad90011eda6557c389d106d7b939eb5cbb",
+      "ru_ru": {
+        "name": "Магия и снаряжение",
+        "description": "Свитки, книги, школы и развитие мага."
+      }
+    },
+    "entries/progression/early_game.json": {
+      "source_sha256": "33215273f34285df7aa2ab7cc02b8c5cda495938462647d547b03658f57028bb",
+      "ru_ru": {
+        "name": "Первые шаги",
+        "pages": {
+          "0": {
+            "title": "Первые находки",
+            "text": "Ищите сокровища в руинах и владениях магов. В таких местах встречаются свитки, материалы и снаряжение. Подготовьтесь к бою: у магических построек нередко есть хозяева."
+          },
+          "1": {
+            "title": "Свитки",
+            "text": "Используйте свиток в руке, чтобы однажды применить записанное заклинание без затрат маны. Успешные применения открывают повторное изучение. Свиток исчезает после применения."
+          },
+          "2": {
+            "title": "Начертательный стол",
+            "text": "Положите книгу заклинаний в верхнюю ячейку. В разделе «Повторы» можно изучить заклинание после нескольких применений. Для повышения личного ранга положите свиток в нижнюю ячейку."
+          },
+          "3": {
+            "title": "Стол и первая книга"
+          },
+          "4": {
+            "title": "Первые материалы",
+            "text": "Эссенция волшебства встречается и в обычных постройках.$(br2)Она нужна для комплекта странствующего мага. Он увеличит запас маны в начале игры."
+          },
+          "5": {
+            "name": "Странствующий маг"
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "Look for scrolls, materials, and equipment in ruins and around mages’ dwellings. Come prepared for a fight: many magical sites have a hostile guardian."
+          },
+          "1": {
+            "text": "Use a scroll in hand to cast its spell once without spending mana. Successful casts count toward repeat study. Each use consumes the scroll."
+          },
+          "2": {
+            "text": "Place a spellbook in the top slot. Open Repeats to study a spell after casting enough scrolls. To raise a personal rank, place a higher-rank scroll in the lower slot and choose Study scroll."
+          },
+          "3": {
+            "title": "Table and First Book"
+          },
+          "4": {
+            "text": "Arcane Essence can turn up in ordinary structures as well.$(br2)Use it to make the Wandering Magician set, which increases your early mana capacity."
+          }
+        }
+      }
+    },
+    "entries/progression/ink.json": {
+      "source_sha256": "02a6b4731ce079724a59fdbf7af2cdef5ae53ed12f648d2638d6435cde2b46aa",
+      "ru_ru": {
+        "name": "Чернила",
+        "pages": {
+          "0": {
+            "text": "Обычные чернила нужны для свитков начального ранга. Если первый ранг заклинания требует более редких чернил, обычные не подойдут."
+          },
+          "1": {
+            "text": "Необычные чернила позволяют изготовить более сильные свитки."
+          },
+          "2": {
+            "text": "Редкие чернила встречаются в сундуках с магическими сокровищами и выпадают с колдующих противников."
+          },
+          "3": {
+            "text": "За эпическими и более редкими чернилами отправляйтесь в магические руины или охотьтесь на колдующих противников."
+          },
+          "4": {
+            "text": "Легендарные чернила нужны для самых сильных свитков. Если у заклинания несколько легендарных рангов, улучшайте свиток на волшебной наковальне."
+          }
+        }
+      }
+    },
+    "entries/progression/late_game.json": {
+      "source_sha256": "a4d751c5971a3d97832c723aa180ae6c46dde3d60d6984049fb8d04badf8b2c5",
+      "ru_ru": {
+        "name": "Сильное снаряжение",
+        "pages": {
+          "0": {
+            "title": "Волшебная наковальня",
+            "text": "Незерит открывает путь к продвинутому снаряжению.$(br2)На волшебной наковальне можно улучшать свитки, доспехи и книги, а также наделять оружие заклинаниями. Личный ранг повышается изучением на начертательном столе."
+          },
+          "2": {
+            "title": "Продвинутые книги",
+            "text": "Здесь показаны книги, которые можно изготовить. Испорченная книга встречается в древних городах."
+          },
+          "3": {
+            "text": "Шкуру дракона можно получить после победы над драконом Края."
+          },
+          "4": {
+            "title": "Крой капюшонов",
+            "recipe": "aeroscapes_reimagine:cut_pieces/irons_spellbooks/cryomancer_helmet",
+            "recipe2": "aeroscapes_reimagine:cut_pieces/irons_spellbooks/pyromancer_helmet"
+          },
+          "5": {
+            "name": "Доспехи криоманта",
+            "text": "Сделайте выкройку на верстаке. Выкройки криоманта и пироманта требуют таланта «Мастерские выкройки». Сшейте доспехи на ткацком столе. Все выкройки можно найти в EMI."
+          },
+          "6": {
+            "title": "Улучшения",
+            "text": "Сферы улучшений дают доспехам и книгам дополнительные свойства.$(br2)Для сферы нужного свойства возьмите пустую сферу и восемь подходящих рун."
+          },
+          "7": {
+            "title": "Сферы улучшений"
+          },
+          "8": {
+            "name": "Мифриловая руда",
+            "text": "Мифрил редко встречается в Верхнем мире ниже Y = −38, вдали от открытых полостей. Для добычи нужна незеритовая кирка."
+          },
+          "9": {
+            "text": "Пепельная эссенция выпадает с древних рыцарей. Чтобы пробудить рыцаря, разбейте груду доспехов в Незере."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "Netherite opens the way to advanced equipment.$(br2)Use the Arcane Anvil to improve scrolls and equipment or imbue weapons. Raise your own spell ranks by studying at the Inscription Table."
+          },
+          "2": {
+            "text": "These are books you can make. Search Ancient Cities for a Ruined Book."
+          },
+          "3": {
+            "text": "Defeating the Ender Dragon yields Dragonskin."
+          },
+          "4": {
+            "title": "Hood Patterns",
+            "recipe": "aeroscapes_reimagine:cut_pieces/irons_spellbooks/cryomancer_helmet",
+            "recipe2": "aeroscapes_reimagine:cut_pieces/irons_spellbooks/pyromancer_helmet"
+          },
+          "5": {
+            "text": "Craft the cut pieces at a crafting table. Cryomancer and Pyromancer patterns require the Master Patterns talent. Sew them at the Clothcrafting Station. EMI lists the patterns for each piece."
+          },
+          "6": {
+            "text": "Upgrade orbs add attributes to armor and spellbooks.$(br2)Combine a blank orb with eight matching runes to make an orb for the attribute you want."
+          },
+          "7": {
+            "title": "Upgrade Orbs"
+          },
+          "8": {
+            "name": "Mithril Ore",
+            "text": "Mithril is rare in the Overworld. Search below Y = −38 away from open caves, and bring a Netherite Pickaxe."
+          },
+          "9": {
+            "text": "Ancient Knights drop Cinder Essence. Break an armor pile in the Nether to wake a knight."
+          }
+        }
+      }
+    },
+    "entries/progression/mid_game.json": {
+      "source_sha256": "160243e12a5e5e061f5211cfa9175c15a2525512b799adfe723c495945f8442d",
+      "ru_ru": {
+        "name": "Кузница свитков",
+        "pages": {
+          "0": {
+            "title": "Кузница свитков",
+            "text": "Материалы из Незера помогут расширить запас заклинаний.$(br2)В кузнице свитков соединяют бумагу, чернила и предмет школы. Чернила определяют ранг свитка, а предмет задаёт школу."
+          },
+          "2": {
+            "title": "Новые книги",
+            "text": "Материалы из Незера пригодятся и для изготовления более сильных книг."
+          },
+          "3": {
+            "text": "Кожа хоглина выпадает с хоглинов."
+          },
+          "4": {
+            "title": "Магическая ткань",
+            "text": "Из магической ткани можно сделать более сильные доспехи. Эссенцию волшебства удобно искать в магических постройках."
+          },
+          "5": {
+            "name": "Доспехи пугала"
+          },
+          "6": {
+            "title": "Редкие материалы",
+            "text": "В магических постройках встречаются руны для продвинутых доспехов. С мага выпадает руна школы, к которой он относится."
+          }
+        }
+      }
+    },
+    "entries/schools.json": {
+      "source_sha256": "388c808c793adfc959af806eca56fd2f6e10365bedbd185f0fea8e8f1ac48a5b",
+      "ru_ru": {
+        "name": "Школы магии",
+        "pages": {
+          "0": {
+            "title": "Школы и направления",
+            "text": "Школа определяет свойства заклинания, нужный предмет для изготовления свитка и бонусы снаряжения. В Aeroscapes Reimagine личное мастерство растёт по четырём направлениям в дереве мага."
+          },
+          "1": {
+            "title": "Огонь",
+            "text": "Для огненных свитков нужен огненный стержень. Заклинания поджигают цели и наносят прямой или длительный урон."
+          },
+          "2": {
+            "title": "Лёд",
+            "text": "Для ледяных свитков нужна замёрзшая кость. Лёд наносит урон и сдерживает противников."
+          },
+          "3": {
+            "title": "Молния",
+            "text": "Для свитков молнии нужна бутылочка молнии. Школа наносит сильный урон цели или группе целей."
+          },
+          "4": {
+            "title": "Свет",
+            "text": "Для свитков света нужен божественный жемчуг. Свет помогает исцелять и защищать союзников, а также усиливать их."
+          },
+          "5": {
+            "title": "Эндер",
+            "text": "Для эндер-свитков нужен эндер-жемчуг. В школе есть заклинания для атаки, перемещения и повседневных задач."
+          },
+          "6": {
+            "title": "Кровь",
+            "text": "Кровавые свитки делают с пузырьком крови. Эта школа связана с нежитью и иссушением. Некоторые атаки усиливают или исцеляют мага."
+          },
+          "7": {
+            "title": "Призыв",
+            "text": "Для свитков призыва нужен изумруд. В школе есть атаки, защитные приёмы и призыв помощников."
+          },
+          "8": {
+            "title": "Природа",
+            "text": "Для природных свитков нужна ядовитая картофелина. Школа ослабляет противников, а отдельные заклинания наносят урон."
+          },
+          "9": {
+            "title": "Пустота",
+            "text": "Для постоянного изучения заклинания Пустоты нужно открыть его манускриптом. Ищите фрагменты манускриптов в сокровищах и соединяйте их с осколком эха."
+          },
+          "10": {
+            "title": "Манускрипт",
+            "text": "Манускрипт открывает одно заклинание Пустоты. Для постоянного изучения также нужны таланты и мастерство. Найденный свиток можно применить отдельно. Осколок эха нужен при изготовлении свитков этой школы."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "title": "Schools and Directions",
+            "text": "A spell’s school determines its effects, the focus item for crafting scrolls, and equipment bonuses. In Aeroscapes Reimagine, personal mastery advances along four directions in the Mage tree."
+          },
+          "1": {
+            "text": "Use a Blaze Rod as the fire focus. Fire spells deal direct or lingering damage."
+          },
+          "2": {
+            "text": "Use a Frozen Bone as the ice focus. Ice spells damage foes and help restrain them."
+          },
+          "3": {
+            "text": "Use a Bottle o’ Lightning as the lightning focus. This school delivers concentrated damage."
+          },
+          "4": {
+            "text": "Use a Divine Pearl as the holy focus. Holy spells heal, protect, and strengthen allies."
+          },
+          "5": {
+            "text": "Use an Ender Pearl as the Ender focus. The school combines attacks, movement, and utility."
+          },
+          "6": {
+            "text": "Use a Blood Vial as the blood focus. This school draws on the undead and withering. Some attacks restore health or strengthen the caster."
+          },
+          "7": {
+            "text": "Use an Emerald as the evocation focus. Evocation offers attacks, defenses, and ways to conjure help."
+          },
+          "8": {
+            "text": "Use a Poisonous Potato as the nature focus. Nature spells weaken foes, and some also deal damage."
+          },
+          "9": {
+            "text": "Permanent use of an Eldritch spell requires a manuscript discovery. Search treasure for fragments and use an Echo Shard to restore a manuscript."
+          },
+          "10": {
+            "title": "The Manuscript",
+            "text": "A manuscript unlocks one Eldritch spell. Permanent study also requires the relevant talents and mastery. A scroll can be used separately. An Echo Shard is the crafting focus for scrolls of this school."
+          }
+        }
+      }
+    },
+    "entries/spell_books/casting_implements.json": {
+      "source_sha256": "50be985d31ff7c580ca72bc0f07192dc6f75af9d43a75093c7ee3d0917e57857",
+      "ru_ru": {
+        "name": "Магические фокусы",
+        "pages": {
+          "0": {
+            "title": "Посохи и трости",
+            "text": "Предметы в этой записи дают магические бонусы и особые возможности. Для обычного подготовленного заклинания экипируйте книгу, получите «Доступ к магии» и назначьте заклинание на колесо."
+          },
+          "1": {
+            "text": "Простой посох можно сделать из обычной палки и магических материалов."
+          },
+          "2": {
+            "text": "Трость мастера даёт магу дополнительные бонусы. Посмотрите её свойства в подсказке предмета."
+          },
+          "3": {
+            "text": "Детали ледяного посоха можно искать в Верхнем мире. Загляните в башню криоманта: там могут найтись сведения о посохе."
+          },
+          "4": {
+            "text": "Кровавый посох помогает призывать существ. Его можно добыть у прежнего владельца из нежити."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "These implements provide magical bonuses or special abilities. To cast an ordinary prepared spell, equip a spellbook, learn Magic Access, and assign the spell to your wheel."
+          },
+          "1": {
+            "text": "A stick and magical materials are enough to make a simple staff."
+          },
+          "2": {
+            "text": "The Artificer’s Cane gives extra casting benefits. Check the item tooltip for its attributes."
+          },
+          "3": {
+            "text": "Look in the Overworld for pieces of an ice staff. The Cryomancer’s tower may hold clues."
+          },
+          "4": {
+            "text": "The Blood Staff helps summon creatures. Take it from its former undead owner."
+          }
+        }
+      }
+    },
+    "entries/spell_books/craftable_spell_books.json": {
+      "source_sha256": "129107a20a31a5d5b0a28f2db0af0e2ed7ce8e47e5bffdbb7a68fedf8e3e15f9",
+      "ru_ru": {
+        "name": "Обычные книги",
+        "pages": {
+          "0": {
+            "title": "Книги для мага",
+            "text": "Книги заклинаний делают из обычных и магических материалов. Сильные книги могут давать больше маны или другие бонусы. Личные заклинания и ранги сохраняются при смене книги."
+          },
+          "1": {
+            "title": "Медь и железо"
+          },
+          "2": {
+            "title": "Золото и алмаз"
+          },
+          "3": {
+            "title": "Незерит и шкура дракона"
+          },
+          "4": {
+            "title": "Книги из сокровищ",
+            "text": "Некоторые книги встречаются только в добыче. Их свойства указаны в подсказке предмета."
+          },
+          "5": {
+            "text": "В сгнившей книге осталось всего три страницы. Найти её можно в заброшенных местах Верхнего мира."
+          },
+          "6": {
+            "text": "Благословенная книга помогает в магии света. Освободите пленников архипризывателя и заслужите доверие жителей."
+          },
+          "7": {
+            "text": "Руководство по эксплуатации всполоха иногда выпадает с побеждённых всполохов."
+          },
+          "8": {
+            "text": "Сгнившая книга сохраняет остаток магии. Её можно восстановить и превратить в книгу друида."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "Craft spellbooks from ordinary and magical materials. More powerful books can give extra mana or other bonuses. Personal spells and ranks carry over when you change books."
+          },
+          "1": {
+            "title": "Copper and Iron"
+          },
+          "2": {
+            "title": "Gold and Diamond"
+          },
+          "3": {
+            "title": "Netherite and Dragonskin"
+          },
+          "4": {
+            "text": "Some books turn up in treasure. Check each book’s tooltip for its properties."
+          },
+          "5": {
+            "text": "The Rotten Spell Book has only three pages left. Look for it in abandoned places across the Overworld."
+          },
+          "6": {
+            "text": "A blessed book helps with Holy magic. Free the Archevoker’s prisoners and earn the villagers’ trust."
+          },
+          "7": {
+            "text": "Defeated Blazes sometimes drop a Blaze Instruction Manual."
+          },
+          "8": {
+            "text": "The Rotten Spell Book still holds some magic. Restore it to make a Druidic Spell Book."
+          }
+        }
+      }
+    },
+    "entries/spell_books/scrolls.json": {
+      "source_sha256": "ac91d4decd9f254234e4189083b377a275b95c1061f5c8edad72aed270da24c0",
+      "ru_ru": {
+        "name": "Свитки",
+        "pages": {
+          "0": {
+            "title": "Как найти свиток",
+            "text": "Свитки попадаются в сундуках, выпадают с противников и изготовляются в кузнице. На каждом записано заклинание определённого ранга. На волшебной наковальне можно повысить ранг самого свитка."
+          },
+          "1": {
+            "text": "Примените свиток в руке или изучите его на начертательном столе. Личный ранг зависит от мастерства. Заклинание остаётся с вами при смене книги. Оба способа изучения описаны в главе о магии полевого справочника."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "Find scrolls in chests, loot them from enemies, or make them at a Scroll Forge. Each holds a spell at a particular rank. Raise the scroll’s own rank at an Arcane Anvil."
+          },
+          "1": {
+            "text": "Use a scroll in hand or study it at the Inscription Table. Your mastery sets the personal rank limit, and spell knowledge carries over when you change books. The Magic chapter of the Skyfarer’s Field Guide explains both study routes."
+          }
+        }
+      }
+    },
+    "entries/spell_books/uncraftable_spell_books.json": {
+      "source_sha256": "ef6fdf381bab69be1bfe6cce6ca02a1e8067f09255c4be6502180f70696c585b",
+      "ru_ru": {
+        "name": "Редкие книги",
+        "pages": {
+          "0": {
+            "title": "Редкие находки",
+            "text": "Некоторые книги достаются только от своих прежних владельцев. Их собственные свойства сохраняются при смене мага. Ваши подготовленные заклинания и личные ранги хранятся отдельно."
+          },
+          "1": {
+            "title": "Улучшение книги",
+            "text": "На волшебной наковальне можно усилить встроенное заклинание книги свитком более высокого ранга. Личный ранг повышайте изучением на начертательном столе. Предел задаёт мастерство направления."
+          },
+          "2": {
+            "text": "Гримуар призыва может выпасть с призывателя или его более сильного собрата, архипризывателя."
+          },
+          "3": {
+            "text": "Некрономикон хранит тёмную магию. Его можно добыть у прежнего владельца из нежити."
+          }
+        }
+      },
+      "en_us": {
+        "pages": {
+          "0": {
+            "text": "Some rare books come from particular enemies and have their own properties. Your prepared spells and personal ranks are saved separately from the item."
+          },
+          "1": {
+            "title": "Improving a Book",
+            "text": "At the Arcane Anvil, a higher-rank scroll can improve a book’s built-in spell. Raise your personal rank by studying at the Inscription Table. The direction’s mastery determines the limit."
+          },
+          "2": {
+            "text": "The Grimoire of Evocation can drop from Evokers or their stronger kin, the Archevokers."
+          },
+          "3": {
+            "text": "The Necronomicon holds dark magic. Take it from its former undead owner."
+          }
+        }
+      }
+    }
+  }
+}

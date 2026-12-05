@@ -1,0 +1,31 @@
+{
+  "name": "Learning the Basics",
+  "icon": "weaversparadise:mortar_and_pestle",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+      "text": "Make a Dyemaking Table. You will need a bottle of water and an empty glass bottle to mix dyes."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/pestle_recipe",
+      "recipe2": "weaversparadise:misc/mortar_and_pestle_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:bottled_dye",
+      "text": "Put the water, empty bottle and dye or pigment in the table. Check the preview and take the bottled dye. Add a dye core to choose a $(l:weaversparadise:dyemaking/dye_types)special effect$(/l).",
+      "title": "Bottled Dye"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:dye_core",
+      "anchor": "double_dye",
+      "text": "Some cores use two colors. Return the bottled dye to the water slot and add the second color in the dye slots.",
+      "title": "Second Color"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Чокер",
+  "icon": "weaversparadise:choker",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте чокер в ячейку ожерелья в Curios. Для рецепта нарежьте кожу на полоски в камнерезе."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:choker",
+      "text": "Рецепт на следующей странице.",
+      "title": "Чокер"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/choker_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    }
+  ]
+}

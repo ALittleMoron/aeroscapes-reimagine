@@ -10,5 +10,21 @@
   "top.theillusivec4.curios.client.gui.CuriosScreen": {
     "playerSideOnly": true,
     "ignoreCraftingGrid": true
+  },
+  "org.betterx.betterend.client.gui.EndStoneSmelterScreen": {
+    "buttonHints": {
+      "MOVE_TO_PLAYER": {
+        "top": -17
+      },
+      "SORT": {
+        "top": -17
+      },
+      "SORT_COLUMNS": {
+        "top": -17
+      },
+      "SORT_ROWS": {
+        "top": -17
+      }
+    }
   }
 }

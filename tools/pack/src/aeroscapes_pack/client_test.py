@@ -66,7 +66,7 @@ GAME_OPTIONS = {
 }
 
 
-def load_args(source: Path, instance: Path) -> list[str]:
+def load_args(source: Path, instance: Path, *, username: str = "AeroscapesProbe") -> list[str]:
     args: list[str] = []
     for line in source.read_text(encoding="utf-8").splitlines():
         item: object = json.loads(line)
@@ -96,7 +96,7 @@ def load_args(source: Path, instance: Path) -> list[str]:
     expected = {
         "--gameDir": str(instance),
         "--accessToken": "0",
-        "--username": "AeroscapesProbe",
+        "--username": username,
         "--launchTarget": "forgeclient",
     }
     for flag, value in expected.items():
@@ -120,11 +120,17 @@ def require_local_files(directory: Path) -> None:
         raise PackError("Disposable clients and templates must contain local files only")
 
 
-def clone_template(source: Path, destination: Path, *, clean_map: bool = False) -> None:
+def clone_template(
+    source: Path,
+    destination: Path,
+    *,
+    clean_map: bool = False,
+    username: str = "AeroscapesProbe",
+) -> None:
     if destination.is_relative_to(source):
         raise PackError("The test instance cannot be inside its template")
     require_local_files(source)
-    args = load_args(source / "launcher.args", source)
+    args = load_args(source / "launcher.args", source, username=username)
     new_target(destination)
     excluded = [
         "session.lock",
@@ -188,7 +194,9 @@ def verify_mods(instance: Path, pack: Path) -> str:
 
 def refresh_freight_offer(instance: Path, fixtures: Path) -> None:
     match = re.search(
-        r"^freight\.world=([A-Za-z0-9][A-Za-z0-9_.-]{0,99})$", fixtures.read_text(), re.M
+        r"^freight\.world=([A-Za-z0-9][A-Za-z0-9_.-]{0,99})$",
+        fixtures.read_text(),
+        re.M,
     )
     if match is None:
         return
@@ -302,7 +310,10 @@ def run_client(
             "report": report,
             "fixtures": safe_path(instance, "fixtures.properties"),
         }
-        argv = [binary, *(f"{PREFIX}{name}={value}" for name, value in properties.items())]
+        argv = [
+            binary,
+            *(f"{PREFIX}{name}={value}" for name, value in properties.items()),
+        ]
         launch_args = safe_path(instance, "launcher.args")
         exit_code = launch([*argv, f"@{launch_args}"], instance, remaining, log, wrapper=wrapper)
     finally:
@@ -351,6 +362,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser.add_argument("--archive", required=True, type=Path)
     parser.add_argument("--suite", required=True, help="Release version or all")
     parser.add_argument("--case", action="append", default=[], help="Optional individual scenario")
+    parser.add_argument("--smoke-peer", choices=("archer", "retreat"))
     parser.add_argument("--language", choices=("en_us", "ru_ru"), help="Test client language")
     parser.add_argument("--java")
     parser.add_argument("--xvfb-run", default="xvfb-run", help="Private X11 launcher executable")
@@ -367,8 +379,15 @@ def main(arguments: Sequence[str] | None = None) -> int:
             raise PackError("Use a pack version or all and a positive timeout")
         if any(not re.fullmatch(r"[a-z0-9-]+", case) for case in options.case):
             raise PackError("Invalid scenario name")
+        if options.smoke_peer and (
+            options.suite != "1.0.0" or options.case != ["smoke-pursuit-network"]
+        ):
+            raise PackError("A smoke peer requires the dedicated smoke-pursuit-network case")
+        if options.case and "smoke-pursuit-network" in options.case and not options.smoke_peer:
+            raise PackError("Select the smoke fixture role with --smoke-peer")
+        username = "AeroRetreat" if options.smoke_peer == "retreat" else "AeroscapesProbe"
         if options.template is not None:
-            clone_template(disposable_path(options.template, project), instance)
+            clone_template(disposable_path(options.template, project), instance, username=username)
         require_local_files(instance)
         report = safe_path(instance, "client-report.json")
         suite_report = safe_path(instance, "suite-report.json")
@@ -380,21 +399,24 @@ def main(arguments: Sequence[str] | None = None) -> int:
         fixtures = safe_path(instance, "fixtures.properties")
         if not fixtures.is_file():
             raise PackError("Missing fixtures.properties in the disposable instance")
-        load_args(launch_args, instance)
+        load_args(launch_args, instance, username=username)
         archive_hash = verify_mods(instance, options.archive)
         if options.language:
             settings = safe_path(instance, "options.txt")
             lines = settings.read_text(encoding="utf-8").splitlines() if settings.is_file() else []
             unchanged = [line for line in lines if not line.startswith("lang:")]
             settings.write_text(
-                "\n".join([*unchanged, f"lang:{options.language}", ""]), encoding="utf-8"
+                "\n".join([*unchanged, f"lang:{options.language}", ""]),
+                encoding="utf-8",
             )
         if options.suite in {"0.15.0", "all"} and (
             not options.case or "freight-journal" in options.case
         ):
             refresh_freight_offer(instance, fixtures)
         binary = java_binary(
-            options.java, Toolchain.load(project).java_major, environment=java_environment()
+            options.java,
+            Toolchain.load(project).java_major,
+            environment=java_environment(),
         )
         fixture_jar = project.root / "mods/aeroscapes-reimagine/build/libs" / Path(FIXTURE_JAR).name
         shutil.copyfile(fixture_jar, installed_jar)

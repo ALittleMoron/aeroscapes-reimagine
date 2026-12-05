@@ -1,5 +1,6 @@
 """Release content identity ignores incidental ZIP metadata."""
 
+import hashlib
 import json
 import zipfile
 from pathlib import Path
@@ -149,6 +150,15 @@ def test_release_recovers_draft_without_replacing_verified_asset(tmp_path: Path)
             assert name not in self.assets
             self.uploads.append(name)
             self.assets[name] = content
+
+        def asset_digest(self, release: Release, name: str) -> str | None:
+            content = self.asset(release, name)
+            return None if content is None else hashlib.sha256(content).hexdigest()
+
+        def upload_file(self, release: Release, path: Path, sha256: str) -> None:
+            content = path.read_bytes()
+            assert hashlib.sha256(content).hexdigest() == sha256
+            self.upload(release, path.name, content)
 
         def publish(self, release: Release) -> None:
             self.release = Release(

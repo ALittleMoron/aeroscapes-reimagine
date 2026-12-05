@@ -8,7 +8,7 @@ status: available
 
 Singleplayer is the main game mode. Multiplayer and a separate server distribution are deferred.
 
-Only the Default world type is currently supported for the island world.
+New worlds use the **Island** world type. It applies the pack’s island generation to the Overworld and uses BetterX for the Nether and the End.
 
 ## Saved worlds
 

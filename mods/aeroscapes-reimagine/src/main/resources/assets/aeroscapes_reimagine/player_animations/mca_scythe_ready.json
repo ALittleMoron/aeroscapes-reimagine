@@ -1,0 +1,21 @@
+{"version": 3, "name": "mca_scythe_ready", "emote": {
+    "beginTick": 0,
+    "endTick": 4,
+    "stopTick": 5,
+    "isLoop": true,
+    "returnTick": 2,
+    "degrees": true,
+    "easeBeforeKeyframe": true,
+    "moves": [
+      {"tick": 0, "easing": "INOUTSINE",
+        "torso": {"pitch": 0, "yaw": 0, "roll": 0},
+        "rightArm": {"x": -5.118, "y": 1.637, "z": 0.634, "pitch": -52.299, "yaw": -13.123, "roll": -9.14},
+        "leftArm": {"x": 4.991, "y": 2.033, "z": -0.024, "pitch": -33.113, "yaw": 9.505, "roll": 16.216},
+        "rightItem": {"x": 0.595, "y": 0.271, "z": 2.34, "pitch": -168.475, "yaw": 33.908, "roll": 134.528} },
+      {"tick": 4, "easing": "INOUTSINE",
+        "torso": {"pitch": 0, "yaw": 0, "roll": 0},
+        "rightArm": {"x": -5.118, "y": 1.637, "z": 0.634, "pitch": -52.299, "yaw": -13.123, "roll": -9.14},
+        "leftArm": {"x": 4.991, "y": 2.033, "z": -0.024, "pitch": -33.113, "yaw": 9.505, "roll": 16.216},
+        "rightItem": {"x": 0.595, "y": 0.271, "z": 2.34, "pitch": -168.475, "yaw": 33.908, "roll": 134.528} }
+    ]
+}}

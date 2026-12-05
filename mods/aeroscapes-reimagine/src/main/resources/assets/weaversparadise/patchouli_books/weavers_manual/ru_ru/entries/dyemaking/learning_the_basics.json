@@ -1,0 +1,31 @@
+{
+  "name": "Начнём с основ",
+  "icon": "weaversparadise:mortar_and_pestle",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyemaking_table_recipe",
+      "text": "Сделайте станцию изготовления красителей. Для смешивания нужны бутылочка воды и пустая стеклянная бутылочка."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/pestle_recipe",
+      "recipe2": "weaversparadise:misc/mortar_and_pestle_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:bottled_dye",
+      "text": "Положите в станцию воду, пустую бутылочку и краситель или пигмент. Проверьте образец и заберите готовый краситель. Добавьте ядро, чтобы получить $(l:weaversparadise:dyemaking/dye_types)особый эффект$(/l).",
+      "title": "Бутилированный краситель"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:dye_core",
+      "anchor": "double_dye",
+      "text": "Некоторые ядра используют два цвета. Верните готовый краситель в ячейку для воды и положите второй цвет в ячейки для красителей.",
+      "title": "Второй цвет"
+    }
+  ]
+}

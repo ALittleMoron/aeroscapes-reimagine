@@ -1,0 +1,42 @@
+{
+  "name": "Митенки",
+  "icon": "weaversparadise:hand_warmers_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте митенки в ячейку «Перчатки» в Curios. Выбирайте материал под условия путешествия."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_cotton",
+      "text": "Рецепт на следующей странице.",
+      "title": "Митенки из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_cotton_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_silk",
+      "text": "Рецепт на следующей странице.",
+      "title": "Митенки из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:hand_warmers_wool",
+      "text": "Рецепт на следующей странице.",
+      "title": "Митенки из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/hand_warmers_wool_recipe"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "name": "Растения",
+  "icon": "weaversparadise:wild_cotton",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Дикий хлопок даёт волокно. Из других растений можно сделать $(l:weaversparadise:dyemaking/dye_types)особые красители$(/l). Ищите растения на новой местности."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wild_cotton",
+      "text": "Ищите дикий хлопок на островах Верхнего мира. Сломайте куст, чтобы собрать семена. При сборе хлопка наденьте кожаные перчатки в ячейку «Перчатки».",
+      "title": "Дикий хлопок"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_seeds",
+      "anchor": "cotton",
+      "text": "Посадите семена на грядке. Сломайте созревший куст, чтобы собрать хлопковые коробочки. Сделайте из них хлопок-сырец для $(l:weaversparadise:getting_started/materials)прялки Дженни$(/l).",
+      "title": "Хлопковый куст"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_bloom",
+      "text": "Ищите хроматоцвет там, где на островах обнажается глубинный сланец. Его плод нужен для радужного красителя. Обожгите плод в печи, чтобы получить хроматическую пыль для полихромного красителя.",
+      "title": "Хроматоцвет"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:starbloom",
+      "text": "Ищите звездоцвет на земляных участках островов Верхнего мира. Его плод нужен для ядра красителя «Звездопад».",
+      "title": "Звездоцвет"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot",
+      "text": "Ищите ведьмовской корень в Незере. Сырой плод нужен для ядра «Негатив», а приготовленный для ядра «Истинный негатив».",
+      "title": "Ведьмовской корень"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chroma_flower",
+      "text": "Ищите хрома-цветы на земляных участках островов Верхнего мира. Из цветка можно сделать ядро красителя «Хроматическая аберрация».",
+      "title": "Хрома-цветок"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/raw_cotton_recipe",
+      "recipe2": "weaversparadise:misc/leather_gloves_recipe"
+    }
+  ]
+}

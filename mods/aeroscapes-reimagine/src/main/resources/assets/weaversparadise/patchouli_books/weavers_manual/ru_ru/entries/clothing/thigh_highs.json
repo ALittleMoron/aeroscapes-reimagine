@@ -1,0 +1,42 @@
+{
+  "name": "Чулки",
+  "icon": "weaversparadise:thigh_highs_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте чулки в ячейку «Одежда для ног» в Curios. Цвет и узор можно изменить в покрасочной бочке."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_cotton",
+      "text": "Рецепт на следующей странице.",
+      "title": "Чулки из хлопка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_cotton_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_silk",
+      "text": "Рецепт на следующей странице.",
+      "title": "Чулки из шёлка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:thigh_highs_wool",
+      "text": "Рецепт на следующей странице.",
+      "title": "Чулки из шерсти"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/thigh_highs_wool_recipe"
+    }
+  ]
+}

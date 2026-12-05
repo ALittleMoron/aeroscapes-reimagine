@@ -1,0 +1,52 @@
+{
+  "name": "Pants",
+  "icon": "weaversparadise:pants_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wear these garments in the Pants slot in Curios. For the parts, see $(l:weaversparadise:getting_started/advanced_materials)Advanced Materials$(/l)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_cotton",
+      "text": "See the next page for the recipe.",
+      "title": "Cotton Pants"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_cotton_recipe",
+      "text": "Use EMI to check the garment’s recipe and uses."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_silk",
+      "text": "See the next page for the recipe.",
+      "title": "Silk Pants"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_wool",
+      "text": "See the next page for the recipe.",
+      "title": "Wool Pants"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_wool_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:pants_jeans",
+      "text": "See the next page for the recipe.",
+      "title": "Denim Pants"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/pants_jeans_recipe"
+    }
+  ]
+}

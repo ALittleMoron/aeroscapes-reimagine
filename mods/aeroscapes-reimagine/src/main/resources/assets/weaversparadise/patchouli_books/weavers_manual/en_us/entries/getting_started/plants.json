@@ -1,0 +1,54 @@
+{
+  "name": "Plants",
+  "icon": "weaversparadise:wild_cotton",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Wild cotton supplies fiber. Other plants provide ingredients for $(l:weaversparadise:dyemaking/dye_types)special dyes$(/l). Look for plants in newly generated terrain."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wild_cotton",
+      "text": "Look for wild cotton on Overworld islands. Break it to collect seeds. Wear leather gloves in the Gloves slot to protect your hands when breaking cotton.",
+      "title": "Wild Cotton"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_seeds",
+      "anchor": "cotton",
+      "text": "Plant the seeds on farmland and let the bush ripen. Break the mature bush for cotton bolls. Craft the bolls into raw cotton for the $(l:weaversparadise:getting_started/materials)Spinning Jenny$(/l).",
+      "title": "Cotton Bush"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_bloom",
+      "text": "Look for deepslate and cobbled deepslate on Overworld islands. Craft the bloom into a fruit for rainbow dye. Smelt the fruit into chromatic dust for polychromatic dye.",
+      "title": "Chromatic Bloom"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:starbloom",
+      "text": "Look for starbloom on the soil of Overworld islands. Craft the flower into fruit for a Starfall Dye Core.",
+      "title": "Starbloom"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot",
+      "text": "Find witchroot in the Nether. Craft it into fruit for a Negative Dye Core. Cook the fruit for a True Negative Dye Core.",
+      "title": "Witchroot"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chroma_flower",
+      "text": "Look for Chroma Flowers on the soil of Overworld islands. Use the flower to craft a Chromatic Aberration Dye Core.",
+      "title": "Chroma Flower"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/raw_cotton_recipe",
+      "recipe2": "weaversparadise:misc/leather_gloves_recipe"
+    }
+  ]
+}

@@ -4,6 +4,34 @@ description: Version history.
 status: available
 ---
 
+## 1.0.0
+
+- Recover carried items at a reachable respawn point after falling into the void, or aboard the moving ship where you died.
+- Create worlds with the Island type and automatic BetterX dimensions.
+- See earned practice points above the crosshair. Nearby awards share one notice and sound.
+- Search for unavailable items in EMI and see their status on existing stacks.
+- Use three-dimensional MCA Reborn equipment and tools from Better End and Better Nether in hand. Closed books show their bindings and page edges.
+- Use three-dimensional Structurize tools, the Luminous Nether axe and tome, and the companion’s poison dart and field repair kit in hand.
+- See the Fowl Play bird feeder and its fill level when placed. Its tray leaves neighboring block faces visible.
+- Better End hammers lift the striking arm for overhead blows in third person. The MCA Reborn scythe rests at an angle and sweeps with both arms. The Staff of Life has a longer shaft and an exposed crystal crown. The whistle shows its mouthpiece. The field repair kit shows tools in a leather roll in the inventory and in hand. Poison darts show their 3D model in flight.
+- Display Delight dishes use the matching bowl texture for their particles.
+- The End Stone Smelter uses the Island Atlas furnace layout and labels. The Chalk Box uses the Island Atlas palette. The character sheet keeps practice rates legible at large GUI scales.
+- Fixed Refined Tools cutout shaders failing to load with Veil and the duplicate Aspect Alchemy cauldron registration in Jade.
+- Natural snow starts at Y=0 in the Overworld. Stair snow sits clear of the surface and grass carries its snow as it sways.
+- See local dawn mist over water, spores near mushrooms and dust curls on dry ground.
+- Learn Crop Comparison and use an AgriCraft magnifying glass to identify nearby plants of the same species with higher Growth.
+- Charred logs, planks and wooden details retain their original species.
+- Ship movement stays ordered while Sable loads the tracked ship.
+- Wandering traders save when an Iron’s Spells ’n Spellbooks roll produces no curio.
+- Use three-dimensional Chalk tools, the Tide Fish Satchel, Exposure albums and stand, the Ominous Conch, Diamond Grit Sand Paper and more guidebooks in hand.
+- The Exposure album inventory, Legendary Survival Overhaul body health panel and Luminous Nether ritual and Pottergeist inventories use the Island Atlas palette.
+- Restored calcination oven transitions and the baby snail’s seated pose. Fixed missing slime and Link Relay texture references.
+- Restored heavy-chain sounds, the salt-pillar sound and biome music references. Buoy hit particles use a wood texture.
+- Added a complete client ZIP for manual installation from the GitHub release.
+- Craft Smoke Arrows. Learn the Ranger’s Smoke Arrow talent to fire them from an ordinary bow and create a dense screen that billows out, blocks sight, and slowly dissipates.
+- Gather Weavers Paradise plants, make and dye clothes, and wear them in separate slots for temperature protection.
+- Distinguish workshop parts by shape and see how far a blank has been heated.
+
 ## 0.19.0
 
 - Build independent wheeled, tracked and walking vehicles with their own parts. Wheel sounds follow the road surface.

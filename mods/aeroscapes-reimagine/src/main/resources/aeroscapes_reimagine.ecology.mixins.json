@@ -38,6 +38,7 @@
     "ecology.SpawnLocateMixin",
     "ecology.SpawnSeabedProjectionMixin",
     "ecology.SpawnWindsweptHeightMixin",
+    "ecology.FowlFeederOcclusionMixin",
     "ecology.FowlSkyMixin",
     "ecology.FowlCliffFlightAccess",
     "ecology.HybridBirdSkyMixin",

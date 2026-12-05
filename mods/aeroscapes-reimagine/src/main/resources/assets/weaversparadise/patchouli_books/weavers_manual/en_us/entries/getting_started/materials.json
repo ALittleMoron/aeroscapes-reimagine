@@ -1,0 +1,51 @@
+{
+  "name": "Materials",
+  "icon": "weaversparadise:wool_spool",
+  "category": "weaversparadise:getting_started",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Put raw material and an empty spool into a Spinning Jenny. Bring the filled spool to the $(l:weaversparadise:getting_started/clothcrafting)clothcrafting station$(/l) to weave it into fabric."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/spinning_jenny_recipe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/empty_spool_recipe",
+      "title": "Empty Spool"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:wool_spool",
+      "text": "Spin one block of any wool with an empty spool.",
+      "title": "Wool Spool"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:silk_spool",
+      "text": "Spin five string with an empty spool.",
+      "title": "Silk Spool"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:cotton_spool",
+      "text": "Spin four raw cotton with an empty spool. See $(l:weaversparadise:getting_started/plants#cotton)growing cotton$(/l) for the raw material.",
+      "title": "Cotton Spool"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:jeans_spool",
+      "text": "Spin four cotton spools with an empty spool.",
+      "title": "Denim Spool"
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:legendarysurvivaloverhaul",
+      "text": "Equip clothing in its Curios slot. Wool garments and leather gloves can help against cold, and silk garments against heat. Cotton and denim garments can help with both. Check the item’s temperature tooltip.",
+      "title": "Temperature"
+    }
+  ]
+}

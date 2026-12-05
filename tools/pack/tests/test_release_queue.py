@@ -255,3 +255,40 @@ def test_ci_artifact_is_bound_to_exact_attempt_and_checked_bytes(
     else:
         with pytest.raises(PackError):
             checked_artifact(github, 42, 2, name)
+
+
+@pytest.mark.parametrize("valid", [True, False])
+def test_client_zip_is_taken_from_the_exact_ci_attempt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, valid: bool
+) -> None:
+    from aeroscapes_pack.github_release import checksum
+    from aeroscapes_pack.release_cli import checked_client_zip
+
+    target = tmp_path / "pack-client-full.zip"
+    content = b"full client"
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        archive.writestr(target.name, content)
+        archive.writestr(
+            target.name + ".sha256", checksum(target.name, content) if valid else b"corrupt"
+        )
+    github = GitHub("owner/repo", "token")
+    records = [
+        {"name": "release-client-42-1", "id": 1, "expired": False},
+        {"name": "release-42-2", "id": 2, "expired": False},
+        {"name": "release-client-42-2", "id": 3, "expired": False},
+    ]
+    monkeypatch.setattr(github, "json", lambda *_args: {"artifacts": records})
+
+    def download(_method: str, path: str, *, destination: Path) -> bytes:
+        assert path == "/actions/artifacts/3/zip"
+        destination.write_bytes(buffer.getvalue())
+        return b""
+
+    monkeypatch.setattr(github, "request", download)
+    if valid:
+        checked_client_zip(github, 42, 2, target)
+        assert target.read_bytes() == content
+    else:
+        with pytest.raises(PackError, match="checksum differs"):
+            checked_client_zip(github, 42, 2, target)

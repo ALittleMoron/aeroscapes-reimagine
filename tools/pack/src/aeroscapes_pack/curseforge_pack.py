@@ -149,27 +149,31 @@ def client_manifest(
     if project_id is not None and (isinstance(project_id, bool) or project_id <= 0):
         raise PackError("CurseForge project ID must be positive")
     dependencies = {item.project_id: item for item in source.dependencies.values()}
-    manifest: dict[str, object] = {
+    manifest = profile_manifest(source, channel.author, channel.loader_id)
+    manifest["files"] = [
+        {"projectID": item.project_id, "fileID": item.file_id, "required": True}
+        for item in sorted(channel.files, key=lambda item: item.primary_project_id)
+        if isinstance(item, HostedFile) and dependencies[item.primary_project_id].side != "server"
+    ]
+    if project_id is not None:
+        manifest["projectID"] = project_id
+    return manifest
+
+
+def profile_manifest(source: SourcePack, author: str, loader_id: str) -> dict[str, object]:
+    return {
         "minecraft": {
             "version": source.manifest.minecraft,
-            "modLoaders": [{"id": channel.loader_id, "primary": True}],
+            "modLoaders": [{"id": loader_id, "primary": True}],
         },
         "manifestType": "minecraftModpack",
         "manifestVersion": 1,
         "name": source.manifest.name,
         "version": source.manifest.version,
-        "author": channel.author,
-        "files": [
-            {"projectID": item.project_id, "fileID": item.file_id, "required": True}
-            for item in sorted(channel.files, key=lambda item: item.primary_project_id)
-            if isinstance(item, HostedFile)
-            and dependencies[item.primary_project_id].side != "server"
-        ],
+        "author": author,
+        "files": [],
         "overrides": "overrides",
     }
-    if project_id is not None:
-        manifest["projectID"] = project_id
-    return manifest
 
 
 def archive_entries(

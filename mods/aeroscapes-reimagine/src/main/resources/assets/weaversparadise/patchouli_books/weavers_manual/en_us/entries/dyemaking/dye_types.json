@@ -1,0 +1,162 @@
+{
+  "name": "Dye Types",
+  "icon": "weaversparadise:dye_core",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Ordinary dye colors a surface evenly. Special cores change what you see when you wear or place the item. Use EMI to find core recipes and see how to add $(l:weaversparadise:dyemaking/learning_the_basics#double_dye)a second color$(/l)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:bottled_dye",
+      "text": "Mix dyes or pigments with water at the table for an ordinary color.",
+      "title": "Plain Color"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:redstone",
+      "text": "Shades of red that depend on the stored power.",
+      "title": "Redstone"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:glowstone",
+      "text": "Keeps the chosen color bright in the dark.",
+      "title": "Glowstone"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:redstone_lamp",
+      "text": "Combine a redstone core with glowstone or a glowstone core with redstone to control the brightness.",
+      "title": "Lamp"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sculk",
+      "text": "Pulses in response to nearby sounds.",
+      "title": "Sculk"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:echo_shard",
+      "text": "Pulses between two chosen colors when sounds occur nearby.",
+      "title": "Colored Sculk"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:rotten_flesh",
+      "text": "Blends two chosen colors as hunger changes.",
+      "title": "Hunger"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sunflower",
+      "text": "Changes color as the day passes.",
+      "title": "Day Time"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:clock",
+      "text": "Changes between two chosen colors as the day passes.",
+      "title": "Colored Day Time"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_bloom_fruit",
+      "text": "Cycles through the rainbow over time.",
+      "title": "Rainbow"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:moss_block",
+      "text": "Takes the color of foliage in the current biome.",
+      "title": "Biome"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:ender_eye",
+      "text": "Gives the surface the appearance of an End portal.",
+      "title": "Ender"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:sugar",
+      "text": "Blends two chosen colors as speed changes.",
+      "title": "Speed"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:phantom_membrane",
+      "text": "Blends two chosen colors with height above bedrock.",
+      "title": "Height from Bedrock"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:prismarine_crystals",
+      "text": "Blends two chosen colors with distance from sea level.",
+      "title": "Height from Sea Level"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:glass",
+      "text": "Hides the dyed surface when rendered.",
+      "title": "Invisible"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:powder_snow_bucket",
+      "text": "Shows moving visual noise on the surface.",
+      "title": "Static"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:amethyst_shard",
+      "text": "Breaks the chosen color into a crystalline pattern.",
+      "title": "Crystal"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot_fruit",
+      "text": "Inverts colors after lighting is applied.",
+      "title": "Negative"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:witchroot_fruit_cooked",
+      "text": "Inverts colors before lighting is applied.",
+      "title": "True Negative"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "minecraft:dragon_breath",
+      "text": "Covers the surface with a purple nebula.",
+      "title": "Nebula"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chromatic_dust",
+      "text": "Changes the hue with viewing angle and position.",
+      "title": "Polychromatic"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:chroma_flower",
+      "text": "Use a Chroma Flower to craft this core.",
+      "title": "Chromatic Aberration"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:starbloom_fruit",
+      "text": "Use starbloom fruit to craft the Starfall core.",
+      "title": "Starfall"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:flag_pride",
+      "text": "Use a flag to make a matching dye core. Find flags and recipes in the $(l:weaversparadise:other/pride_flags)flag catalogue$(/l).",
+      "title": "Flag Patterns"
+    }
+  ]
+}

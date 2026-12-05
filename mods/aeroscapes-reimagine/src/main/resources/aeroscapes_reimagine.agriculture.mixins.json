@@ -9,7 +9,11 @@
     "GrassSeedDropMixin",
     "SeasonalCropGrowthMixin",
     "EclipticCropChanceMixin",
-    "EclipticInitialSeasonMixin"
+    "EclipticInitialSeasonMixin",
+    "NaturalSnowAltitudeMixin",
+    "SnowUnderTreesAltitudeMixin",
+    "EclipticSnowAltitudeMixin",
+    "EclipticWeatherSnowAltitudeMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,9 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "displaydelight:block/salad_bowl",
+      "sprite": "displaydelight:block/bowl"
+    }
+  ]
+}

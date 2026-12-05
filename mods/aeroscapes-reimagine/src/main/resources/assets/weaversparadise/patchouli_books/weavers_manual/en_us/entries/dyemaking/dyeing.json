@@ -1,0 +1,22 @@
+{
+  "name": "Dyeing",
+  "icon": "weaversparadise:dyeing_barrel",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyeing_barrel_recipe",
+      "text": "Open the Dyeing Barrel. Add a dyeable item and a bottled dye. Items with multiple dyeable parts may accept another bottle."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:stencil/stencil_recipe",
+      "text": "Cut a base stencil in a stonecutter to choose a pattern. In the barrel, use the finished stencil to apply two dyes to one part."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Mix colors at the $(l:weaversparadise:dyemaking/learning_the_basics)Dyemaking Table$(/l). In the Dyeing Barrel, check the pattern and colors in the preview before taking the item."
+    }
+  ]
+}

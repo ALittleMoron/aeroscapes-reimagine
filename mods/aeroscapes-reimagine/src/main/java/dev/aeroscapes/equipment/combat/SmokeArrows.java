@@ -1,51 +1,136 @@
 package dev.aeroscapes.equipment.combat;
 
+import dev.aeroscapes.equipment.combat.client.SmokeCloudRenderer;
+import dev.aeroscapes.races.ClassProgression;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.projectile.AbstractArrow;
+import net.minecraft.world.item.ArrowItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.tick.LevelTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** Server-owned sight obstruction. A mob can finish its last known path through smoke. */
 public final class SmokeArrows {
-  private static final String SMOKE = "aeroscapes_reimagine:smoke_arrow";
+  private static final String TALENT = "smoke_arrow";
+  private static final String SMOKE = "aeroscapes_reimagine:" + TALENT;
+  private static final DeferredRegister.Items ITEMS =
+      DeferredRegister.createItems("aeroscapes_reimagine");
+  private static final DeferredItem<Ammo> ITEM = ITEMS.registerItem(TALENT, Ammo::new);
+  private static final DeferredRegister<ParticleType<?>> PARTICLES =
+      DeferredRegister.create(Registries.PARTICLE_TYPE, "aeroscapes_reimagine");
+  public static final DeferredHolder<ParticleType<?>, SimpleParticleType> SMOKE_SCREEN =
+      PARTICLES.register("smoke_screen", () -> new SimpleParticleType(false));
   private static final int DURATION_TICKS = 100;
-  private static final double RADIUS = 2.5;
+  public static final double RADIUS = 2.5;
   private static final Map<ServerLevel, List<Cloud>> CLOUDS = new WeakHashMap<>();
 
-  private record Cloud(Vec3 center, long end) {}
+  public record Cloud(ResourceLocation dimension, Vec3 center, long end, boolean active)
+      implements CustomPacketPayload {
+    private static final Type<Cloud> TYPE =
+        new Type<>(ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_cloud"));
+    private static final StreamCodec<RegistryFriendlyByteBuf, Vec3> CENTER =
+        StreamCodec.of(
+            (buffer, position) ->
+                buffer.writeDouble(position.x).writeDouble(position.y).writeDouble(position.z),
+            buffer -> new Vec3(buffer.readDouble(), buffer.readDouble(), buffer.readDouble()));
+    private static final StreamCodec<RegistryFriendlyByteBuf, Cloud> CODEC =
+        StreamCodec.composite(
+            ResourceLocation.STREAM_CODEC,
+            Cloud::dimension,
+            CENTER,
+            Cloud::center,
+            ByteBufCodecs.VAR_LONG,
+            Cloud::end,
+            ByteBufCodecs.BOOL,
+            Cloud::active,
+            Cloud::new);
+
+    @Override
+    public Type<Cloud> type() {
+      return TYPE;
+    }
+  }
 
   private SmokeArrows() {}
+
+  public static void registerContent(IEventBus modBus) {
+    ITEMS.register(modBus);
+    PARTICLES.register(modBus);
+    modBus.addListener(SmokeArrows::creative);
+    modBus.addListener(SmokeArrows::registerCloudPayload);
+  }
+
+  private static void registerCloudPayload(RegisterPayloadHandlersEvent event) {
+    event
+        .registrar("1")
+        .playToClient(
+            Cloud.TYPE, Cloud.CODEC, (cloud, context) -> SmokeCloudRenderer.accept(cloud));
+  }
+
+  private static void creative(BuildCreativeModeTabContentsEvent event) {
+    if (event.getTabKey().equals(CreativeModeTabs.COMBAT)) event.accept(ITEM);
+  }
 
   static void register() {
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, SmokeArrows::impact);
     NeoForge.EVENT_BUS.addListener(SmokeArrows::tick);
   }
 
-  static boolean isSmoke(ItemStack ammo) {
-    return ammo.is(Items.ARROW)
-        && ammo.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SMOKE);
+  public static boolean isCraftedSmoke(ItemStack ammo) {
+    return ammo.is(ITEM.get());
   }
 
-  static void launched(AbstractArrow arrow, ItemStack ammo) {
-    if (arrow.pickup == AbstractArrow.Pickup.ALLOWED
-        && !ammo.has(DataComponents.INTANGIBLE_PROJECTILE)) {
+  static boolean isSmoke(ItemStack ammo) {
+    return isCraftedSmoke(ammo)
+        || ammo.is(Items.ARROW)
+            && ammo.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).contains(SMOKE);
+  }
+
+  static boolean mayShoot(ServerPlayer player) {
+    if (player.hasInfiniteMaterials() || ClassProgression.hasTalent(player, TALENT)) return true;
+    player.displayClientMessage(
+        Component.translatable("aeroscapes_reimagine.smoke_arrow.talent_required"), true);
+    return false;
+  }
+
+  static void launched(ServerPlayer player, AbstractArrow arrow, ItemStack ammo) {
+    if (isCraftedSmoke(ammo) && player.hasInfiniteMaterials()
+        || arrow.pickup == AbstractArrow.Pickup.ALLOWED
+            && !ammo.has(DataComponents.INTANGIBLE_PROJECTILE)) {
       arrow.getPersistentData().putBoolean(SMOKE, true);
       arrow.pickup = AbstractArrow.Pickup.DISALLOWED;
     }
@@ -58,10 +143,10 @@ public final class SmokeArrows {
         || !arrow.getPersistentData().getBoolean(SMOKE)) return;
     arrow.getPersistentData().remove(SMOKE);
     var center = hit.getLocation().relative(hit.getDirection(), 0.25);
-    CLOUDS
-        .computeIfAbsent(level, ignored -> new ArrayList<>())
-        .add(new Cloud(center, level.getGameTime() + DURATION_TICKS));
-    show(level, center);
+    var cloud =
+        new Cloud(level.dimension().location(), center, level.getGameTime() + DURATION_TICKS, true);
+    CLOUDS.computeIfAbsent(level, ignored -> new ArrayList<>()).add(cloud);
+    show(level, cloud);
   }
 
   public static boolean obscures(Mob viewer, Entity target) {
@@ -71,18 +156,22 @@ public final class SmokeArrows {
         || target.level() != level) return false;
     var clouds = CLOUDS.get(level);
     if (clouds == null) return false;
-    Vec3 start = viewer.getEyePosition();
-    Vec3 ray = target.getEyePosition().subtract(start);
-    double length = ray.lengthSqr();
-    if (length < 1.0E-6) return false;
+    Vec3 eye = viewer.getEyePosition();
+    Vec3 destination = target.getEyePosition();
     long now = level.getGameTime();
     for (Cloud cloud : clouds) {
-      Vec3 offset = cloud.center().subtract(start);
-      double fraction = Math.clamp(offset.dot(ray) / length, 0.0, 1.0);
-      if (cloud.end() > now && ray.scale(fraction).distanceToSqr(offset) < RADIUS * RADIUS)
-        return true;
+      if (cloud.end() > now && coversSightLine(cloud.center(), eye, destination)) return true;
     }
     return false;
+  }
+
+  public static boolean coversSightLine(Vec3 center, Vec3 eye, Vec3 target) {
+    Vec3 ray = target.subtract(eye);
+    Vec3 offset = center.subtract(eye);
+    double length = ray.lengthSqr();
+    if (length < 1.0E-6) return false;
+    double nearest = Math.clamp(offset.dot(ray) / length, 0.0, 1.0);
+    return ray.scale(nearest).distanceToSqr(offset) < RADIUS * RADIUS;
   }
 
   private static void tick(LevelTickEvent.Post event) {
@@ -90,15 +179,42 @@ public final class SmokeArrows {
     var clouds = CLOUDS.get(level);
     if (clouds == null) return;
     long now = level.getGameTime();
-    clouds.removeIf(cloud -> cloud.end() <= now);
+    clouds.removeIf(
+        cloud -> {
+          if (cloud.end() > now) return false;
+          broadcast(level, new Cloud(cloud.dimension(), cloud.center(), cloud.end(), false));
+          return true;
+        });
     if (clouds.isEmpty()) CLOUDS.remove(level);
     if (now % 4 == 0) {
-      for (Cloud cloud : clouds) show(level, cloud.center());
+      for (Cloud cloud : clouds) show(level, cloud);
     }
   }
 
-  private static void show(ServerLevel level, Vec3 center) {
+  private static final class Ammo extends ArrowItem {
+    private Ammo(Item.Properties properties) {
+      super(properties);
+    }
+
+    @Override
+    public void appendHoverText(
+        ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+      tooltip.add(Component.translatable("item.aeroscapes_reimagine.smoke_arrow.tooltip"));
+    }
+  }
+
+  private static void show(ServerLevel level, Cloud cloud) {
+    Vec3 center = cloud.center();
+    broadcast(level, cloud);
+    int count = Math.clamp(cloud.end() - level.getGameTime(), 1, 6);
     level.sendParticles(
-        ParticleTypes.LARGE_SMOKE, center.x, center.y, center.z, 36, 0.9, 0.85, 0.9, 0.02);
+        SMOKE_SCREEN.get(), center.x, center.y + 0.45, center.z, count, 1.35, 0.90, 1.35, 0.018);
+  }
+
+  private static void broadcast(ServerLevel level, Cloud cloud) {
+    Vec3 center = cloud.center();
+    double distance =
+        Math.max(64.0, 16.0 * (level.getServer().getPlayerList().getViewDistance() + 1));
+    PacketDistributor.sendToPlayersNear(level, null, center.x, center.y, center.z, distance, cloud);
   }
 }

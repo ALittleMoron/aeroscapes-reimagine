@@ -13,6 +13,8 @@
     "CreativeLabelArtworkMixin",
     "MerchantLabelArtworkMixin",
     "PanelTexturePaletteMixin",
+    "BodyHealthArtworkMixin",
+    "PottergeistInventoryArtworkMixin",
     "EnchantmentOptionsArtworkMixin",
     "CuriosInventoryArtworkMixin",
     "GaugesOverlayArtworkMixin"

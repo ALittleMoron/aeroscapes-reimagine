@@ -21,6 +21,7 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.SimpleContainer;
@@ -215,9 +216,15 @@ public final class WaystoneFeedbackRegression {
     }
     var hidden =
         TagKey.create(Registries.ITEM, ResourceLocation.parse("c:hidden_from_recipe_viewers"));
+    var unavailable =
+        TagKey.create(
+            Registries.ITEM,
+            ResourceLocation.parse("aeroscapes_reimagine:unavailable_in_survival"));
     verifyCreativeTabs(level);
     for (var item : List.of(ModItems.epitaph, ModItems.dormantShard, ModItems.twinboundFeather)) {
-      require(new ItemStack(item).is(hidden), "Recipe viewer item is visible");
+      var stack = new ItemStack(item);
+      require(stack.is(unavailable), "Disabled route item has no unavailable status");
+      require(!stack.is(hidden), "Disabled route item cannot appear in EMI");
     }
     BlockPos feet = level.getSharedSpawnPos().offset(16, 40, 16);
     BlockPos markerPosition = feet.above();
@@ -247,8 +254,12 @@ public final class WaystoneFeedbackRegression {
           "Control marker remains registered");
       player.getInventory().setItem(0, new ItemStack(ModItems.epitaph));
       level.getGameRules().getRule(GameRules.RULE_KEEPINVENTORY).set(true, level.getServer());
-      player.hurt(player.damageSources().genericKill(), Float.MAX_VALUE);
-      require(player.isDeadOrDying(), "The disabled memorial guard must not cancel death");
+      var deaths = Stats.CUSTOM.get(Stats.DEATHS);
+      int previousDeaths = player.getStats().getValue(deaths);
+      player.die(player.damageSources().genericKill());
+      require(
+          player.getStats().getValue(deaths) == previousDeaths + 1,
+          "The disabled memorial guard must not cancel death");
       require(
           player.getInventory().getItem(0).is(ModItems.epitaph)
               && player.getInventory().getItem(0).getCount() == 1,

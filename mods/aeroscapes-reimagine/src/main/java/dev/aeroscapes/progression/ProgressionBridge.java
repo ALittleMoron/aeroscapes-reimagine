@@ -19,6 +19,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.puffish.skillsmod.SkillsMod;
 
 /**
@@ -36,7 +37,7 @@ public final class ProgressionBridge {
   public static final int LEVELS_PER_POINT = 5;
   public static final int CLASS_PRACTICE_MAX_LEVEL = 50;
   public static final int COMBAT_POINT_CAP = 21;
-  public static final int RANGER_POINT_CAP = 47;
+  public static final int RANGER_POINT_CAP = 48;
   public static final String COMBAT_CATEGORY = "aeroscapes_reimagine:combat";
   public static final String RANGER_CATEGORY = "aeroscapes_reimagine:ranger";
   public static final String MAGIC_CATEGORY = "aeroscapes_reimagine:magic";
@@ -83,13 +84,13 @@ public final class ProgressionBridge {
     setIdentityPoints(player, MAGIC, magicGrants);
     int studied =
         SkillsMod.getInstance().getPoints(player, MAGIC, TalentRefunds.STUDY_SOURCE).orElse(0);
-    setPoints(player, MAGIC_CATEGORY, practicePoints(player, "magic", magicGrants + studied));
+    setPoints(player, MAGIC, practicePoints(player, "magic", magicGrants + studied));
     RefundPenalty.sync(player, WARRIOR_PRACTICE);
     RefundPenalty.sync(player, RANGER_PRACTICE);
     RefundPenalty.sync(player, "magic");
     setPoints(
         player,
-        SurvivalProgression.CATEGORY.toString(),
+        SurvivalProgression.CATEGORY,
         SurvivalProgression.pointsAtLevel(
             levels.getOrDefault(SurvivalProgression.SKILL, 0L),
             SurvivalProgression.legacyCredit(player)));
@@ -100,7 +101,7 @@ public final class ProgressionBridge {
       setIdentityPoints(player, tree.category(), grants);
       setPoints(
           player,
-          tree.category().toString(),
+          tree.category(),
           Math.min(tree.cap() - grants, tree.earned(levels.getOrDefault(skill, 0L), false)));
       RefundPenalty.sync(player, skill);
     }
@@ -117,9 +118,7 @@ public final class ProgressionBridge {
       skills.setPoints(player, category, SUBCLASS_CREDIT, 0, true);
     setIdentityPoints(player, category, grants);
     setPoints(
-        player,
-        category.toString(),
-        classPoints(levels.getOrDefault(category.getPath(), 0L), cap, grants));
+        player, category, classPoints(levels.getOrDefault(category.getPath(), 0L), cap, grants));
   }
 
   private static void setIdentityPoints(ServerPlayer player, ResourceLocation category, int count) {
@@ -150,16 +149,63 @@ public final class ProgressionBridge {
           MagicPractice.credit(player), MagicTalents.pointCap() - freeGrantCost);
     }
     long level = APIUtils.getAllLevels(player).getOrDefault(pool, 0L);
-    if (pool.equals(WARRIOR_PRACTICE)) return classPoints(level, COMBAT_POINT_CAP, freeGrantCost);
-    if (pool.equals(RANGER_PRACTICE)) return classPoints(level, RANGER_POINT_CAP, freeGrantCost);
-    if (pool.equals(SurvivalProgression.SKILL))
-      return SurvivalProgression.pointsAtLevel(level, SurvivalProgression.legacyCredit(player));
-    var bank = ProfessionDiscipline.bySkill(pool).orElseThrow();
-    return Math.min(bank.cap() - freeGrantCost, bank.earned(level, false));
+    return levelPoints(player, pool, level, freeGrantCost);
   }
 
   private static int classPoints(long practiceLevel, int cap, int freeGrantCost) {
     return Math.min(cap - freeGrantCost, classPracticePoints(practiceLevel, cap));
+  }
+
+  public static boolean hasPracticeNotice(String skill) {
+    return WARRIOR_PRACTICE.equals(skill)
+        || RANGER_PRACTICE.equals(skill)
+        || "magic".equals(skill)
+        || SurvivalProgression.SKILL.equals(skill)
+        || ProfessionDiscipline.bySkill(skill).isPresent();
+  }
+
+  public static void practiceLevelEarned(
+      ServerPlayer player, String skill, long previousLevel, long level) {
+    if (level <= previousLevel
+        || "magic".equals(skill)
+        || !hasPracticeNotice(skill)
+        || !categoriesAvailable()) return;
+    var category = ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", skill);
+    int grants =
+        SkillsMod.getInstance()
+            .getPoints(player, category, TalentRefunds.IDENTITY_SOURCE)
+            .orElse(0);
+    int earned =
+        levelPoints(player, skill, level, grants)
+            - levelPoints(player, skill, previousLevel, grants);
+    sendPracticeNotice(player, skill, level, earned);
+  }
+
+  public static void magicPracticeEarned(ServerPlayer player, long previous, long credit) {
+    if (!categoriesAvailable()) return;
+    var skills = SkillsMod.getInstance();
+    int cap =
+        MagicTalents.pointCap()
+            - skills.getPoints(player, MAGIC, TalentRefunds.IDENTITY_SOURCE).orElse(0)
+            - skills.getPoints(player, MAGIC, TalentRefunds.STUDY_SOURCE).orElse(0);
+    int earned =
+        MagicPracticeProgress.points(credit, cap) - MagicPracticeProgress.points(previous, cap);
+    sendPracticeNotice(player, "magic", MagicPracticeProgress.level(credit), earned);
+  }
+
+  private static int levelPoints(ServerPlayer player, String skill, long level, int grants) {
+    if (WARRIOR_PRACTICE.equals(skill)) return classPoints(level, COMBAT_POINT_CAP, grants);
+    if (RANGER_PRACTICE.equals(skill)) return classPoints(level, RANGER_POINT_CAP, grants);
+    if (SurvivalProgression.SKILL.equals(skill))
+      return SurvivalProgression.pointsAtLevel(level, SurvivalProgression.legacyCredit(player));
+    var tree = ProfessionDiscipline.bySkill(skill).orElseThrow();
+    return Math.min(tree.cap() - grants, tree.earned(level, false));
+  }
+
+  private static void sendPracticeNotice(
+      ServerPlayer player, String skill, long level, int earned) {
+    if (earned > 0 && player.connection != null)
+      PacketDistributor.sendToPlayer(player, new SkillPointNoticePayload(skill, level, earned));
   }
 
   public static long nextMagicPointXp(ServerPlayer player, long magicCredit) {
@@ -179,13 +225,15 @@ public final class ProgressionBridge {
     return run(player, "puffish_skills points get @s " + category + " " + POINT_SOURCE);
   }
 
-  private static void setPoints(ServerPlayer player, String category, int count) {
-    try {
-      if (storedPoints(player, category) == count) return;
-      run(player, "puffish_skills points set @s " + category + " " + count + " " + POINT_SOURCE);
-    } catch (CommandSyntaxException exception) {
-      throw new IllegalStateException("Talent category " + category + " is unavailable", exception);
-    }
+  private static void setPoints(ServerPlayer player, ResourceLocation category, int count) {
+    var skills = SkillsMod.getInstance();
+    int stored =
+        skills
+            .getPoints(player, category, PRACTICE_POINTS)
+            .orElseThrow(
+                () -> new IllegalStateException("Talent category " + category + " is unavailable"));
+    // The practice HUD owns award feedback. Silent writes still synchronize the native tree.
+    if (stored != count) skills.setPoints(player, category, PRACTICE_POINTS, count, true);
   }
 
   private static int run(ServerPlayer player, String command) throws CommandSyntaxException {

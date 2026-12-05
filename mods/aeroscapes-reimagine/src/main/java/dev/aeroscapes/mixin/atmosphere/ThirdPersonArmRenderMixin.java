@@ -56,7 +56,8 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       if (entity instanceof AbstractClientPlayer player
           && model instanceof PlayerModel<?> playerModel) {
         ThirdPersonArmPose.usedCarryPose(player, playerModel);
-        if (PharaohScepterPresentation.arm(player) != null)
+        ThirdPersonArmPose.usedScythePose(player, playerModel);
+        if (ThirdPersonArmPose.needsVanillaActionPose(player))
           ThirdPersonArmPose.usedNativePose(player, playerModel, false);
       }
     }
@@ -98,7 +99,8 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
       var arm =
           nativeCombatAttack || attackWeight > 0
               ? player.getMainArm()
-              : ThirdPersonArmPose.drinkingArm(player);
+              : ThirdPersonArmPose.staffSwingArm(player, delta);
+      if (arm == null) arm = ThirdPersonArmPose.drinkingArm(player);
       if (arm != null) {
         ThirdPersonArmPose.render(
             player,
@@ -107,6 +109,11 @@ abstract class ThirdPersonArmRenderMixin<T extends LivingEntity> {
             nativeCombatAttack,
             delta,
             () -> original.call(entity, yaw, delta, pose, buffers, light));
+        return;
+      }
+      if (BetterCombatThirdPerson.scytheReady(player, delta)) {
+        ThirdPersonArmPose.renderScythe(
+            player, delta, () -> original.call(entity, yaw, delta, pose, buffers, light));
         return;
       }
     }

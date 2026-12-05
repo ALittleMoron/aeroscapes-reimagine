@@ -17,6 +17,7 @@ final class CreateEquipmentModels {
       List.of(
           "body", "edge", "paper", "metal", "dark", "feather", "shaft", "rope", "label", "backing",
           "grit", "honey");
+  private static final String DIAMOND_SANDPAPER = "createaddition:diamond_grit_sandpaper";
   private static final String DIRECTORY = "aeroscapes_reimagine:models/item/create_equipment/";
 
   private CreateEquipmentModels() {}
@@ -26,12 +27,17 @@ final class CreateEquipmentModels {
         || List.of(
                 "create:sand_paper",
                 "create:red_sand_paper",
+                DIAMOND_SANDPAPER,
                 "create:schematic_and_quill",
                 "create:super_glue",
                 "simulated:honey_glue",
                 "simulated:rope_coupling",
                 "create_aeronautics_throwable_rope_connector:throwable_rope_connector")
             .contains(id);
+  }
+
+  private static boolean isSandpaper(String id) {
+    return id.endsWith("sand_paper") || id.equals(DIAMOND_SANDPAPER);
   }
 
   static JsonObject model(String id, JsonObject original) {
@@ -47,13 +53,13 @@ final class CreateEquipmentModels {
     JsonObject display =
         JsonParser.parseString(
                 """
-        {
-          "firstperson_righthand":{"rotation":[-25,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
-          "firstperson_lefthand":{"rotation":[-25,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
-          "thirdperson_righthand":{"rotation":[0,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
-          "thirdperson_lefthand":{"rotation":[0,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]}
-        }
-        """)
+                {
+                  "firstperson_righthand":{"rotation":[-25,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
+                  "firstperson_lefthand":{"rotation":[-25,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
+                  "thirdperson_righthand":{"rotation":[0,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]},
+                  "thirdperson_lefthand":{"rotation":[0,0,0],"translation":[0,3,1],"scale":[0.55,0.55,0.55]}
+                }
+                """)
             .getAsJsonObject();
     if (id.endsWith("glue")) {
       for (var hand : display.entrySet()) {
@@ -63,7 +69,7 @@ final class CreateEquipmentModels {
         transform.add("scale", JsonParser.parseString("[0.65,0.65,0.65]"));
       }
     }
-    if (id.endsWith("sand_paper") || id.equals("simulated:rope_coupling"))
+    if (isSandpaper(id) || id.equals("simulated:rope_coupling"))
       for (var hand : display.entrySet())
         hand.getValue().getAsJsonObject().add("translation", JsonParser.parseString("[0,2,1]"));
     if (id.endsWith("throwable_rope_connector")) {
@@ -105,7 +111,7 @@ final class CreateEquipmentModels {
             .append("\n\n");
       }
       if (id.startsWith("create:clipboard")) clipboard(mesh, id);
-      else if (id.endsWith("sand_paper")) sandpaper(mesh);
+      else if (isSandpaper(id)) sandpaper(mesh);
       else if (id.endsWith("schematic_and_quill")) schematic(mesh);
       else if (id.endsWith("glue")) glue(mesh, id);
       else if (id.endsWith("rope_coupling")) coupling(mesh);
@@ -178,8 +184,14 @@ final class CreateEquipmentModels {
       case "feather", "label" -> id.endsWith("super_glue") ? 0xA4D947 : 0xE6E6DF;
       case "shaft" -> 0x3F392D;
       case "rope" -> id.endsWith("rope_coupling") ? 0x8A5B28 : 0xE2A744;
-      case "backing" -> id.endsWith("red_sand_paper") ? 0xA1623E : 0xBAAC83;
-      case "grit" -> id.endsWith("red_sand_paper") ? 0xD88D55 : 0xE4D8AB;
+      case "backing" ->
+          id.equals(DIAMOND_SANDPAPER)
+              ? 0x11727A
+              : id.endsWith("red_sand_paper") ? 0xA1623E : 0xBAAC83;
+      case "grit" ->
+          id.equals(DIAMOND_SANDPAPER)
+              ? 0x4AEDD9
+              : id.endsWith("red_sand_paper") ? 0xD88D55 : 0xE4D8AB;
       case "honey" -> 0xF5C34B;
       default -> throw new IllegalArgumentException(material);
     };

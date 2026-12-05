@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "aeronautics:levitite_blend_bucket",
+    "betterend:bucket_cubozoa",
+    "betterend:bucket_end_fish",
     "createbigcannons:molten_bronze_bucket",
     "createbigcannons:molten_cast_iron_bucket",
     "createbigcannons:molten_nethersteel_bucket",

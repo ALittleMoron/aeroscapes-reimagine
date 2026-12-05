@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.NeoForge;
@@ -49,6 +50,7 @@ public final class Tailoring {
     if (!ModList.get().isLoaded("weaversparadise")) return;
     bus.addListener(TailoringNetwork::register);
     NeoForge.EVENT_BUS.addListener(Tailoring::tick);
+    NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, WeaversTemperature::scopeHeadModifiers);
     TailoringSupplies.register();
   }
 

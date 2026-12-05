@@ -1,0 +1,42 @@
+{
+  "name": "Рубашки",
+  "icon": "weaversparadise:shirt_cotton",
+  "category": "weaversparadise:clothing_items",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Надевайте рубашки и свитеры в ячейку «Одежда для верха» в Curios. Для рецептов нужны $(l:weaversparadise:getting_started/advanced_materials)основы и рукава$(/l)."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:shirt_cotton",
+      "text": "Рецепт на следующей странице.",
+      "title": "Хлопковая рубашка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/shirt_cotton_recipe",
+      "text": "Рецепт и применение вещи можно посмотреть в EMI."
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:shirt_silk",
+      "text": "Рецепт на следующей странице.",
+      "title": "Шёлковая рубашка"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/shirt_silk_recipe"
+    },
+    {
+      "type": "patchouli:spotlight",
+      "item": "weaversparadise:sweater_wool",
+      "text": "Рецепт на следующей странице.",
+      "title": "Шерстяной свитер"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:quality/clothing/craft/sweater_wool_recipe"
+    }
+  ]
+}

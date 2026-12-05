@@ -1,5 +1,6 @@
 package dev.aeroscapes.magic;
 
+import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.RefundPenalty;
 import dev.aeroscapes.races.RaceTraits;
 import harmonised.pmmo.api.APIUtils;
@@ -99,6 +100,7 @@ public final class MagicPractice {
     state.putLong("credit", current + gained);
     project(player, state);
     if (gained > 0 && player.connection != null) {
+      ProgressionBridge.magicPracticeEarned(player, current, current + gained);
       PacketDistributor.sendToPlayer(player, new AbilityNetwork.PracticeGain(gained));
     }
   }

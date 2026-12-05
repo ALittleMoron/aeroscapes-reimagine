@@ -12,6 +12,7 @@
     "AspectBrewingPracticeMixin",
     "AspectCauldronBatchMixin"
   ],
+  "client": ["AspectCauldronJadeConfigMixin", "AspectGuideModelMixin"],
   "injectors": {
     "defaultRequire": 1
   },

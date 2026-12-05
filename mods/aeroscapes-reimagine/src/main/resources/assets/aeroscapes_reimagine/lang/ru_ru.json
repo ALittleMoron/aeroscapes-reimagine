@@ -1,4 +1,8 @@
 {
+  "item.aeroscapes_reimagine.smoke_arrow": "Дымовая стрела",
+  "item.aeroscapes_reimagine.smoke_arrow.tooltip": "Требуется талант «Дымовая стрела». Возьмите стрелу в свободную руку, а лук в другую.",
+  "aeroscapes_reimagine.smoke_arrow.talent_required": "Изучите талант «Дымовая стрела» в разделе «Рейнджер» → «Стрельба».",
+  "aeroscapes_reimagine.progression.practice_notice": "%1$s  •  Ур. %2$s  •  +%3$s очк. практики",
   "aeroscapes_reimagine.forging.emi.anvil": "Требуется наковальня:",
   "aeroscapes_reimagine.forging.emi.tier.stone": "каменная",
   "aeroscapes_reimagine.forging.emi.tier.iron": "железная",

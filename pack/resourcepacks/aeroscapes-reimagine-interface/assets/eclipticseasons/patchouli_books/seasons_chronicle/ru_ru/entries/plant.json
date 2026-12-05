@@ -1,0 +1,111 @@
+{
+  "name": "06 - Земледелие",
+  "icon": "eclipticseasons:calendar",
+  "category": "eclipticseasons:core",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Сезон и влажность влияют на рост посевов.$(br)$(br)Обычно влажность умеренная и подходит большинству культур. Достаточно выбрать сезон посева.$(br)$(br)Так подсказывает природа."
+    },
+    {
+      "type": "patchouli:multiblock",
+      "name": "Теплица",
+      "multiblock": {
+        "pattern": [
+          [
+            "GGGGG",
+            "GGGGG",
+            "GGGGG",
+            "GGGGG",
+            "GGGGG"
+          ],
+          [
+            "GGGGG",
+            "G   G",
+            "G O G",
+            "G   G",
+            "GGGGG"
+          ],
+          [
+            "GGGGG",
+            "G   G",
+            "G   G",
+            "G  PG",
+            "GGSGG"
+          ],
+          [
+            "GGGGG",
+            "GWWWG",
+            "GWWWG",
+            "GWWWG",
+            "GGRGG"
+          ],
+          [
+            "DDDDD",
+            "DFFFD",
+            "DF0FD",
+            "DFFFD",
+            "DDDDD"
+          ]
+        ],
+        "mapping": {
+          "0": "minecraft:farmland",
+          "G": "minecraft:glass",
+          "F": "minecraft:farmland",
+          "D": "minecraft:grass_block",
+          "R": "minecraft:oak_door[half=lower,open=false]",
+          "S": "minecraft:oak_door[half=upper,open=false]",
+          "W": "minecraft:wheat[age=6]",
+          "O": "eclipticseasons:spring_greenhouse_core",
+          "P": "eclipticseasons:block_in_wooden_grate_block[waterlogged=false]{inner_block:\"minecraft:wet_sponge\",time:0}",
+          "Q": "minecraft:campfire"
+        }
+      },
+      "text": "Для посева вне сезона нужна теплица."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Как построить теплицу",
+      "text": "Огородите и накройте грядки стеклом или другим светопроницаемым материалом.$(br)$(br)Ядро выбирают под культуру. Для пшеницы годится весеннее или летнее.$(br)$(br)Ядро делают из эссенции. Вставьте его правой кнопкой, выньте в приседе."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Тепличные эссенции дают за достижения, задания и ритуал с сезонным молитвенным свитком. В сборках сверяйтесь с заданиями.$(br)$(br)Для коррекции влажности поставьте рядом подходящие блоки. Они есть в JEI.$(br)$(br)Детектор роста проверит условия в теплице."
+    },
+    {
+      "type": "patchouli:text",
+      "title": "Сезоны и животные",
+      "text": "$(o)Правила ниже необязательны.$()$(br)$(br)Время размножения зависит от $(l:region)региона$(). Доить коров можно лишь в этот сезон.$(br)$(br)Пчёлы собирают нектар весной. Зимой они в ульях.$(br)$(br)Вне лета и в непогоду клёв слабее."
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Контейнер и свиток",
+      "recipe": "eclipticseasons:greenhouse_core_container",
+      "recipe2": "eclipticseasons:seasonal_prayer_scroll"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Ядра весны и лета",
+      "recipe": "eclipticseasons:spring_greenhouse_core",
+      "recipe2": "eclipticseasons:summer_greenhouse_core"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Ядра осени и зимы",
+      "recipe": "eclipticseasons:autumn_greenhouse_core",
+      "recipe2": "eclipticseasons:winter_greenhouse_core"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Гигрометр и бак",
+      "recipe": "eclipticseasons:hygrometer",
+      "recipe2": "eclipticseasons:humidity_tank"
+    },
+    {
+      "type": "patchouli:crafting",
+      "title": "Осушитель и датчик",
+      "recipe": "eclipticseasons:dehumidifier",
+      "recipe2": "eclipticseasons:growth_detector"
+    }
+  ]
+}

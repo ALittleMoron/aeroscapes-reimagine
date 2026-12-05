@@ -6,9 +6,11 @@
   "mixins": [
     "BeeGoalRandomMixin",
     "BclibFreshWorldMixin",
+    "WoverIslandPresetTagsMixin",
     "McaVillagerCureMixin",
     "McaSpawnQueueMixin",
     "TownsteadDedicatedServerMixin",
+    "SupplementariesTooltipSideMixin",
     "LandingKeeperMobMixin",
     "StaffOfLifeReforgeMixin",
     "ScarfItemEquipMixin",
@@ -41,6 +43,8 @@
     "BiomeFillOrderMixin",
     "SableLevelAcceleratorAccess",
     "SableServerOffsetMixin",
+    "sable.SableTrackingOrderMixin",
+    "CorpseDeathPlacementMixin",
     "ChunkAwaitDiagnosticsMixin",
     "ChunkSenderDiagnosticsAccess",
     "BasinAnimalSpawnMixin",
@@ -74,7 +78,7 @@
     "EnchantingTableMenuLockMixin",
     "VillageStartingLandingMixin"
   ],
-  "client": ["WorldCreationIslandMixin"],
+  "client": ["WorldCreationIslandMixin", "GeckoLibAnimationFileMixin"],
   "injectors": {
     "defaultRequire": 1
   }

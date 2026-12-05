@@ -72,6 +72,18 @@ A corrective push can keep the same target and accumulated notes: the queue skip
 the failed predecessor and processes the successful correction. Preserve the
 number in the final merge/squash title as well as the PR title.
 
+### Full client ZIP
+
+[`metadata/release-client-zip.toml`](../../metadata/release-client-zip.toml)
+selects release versions that include a complete client ZIP alongside the
+`.mrpack`. The `versions` list includes 1.0.0.
+
+`make build-release-client-zip` runs on the checked main push. For a selected
+version, the publisher retrieves both artifacts from the same successful run attempt,
+checks the full ZIP against the archived commit and verifies the ZIP and SHA-256
+on the draft before making the release immutable. See the [installation guide](../../docs/en/install.md#install-from-the-full-zip)
+for the player procedure.
+
 ### One-time setup
 
 All switches default to off. Follow the project's
@@ -195,6 +207,34 @@ preflight is not a completed unattended CurseForge publisher. It consumes no
 CurseForge token and cannot affect GitHub, Modrinth or Pages. Its optional workflow
 requires `CURSEFORGE_PROJECT_ID` only when explicitly enabled.
 
+### Local client ZIPs
+
+Use the current checkout's pinned files to build a complete client game directory
+or an importable CurseForge profile for local use.
+
+```sh
+uv run --locked --project tools/pack aeroscapes-pack local-client-zip \
+  --output .runtime/aeroscapes-game-directory-local.zip
+uv run --locked --project tools/pack aeroscapes-pack local-client-zip \
+  --format curseforge --output .runtime/aeroscapes-curseforge-local.zip
+```
+
+For a game-directory ZIP, extract it into a new folder. In the Minecraft launcher,
+select that folder as the game directory of a separate installation with the pack's
+exact Minecraft and NeoForge versions, and select Java 25. For the CurseForge ZIP,
+use **Import → Import Profile .zip** and select Java 25 for the resulting profile.
+CurseForge may ask whether to include the ZIP's embedded files. They are required
+to install the complete local profile.
+
+For repeated import checks, keep a configured disposable CurseForge modding
+folder and import into a fresh profile. In guest setup, select the Mojang
+launcher option to reach the import menu without linking a Microsoft account.
+
+Both formats include verified client dependencies and pack overrides. Minecraft,
+NeoForge, Java, accounts and saves are supplied separately. Confirm redistribution
+rights for embedded files before sharing an archive publicly. Use the separate
+reviewed channel export for CurseForge project submission.
+
 ## Client integration tests
 
 The client test mod runs the actual Minecraft client. It selects live widgets
@@ -216,6 +256,11 @@ folder names with `<fixture>.world` entries in `fixtures.properties`. Scenario
 classes own the remaining properties and their expectations. Use a bootstrapped
 character with survival inventory and command permission in each save. Keep a
 pristine template for repeat runs.
+
+Use a disposable copy of the NeoForge launcher libraries for tests if Modrinth
+App can be installing or repairing the same loader. It can replace the remapped
+Minecraft client JAR during bootstrap. With shared libraries, start the test
+after the launcher finishes the installation or repair.
 
 ```sh
 uv run --locked --project tools/pack aeroscapes-client-test \

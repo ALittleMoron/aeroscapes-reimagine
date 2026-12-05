@@ -1,0 +1,22 @@
+{
+  "name": "Покраска",
+  "icon": "weaversparadise:dyeing_barrel",
+  "category": "weaversparadise:dyemaking",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:misc/dyeing_barrel_recipe",
+      "text": "Откройте покрасочную бочку. Положите окрашиваемую вещь и бутылочку красителя. Если у вещи несколько окрашиваемых деталей, может пригодиться вторая бутылочка."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "weaversparadise:stencil/stencil_recipe",
+      "text": "Вырежьте узор из обычного трафарета на камнерезе. Готовый трафарет позволяет нанести два красителя на одну деталь в покрасочной бочке."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Смешайте цвета на $(l:weaversparadise:dyemaking/learning_the_basics)станции изготовления красителей$(/l). В покрасочной бочке проверьте узор и цвета на образце, прежде чем забрать вещь."
+    }
+  ]
+}
