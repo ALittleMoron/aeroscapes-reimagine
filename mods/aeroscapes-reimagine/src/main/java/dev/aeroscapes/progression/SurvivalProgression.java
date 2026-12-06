@@ -18,7 +18,6 @@ public final class SurvivalProgression {
   private static final int FIRST_MASTERY_LEVEL = 47;
   public static final int MAX_LEVEL = 50;
   private static final String LEGACY_CREDIT = "aeroscapes_reimagine_survival_legacy_credit";
-  private static final ThreadLocal<ServerPlayer> DISCOVERY = new ThreadLocal<>();
 
   private SurvivalProgression() {}
 
@@ -42,36 +41,6 @@ public final class SurvivalProgression {
         && original.getPersistentData().contains(LEGACY_CREDIT, Tag.TAG_INT)) {
       setLegacyCredit(player, legacyCredit(original));
     }
-  }
-
-  public static boolean canAwardDiscovery(ServerPlayer player) {
-    return available(player) && xpToCap(player) > 0;
-  }
-
-  public static boolean awardDiscovery(ServerPlayer player, long amount) {
-    if (amount <= 0 || !available(player)) return false;
-    long remaining = xpToCap(player);
-    if (remaining == 0) return false;
-    long priorLevel = APIUtils.getLevel(SKILL, player);
-    long priorXp = APIUtils.getXp(SKILL, player);
-    var previous = DISCOVERY.get();
-    DISCOVERY.set(player);
-    try {
-      APIUtils.addXp(SKILL, player, Math.min(amount, remaining));
-    } finally {
-      if (previous == null) DISCOVERY.remove();
-      else DISCOVERY.set(previous);
-    }
-    if (priorLevel == APIUtils.getLevel(SKILL, player)
-        && priorXp == APIUtils.getXp(SKILL, player)) {
-      return false;
-    }
-    ProgressionBridge.refresh(player);
-    return true;
-  }
-
-  static boolean awardingDiscovery(ServerPlayer player) {
-    return DISCOVERY.get() == player;
   }
 
   public static void awardPractice(ServerPlayer player, long amount) {

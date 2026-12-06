@@ -1,0 +1,103 @@
+{
+  "parent": "aeroscapes_reimagine:item/stone_bucket",
+  "textures": {"water": "minecraft:block/packed_ice"},
+  "elements": [
+    {
+      "from": [4, 2, 4],
+      "to": [12, 4, 12],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [3, 4, 3],
+      "to": [13, 6, 13],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [2, 6, 2],
+      "to": [14, 13, 4],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [2, 6, 12],
+      "to": [14, 13, 14],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [2, 6, 4],
+      "to": [4, 13, 12],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [12, 6, 4],
+      "to": [14, 13, 12],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "west": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [0, 10, 6],
+      "to": [2, 13, 10],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "west": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [14, 10, 6],
+      "to": [16, 13, 10],
+      "faces": {
+        "down": {"texture": "#stone"},
+        "up": {"texture": "#stone"},
+        "north": {"texture": "#stone"},
+        "south": {"texture": "#stone"},
+        "east": {"texture": "#stone"}
+      }
+    },
+    {
+      "from": [4, 10, 4],
+      "to": [12, 11, 12],
+      "faces": {
+        "up": {"texture": "#water"}
+      }
+    }
+  ]
+}

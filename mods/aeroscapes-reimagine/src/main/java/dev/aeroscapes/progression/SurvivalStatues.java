@@ -13,9 +13,6 @@ import tictim.paraglider.config.FeatureCfg;
 
 @EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class SurvivalStatues {
-  public static final long DISCOVERY_XP = 160;
-  public static final String EXCHANGE_TAG = "aeroscapes_survival_experience";
-  public static final String CEILING_REASON = "aeroscapes_survival_ceiling";
   private static final String MIGRATED = "aeroscapes_reimagine_converted_vessels";
 
   private record RetiredTooltip(String nativeKey, String key) {}

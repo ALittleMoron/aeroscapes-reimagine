@@ -523,6 +523,10 @@ public final class ShipProgressionRegression {
             new String[] {"minecraft:copper_ore", "minecraft:wooden_pickaxe"},
             new String[] {"minecraft:iron_ore", "minecraft:stone_pickaxe"},
             new String[] {"minecraft:deepslate_iron_ore", "minecraft:stone_pickaxe"},
+            new String[] {"natures_spirit:chert_iron_ore", "minecraft:stone_pickaxe"},
+            new String[] {"aeroscapes_reimagine:blackstone_iron_ore", "minecraft:stone_pickaxe"},
+            new String[] {"irons_spellbooks:mithril_ore", "overgeared:copper_pickaxe"},
+            new String[] {"irons_spellbooks:deepslate_mithril_ore", "overgeared:steel_pickaxe"},
             new String[] {"create:zinc_ore", "overgeared:copper_pickaxe"},
             new String[] {"minecraft:redstone_ore", "overgeared:copper_pickaxe"})) {
       var state = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(gate[0])).defaultBlockState();
@@ -536,6 +540,24 @@ public final class ShipProgressionRegression {
             new String[] {"minecraft:iron_ore", "minecraft:raw_iron", "overgeared:copper_pickaxe"},
             new String[] {
               "minecraft:deepslate_iron_ore", "minecraft:raw_iron", "overgeared:copper_pickaxe"
+            },
+            new String[] {
+              "natures_spirit:chert_iron_ore", "minecraft:raw_iron", "overgeared:copper_pickaxe"
+            },
+            new String[] {
+              "aeroscapes_reimagine:blackstone_iron_ore",
+              "minecraft:raw_iron",
+              "overgeared:copper_pickaxe"
+            },
+            new String[] {
+              "irons_spellbooks:mithril_ore",
+              "irons_spellbooks:raw_mithril",
+              "minecraft:netherite_pickaxe"
+            },
+            new String[] {
+              "irons_spellbooks:deepslate_mithril_ore",
+              "irons_spellbooks:raw_mithril",
+              "minecraft:netherite_pickaxe"
             },
             new String[] {
               "minecraft:copper_ore", "minecraft:raw_copper", "minecraft:stone_pickaxe"

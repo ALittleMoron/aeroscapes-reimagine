@@ -309,7 +309,6 @@ final class SurvivalTalentRegression {
           player.getAttributeValue(Attributes.ATTACK_DAMAGE),
           originalAttackDamage,
           "Strength is scoped to direct melee, outside the generic damage attribute");
-      require(!SurvivalProgression.canAwardDiscovery(player), "Statues respect the point ceiling");
     } finally {
       attacker.discard();
     }

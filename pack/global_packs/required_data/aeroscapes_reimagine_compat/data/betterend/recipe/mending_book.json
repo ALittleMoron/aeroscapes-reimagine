@@ -1,0 +1,62 @@
+{
+  "type": "betterend:infusion",
+  "catalysts": {
+    "east": {
+      "item": {
+        "item": "minecraft:experience_bottle"
+      }
+    },
+    "north": {
+      "item": {
+        "item": "betterend:enchanted_petal"
+      }
+    },
+    "north_east": {
+      "item": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "north_west": {
+      "item": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "south": {
+      "item": {
+        "item": "overgeared:iron_smithing_anvil"
+      }
+    },
+    "south_east": {
+      "item": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "south_west": {
+      "item": {
+        "item": "minecraft:lapis_lazuli"
+      }
+    },
+    "west": {
+      "item": {
+        "item": "minecraft:experience_bottle"
+      }
+    }
+  },
+  "group": "enchantment",
+  "input": {
+    "item": {
+      "item": "minecraft:book"
+    }
+  },
+  "result": {
+    "item": "minecraft:enchanted_book",
+    "nbt": {
+      "minecraft:stored_enchantments": {
+        "levels": {
+          "minecraft:mending": 1
+        }
+      }
+    }
+  },
+  "time": 375
+}

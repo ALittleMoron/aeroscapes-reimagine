@@ -73,7 +73,7 @@
   "book.aeroscapes_reimagine.field_guide.island.bottles.name": "Craft bottles",
   "book.aeroscapes_reimagine.field_guide.island.bottles.text": "At the workbench, place three glass in a V: left and right on one row, center on the row below.",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.name": "Purify drinking water",
-  "book.aeroscapes_reimagine.field_guide.island.clean_water.text": "Fill a glass bottle or stone cup by using it on a water source. If you have no glass, knap a cup from stone. Heat the full cup in a furnace to purify the water. Each cup holds one drink and breaks when you finish it. Cups stack up to three.",
+  "book.aeroscapes_reimagine.field_guide.island.clean_water.text": "Fill a glass bottle or stone cup at a water source. To knap a cup, hold a rock in each hand, right-click the air and leave the outer cells of the first row and all cells of the second. Heat the filled cup in a furnace. For irrigation, leave both side columns and the bottom row to knap a bucket that breaks when you place its water.",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.title": "Knap a stone cup",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.text": "Hold a knappable rock in each hand and right-click the air. Chip away the centre cell of the top row and all three cells of the bottom row. Take the cup from the result slot.",
   "book.aeroscapes_reimagine.field_guide.island.chest.name": "Store a reserve at home",
@@ -165,7 +165,7 @@
   "book.aeroscapes_reimagine.field_guide.workshop.brass_casing.name": "Make a brass casing",
   "book.aeroscapes_reimagine.field_guide.workshop.brass_casing.text": "Turn your first brass into a casing for the ship's lift control. Strip a log with an axe, right-click it with a brass ingot and mine the casing.",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.name": "Set up a reforging anvil",
-  "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.text": "At an ordinary anvil, open the Reforging tab. Bring a fully repaired tool or piece of armor whose current quality you are ready to give up.",
+  "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.text": "At an iron Overgeared anvil, open the Reforging tab. Bring a fully repaired tool or piece of armor whose current quality you are ready to give up.",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge.name": "Reforge equipment",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge.text": "Check EMI for the material your gear takes. Put it on the left, the gear in the middle and lapis on the right. Reforging replaces the old quality immediately. The new one can be worse.",
   "book.aeroscapes_reimagine.field_guide.workshop.enchant_table.name": "Place an enchanting table",
@@ -179,7 +179,7 @@
   "book.aeroscapes_reimagine.field_guide.workshop.heat_crude_steel.name": "Reheat the crude steel",
   "book.aeroscapes_reimagine.field_guide.workshop.heat_crude_steel.text": "Reheat the crude steel in the blast furnace. Have your tongs ready to take it straight to the anvil while it is still hot enough to work.",
   "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.name": "Set up an iron smithing anvil",
-  "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.text": "Set up an iron smithing anvil to work steel. Crouch and right-click an ordinary iron anvil with the smithing hammer to convert it.",
+  "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.text": "Craft an iron Overgeared anvil from three iron blocks and four iron ingots. Use it to work steel, repair gear, rename items, apply enchantments or reforge equipment.",
   "book.aeroscapes_reimagine.field_guide.workshop.refine_steel.name": "Refine crude steel",
   "book.aeroscapes_reimagine.field_guide.workshop.refine_steel.text": "Work one hot piece of crude steel at a time on the iron smithing anvil. Three ordinary hammer hits turn it into a hot steel ingot. Make three ingots for the pickaxe head.",
   "book.aeroscapes_reimagine.field_guide.workshop.steel_talent.name": "Learn steel toolmaking",
@@ -408,5 +408,5 @@
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.0.text": "Talk to a keeper at a working landing for supplies. Crouch and interact to ask for directions. If the keeper knows a village with a safe approach, choose Add Waypoint to save a personal marker. You can edit it in Xaero’s map.",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.title": "Repair stock",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.text": "A repair keeper offers a paid request when the planks have sold out. Accept and hand in the request through the keeper’s quest menu.",
-  "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text": "Learn Iron Work Tools. On an Overgeared anvil, work three thallasium ingots. Make a Thallasium Anvil from three Thallasium Blocks and four more ingots. Put the worked metal and an Iron Hammer in the Thallasium Anvil, select the pickaxe head and take it. To make the hammer, forge four heated iron ingots into its head and attach two sticks. Find both stations and their recipes in EMI."
+  "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text": "Learn Iron Work Tools. Work three thallasium ingots on an Overgeared anvil. Open End forging there. Add the worked ingots, thallasium tooling and an Iron Hammer, then select the pickaxe head with the arrows."
 }

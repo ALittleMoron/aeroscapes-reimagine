@@ -73,7 +73,7 @@
   "book.aeroscapes_reimagine.field_guide.island.bottles.name": "Сделайте бутылочки",
   "book.aeroscapes_reimagine.field_guide.island.bottles.text": "Разложите три стекла на верстаке буквой V. В одном ряду по краям, в ряду ниже по центру.",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.name": "Очистите питьевую воду",
-  "book.aeroscapes_reimagine.field_guide.island.clean_water.text": "Наберите воду из источника в стеклянную бутылочку или каменную чашку, нажав ПКМ. Если стекла нет, выточите чашку из камня. Нагрейте полную чашку в печи, чтобы очистить воду. Чашка вмещает одну порцию и ломается после питья. Чашки складываются по три.",
+  "book.aeroscapes_reimagine.field_guide.island.clean_water.text": "Наберите воду из источника в стеклянную бутылочку или каменную чашку. Для чашки возьмите по камешку в каждую руку, нажмите ПКМ в воздух и оставьте края верхнего ряда и весь средний ряд. Нагрейте наполненную чашку в печи. Для полива оставьте обе боковые колонки и весь нижний ряд. Получится ведро, которое сломается, когда вы поставите воду.",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.title": "Выточите каменную чашку",
   "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.text": "Возьмите по камешку для обтёсывания в каждую руку и нажмите ПКМ в воздух. Уберите среднюю клетку верхнего ряда и весь нижний ряд. Заберите чашку из ячейки результата.",
   "book.aeroscapes_reimagine.field_guide.island.chest.name": "Оставьте запас дома",
@@ -165,7 +165,7 @@
   "book.aeroscapes_reimagine.field_guide.workshop.brass_casing.name": "Латунный корпус",
   "book.aeroscapes_reimagine.field_guide.workshop.brass_casing.text": "Пустите первую латунь на корпус для рычага подъёма. Обтешите бревно топором, нажмите по нему ПКМ латунным слитком и добудьте готовый корпус.",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.name": "Поставьте наковальню для перековки",
-  "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.text": "Откройте вкладку «Перековка» в обычной наковальне. Возьмите полностью исправный инструмент или доспех, с текущим качеством которого готовы расстаться.",
+  "book.aeroscapes_reimagine.field_guide.workshop.reforge_anvil.text": "Откройте вкладку «Перековка» на железной наковальне Overgeared. Возьмите полностью исправный инструмент или доспех, с текущим качеством которого готовы расстаться.",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge.name": "Перекуйте снаряжение",
   "book.aeroscapes_reimagine.field_guide.workshop.reforge.text": "Узнайте в EMI, какой материал нужен для вещи. Положите его слева, вещь в центре, а лазурит справа. Перековка сразу меняет качество, и оно может ухудшиться.",
   "book.aeroscapes_reimagine.field_guide.workshop.enchant_table.name": "Поставьте стол зачарований",
@@ -179,7 +179,7 @@
   "book.aeroscapes_reimagine.field_guide.workshop.heat_crude_steel.name": "Нагрейте черновую сталь",
   "book.aeroscapes_reimagine.field_guide.workshop.heat_crude_steel.text": "Разогрейте грубую сталь в плавильной печи. Приготовьте щипцы, чтобы сразу перенести её на наковальню и обработать, пока она горячая.",
   "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.name": "Сделайте железную кузнечную наковальню",
-  "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.text": "Для стали нужна железная кузнечная наковальня. Присядьте и нажмите ПКМ кузнечным молотом по обычной железной наковальне.",
+  "book.aeroscapes_reimagine.field_guide.workshop.iron_anvil.text": "Сделайте железную наковальню Overgeared из трёх железных блоков и четырёх слитков. На ней можно ковать сталь, ремонтировать и переименовывать предметы, наносить чары и перековывать снаряжение.",
   "book.aeroscapes_reimagine.field_guide.workshop.refine_steel.name": "Выкуйте сталь",
   "book.aeroscapes_reimagine.field_guide.workshop.refine_steel.text": "Обрабатывайте на железной кузнечной наковальне по одной горячей заготовке грубой стали. Три обычных удара молотом дадут горячий стальной слиток. Сделайте три слитка на оголовье кирки.",
   "book.aeroscapes_reimagine.field_guide.workshop.steel_talent.name": "Освойте ковку стали",
@@ -408,5 +408,5 @@
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.0.text": "Поговори со смотрителем действующей площадки, чтобы купить припасы. Присядь и взаимодействуй со смотрителем, чтобы спросить дорогу. Если он знает деревню с безопасным подлётом, нажми «Добавить метку». Её можно изменить на карте Xaero.",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.title": "Запас для ремонта",
   "book.aeroscapes_reimagine.field_guide.island.landing_keepers.1.text": "Когда доски распроданы, смотритель ремонтной площадки предлагает оплачиваемое поручение. Прими и сдай его через меню заданий смотрителя.",
-  "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text": "Изучите талант изготовления железных рабочих инструментов. На наковальне Overgeared проковайте три талласиевых слитка. Сделайте талласиевую наковальню из трёх талласиевых блоков и ещё четырёх слитков. Положите в неё прокованный металл и железный молот, выберите навершие кирки и заберите его. Для молота выкуйте боёк из четырёх разогретых железных слитков и прикрепите две палки. Рецепты обеих наковален есть в EMI."
+  "book.aeroscapes_reimagine.field_guide.workshop.end_equipment.forge_text": "Изучите талант изготовления железных рабочих инструментов. Прокуйте три талласиевых слитка. На той же наковальне откройте «Ковка Края». Положите слитки, талласиевую оснастку и железный молот. Стрелками выберите наконечник кирки."
 }

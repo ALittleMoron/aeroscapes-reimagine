@@ -15,6 +15,16 @@ status: available
 - Study Selective Breeding to pair eligible livestock with a Fertility Potion. Brushing gives Farming practice, and trained players improve the result.
 - Prepare warming broth and restorative soup with Cooking mastery. A heated Create mixer can make warming broth with an extra ingredient.
 
+### 1.1.1
+
+- Use the stone Overgeared anvil for forging and the iron one for forging, repairs and reforging. Use icon tabs to switch modes. Existing vanilla anvils convert to the Overgeared workshop.
+- Use End tooling and BetterEnd hammers at the Overgeared anvil for End recipes. Open End forging from the anvil and trade in existing BetterEnd anvils for their tooling.
+- All four iron ore variants require a copper pickaxe or better, and Jade shows the right minimum. Jade also shows steel for obsidian. Copper and steel pickaxes respect the netherite-tier requirement for mithril.
+- Forge FluidLogistics copper buckets from five copper ingots on a stone anvil.
+- Knap a disposable stone bucket to carry a water source to your crops.
+- Gain Farming experience for picking olives and walking with livestock following food held in either hand.
+- Remove Spirit Orbs from survival loot and retire their exchange for Survival experience.
+
 ## 1.0.0
 
 - Recover carried items at a reachable respawn point after falling into the void, or aboard the moving ship where you died.

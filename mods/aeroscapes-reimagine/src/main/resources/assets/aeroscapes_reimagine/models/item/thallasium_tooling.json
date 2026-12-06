@@ -1,0 +1,7 @@
+{
+  "parent": "aeroscapes_reimagine:item/end_forge_tooling",
+  "textures": {
+    "metal": "betterend:block/thallasium_block",
+    "seat": "betterend:block/thallasium_anvil_panel"
+  }
+}

@@ -18,7 +18,6 @@
     "HookReforgeTravelMixin",
     "HookReforgeItemMixin",
     "HookReforgeWearMixin",
-    "ParagliderSurvivalBargainMixin",
     "ParagliderLegacyVesselMixin"
   ],
   "client": [

@@ -49,6 +49,10 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "1.1.2+1.21.1",
               "neoforge",
               "21.1.248");
+    } else if (mixinClassName.endsWith("JadeHarvestToolsMixin")) {
+      versions = Map.of("jade", "15.10.5+neoforge", "overgeared", "1.21.1-1.7.1");
+    } else if (mixinClassName.endsWith("ProfessionOliveHarvestMixin")) {
+      versions = Map.of("natures_spirit", "2.2.5-1.21.1");
     } else if (mixinClassName.endsWith("AspectCauldronJadeConfigMixin")) {
       versions =
           Map.of("aspectalchemy", "2.0.0", "jade", "15.10.5+neoforge", "neoforge", "21.1.248");

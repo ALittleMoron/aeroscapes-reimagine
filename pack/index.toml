@@ -254,7 +254,7 @@ hash = "c1f5019f51c7c7deebf4456a85bcd127b73652b849b70378f9ac8fd6d37b5281"
 
 [[files]]
 file = "config/paraglider-common.toml"
-hash = "7fe39fc1c21a9e53fb622973dc0116ec9d648f1b3bcb7c7df5cee8b2e4fce4bd"
+hash = "583cd2477ca5cfad44ac1b4e43f09c8f7b34daa7248f9e5a5dd4c75122da7add"
 
 [[files]]
 file = "config/paraglider-player-states.toml"
@@ -665,6 +665,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/autumnity/ta
 hash = "b833f58a85eb494e31962e4f7ef6890db6e87285499a341ef3ee09661ef0abe8"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/betterend/recipe/mending_book.json"
+hash = "13fe316a3c23a1e6af70995f8c4da219439ef53cc9c58bb4949ce3fbbed47a63"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/betternether/recipe/cincinnasite_anvil.json"
+hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/buzzier_bees/neoforge/biome_modifier/add_feature/remove_spawn/remove_animal/cow.json"
 hash = "99b969132018e9da1071065a8593ba9564928b1ed0aa5ae3ab45f9dac071f7d5"
 
@@ -969,6 +977,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/delightfulcr
 hash = "8a2b1457d821fd292f18adec2932a6701c6d10186aa55b1d605b2e261dc305ac"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/fluidlogistics/recipe/copper_bucket.json"
+hash = "7909388c9ee5ef3549f656a4e3bee0291b399a9411eb331d671cd678ad894b9f"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/fowlplay/tags/worldgen/biome/spawns_gulls.json"
 hash = "dd0baa3e655153c3d4fd103da2e3c3e56e54beb15b8f25f121ebf08c819913b8"
 
@@ -1025,6 +1037,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/immersive_we
 hash = "09ae71ec5b1efa917810c9e21aac1776497a716a8879408ee1cc75f2c0eee499"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/irons_spellbooks/recipe/arcane_anvil.json"
+hash = "62c8b4e7909ef47977f3f9b5a45fd128ac6e22bfb17b2b9b5be5cd534a2f1ee1"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/let_it_walk/recipe/crafting/cord.json"
 hash = "16b3151f6d999a5b4b9b6028c7109027bddd7382658ae770b24c5585f455bced"
 
@@ -1059,6 +1075,10 @@ hash = "a2bb305fd67b56440871b6a99e7e51954d0a45c18689c580da30f8a0d25aa6e2"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/loot_table/entities/trader_llama.json"
 hash = "f91ae243295fec31df818bf69fa8397b32248d24837b86f607cc0cfc5e7a5a6a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/recipe/anvil.json"
+hash = "f1ab865e62a32c798da6cb08b74eae947a476c83d335c92f6ffb57a01a4b1b36"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/minecraft/recipe/mossy_red_bricks_from_moss_block.json"
@@ -1245,6 +1265,18 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/natures_spir
 hash = "b12fce28c0585d452fdcb520cb379efc5f47cede1d32a438276aa1914c92bac5"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/overgeared/tags/block/incorrect_for_copper_tool.json"
+hash = "dac179936a2ecc81d57f6fdd251930610a210a880f9c3bb703566894dc087cc9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/overgeared/tags/block/incorrect_for_steel_tool.json"
+hash = "dac179936a2ecc81d57f6fdd251930610a210a880f9c3bb703566894dc087cc9"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/overgeared/tags/block/needs_copper_tool.json"
+hash = "23aa58ee310fbec4e036d90b35537be0d5c84c85541d350b384e2634f9639a1b"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/paraglider/worldgen/structure/tarrey_town_goddess_statue.json"
 hash = "483cfd96e869d385cd4e32389398e9902f468128f076577aad1541cd14c726e6"
 
@@ -1319,6 +1351,10 @@ hash = "251c36bdc0954fb2e62fd176fd6ed76bf055492dbd3d04084159215141dd9f43"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/skyvillages/worldgen/structure_set/skyvillage.json"
 hash = "0eacaab3a5bc1fd933ba4fb1632212d9cc3bf9be730a1238eb8f661f4cca5d71"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/sophisticatedbackpacks/recipe/anvil_upgrade.json"
+hash = "3c24219d4cb57cb9c31372e65dafe34b58f0fd76ac1db8d4cab20deb72580fc7"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/supplementaries/tags/worldgen/biome/has_galleons.json"
@@ -5113,6 +5149,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend
 hash = "e34887bad8a7088ad3c023193f546c5bed05d44246cb9ef15cd22d421bf542f4"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_anvil.json"
+hash = "5c0b1b498cd6ac602e75e043cc5f40145e6170fa9992d67dd241bc26a02e8068"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_anvil_updrade.json"
+hash = "b63f060ddb74b465192836cfc518947c175b11f936758836975a014844568fbe"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_axe_head.json"
 hash = "eebcddacdcd8804e74fb8cf67a3eb76360f80496e41edb27026f8f3da32ca849"
 
@@ -5143,6 +5187,14 @@ hash = "92d81e178984a2883dd23ef9149a4c7869d29f3bc311872e1fcfd88defbc1332"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/terminite_sword_handle.json"
 hash = "4224b4f00368e3e3171e62dcfd86072175d385c053646ac0d3db21113772ce9e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_anvil.json"
+hash = "8df607f373f1bf5782c9bdc70ce117796789379229cd774d9547447ebd6e5b12"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_anvil_updrade.json"
+hash = "3d15eed2e8a4fcb2987537174544696a2f41cfd2553070e7b1711971c116982b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/betterend/recipe/thallasium_axe_head.json"
@@ -6513,10 +6565,6 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_re
 hash = "54099600758b7557a769230e42cfa629eb1c8cdbbf5c52be3866c7723c6e726e"
 
 [[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/recipe/survival_experience.json"
-hash = "e029c0eacaf43095e187ccd952d0f9d7a9504eb2302affeae892a7f874a9f65d"
-
-[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/construction_blocks.json"
 hash = "d7478937502fbe2155605f801465a970350d58790b5bc442df9253d8102a0524"
 
@@ -6546,7 +6594,7 @@ hash = "e9cc731a280f28a97a105299831567dc2b3b92e2ecee789857df92651025eb37"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/item/unavailable_in_survival.json"
-hash = "3d94a565bb6147ba9db514bfbf10e44e9312220488a8e2125511e6e738067df6"
+hash = "44e7316f6cb017a8e2169605acbc76826cdb6640c9fb4101c01dbc771b204272"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/worldgen/biome/frost_free.json"
@@ -7049,8 +7097,8 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/neoorigins/or
 hash = "9151908f75de9e772c6c001797eee03cf76c8accf6303d72703ee1e133ef1613"
 
 [[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_rules/data/paraglider/paraglider/bargain_types/goddess_statue.json"
-hash = "dd863d1188d831f69021b836ba68887e1e669c2db6db0d8e285abfafc1529671"
+file = "global_packs/required_data/aeroscapes_reimagine_rules/data/paraglider/advancement/pray_to_the_goddess.json"
+hash = "c5c4ddb50391a573c0fd12d7ef584e2c46ee401cf61136ac0b94b97da499b311"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/anticheese.json"
@@ -8851,7 +8899,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "d02ec118ce7d899f879f5a1da2e35f1a6f3d1dd19c3010b2cb947daa74ad722d"
+hash = "2371495ac49bb7e097d5a952ccd9e2c0282accf7da9a8812bd12a48f2e693453"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -8915,7 +8963,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "f3211ec540c751ce3a6cbe861cfa0da3f3b4177b1b4428296dcde8a47c84c2aa"
+hash = "819b25b0ded162a23901f5306f0190a97c9461f97c46e8d7c9ce102160ec4bd5"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"

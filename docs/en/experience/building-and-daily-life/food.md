@@ -34,11 +34,15 @@ Troughs accept suitable food through item transfer and water through Create pipe
 
 Brushing animals earns Farming practice. **Selective Breeding** lets owners and farmhands choose two eligible animals with a Fertility Potion. Feed and water your stock as usual. Natural reproduction and existing pregnancies continue on their own. A trained player gives animals more happiness when brushing and gets one extra tuft of rabbit fluff.
 
+Picking ripe olives earns Farming practice, as does walking while livestock follows the food in your hand. A herd earns practice at the same rate as one animal.
+
 Cows, horses and other ordinary leather-producing livestock drop raw hides. Smelt them in a furnace to make leather for gear such as canteens. Naturalist boar hides use the same recipe.
 
 ## Cooking with machinery
 
 The two melon-juice processing chains remain available. Select the desired fluid with the basin's output filter: fill a FluidLogistics copper bucket with that juice and use it as the filter sample.
+
+Forge a FluidLogistics copper bucket from five copper ingots on a stone Overgeared anvil. It transfers juice and other fluids between tanks.
 
 [Create: Food](https://modrinth.com/project/4HnO3el1) expands food content shared with Create and Farmer’s Delight. [Delightful Creators](https://modrinth.com/project/jmJ87gsb) connects Farmer’s Delight preparation with Create automation. Ratatouille supplies further farming and processing equipment, including an oven, thresher, irrigation tower and compost tower.
 
@@ -55,6 +59,8 @@ Each group below 10 counts as a deficit. With one or more deficits, attack damag
 [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) adds thirst and water quality. Untreated water can be drunk, but may cause a temporary thirst effect. Purify water in a furnace and carry it in bottles or canteens; use the recipe viewer for the exact ingredients and containers. Drinking water and nutrient groups are separate supplies.
 
 On an island without sand, hold a knappable rock in each hand and right-click the air to open the Overgeared grid. Leave the two outer cells of the top row and all three cells of the middle row to knap a stone cup. Use it on a water source and heat the filled cup in a furnace. Cups stack up to three and break after one drink.
+
+Knap a stone bucket for irrigation. Leave both side columns and all three cells in the bottom row for the bucket. Scoop up a water source and place it beside your farmland. The bucket breaks when the water is placed.
 
 Heat, cold and wetness make suitable clothing, shelter and heat sources useful. Height alone does not make every island cold. Extreme exposure and prolonged dehydration can cause damage; replenish water and seek a suitable temperature before health becomes critical. Limb injuries and the mod's separate health overhaul are disabled.
 

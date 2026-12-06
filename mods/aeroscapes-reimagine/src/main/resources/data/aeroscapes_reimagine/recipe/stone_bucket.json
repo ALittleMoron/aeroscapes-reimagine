@@ -1,0 +1,20 @@
+{
+  "type": "overgeared:rock_knapping",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "overgeared"
+    }
+  ],
+  "pattern": [
+    "x x",
+    "x x",
+    "xxx"
+  ],
+  "ingredient": {
+    "item": "overgeared:knappable_rock"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:stone_bucket"
+  }
+}

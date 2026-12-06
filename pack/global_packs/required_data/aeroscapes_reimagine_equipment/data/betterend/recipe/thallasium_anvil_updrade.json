@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "betterend:terminite_ingot"
+  },
+  "base": {
+    "item": "aeroscapes_reimagine:thallasium_tooling"
+  },
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:terminite_tooling"
+  },
+  "template": {
+    "item": "betterend:terminite_upgrade_smithing_template"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "aeroscapes_end_tooling",
+  "key": {
+    "#": [
+      {
+        "item": "betterend:thallasium_block"
+      },
+      {
+        "item": "betterend:thallasium_tile"
+      }
+    ],
+    "I": {
+      "item": "betterend:thallasium_ingot"
+    }
+  },
+  "pattern": [
+    "###",
+    " I ",
+    "III"
+  ],
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:thallasium_tooling"
+  }
+}

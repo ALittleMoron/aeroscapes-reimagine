@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "betterend:aeternium_ingot"
+  },
+  "base": {
+    "item": "aeroscapes_reimagine:terminite_tooling"
+  },
+  "result": {
+    "count": 1,
+    "id": "aeroscapes_reimagine:aeternium_tooling"
+  },
+  "template": {
+    "item": "betterend:aeternium_upgrade_smithing_template"
+  }
+}

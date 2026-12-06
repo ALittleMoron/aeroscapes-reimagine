@@ -281,8 +281,11 @@ public final class BlackstoneOreRegression {
         original.getDestroySpeed(level, ORIGIN) == variant.getDestroySpeed(level, ORIGIN),
         "Blackstone ore hardness differs");
     for (var item :
-        List.of(
-            Items.WOODEN_PICKAXE, Items.STONE_PICKAXE, Items.IRON_PICKAXE, Items.DIAMOND_PICKAXE)) {
+        BuiltInRegistries.ITEM.stream()
+            .filter(
+                candidate ->
+                    candidate.getDefaultInstance().is(net.minecraft.tags.ItemTags.PICKAXES))
+            .toList()) {
       ItemStack tool = new ItemStack(item);
       require(
           tool.isCorrectToolForDrops(original) == tool.isCorrectToolForDrops(variant),

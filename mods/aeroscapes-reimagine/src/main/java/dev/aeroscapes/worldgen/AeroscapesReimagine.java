@@ -69,6 +69,7 @@ public final class AeroscapesReimagine {
     dev.aeroscapes.equipment.combat.SmokeArrows.registerContent(modBus);
     dev.aeroscapes.survival.NutritionDeficits.register(modBus);
     dev.aeroscapes.survival.StoneCups.register(modBus);
+    dev.aeroscapes.survival.StoneBuckets.register(modBus);
     if (ModList.get().isLoaded("neoorigins") && ModList.get().isLoaded("pehkui")) {
       dev.aeroscapes.races.RaceIdentity.register();
       dev.aeroscapes.races.ClassTraits.register(modBus);
@@ -94,6 +95,8 @@ public final class AeroscapesReimagine {
     dev.aeroscapes.equipment.tailoring.Tailoring.register(modBus);
     dev.aeroscapes.equipment.workshop.WorkshopEquipmentMaterials.register(modBus);
     dev.aeroscapes.equipment.workshop.EndNetherWorkshopMaterials.register(modBus);
+    if (ModList.get().isLoaded("betterend"))
+      dev.aeroscapes.equipment.workshop.EndForge.register(modBus);
     if (ModList.get().isLoaded("animalhusbandry"))
       dev.aeroscapes.husbandry.TroughAutomation.register(modBus);
     dev.aeroscapes.engineering.OilFields.register(modBus);
@@ -301,7 +304,8 @@ public final class AeroscapesReimagine {
       return spawn;
     }
     LOGGER.warn(
-        "Could not find a low island between Y {} and {} for seed {} after {} probes; using a natural island",
+        "Could not find a low island between Y {} and {} for seed {} after {} probes; using a"
+            + " natural island",
         MINIMUM_SPAWN_Y,
         MAXIMUM_LOW_SPAWN_Y,
         level.getSeed(),

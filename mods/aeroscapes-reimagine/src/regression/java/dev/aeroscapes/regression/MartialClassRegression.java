@@ -6,6 +6,7 @@ import dev.aeroscapes.equipment.combat.GroundFootwork;
 import dev.aeroscapes.equipment.combat.MartialArchery;
 import dev.aeroscapes.equipment.combat.MartialTechnique;
 import dev.aeroscapes.equipment.combat.MartialTechniques;
+import dev.aeroscapes.equipment.combat.SmokeArrows;
 import dev.aeroscapes.equipment.combat.SwingTempo;
 import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.magic.PreparedAbilities;
@@ -1351,7 +1352,8 @@ final class MartialClassRegression {
       // The block catches the smoke arrow beside, rather than on, the mobs' sight lines.
       setStone(level, BlockPos.containing(player.getEyePosition().add(0, 0, 4)), restored);
       skeleton.setPos(position.add(1.25, 0, 8));
-      zombie.setPos(position.add(2, 0, 7));
+      // Keep the zombie's sight line in the cloud and its hitbox out of the arrow's lane.
+      zombie.setPos(position.add(2.5, 0, 7));
       require(
           level.addFreshEntity(skeleton) && level.addFreshEntity(zombie), "Spawn pursuing mobs");
       skeleton.setItemInHand(InteractionHand.MAIN_HAND, Items.BOW.getDefaultInstance());
@@ -1423,12 +1425,19 @@ final class MartialClassRegression {
       close(skeleton.getLookControl().getWantedX(), rangedAim, "Skeleton keeps its last known aim");
       close(zombie.getLookControl().getWantedX(), meleeAim, "Zombie keeps its last known aim");
       require(zombie.getNavigation().getPath() == oldPath, "Melee keeps its last known path");
-      double smokePlane = archerSmoke.getZ();
+      var cloud = new Vec3(archerSmoke.getX(), archerSmoke.getY(), archerSmoke.getZ());
+      Vec3 before = hostileArrow.position();
       for (int tick = 0;
-          tick < 7 && hostileArrow.getZ() > smokePlane && !hostileArrow.isRemoved();
-          tick++) hostileArrow.tick();
+          tick < 7 && hostileArrow.getZ() > cloud.z && !hostileArrow.isRemoved();
+          tick++) {
+        before = hostileArrow.position();
+        hostileArrow.tick();
+      }
       require(
-          hostileArrow.getZ() < smokePlane && !hostileArrow.isRemoved(),
+          before.z > cloud.z
+              && hostileArrow.getZ() < cloud.z
+              && !hostileArrow.isRemoved()
+              && SmokeArrows.coversSightLine(cloud, before, hostileArrow.position()),
           "A hostile arrow already in flight crosses the smoke");
 
       covered.setPos(behindSmoke.add(6, 0, 0));

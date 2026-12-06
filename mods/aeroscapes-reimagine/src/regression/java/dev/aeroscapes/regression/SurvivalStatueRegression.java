@@ -1,94 +1,53 @@
 package dev.aeroscapes.regression;
 
+import dev.aeroscapes.equipment.SurvivalAvailability;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.SurvivalStatues;
-import harmonised.pmmo.api.APIUtils;
-import harmonised.pmmo.storage.Experience;
 import java.util.UUID;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
-import tictim.paraglider.api.bargain.Bargain;
 import tictim.paraglider.api.bargain.ParagliderBargainTypes;
 import tictim.paraglider.api.vessel.VesselContainer;
+import tictim.paraglider.bargain.BargainHandler;
 import tictim.paraglider.contents.Contents;
 
 final class SurvivalStatueRegression {
   private SurvivalStatueRegression() {}
 
-  static void verifyExchange(ServerLevel level) {
-    UUID identity = UUID.randomUUID();
+  static void verifyRetiredExchange(ServerLevel level) {
+    var manager = level.getRecipeManager();
+    require(
+        manager.byKey(ResourceLocation.parse("aeroscapes_reimagine:survival_experience")).isEmpty()
+            && manager.getAllRecipesFor(Contents.get().bargainRecipeType()).stream()
+                .noneMatch(
+                    recipe -> {
+                      var type = recipe.value().getBargainType();
+                      return type.equals(ParagliderBargainTypes.GODDESS_STATUE)
+                          || type.equals(ParagliderBargainTypes.HORNED_STATUE);
+                    }),
+        "Statues must have no Survival XP or permanent upgrade exchanges");
     Vec3 position = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 40, 0);
     try (var session =
-        TestShipPlayerSession.create(level, identity, "StatueFixture", position, null)) {
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "StatueFixture", position, null)) {
       ServerPlayer player = session.player;
-      // Project MMO queues awards for UUIDs absent from the server's player list.
-      ProgressionRegression.listPlayer(level, player, true);
-      try {
-        verifyExchange(level, player);
-      } finally {
-        ProgressionRegression.listPlayer(level, player, false);
-      }
+      var orbs = new ItemStack(Contents.get().spiritOrb(), 4);
+      player.getInventory().setItem(0, orbs);
+      require(
+          orbs.is(SurvivalAvailability.UNAVAILABLE), "Existing Spirit Orbs must be marked retired");
+      require(
+          !BargainHandler.initiate(
+                  player,
+                  ParagliderBargainTypes.GODDESS_STATUE,
+                  player.blockPosition(),
+                  ResourceLocation.parse("paraglider:pray_to_the_goddess"),
+                  position)
+              && player.getInventory().countItem(orbs.getItem()) == 4,
+          "Retired statue exchange must stay closed and preserve existing Spirit Orbs");
     }
-  }
-
-  private static void verifyExchange(ServerLevel level, ServerPlayer player) {
-    var manager = level.getRecipeManager();
-    var recipes = manager.getAllRecipesFor(Contents.get().bargainRecipeType());
-    require(
-        recipes.stream()
-                    .filter(
-                        recipe ->
-                            recipe
-                                .value()
-                                .getBargainType()
-                                .equals(ParagliderBargainTypes.GODDESS_STATUE))
-                    .count()
-                == 1
-            && recipes.stream()
-                .noneMatch(
-                    recipe ->
-                        recipe
-                            .value()
-                            .getBargainType()
-                            .equals(ParagliderBargainTypes.HORNED_STATUE)),
-        "Native permanent and reallocation bargains must be absent");
-    var key = ResourceLocation.parse("aeroscapes_reimagine:survival_experience");
-    var recipe = manager.byKey(key).orElseThrow().value();
-    require(recipe instanceof Bargain, "The Spirit Orb exchange must use the native statue recipe");
-    var exchange = (Bargain) recipe;
-    require(
-        exchange.previewDemands().getFirst().quantity() == 4
-            && exchange.previewOffers().getFirst().display().getFirst().getHoverName().getContents()
-                instanceof TranslatableContents text
-            && Long.valueOf(SurvivalStatues.DISCOVERY_XP).equals(text.getArgs()[0]),
-        "The statue must preview the price and Survival XP");
-    var orb = Contents.get().spiritOrb();
-    player.getInventory().clearContent();
-    player.getInventory().setItem(0, new ItemStack(orb, 8));
-    long before = totalSurvivalXp(player);
-    require(exchange.bargain(player, true).isSuccess(), "The affordable exchange was unavailable");
-    require(
-        player.getInventory().countItem(orb) == 8 && totalSurvivalXp(player) == before,
-        "Preview performed a transaction");
-    var result = exchange.bargain(player, false);
-    int remaining = player.getInventory().countItem(orb);
-    long awarded = totalSurvivalXp(player) - before;
-    require(result.isSuccess(), "The affordable exchange must succeed: " + result);
-    require(remaining == 4, "The exchange must leave four of eight orbs, remaining: " + remaining);
-    require(
-        awarded == SurvivalStatues.DISCOVERY_XP,
-        "The exchange must grant the shown Survival experience, awarded: " + awarded);
-    SurvivalProgression.awardDiscovery(player, 1_000_000);
-    require(
-        !exchange.bargain(player, true).isSuccess()
-            && !exchange.bargain(player, false).isSuccess()
-            && player.getInventory().countItem(orb) == 4,
-        "A player at the ceiling must keep all orbs");
   }
 
   static void verifyLegacy(ServerPlayer player, boolean essenceOnly) {
@@ -113,16 +72,6 @@ final class SurvivalStatueRegression {
             && vessels.staminaVessel() == 0
             && vessels.essence() == 0,
         "Legacy vessels and essence must convert once into the common pool");
-  }
-
-  private static long totalSurvivalXp(ServerPlayer player) {
-    String skill = SurvivalProgression.SKILL;
-    long xp = APIUtils.getXp(skill, player);
-    long level = APIUtils.getLevel(skill, player);
-    for (long completed = 0; completed < level; completed++) {
-      xp += Experience.XpLevel.getXpForNextLevel(completed);
-    }
-    return xp;
   }
 
   private static void require(boolean condition, String message) {

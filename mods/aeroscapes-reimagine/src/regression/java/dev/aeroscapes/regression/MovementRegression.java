@@ -31,6 +31,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -62,6 +63,7 @@ public final class MovementRegression {
   public static void verify(ServerLevel level) {
     verifySettings();
     verifyOrbLoot(level);
+    SurvivalStatueRegression.verifyRetiredExchange(level);
     UUID identity = UUID.fromString("b7a29954-311f-4940-b367-c8b388cc0093");
     Vec3 position = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 40, 0);
     CompoundTag saved;
@@ -80,10 +82,15 @@ public final class MovementRegression {
       verifyReforgedHook(level, player);
       HookMiningRegression.verify(level, player);
       SurvivalStatueRegression.verifyLegacy(player, false);
+      verifyElderGuardianLoot(level, player);
+      player.getInventory().setItem(0, new ItemStack(item("paraglider:spirit_orb"), 4));
       saved = player.saveWithoutId(new CompoundTag());
     }
     try (var session =
         TestShipPlayerSession.create(level, identity, "MovementFixture", position, saved)) {
+      require(
+          session.player.getInventory().countItem(item("paraglider:spirit_orb")) == 4,
+          "Legacy Spirit Orbs must persist after reloading");
       VesselContainer vessels = VesselContainer.get(session.player);
       require(
           vessels.heartContainer() == 0
@@ -118,17 +125,30 @@ public final class MovementRegression {
             .reloadableRegistries()
             .getLootTable(Blocks.SPAWNER.getLootTable())
             .getRandomItems(blockParams, 1532L);
-    require(count(spawnerLoot, orb) == 1, "Actual spawner block loot lost its Spirit Orb");
+    require(count(spawnerLoot, orb) == 0, "Spawner loot must not include a Spirit Orb");
     var chestParams =
         new LootParams.Builder(level)
             .withParameter(LootContextParams.ORIGIN, origin)
             .create(LootContextParamSets.CHEST);
-    for (var reward :
-        java.util.Map.of(
-                "chests/trial_chambers/reward", 2,
-                "chests/trial_chambers/reward_ominous", 4,
-                "chests/ancient_city", 1)
-            .entrySet()) {
+    for (var chest :
+        List.of(
+            "ancient_city",
+            "bastion_bridge",
+            "bastion_hoglin_stable",
+            "bastion_other",
+            "bastion_treasure",
+            "buried_treasure",
+            "desert_pyramid",
+            "jungle_temple",
+            "nether_bridge",
+            "stronghold_corridor",
+            "stronghold_crossing",
+            "stronghold_library",
+            "trial_chambers/reward",
+            "trial_chambers/reward_ominous",
+            "underwater_ruin_big",
+            "underwater_ruin_small",
+            "woodland_mansion")) {
       var loot =
           level
               .getServer()
@@ -136,12 +156,33 @@ public final class MovementRegression {
               .getLootTable(
                   ResourceKey.create(
                       Registries.LOOT_TABLE,
-                      ResourceLocation.fromNamespaceAndPath("minecraft", reward.getKey())))
+                      ResourceLocation.withDefaultNamespace("chests/" + chest)))
               .getRandomItems(chestParams, 1532L);
-      require(
-          count(loot, orb) == reward.getValue(),
-          "Actual loot reward lost its native Spirit Orbs: " + reward.getKey());
+      require(count(loot, orb) == 0, "Chest loot must not include a Spirit Orb: " + chest);
     }
+  }
+
+  private static void verifyElderGuardianLoot(ServerLevel level, ServerPlayer player) {
+    var guardian = java.util.Objects.requireNonNull(EntityType.ELDER_GUARDIAN.create(level));
+    var params =
+        new LootParams.Builder(level)
+            .withParameter(LootContextParams.ORIGIN, player.position())
+            .withParameter(LootContextParams.THIS_ENTITY, guardian)
+            .withParameter(
+                LootContextParams.DAMAGE_SOURCE, level.damageSources().playerAttack(player))
+            .withParameter(LootContextParams.ATTACKING_ENTITY, player)
+            .withParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, player)
+            .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
+            .create(LootContextParamSets.ENTITY);
+    var loot =
+        level
+            .getServer()
+            .reloadableRegistries()
+            .getLootTable(guardian.getLootTable())
+            .getRandomItems(params, 1532L);
+    require(
+        count(loot, item("paraglider:spirit_orb")) == 0,
+        "Elder guardian loot must not include a Spirit Orb");
   }
 
   private static int count(List<ItemStack> stacks, Item item) {
@@ -162,12 +203,11 @@ public final class MovementRegression {
         "Native health and stamina progression changed");
     FeatureCfg features = FeatureCfg.get();
     require(
-        features.enableSpiritOrbGens()
+        !features.enableSpiritOrbGens()
             && !features.enableHeartContainers()
             && !features.enableStaminaVessels()
             && features.enableVillageStructures(),
-        "Spirit Orb generation and village statues must remain while permanent purchases are"
-            + " retired");
+        "Spirit Orbs and permanent purchases must be retired while village statues remain");
     require(
         config.spiritOrbLoots()
             && config.spawnerSpiritOrbDrops() == 1.0

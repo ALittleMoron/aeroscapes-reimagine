@@ -1426,5 +1426,77 @@
       "data/minecraft/loot_table/entities/trader_llama.json"
     ],
     "reason": "Use Naturalist raw hides in the Minecraft 1.21.1 livestock tables. Retain the original loot pools, functions and Looting, and use the existing furnace recipe to obtain leather."
+  },
+  {
+    "targets": {
+      "g4AWLVIr": "HiLD5edv",
+      "SQL3X2Ky": "WTCXb5BM"
+    },
+    "files": [
+      "data/fluidlogistics/recipe/copper_bucket.json"
+    ],
+    "reason": "Forge the native FluidLogistics copper bucket on the stone Overgeared anvil with its existing five copper ingots."
+  },
+  {
+    "targets": {
+      "SQL3X2Ky": "WTCXb5BM"
+    },
+    "files": [
+      "data/minecraft/recipe/anvil.json"
+    ],
+    "reason": "Craft the iron Overgeared anvil directly at the price of the original vanilla anvil."
+  },
+  {
+    "targets": {
+      "fxX3RlL5": "yAcoDLIa"
+    },
+    "files": [
+      "data/betternether/recipe/cincinnasite_anvil.json"
+    ],
+    "reason": "Retire the cincinnasite anvil as an ordinary repair station and support conversion of existing anvils."
+  },
+  {
+    "targets": {
+      "s4OWxYQQ": "slKLosTb",
+      "SQL3X2Ky": "WTCXb5BM"
+    },
+    "files": [
+      "data/irons_spellbooks/recipe/arcane_anvil.json"
+    ],
+    "reason": "Use the iron Overgeared anvil as the ingredient for the Arcane Anvil."
+  },
+  {
+    "targets": {
+      "IcERKldh": "j1z79Nh7",
+      "SQL3X2Ky": "WTCXb5BM"
+    },
+    "files": [
+      "data/betterend/recipe/mending_book.json"
+    ],
+    "reason": "Use the iron Overgeared anvil as the infusion catalyst formerly supplied by a vanilla anvil."
+  },
+  {
+    "targets": {
+      "TyCTlI4b": "eg9lPtG4",
+      "SQL3X2Ky": "WTCXb5BM"
+    },
+    "files": [
+      "data/sophisticatedbackpacks/recipe/anvil_upgrade.json"
+    ],
+    "reason": "Use iron Overgeared anvils in the existing backpack upgrade recipe."
+  },
+  {
+    "targets": {
+      "SQL3X2Ky": "WTCXb5BM",
+      "WBvnqHfV": "MGjl80vc",
+      "s4OWxYQQ": "slKLosTb",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/overgeared/tags/block/incorrect_for_copper_tool.json",
+      "data/overgeared/tags/block/incorrect_for_steel_tool.json",
+      "data/overgeared/tags/block/needs_copper_tool.json"
+    ],
+    "reason": "Apply the Overgeared copper minimum to every member of the Minecraft iron ore family. Copper and steel inherit the NeoForge netherite requirement used by Iron's Spells 'n Spellbooks mithril."
   }
 ]

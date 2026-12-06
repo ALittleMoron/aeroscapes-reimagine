@@ -73,10 +73,8 @@ public final class RefundPenalty {
     if ("magic".equals(skill)) pool = "magic";
     else if (ProgressionBridge.WARRIOR_PRACTICE.equals(skill)
         || ProgressionBridge.RANGER_PRACTICE.equals(skill)) pool = skill;
-    else if (SurvivalProgression.SKILL.equals(skill)) {
-      if (SurvivalProgression.awardingDiscovery(player)) return;
-      pool = skill;
-    } else if (ProfessionDiscipline.bySkill(skill).isPresent()) pool = skill;
+    else if (SurvivalProgression.SKILL.equals(skill)
+        || ProfessionDiscipline.bySkill(skill).isPresent()) pool = skill;
     else return;
     CompoundTag state = player.getPersistentData().getCompound(DATA).getCompound(pool);
     int due = state.getInt("practice_due");

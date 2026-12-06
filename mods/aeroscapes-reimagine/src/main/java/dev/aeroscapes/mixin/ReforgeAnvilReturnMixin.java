@@ -3,6 +3,7 @@ package dev.aeroscapes.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.aeroscapes.equipment.workshop.UnifiedAnvil;
 import java.util.OptionalInt;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -13,6 +14,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(targets = "com.herobrot.tieredneo.network.TieredServerPacketHandler", remap = false)
 abstract class ReforgeAnvilReturnMixin {
@@ -21,6 +23,13 @@ abstract class ReforgeAnvilReturnMixin {
   private static void aeroscapes$rejectStaleMenu(IPayloadContext context, CallbackInfo callback) {
     var player = context.player();
     if (!player.containerMenu.stillValid(player)) callback.cancel();
+  }
+
+  @Inject(method = "resolveBlockPos", at = @At("HEAD"), cancellable = true)
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private static void aeroscapes$disableLegacyTabSwitch(
+      ServerPlayer player, CallbackInfoReturnable<BlockPos> callback) {
+    if (UnifiedAnvil.workshopAvailable()) callback.setReturnValue(null);
   }
 
   @WrapOperation(

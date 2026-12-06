@@ -67,7 +67,7 @@ The first useful aircraft should make island travel easier after the effort of b
 
 [Paragliders](https://www.curseforge.com/minecraft/mc-mods/paragliders) provides a handheld glider for controlled descent, with native stamina and updrafts from fire and campfires. Geysers in cold lands wake when a player flies close and give a short lift, lower than a campfire's. Sprinting, swimming and gliding draw from the same stamina reserve, so a sprint before takeoff leaves less time to glide. Elixirs and glider customization are available.
 
-Right-click a **Goddess Statue** without sneaking and offer four **Spirit Orbs** for up to 160 Survival XP. Check the price and reward in the exchange list. The statue leaves your orbs intact at the progression ceiling. Permanent health and stamina come from Survival talents. Applied vessel upgrades and stored essence from the old statue trades convert once into points for that tree.
+Practice Survival by hanging on a grappling hook, recovering health, restoring hunger and taking damage. Survival talents grant permanent health and stamina upgrades. Applied vessel upgrades and stored essence from older statue trades convert once into points for that tree.
 
 When stamina is empty, the native glider alternates brief openings of about 0.75 seconds with about 1.5 seconds of falling. This emergency descent does not recover stamina in the air. Land to recover before another sustained glide.
 

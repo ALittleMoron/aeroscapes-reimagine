@@ -1,8 +1,11 @@
 package dev.aeroscapes.regression;
 
 import com.google.gson.JsonParser;
+import com.herobrot.tieredneo.reforge.ReforgeMenu;
+import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
+import dev.aeroscapes.equipment.workshop.UnifiedAnvil;
 import fuzs.easyanvils.world.inventory.ModAnvilMenu;
 import fuzs.easyanvils.world.level.block.entity.AnvilBlockEntity;
 import java.io.IOException;
@@ -13,6 +16,7 @@ import java.util.UUID;
 import me.alfie.immersiveenchanting.gui.EnchantingTableMenu;
 import me.alfie.immersiveenchanting.util.IEnchantingTableInventory;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -21,10 +25,12 @@ import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.GrindstoneMenu;
@@ -35,6 +41,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.EnchantingTableBlockEntity;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.loading.FMLPaths;
 
@@ -61,6 +69,7 @@ public final class QolWorkstationRegression {
         level.setBlockAndUpdate(position.below(), Blocks.STONE.defaultBlockState());
         HorseRecallRegression.verify(level, player);
         verifyAnvil(level, player, position);
+        verifyUnifiedAnvil(level, player, position);
         verifyEnchanting(level, player, position);
         verifyCleansing(level, player, position);
         verifyMounts(level, player);
@@ -204,6 +213,96 @@ public final class QolWorkstationRegression {
             && restored.getItem(1).getCount() == 1,
         "Anvil serialization retains both inputs and their components");
     inventory.clearContent();
+  }
+
+  private static void verifyUnifiedAnvil(
+      ServerLevel level, ServerPlayer player, BlockPos position) {
+    player.containerMenu = player.inventoryMenu;
+    var expected = new ItemStack(Items.DIAMOND_PICKAXE);
+    expected.set(DataComponents.CUSTOM_NAME, Component.literal("Legacy workshop witness"));
+    expected.setDamageValue(301);
+    require(
+        level.getBlockEntity(position) instanceof AnvilBlockEntity, "Legacy save anvil inventory");
+    var legacy = (AnvilBlockEntity) level.getBlockEntity(position);
+    legacy.setItem(0, expected.copy());
+    legacy.setItem(1, new ItemStack(Items.DIAMOND, 2));
+    player.gameMode.useItemOn(
+        player,
+        level,
+        ItemStack.EMPTY,
+        InteractionHand.MAIN_HAND,
+        new BlockHitResult(Vec3.atCenterOf(position), Direction.UP, position, false));
+    require(
+        UnifiedAnvil.isIronAnvil(level.getBlockState(position)), "Legacy anvil upgrades on use");
+    require(
+        position.equals(UnifiedAnvil.position(player.containerMenu, player)),
+        "Legacy migration opens the integrated forge at the same position");
+    var recovered = level.getEntitiesOfClass(ItemEntity.class, new AABB(position).inflate(1));
+    try {
+      require(
+          recovered.stream().filter(drop -> ItemStack.matches(drop.getItem(), expected)).count()
+              == 1,
+          "Legacy conversion recovers the exact named and damaged input once");
+      require(
+          recovered.stream()
+                  .filter(drop -> drop.getItem().is(Items.DIAMOND))
+                  .mapToInt(drop -> drop.getItem().getCount())
+                  .sum()
+              == 2,
+          "Legacy conversion recovers the consumable slot once");
+    } finally {
+      recovered.forEach(Entity::discard);
+    }
+
+    var forge = player.containerMenu;
+    require(
+        forge.clickMenuButton(player, UnifiedAnvil.REPAIR_TAB), "Iron forge opens native repair");
+    require(player.containerMenu instanceof ModAnvilMenu, "Repair uses the Easy Anvils menu");
+    var repair = (ModAnvilMenu) player.containerMenu;
+    repair.getSlot(0).set(expected.copy());
+    repair.setItemName("Only a result preview");
+    require(
+        ItemStack.matches(repair.getSlot(0).getItem(), expected), "Rename previews preserve input");
+    require(
+        repair.clickMenuButton(player, UnifiedAnvil.REFORGE_TAB), "Repair opens native reforging");
+    require(player.containerMenu instanceof ReforgeMenu, "Hero's Tiered owns reforging");
+    require(
+        player.getInventory().items.stream()
+                .filter(stack -> ItemStack.matches(stack, expected))
+                .count()
+            == 1,
+        "Tab switches return exactly one pending repair input");
+    require(
+        !forge.clickMenuButton(player, UnifiedAnvil.REPAIR_TAB),
+        "Old tab cannot open another menu");
+    var reforge = player.containerMenu;
+    require(
+        reforge.clickMenuButton(player, UnifiedAnvil.FORGE_TAB),
+        "Reforge returns to the same forge");
+    require(
+        position.equals(UnifiedAnvil.position(player.containerMenu, player)),
+        "Forge anchor is retained");
+    require(
+        !reforge.clickMenuButton(player, UnifiedAnvil.REPAIR_TAB),
+        "Old reforge clicks cannot switch tabs");
+    player.closeContainer();
+
+    var stone =
+        BuiltInRegistries.BLOCK.get(ResourceLocation.parse("overgeared:stone_smithing_anvil"));
+    level.setBlockAndUpdate(position, stone.defaultBlockState());
+    require(UnifiedAnvil.openForging(player, position), "Stone still opens its native forge");
+    require(
+        !player.containerMenu.clickMenuButton(player, UnifiedAnvil.REPAIR_TAB),
+        "Stone rejects an externally requested repair tab");
+    require(
+        !player.containerMenu.clickMenuButton(player, UnifiedAnvil.REFORGE_TAB),
+        "Stone rejects an externally requested reforge tab");
+    player.closeContainer();
+    player.getInventory().clearContent();
+    LogUtils.getLogger()
+        .info(
+            "Unified anvil regression passed: migration, native repair and reforge navigation,"
+                + " exact input recovery, stone locks");
   }
 
   private static void verifyEnchanting(ServerLevel level, ServerPlayer player, BlockPos position) {

@@ -127,7 +127,7 @@ The Smithing tree has separate manufacture branches for work tools and combat eq
 
 Personal Smithing practice and accurate hammer strikes improve the chances of better initial quality. Automated production grants no personal Smithing practice or workmanship bonus.
 
-To make metal gear, heat and work the metal with Overgeared. Some items take a forged part to another station for assembly. For a Pyrium Staff, work two pyrium ingots into its part and assemble it with netherite and Magic Cloth. In the End, work thallasium before using the BetterEnd anvil to make the head for a tool. The anvil still requires its own hammer and the final tool uses its native template. For smaller composite tools, such as flint and steel, look up the required forged fitting in EMI.
+To make metal gear, heat and work the metal with Overgeared. Some items take a forged part to another station for assembly. For a Pyrium Staff, work two pyrium ingots into its part and assemble it with netherite and Magic Cloth. Choose **End forging** for BetterEnd recipes on the same anvil. These recipes use End tooling and BetterEnd hammers. For smaller tools, such as flint and steel, look up the forged fitting in EMI.
 
 ### Tailoring
 
@@ -149,7 +149,7 @@ Quality ranges from poor to legendary. Excellent gear can specialize in one stro
 
 Reforging can produce legendary gear. Some legendary gear also appears in selected chests, including swords with **Frost Strike** in dungeons, mineshafts and Ice Spider Dens. A charged hit with that sword has a 20% chance to apply Slowness I for two seconds. Ordinary crafting can roll up to epic quality.
 
-Open the anvil’s **Reforging** tab. Put undamaged gear in the middle, one base material on the left and one lapis lazuli on the right. An iron pickaxe takes an iron ingot, a Wandering Magician Hood takes leather and Artificer’s Cane takes a gold ingot. Each paid attempt commits the whole result immediately. The price and odds are fixed for that item. The new rank can be worse or repeat the previous one. Ordinary enchantments remain on the item.
+Open **Reforging** on an iron Overgeared anvil. Its **Repair** tab also handles renaming and enchantments. Put undamaged gear in the middle, one base material on the left and one lapis lazuli on the right. An iron pickaxe takes an iron ingot, a Wandering Magician Hood takes leather and Artificer’s Cane takes a gold ingot. Each paid attempt commits the whole result immediately. The price and odds are fixed for that item. The new rank can be worse or repeat the previous one. Ordinary enchantments remain on the item.
 
 To compare possible results, open the item in EMI and select **Reforging**. The card shows the materials and the chance of each available rank. Select a rank and hover over a result for its bonuses and any conditions. For example, a good pickaxe can keep its mining-speed bonus and also save wear when mining stone.
 

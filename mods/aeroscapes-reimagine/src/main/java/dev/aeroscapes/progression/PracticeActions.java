@@ -47,6 +47,7 @@ public final class PracticeActions {
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PracticeActions::fish);
     NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, PracticeActions::shield);
     NeoForge.EVENT_BUS.addListener(PracticeActions::damage);
+    HerdingPractice.register();
   }
 
   public static boolean personal(Entity actor) {
@@ -160,6 +161,10 @@ public final class PracticeActions {
 
   public static void groom(Entity actor) {
     award(actor, "farming", 4);
+  }
+
+  static void herd(ServerPlayer player) {
+    award(player, "farming", 1);
   }
 
   public static void harvest(Entity actor) {

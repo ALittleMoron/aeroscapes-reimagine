@@ -22,9 +22,6 @@ public final class EquipmentHints {
         || (id.getNamespace().equals("tide") && id.getPath().endsWith("_fishing_rod")))
       hint = "rod";
     if (id.getNamespace().equals("paraglider")) {
-      if (id.getPath().endsWith("goddess_statue") || id.getPath().equals("spirit_orb"))
-        hint = "goddess";
-      if (id.getPath().equals("horned_statue")) hint = "horned";
       if (id.getPath().equals("paraglider") || id.getPath().equals("deku_leaf")) hint = "glider";
     }
     if (hint == null) return;

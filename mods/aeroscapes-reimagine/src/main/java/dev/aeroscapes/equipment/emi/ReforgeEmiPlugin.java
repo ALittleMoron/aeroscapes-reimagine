@@ -4,6 +4,7 @@ import com.herobrot.tieredneo.api.TieredItemTags;
 import com.herobrot.tieredneo.api.TieredNeoAPI;
 import dev.aeroscapes.equipment.ReforgeProfiles;
 import dev.aeroscapes.equipment.ReforgeProfiles.PaidGrade;
+import dev.aeroscapes.equipment.workshop.UnifiedAnvil;
 import dev.emi.emi.api.EmiEntrypoint;
 import dev.emi.emi.api.EmiPlugin;
 import dev.emi.emi.api.EmiRegistry;
@@ -35,15 +36,19 @@ public final class ReforgeEmiPlugin implements EmiPlugin {
     var catalyst = EmiIngredient.of(TieredItemTags.REFORGE_ADDITION);
     if (catalyst.isEmpty()) return;
 
-    var anvil = EmiStack.of(Blocks.ANVIL);
     var category =
         new EmiRecipeCategory(
             ResourceLocation.fromNamespaceAndPath(NAMESPACE, "reforging"),
             new EmiTexture(CATEGORY_ICON, 0, 0, 16, 16, 16, 16, 16, 16));
     registry.addCategory(category);
-    registry.addWorkstation(category, anvil);
-    registry.addWorkstation(category, EmiStack.of(Blocks.CHIPPED_ANVIL));
-    registry.addWorkstation(category, EmiStack.of(Blocks.DAMAGED_ANVIL));
+    if (UnifiedAnvil.workshopAvailable()) {
+      registry.addWorkstation(
+          category, EmiStack.of(BuiltInRegistries.BLOCK.get(UnifiedAnvil.IRON)));
+    } else {
+      registry.addWorkstation(category, EmiStack.of(Blocks.ANVIL));
+      registry.addWorkstation(category, EmiStack.of(Blocks.CHIPPED_ANVIL));
+      registry.addWorkstation(category, EmiStack.of(Blocks.DAMAGED_ANVIL));
+    }
 
     for (Item item : BuiltInRegistries.ITEM) {
       var grades = ReforgeProfiles.paidGrades(item);

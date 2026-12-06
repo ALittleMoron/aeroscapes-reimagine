@@ -7,6 +7,9 @@
   "injectors": { "defaultRequire": 1 },
   "mixins": [
     "WorkshopCraftingMixin",
+    "UnifiedAnvilForgeMenuMixin",
+    "UnifiedAnvilMenuButtonMixin",
+    "UnifiedAnvilValidMixin",
     "WorkshopBlockTagMixin",
     "WorkshopCrafterMixin",
     "WorkshopMechanicalCrafterMixin",
@@ -23,7 +26,10 @@
     "tools.WorkshopTongsReforgeMixin"
   ],
   "client": [
+    "EndForgeEmiMixin",
     "FlintStoneUseMixin",
+    "UnifiedAnvilRepairScreenMixin",
+    "UnifiedAnvilReforgeScreenMixin",
     "ForgingEmiLayoutMixin",
     "OvergearedConfigEntryLanguageMixin",
     "OvergearedConfigScreenLanguageMixin",

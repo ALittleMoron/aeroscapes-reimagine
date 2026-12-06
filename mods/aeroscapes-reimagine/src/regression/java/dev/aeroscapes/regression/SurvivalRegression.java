@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.commands.arguments.EntityAnchorArgument;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -41,6 +42,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -59,8 +61,11 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -525,6 +530,7 @@ public final class SurvivalRegression {
   static void verifyStoneCups(ServerLevel level) {
     try (var session = openSession(level)) {
       verifyStoneCups(level, session.player);
+      verifyBucketTransport(level, session.player);
     }
   }
 
@@ -555,32 +561,8 @@ public final class SurvivalRegression {
         "The old crafting grid shape no longer makes stone cups");
 
     player.setGameMode(GameType.SURVIVAL);
-    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(rock));
-    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(rock));
-    require(
-        player
-            .gameMode
-            .useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND)
-            .consumesAction(),
-        "A rock in each hand opens the knapping grid");
-    var knapping = player.containerMenu;
-    require(
-        BuiltInRegistries.MENU
-            .getKey(knapping.getType())
-            .equals(ResourceLocation.parse("overgeared:rock_knapping_menu")),
-        "The rocks open Overgeared's native knapping menu");
-    for (int chip : new int[] {1, 6, 7, 8}) knapping.clickMenuButton(player, chip);
-    knapping.clicked(knapping.slots.size() - 1, 0, ClickType.PICKUP, player);
-    var cup = knapping.getCarried();
-    require(
-        cup.is(StoneCups.EMPTY.get())
-            && cup.getCount() == 1
-            && player.getMainHandItem().isEmpty()
-            && player.getOffhandItem().is(rock)
-            && player.getOffhandItem().getCount() == 1,
-        "Knapping and collecting one cup consumes one rock and keeps the other");
-    knapping.setCarried(ItemStack.EMPTY);
-    player.closeContainer();
+    var cup = knap(level, player, 1, 6, 7, 8);
+    require(cup.is(StoneCups.EMPTY.get()), "The shallow knapping pattern makes a cup");
     player.setNoGravity(true);
     var water = player.blockPosition().below();
     var previous = level.getBlockState(water);
@@ -667,6 +649,170 @@ public final class SurvivalRegression {
         player.getInventory().countItem(StoneCups.EMPTY.get()) == cupsBefore
             && player.getInventory().countItem(Items.GLASS_BOTTLE) == bottlesBefore,
         "The drink leaves no empty container");
+  }
+
+  private static void verifyBucketTransport(ServerLevel level, ServerPlayer player) {
+    verifyCopperBucketRecipe(level, player);
+
+    var empty =
+        BuiltInRegistries.ITEM
+            .getOptional(ResourceLocation.parse("aeroscapes_reimagine:stone_bucket"))
+            .orElseThrow();
+    var filled =
+        BuiltInRegistries.ITEM
+            .getOptional(ResourceLocation.parse("aeroscapes_reimagine:stone_water_bucket"))
+            .orElseThrow();
+    var hand = InteractionHand.MAIN_HAND;
+    var bucket = knap(level, player, 1, 4);
+    require(bucket.is(empty), "The deep knapping pattern makes a bucket");
+
+    var source = player.blockPosition().below();
+    var destination = source.east(2);
+    var support = destination.below();
+    var oldSource = level.getBlockState(source);
+    var oldDestination = level.getBlockState(destination);
+    var oldSupport = level.getBlockState(support);
+    int ironBuckets = player.getInventory().countItem(Items.BUCKET);
+    try {
+      player.setItemInHand(hand, bucket);
+      player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(source));
+      level.setBlockAndUpdate(source, Blocks.LAVA.defaultBlockState());
+      require(
+          !player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().is(empty)
+              && level.getFluidState(source).is(Fluids.LAVA),
+          "A stone bucket cannot take lava");
+      level.setBlockAndUpdate(
+          source, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
+      require(
+          !player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().is(empty)
+              && !level.getFluidState(source).isSource(),
+          "A stone bucket cannot take flowing water");
+
+      level.setBlockAndUpdate(source, Blocks.WATER.defaultBlockState());
+      require(
+          player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().is(filled)
+              && level.getFluidState(source).isEmpty(),
+          "Taking a source fills one stone bucket and removes the source");
+      require(
+          player.getMainHandItem().getCapability(Capabilities.FluidHandler.ITEM) == null,
+          "The disposable water carrier is unavailable to fluid machinery");
+
+      level.setBlockAndUpdate(support, Blocks.STONE.defaultBlockState());
+      player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(support));
+      level.setBlockAndUpdate(destination, Blocks.WATER.defaultBlockState());
+      require(
+          !player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().is(filled),
+          "An occupied source cannot spend the filled stone bucket");
+      level.setBlockAndUpdate(destination, Blocks.AIR.defaultBlockState());
+      require(
+          player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && level.getFluidState(destination).is(Fluids.WATER)
+              && player.getMainHandItem().isEmpty()
+              && player.getInventory().countItem(empty) == 0
+              && player.getInventory().countItem(Items.BUCKET) == ironBuckets,
+          "Pouring places one source and spends the vessel with no remainder");
+    } finally {
+      level.setBlockAndUpdate(source, oldSource);
+      level.setBlockAndUpdate(destination, oldDestination);
+      level.setBlockAndUpdate(support, oldSupport);
+    }
+  }
+
+  private static ItemStack knap(ServerLevel level, ServerPlayer player, int... chips) {
+    var rock =
+        BuiltInRegistries.ITEM
+            .getOptional(ResourceLocation.parse("overgeared:knappable_rock"))
+            .orElseThrow();
+    var hand = InteractionHand.MAIN_HAND;
+    player.setItemInHand(hand, new ItemStack(rock));
+    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(rock));
+    require(
+        player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction(),
+        "A rock in each hand opens the native knapping menu");
+    var knapping = player.containerMenu;
+    require(
+        BuiltInRegistries.MENU
+            .getKey(knapping.getType())
+            .equals(ResourceLocation.parse("overgeared:rock_knapping_menu")),
+        "Overgeared opens the knapping grid");
+    for (int chip : chips) knapping.clickMenuButton(player, chip);
+    knapping.clicked(knapping.slots.size() - 1, 0, ClickType.PICKUP, player);
+    var result = knapping.getCarried();
+    require(
+        result.getCount() == 1
+            && player.getMainHandItem().isEmpty()
+            && player.getOffhandItem().is(rock)
+            && player.getOffhandItem().getCount() == 1,
+        "Knapping and collecting one result spends one rock and keeps the other");
+    knapping.setCarried(ItemStack.EMPTY);
+    player.closeContainer();
+    return result;
+  }
+
+  private static void verifyCopperBucketRecipe(ServerLevel level, ServerPlayer player) {
+    var id = ResourceLocation.parse("fluidlogistics:copper_bucket");
+    var bucket = BuiltInRegistries.ITEM.getOptional(id).orElseThrow();
+    var copper = new ItemStack(Items.COPPER_INGOT);
+    var blank = ItemStack.EMPTY;
+    var grid =
+        CraftingInput.of(
+            3, 3, List.of(copper, blank, copper, copper, blank, copper, blank, copper, blank));
+    var recipe = level.getRecipeManager().byKey(id).orElseThrow().value();
+    require(
+        BuiltInRegistries.RECIPE_TYPE
+                .getKey(recipe.getType())
+                .equals(ResourceLocation.parse("overgeared:forging"))
+            && recipe.getResultItem(level.registryAccess()).is(bucket),
+        "The copper bucket keeps the native item and recipe ID at the smithing anvil");
+    require(
+        level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, grid, level).stream()
+            .noneMatch(
+                candidate -> candidate.value().getResultItem(level.registryAccess()).is(bucket)),
+        "Five copper ingots no longer yield a copper bucket in the crafting grid");
+
+    var station =
+        BuiltInRegistries.BLOCK
+            .getOptional(ResourceLocation.parse("overgeared:stone_smithing_anvil"))
+            .orElseThrow();
+    var hammer =
+        BuiltInRegistries.ITEM
+            .getOptional(ResourceLocation.parse("overgeared:copper_smithing_hammer"))
+            .orElseThrow();
+    var pos = player.blockPosition().west(2).below();
+    var old = level.getBlockState(pos);
+    level.setBlockAndUpdate(pos, station.defaultBlockState());
+    try {
+      if (!(level.getBlockEntity(pos) instanceof Container anvil)) {
+        throw new AssertionError("The stone anvil must expose its forging inventory");
+      }
+      for (int slot = 0; slot < grid.size(); slot++) anvil.setItem(slot, grid.getItem(slot).copy());
+      int outputSlot = 10;
+      var hand = InteractionHand.MAIN_HAND;
+      player.setItemInHand(hand, new ItemStack(hammer));
+      var hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+      for (int blow = 0; blow < 3; blow++) {
+        require(anvil.getItem(outputSlot).isEmpty(), "A bucket takes all three hammer blows");
+        require(
+            player
+                .gameMode
+                .useItemOn(player, level, player.getMainHandItem(), hand, hit)
+                .consumesAction(),
+            "The copper hammer works cold ingots in the stone anvil");
+      }
+      var result = anvil.removeItem(outputSlot, 1);
+      require(
+          result.is(bucket) && result.getCount() == 1 && anvil.isEmpty(),
+          "Three copper blows use all five ingots to make one original copper bucket");
+      require(
+          result.getCapability(Capabilities.FluidHandler.ITEM) != null,
+          "The forged copper bucket retains its native tank-transfer capability");
+    } finally {
+      level.setBlockAndUpdate(pos, old);
+    }
   }
 
   private static void verifyNutrition(ServerLevel level, TestShipPlayerSession session) {
