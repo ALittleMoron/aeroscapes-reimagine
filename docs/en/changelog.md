@@ -4,6 +4,17 @@ description: Version history.
 status: available
 ---
 
+## 1.1.0
+
+- Earn a small amount of Survival experience from sprinting and jumping. The field guide marks Survival Talents complete after the first purchase.
+- Reuse the held item's three-dimensional grappling hook head in flight and while anchored.
+- Show the default coat for cow and goat previews in EMI until genetics are available.
+- Cook raw hides from cows, horses and other ordinary leather-producing animals to obtain leather.
+- Knap single-use stone cups in the Overgeared grid. Fill them at a water source, then purify the water in a furnace. Cups stack to three.
+- Learn to harvest and replant ordinary beds with Use. Untrained harvesting yields less food while leaving planting stock, and trained hand harvest can yield more.
+- Study Selective Breeding to pair eligible livestock with a Fertility Potion. Brushing gives Farming practice, and trained players improve the result.
+- Prepare warming broth and restorative soup with Cooking mastery. A heated Create mixer can make warming broth with an extra ingredient.
+
 ## 1.0.0
 
 - Recover carried items at a reachable respawn point after falling into the void, or aboard the moving ship where you died.

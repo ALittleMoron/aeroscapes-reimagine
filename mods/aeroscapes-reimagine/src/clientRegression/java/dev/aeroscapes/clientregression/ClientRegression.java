@@ -32,6 +32,11 @@ public final class ClientRegression {
   private static final List<Scenario> SCENARIOS =
       List.of(
           new Scenario(
+              "1.1.0",
+              "hook-and-livestock-rendering",
+              HookAndLivestockRenderingCase::add,
+              Scope.RELEASE),
+          new Scenario(
               "1.0.0", "smoke-pursuit-network", SmokeNetworkClientCase::add, Scope.EXPLICIT),
           new Scenario(
               "1.0.0", "moving-ship-tracking", MovingShipTrackingClientCase::add, Scope.RELEASE),

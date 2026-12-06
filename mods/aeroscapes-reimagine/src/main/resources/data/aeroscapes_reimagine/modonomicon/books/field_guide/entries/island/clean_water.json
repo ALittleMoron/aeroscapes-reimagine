@@ -11,6 +11,11 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.island.clean_water.name",
       "text": "book.aeroscapes_reimagine.field_guide.island.clean_water.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.title",
+      "text": "book.aeroscapes_reimagine.field_guide.island.clean_water.knapping.text"
     }
   ],
   "description": "book.aeroscapes_reimagine.field_guide.island.clean_water.summary",

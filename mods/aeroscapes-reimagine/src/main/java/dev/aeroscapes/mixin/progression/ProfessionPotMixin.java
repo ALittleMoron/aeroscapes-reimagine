@@ -12,9 +12,23 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
+import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 
 @Mixin(value = CookingPotBlockEntity.class, remap = false)
 abstract class ProfessionPotMixin {
+  @Inject(method = "canCook", at = @At("HEAD"), cancellable = true)
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private void aeroscapes$expeditionMealPermission(
+      CookingPotRecipe recipe, CallbackInfoReturnable<Boolean> callback) {
+    var pot = (CookingPotBlockEntity) (Object) this;
+    var level = pot.getLevel();
+    if (level != null
+        && !ProfessionEffects.expeditionMeal(recipe.getResultItem(level.registryAccess())).isEmpty()
+        && !ProfessionPot.canPrepareExpeditionMeal(pot)) {
+      callback.setReturnValue(false);
+    }
+  }
+
   @ModifyExpressionValue(
       method = {"canCook", "processCooking"},
       at =
@@ -46,8 +60,7 @@ abstract class ProfessionPotMixin {
   @SuppressWarnings("PMD.UnusedPrivateMethod")
   private boolean aeroscapes$compatibleMeals(
       ItemStack first, ItemStack second, Operation<Boolean> original) {
-    return original.call(first, second)
-        && ProfessionEffects.preparedTraits(first) == ProfessionEffects.preparedTraits(second);
+    return original.call(first, second) && ItemStack.isSameItemSameComponents(first, second);
   }
 
   @Inject(
@@ -59,8 +72,8 @@ abstract class ProfessionPotMixin {
   private void aeroscapes$separateServings(CallbackInfo callback) {
     CookingPotBlockEntity pot = (CookingPotBlockEntity) (Object) this;
     var output = pot.getInventory().getStackInSlot(CookingPotBlockEntity.OUTPUT_SLOT);
-    if (!output.isEmpty()
-        && ProfessionEffects.preparedTraits(output)
-            != ProfessionEffects.preparedTraits(pot.getMeal())) callback.cancel();
+    var meal = pot.getMeal();
+    if (!output.isEmpty() && !meal.isEmpty() && !ItemStack.isSameItemSameComponents(output, meal))
+      callback.cancel();
   }
 }

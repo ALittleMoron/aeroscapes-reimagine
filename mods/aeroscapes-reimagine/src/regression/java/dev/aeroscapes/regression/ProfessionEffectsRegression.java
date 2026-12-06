@@ -21,6 +21,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ClickType;
@@ -56,6 +57,7 @@ final class ProfessionEffectsRegression {
     ItemStack meal;
     List<ItemStack> feasts;
     ItemStack cookedChicken;
+    ItemStack expeditionMeal;
     try (var session =
         TestShipPlayerSession.create(
             level, UUID.randomUUID(), "TradeEffects", Vec3.atCenterOf(pos), null)) {
@@ -81,9 +83,18 @@ final class ProfessionEffectsRegression {
         int netheriteDamage = repair(anvil, Items.NETHERITE_PICKAXE, 1, 0);
         int normalUnit = 1000 - damage;
         require(normalUnit > 0, "Untrained material repair restores durability");
+        verifySubsistence(level, pos, player);
+        checkReplant(level, pos, player, false);
+        expeditionPot(level, pos, player, false);
         for (String id :
             List.of(
-                "long_reach", "material_repair", "frugal_repair", "extra_harvest", "quick_meal")) {
+                "long_reach",
+                "material_repair",
+                "frugal_repair",
+                "extra_harvest",
+                "quick_meal",
+                "replant_crops",
+                "expedition_meals")) {
           var category = ProfessionDiscipline.byLegacyNode(id).orElseThrow().category();
           skills.setPoints(
               player,
@@ -124,10 +135,12 @@ final class ProfessionEffectsRegression {
         anvil.setItemName("Fixture");
         require(anvil.getCost() == 0, "Free renaming keeps its native price");
         dismantlingWear(level, pos.east(2), player);
+        checkReplant(level, pos, player, true);
         harvest(level, pos, player);
         meal = craftMeal(level, pos, player);
         automaticCraft(level, pos.east(3));
         pot(level, pos, player);
+        expeditionMeal = expeditionPot(level, pos, player, true);
         feasts = ProfessionFeastRegression.prepare(level, player, pos.east(3));
         cookedChicken = hotSurfaces(level, pos, player);
         cut(level, pos, player, new ItemStack(Items.COOKED_CHICKEN), "cooked_chicken_cuts", 3);
@@ -150,6 +163,17 @@ final class ProfessionEffectsRegression {
       ProfessionFeastRegression.verifyGuest(level, guest, pos.east(3), feasts);
       cut(level, pos, guest, cookedChicken, "cooked_chicken_cuts", 3);
       require(!ProfessionProgression.learned(guest, "hearty_meal"), "Guest has no cooking talent");
+      var warmingBroth = RecipeCompatibilityRegression.mixWarmingBroth(level);
+      var hotFood =
+          BuiltInRegistries.MOB_EFFECT
+              .getHolder(ResourceLocation.parse("legendarysurvivaloverhaul:hot_food"))
+              .orElseThrow();
+      guest.getFoodData().setFoodLevel(8);
+      require(
+          warmingBroth.finishUsingItem(level, guest).is(Items.BOWL)
+              && guest.hasEffect(hotFood)
+              && guest.getEffect(hotFood).getDuration() == 700,
+          "An untrained guest gets actual warmth and one bowl from an automated portion");
       var ordinary = new ItemStack(Items.MUSHROOM_STEW);
       require(
           meal.getUseDuration(guest) == ordinary.getUseDuration(guest) * 3 / 4,
@@ -158,6 +182,13 @@ final class ProfessionEffectsRegression {
       require(
           Math.abs(eat(level, guest, meal) - normal - 1) < 0.001,
           "A guest receives one actual extra saturation");
+      guest.getFoodData().setFoodLevel(8);
+      var remainder = expeditionMeal.finishUsingItem(level, guest);
+      require(
+          remainder.is(Items.BOWL)
+              && guest.hasEffect(MobEffects.REGENERATION)
+              && guest.getEffect(MobEffects.REGENERATION).getDuration() == 100,
+          "An untrained guest receives the portion's actual recovery and keeps the bowl");
     }
   }
 
@@ -225,6 +256,53 @@ final class ProfessionEffectsRegression {
     menu.createResult();
     require(menu.getSlot(2).hasItem(), "Anvil offers the repaired tool");
     return menu.getSlot(2).getItem().getDamageValue();
+  }
+
+  private static void verifySubsistence(ServerLevel level, BlockPos pos, ServerPlayer player) {
+    var wheat = (CropBlock) Blocks.WHEAT;
+    var potato = (CropBlock) Blocks.POTATOES;
+    int produce = 0;
+    player.getRandom().setSeed(110);
+    for (int i = 0; i < 100; i++) {
+      produce +=
+          countWheat(
+              Block.getDrops(wheat.getStateForAge(7), level, pos, null, player, ItemStack.EMPTY));
+      var potatoes =
+          Block.getDrops(potato.getStateForAge(7), level, pos, null, player, ItemStack.EMPTY);
+      require(
+          potatoes.stream().anyMatch(stack -> stack.is(Items.POTATO)),
+          "A potato harvest always gives a planting item");
+    }
+    require(produce >= 25 && produce <= 75, "An untrained hand harvest loses about half its wheat");
+  }
+
+  private static void checkReplant(
+      ServerLevel level, BlockPos pos, ServerPlayer player, boolean learned) {
+    var previous = level.getBlockState(pos);
+    var below = level.getBlockState(pos.below());
+    var previousHand = player.getMainHandItem();
+    var crop = (CropBlock) Blocks.WHEAT;
+    try {
+      level.setBlockAndUpdate(pos.below(), Blocks.FARMLAND.defaultBlockState());
+      level.setBlockAndUpdate(pos, crop.getStateForAge(7));
+      player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+      player.gameMode.useItemOn(
+          player,
+          level,
+          ItemStack.EMPTY,
+          InteractionHand.MAIN_HAND,
+          new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+      require(
+          crop.getAge(level.getBlockState(pos)) == (learned ? 0 : 7),
+          "Quark's ordinary Use harvest and replant depends on the Farming talent");
+    } finally {
+      player.setItemInHand(InteractionHand.MAIN_HAND, previousHand);
+      level.setBlockAndUpdate(pos.below(), below);
+      level.setBlockAndUpdate(pos, previous);
+      level
+          .getEntitiesOfClass(ItemEntity.class, new AABB(pos).inflate(0.75))
+          .forEach(ItemEntity::discard);
+    }
   }
 
   private static void harvest(ServerLevel level, BlockPos pos, ServerPlayer player) {
@@ -396,6 +474,43 @@ final class ProfessionEffectsRegression {
               && broth.getUseDuration(player) == 24
               && new ItemStack(broth.getItem()).getUseDuration(player) == 32,
           "Custom drinkable broth uses the actual shorter consumption time");
+    } finally {
+      level.setBlockAndUpdate(pos, before);
+      level.setBlockAndUpdate(pos.below(), below);
+    }
+  }
+
+  private static ItemStack expeditionPot(
+      ServerLevel level, BlockPos pos, ServerPlayer player, boolean learned) {
+    var before = level.getBlockState(pos);
+    var below = level.getBlockState(pos.below());
+    var block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("farmersdelight:cooking_pot"));
+    var onion = BuiltInRegistries.ITEM.get(ResourceLocation.parse("farmersdelight:onion"));
+    try {
+      level.setBlockAndUpdate(pos.below(), Blocks.MAGMA_BLOCK.defaultBlockState());
+      level.setBlockAndUpdate(pos, block.defaultBlockState());
+      var pot = (CookingPotBlockEntity) level.getBlockEntity(pos);
+      var menu = (CookingPotMenu) pot.createMenu(3, player.getInventory(), player);
+      menu.setCarried(ItemStack.EMPTY);
+      var ingredients =
+          List.of(Items.CHICKEN, Items.CARROT, Items.POTATO, onion, Items.HONEY_BOTTLE);
+      for (int slot = 0; slot < ingredients.size(); slot++) {
+        menu.setCarried(new ItemStack(ingredients.get(slot)));
+        menu.clicked(slot, 0, ClickType.PICKUP, player);
+      }
+      for (int i = 0; i < 280; i++)
+        CookingPotBlockEntity.cookingTick(level, pos, pot.getBlockState(), pot);
+      if (!learned) {
+        require(
+            pot.getMeal().isEmpty() && menu.getSlot(0).hasItem(),
+            "An untrained cook keeps the special recipe's ingredients");
+        return ItemStack.EMPTY;
+      }
+      var serving = pot.useHeldItemOnMeal(new ItemStack(Items.BOWL));
+      require(
+          "restorative_soup".equals(ProfessionEffects.expeditionMeal(serving)),
+          "A trained cook produces a transferable restorative soup");
+      return serving;
     } finally {
       level.setBlockAndUpdate(pos, before);
       level.setBlockAndUpdate(pos.below(), below);

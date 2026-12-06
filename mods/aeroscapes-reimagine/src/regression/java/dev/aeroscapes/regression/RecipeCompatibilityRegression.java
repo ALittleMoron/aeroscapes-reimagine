@@ -15,13 +15,16 @@ import com.simibubi.create.content.processing.basin.BasinRecipe;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock;
 import com.simibubi.create.content.processing.burner.BlazeBurnerBlock.HeatLevel;
 import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
+import dev.aeroscapes.races.ProfessionEffects;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
@@ -61,6 +64,45 @@ public final class RecipeCompatibilityRegression {
     engineeringPatterns(level);
     System.out.println(
         "Recipe compatibility regression passed: physical eggs, kitchens, native basin conservation, processing and selectors");
+  }
+
+  static ItemStack mixWarmingBroth(ServerLevel level) {
+    var recipe =
+        (BasinRecipe) recipe(level, "aeroscapes_reimagine:expedition_meals/warming_broth_mixing");
+    var ordinaryIngredients =
+        List.of(
+            stack("minecraft:bone"),
+            stack("minecraft:red_mushroom"),
+            stack("farmersdelight:onion"),
+            stack("minecraft:bowl"));
+    var machineIngredients = new ArrayList<>(ordinaryIngredients);
+    machineIngredients.add(stack("createfood:salt"));
+    try (var unheated = new BasinFixture(level, false)) {
+      unheated.load(machineIngredients, List.of());
+      require(!BasinRecipe.match(unheated.basin, recipe), "Warming broth needs a heated basin");
+    }
+    try (var heated = new BasinFixture(level, true)) {
+      heated.load(ordinaryIngredients, List.of());
+      require(!BasinRecipe.match(heated.basin, recipe), "The machine route needs extra salt");
+      heated.load(machineIngredients, List.of());
+      require(
+          BasinRecipe.match(heated.basin, recipe) && BasinRecipe.apply(heated.basin, recipe),
+          "A heated basin forms the serving without a player or Cooking talent");
+      var serving = heated.basin.getOutputInventory().getStackInSlot(0).copy();
+      require(
+          serving.getCount() == 1
+              && heated.quantity("minecraft:bowl") == 0
+              && "warming_broth".equals(ProfessionEffects.expeditionMeal(serving))
+              && Component.translatable("item.aeroscapes_reimagine.warming_broth")
+                  .equals(serving.get(DataComponents.ITEM_NAME)),
+          "The heated basin consumes the bowl and returns one named warming broth");
+      machineIngredients.set(0, serving.copy());
+      heated.load(machineIngredients, List.of());
+      require(
+          !BasinRecipe.match(heated.basin, recipe),
+          "Finished broth is not a substitute for ingredients in the warming recipe");
+      return serving;
+    }
   }
 
   private static void eggs(ServerLevel level) {

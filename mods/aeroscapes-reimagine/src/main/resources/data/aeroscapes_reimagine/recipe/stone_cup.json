@@ -1,0 +1,23 @@
+{
+  "type": "overgeared:rock_knapping",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "overgeared"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "legendarysurvivaloverhaul"
+    }
+  ],
+  "pattern": [
+    "x x",
+    "xxx"
+  ],
+  "ingredient": {
+    "item": "overgeared:knappable_rock"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:stone_cup"
+  }
+}

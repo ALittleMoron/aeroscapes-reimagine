@@ -1,6 +1,7 @@
 package dev.aeroscapes.regression;
 
 import com.cyberday1.neoorigins.event.PlayerLifecycleEvents;
+import dev.aeroscapes.guide.FieldGuide;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.TalentRefunds;
@@ -64,6 +65,7 @@ final class SurvivalTalentRegression {
             "Choose a Dwarf Warrior");
         // Age native spawn protection before measuring incoming damage and knockback.
         for (int tick = 0; tick < 60; tick++) player.tick();
+        verifyMovementPractice(player);
         verifyPractice(player);
         ((ServerPlayerMovement) Movement.get(player)).update();
         baseCapacity = Stamina.get(player).maxStamina();
@@ -82,6 +84,19 @@ final class SurvivalTalentRegression {
       try {
         close(player.getHealth(), expectedHealth, "Fresh player load retains purchased health");
         PlayerLifecycleEvents.onPlayerLogin(new PlayerEvent.PlayerLoggedInEvent(player));
+        var checkpoint =
+            player
+                .server
+                .getAdvancements()
+                .get(
+                    net.minecraft.resources.ResourceLocation.parse(
+                        "aeroscapes_reimagine:guide/checkpoints/survival_talent"));
+        player.getAdvancements().revoke(checkpoint, "done");
+        require(!FieldGuide.completed(player, "survival_talent"), "Simulate a pre-checkpoint save");
+        FieldGuide.login(new PlayerEvent.PlayerLoggedInEvent(player));
+        require(
+            FieldGuide.completed(player, "survival_talent"),
+            "A completed purchase from a previous session counts on login");
         verifyRefund(player, baseCapacity);
       } finally {
         ProgressionRegression.listPlayer(level, player, false);
@@ -141,6 +156,25 @@ final class SurvivalTalentRegression {
     }
   }
 
+  private static void verifyMovementPractice(ServerPlayer player) {
+    long start = APIUtils.getXp(SurvivalProgression.SKILL, player);
+    player.setOnGround(true);
+    player.checkMovementStatistics(10, 0, 0);
+    require(APIUtils.getXp(SurvivalProgression.SKILL, player) == start, "Walking earns no XP");
+    player.setSprinting(true);
+    player.checkMovementStatistics(5, 0, 0);
+    require(
+        APIUtils.getXp(SurvivalProgression.SKILL, player) == start, "Short sprint stores credit");
+    player.checkMovementStatistics(5, 0, 0);
+    player.setSprinting(false);
+    require(APIUtils.getXp(SurvivalProgression.SKILL, player) == start + 1, "Sprinting 10 blocks");
+
+    for (int jump = 0; jump < 5; jump++) player.jumpFromGround();
+    player.setDeltaMovement(Vec3.ZERO);
+    player.setOnGround(false);
+    require(APIUtils.getXp(SurvivalProgression.SKILL, player) == start + 2, "Five normal jumps");
+  }
+
   private static void verifyPractice(ServerPlayer player) {
     player.setHealth(player.getMaxHealth());
     var food = player.getFoodData();
@@ -191,7 +225,15 @@ final class SurvivalTalentRegression {
     movement.update();
     var stamina = Stamina.get(player);
     double initialCapacity = stamina.maxStamina();
+    require(!FieldGuide.completed(player, "survival_talent"), "Guide starts incomplete");
     buy(player, "trailwise");
+    int tick = player.tickCount;
+    player.tickCount = tick - tick % 20;
+    FieldGuide.retry(new net.neoforged.neoforge.event.tick.PlayerTickEvent.Post(player));
+    player.tickCount = tick;
+    require(
+        FieldGuide.completed(player, "survival_talent"),
+        "Purchasing Trailwise completes the guide checkpoint");
     movement.update();
     require(skills.getPointsLeft(player, tree).orElseThrow() == 0, "Trailwise spends the point");
     close(stamina.maxStamina(), initialCapacity + 50, "Trailwise raises the native reserve");

@@ -28,6 +28,6 @@ abstract class ProfessionPickedCropMixin {
       int amount, @Local(argsOnly = true) BlockState crop, @Local(argsOnly = true) Player player) {
     if (!ProfessionEffects.mature(crop)) return amount;
     PracticeActions.harvest(player);
-    return ProfessionEffects.extraHarvest(player) ? amount + 1 : amount;
+    return ProfessionEffects.adjustPickedHarvest(amount, player);
   }
 }

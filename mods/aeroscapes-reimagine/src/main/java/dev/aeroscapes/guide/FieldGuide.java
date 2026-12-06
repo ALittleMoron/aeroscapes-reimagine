@@ -2,6 +2,7 @@ package dev.aeroscapes.guide;
 
 import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.races.ProfessionProgression;
+import dev.aeroscapes.survival.SurvivalTalents;
 import java.util.List;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.core.component.DataComponentType;
@@ -37,6 +38,7 @@ public final class FieldGuide {
   public static void login(PlayerEvent.PlayerLoggedInEvent event) {
     if (!(event.getEntity() instanceof ServerPlayer player) || player instanceof FakePlayer) return;
     deliver(player, true);
+    checkSurvivalTalent(player);
     // A returning player's existing stacks may predate the hidden guide advancements.
     var inventory = player.getInventory();
     for (var milestone : player.server.getAdvancements().getAllAdvancements()) {
@@ -59,6 +61,7 @@ public final class FieldGuide {
         || !player.isAlive()
         || player.tickCount % 20 != 0) return;
     deliver(player, false);
+    checkSurvivalTalent(player);
     for (var metal : List.of("iron", "steel", "diamond")) {
       var checkpoint = metal + "_talent";
       if (!completed(player, checkpoint)
@@ -92,6 +95,11 @@ public final class FieldGuide {
                 ResourceLocation.fromNamespaceAndPath(
                     GUIDE.getNamespace(), "guide/checkpoints/" + checkpoint));
     if (advancement != null) player.getAdvancements().award(advancement, "done");
+  }
+
+  private static void checkSurvivalTalent(ServerPlayer player) {
+    if (!completed(player, "survival_talent") && SurvivalTalents.hasTrailwise(player))
+      complete(player, "survival_talent");
   }
 
   private static void checkCooling(ServerPlayer player, String metal, String tool) {

@@ -3,17 +3,23 @@ package dev.aeroscapes.atmosphere;
 import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
@@ -30,6 +36,13 @@ public final class HeldEquipmentRendering {
           ResourceLocation.fromNamespaceAndPath("irons_spellbooks", "item/pyrium_staff_haft"));
   private static final ModelResourceLocation PYRIUM_SHAFT =
       model("irons_spellbooks", "pyrium_staff_shaft");
+  private static final Map<ResourceLocation, ModelResourceLocation> HOOK_HEADS =
+      List.of("copper", "iron", "gold", "diamond", "netherite").stream()
+          .map(tier -> tier + "_hook_head")
+          .collect(
+              Collectors.toUnmodifiableMap(
+                  name -> ResourceLocation.fromNamespaceAndPath("yo_hooks", name),
+                  name -> model("yo_hooks", name)));
   private static final Map<BakedModel, BakedModel> ALTIMETERS = new IdentityHashMap<>();
 
   private HeldEquipmentRendering() {}
@@ -115,12 +128,24 @@ public final class HeldEquipmentRendering {
     };
   }
 
+  @Nullable
+  public static BakedModel hookHead(ItemStack stack) {
+    if (!ItemModelResources.enabled()) return null;
+    var id = HOOK_HEADS.get(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+    if (id == null) return null;
+    var manager = Minecraft.getInstance().getModelManager();
+    var mesh = manager.getModel(id);
+    return mesh == manager.getMissingModel() ? null : mesh;
+  }
+
   @SubscribeEvent
   public static void register(ModelEvent.RegisterAdditional event) {
     if (!ItemModelResources.enabled()) return;
     event.register(LUNCHBOX);
     event.register(ALTIMETER);
     event.register(PYRIUM_SHAFT);
+    var mods = ModList.get();
+    if (mods != null && mods.isLoaded("yo_hooks")) HOOK_HEADS.values().forEach(event::register);
   }
 
   @SubscribeEvent

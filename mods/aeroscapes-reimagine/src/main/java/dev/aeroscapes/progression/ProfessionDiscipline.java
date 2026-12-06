@@ -12,13 +12,15 @@ public enum ProfessionDiscipline {
   BUILDING("building", 3, "long_reach", "quick_dismantling", "careful_dismantling"),
   FARMING(
       "farming",
-      6,
+      8,
       "extra_harvest",
+      "replant_crops",
+      "select_stock",
       "careful_tilling",
       "animal_lure",
       "animal_lure_radius",
       "animal_lure_duration"),
-  COOKING("cooking", 2, "hearty_meal", "quick_meal"),
+  COOKING("cooking", 3, "hearty_meal", "quick_meal", "expedition_meals"),
   BREWING("brewing", 4, "brewing_mastery_1", "brewing_manual_practice"),
   ENCHANTING("enchanting", 8, "enchanting_mastery_1", "enchanting_book_copy"),
   TAILORING("tailoring", 6),
@@ -75,9 +77,14 @@ public enum ProfessionDiscipline {
     if (this == SMITHING) {
       if (level >= 1) practice++;
       if (level >= 28) practice++;
+    } else if (this == FARMING) {
+      if (level >= 2) practice++;
+      if (level >= 4) practice++;
     } else if (this == TAILORING && level >= 2) {
       practice = 1 + Math.max(0, (Math.clamp(level, 0, 50) - 2) / 4);
-    } else if (this == COOKING && level >= 3) practice = Math.max(1, practice);
+    } else if (this == COOKING && level >= 3) {
+      practice = Math.max(1, practice);
+    }
     return Math.min(cap, practice + (starterCredit ? 1 : 0));
   }
 

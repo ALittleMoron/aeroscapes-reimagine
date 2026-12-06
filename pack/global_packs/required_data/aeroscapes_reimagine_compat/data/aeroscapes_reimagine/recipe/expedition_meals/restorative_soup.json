@@ -1,0 +1,49 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:foods/raw_chicken"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "item": "farmersdelight:onion"
+    },
+    {
+      "item": "minecraft:honey_bottle"
+    }
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "experience": 0.55,
+  "cookingtime": 240,
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "farmersdelight:chicken_soup",
+    "components": {
+      "minecraft:item_name": "{\"translate\":\"item.aeroscapes_reimagine.restorative_soup\"}",
+      "minecraft:custom_data": {
+        "aeroscapes_expedition_meal": "restorative_soup"
+      },
+      "minecraft:food": {
+        "nutrition": 14,
+        "saturation": 21.0,
+        "effects": [
+          {
+            "effect": {
+              "id": "minecraft:regeneration",
+              "duration": 100,
+              "show_particles": false,
+              "show_icon": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

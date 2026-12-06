@@ -20,7 +20,10 @@
       "conditions": {
         "items": [
           {
-            "items": "legendarysurvivaloverhaul:purified_water_bottle"
+            "items": [
+              "legendarysurvivaloverhaul:purified_water_bottle",
+              "aeroscapes_reimagine:stone_cup_purified_water"
+            ]
           }
         ]
       }

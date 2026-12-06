@@ -913,5 +913,8 @@
   "item.aeroscapes_reimagine.cut_cloth": "Cut Cloth Pieces",
   "aeroscapes_reimagine.tailoring.pieces_for": "Cut pieces for %s",
   "aeroscapes_reimagine:tailored_headwear_ordinary.label": "Ordinary",
-  "aeroscapes_reimagine:tailored_headwear_poor.label": "Poor"
+  "aeroscapes_reimagine:tailored_headwear_poor.label": "Poor",
+  "item.aeroscapes_reimagine.stone_cup": "Stone Cup",
+  "item.aeroscapes_reimagine.stone_cup_dirty_water": "Stone Cup of Untreated Water",
+  "item.aeroscapes_reimagine.stone_cup_purified_water": "Stone Cup of Purified Water"
 }

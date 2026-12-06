@@ -297,6 +297,11 @@ public final class WorldgenRegression {
       LOGGER.info("Overworld whale encounter regression passed");
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.selectiveBreeding")) {
+      HusbandryRegression.verifyDeliberatePairing(level);
+      LOGGER.info("Selective breeding and grooming regression passed");
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.household")) {
       HouseholdRegression.verify(level);
       LOGGER.info("Household and whale encounter regression passed");
@@ -634,6 +639,15 @@ public final class WorldgenRegression {
                     HexProgramsRegression.verify(level);
                     HexQualityRegression.verify(level);
                   }));
+      return;
+    }
+    if (Boolean.getBoolean("aeroscapes.regression.rawHides")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> FireLootRegression.verifyRawHides(level)));
       return;
     }
     if (Boolean.getBoolean("aeroscapes.regression.fireLoot")) {

@@ -61,6 +61,7 @@ public final class FieldGuideRegression {
 
   private static void verify(ServerLevel level) {
     buildBook(level);
+    SurvivalRegression.verifyStoneCups(level);
     var pos = Vec3.atBottomCenterOf(level.getSharedSpawnPos());
     var uuid = UUID.randomUUID();
     CompoundTag saved;

@@ -546,6 +546,10 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
           || mixinClassName.contains("Skillet")
           || mixinClassName.contains("PickedCrop")) pins.put("farmersdelight", "1.2.11a");
       if (mixinClassName.contains("EasyAnvil")) pins.put("easyanvils", "21.1.0");
+      if (mixinClassName.contains("QuarkHarvest")) {
+        pins.put("quark", "4.1-477");
+        pins.put("pmmo", "2.10.47");
+      }
       if (mixinClassName.contains("AgriCrop")) pins.put("agricraft", "4.0.27");
       if (mixinClassName.contains("EmiTransfer")) pins.put("emi", "1.1.24+1.21.1+neoforge");
       if (mixinClassName.contains("JeiTransfer")) pins.put("jei", "19.39.0.372");

@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.function.Consumer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import org.spongepowered.asm.mixin.Mixin;
@@ -34,9 +35,9 @@ abstract class ProfessionAgriCropMixin {
     boolean harvested = original.call(crop, (Consumer<ItemStack>) produced::add, actor);
     if (harvested && !produced.isEmpty()) {
       PracticeActions.harvest(actor);
-      if (ProfessionEffects.extraHarvest(actor)) produced.getFirst().grow(1);
+      ProfessionEffects.adjustHarvest(produced, actor, Items.AIR);
     }
-    produced.forEach(drop);
+    produced.stream().filter(stack -> !stack.isEmpty()).forEach(drop);
     return harvested;
   }
 
@@ -54,13 +55,13 @@ abstract class ProfessionAgriCropMixin {
       Operation<Void> original,
       @Local(argsOnly = true) LootParams.Builder context) {
     var actor = context.getOptionalParameter(LootContextParams.THIS_ENTITY);
-    if (!crop.isFullyGrown() || !ProfessionEffects.extraHarvest(actor)) {
+    if (!crop.isFullyGrown() || !PracticeActions.personal(actor)) {
       original.call(crop, drop);
       return;
     }
     var produced = new ArrayList<ItemStack>();
     original.call(crop, (Consumer<ItemStack>) produced::add);
-    if (!produced.isEmpty()) produced.getFirst().grow(1);
-    produced.forEach(drop);
+    ProfessionEffects.adjustHarvest(produced, actor, Items.AIR);
+    produced.stream().filter(stack -> !stack.isEmpty()).forEach(drop);
   }
 }

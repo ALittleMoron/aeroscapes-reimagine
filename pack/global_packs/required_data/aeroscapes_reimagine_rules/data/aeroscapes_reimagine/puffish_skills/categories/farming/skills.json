@@ -32,5 +32,17 @@
     "y": -58,
     "definition": "crop_comparison",
     "root": true
+  },
+  "replant_crops": {
+    "x": -78,
+    "y": 0,
+    "definition": "replant_crops",
+    "root": true
+  },
+  "select_stock": {
+    "x": 78,
+    "y": 0,
+    "definition": "select_stock",
+    "root": true
   }
 }

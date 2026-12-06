@@ -9,6 +9,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
@@ -16,6 +17,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
@@ -28,6 +32,13 @@ public final class HusbandryLootRegression {
 
   public static void verify(ServerLevel level) {
     Vec3 position = Vec3.atBottomCenterOf(level.getSharedSpawnPos()).add(0, 64, 0);
+    var hide =
+        BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse("naturalist:hide")).orElseThrow();
+    var input = new SingleRecipeInput(new ItemStack(hide));
+    var recipe =
+        level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level).orElseThrow();
+    var leather = recipe.value().assemble(input, level.registryAccess());
+    require(leather.is(Items.LEATHER) && leather.getCount() == 1, "One hide makes one leather");
     float originalChance = ModConfig.INSTANCE.premiumGoldenBeefChance;
     try (var session =
         TestShipPlayerSession.create(level, UUID.randomUUID(), "HusbandryLoot", position, null)) {
@@ -121,11 +132,12 @@ public final class HusbandryLootRegression {
                   cooked ? "animalhusbandry:golden_beef" : "animalhusbandry:cooked_golden_beef")
               == 0,
           "Premium food has the right cooked state, including the die-HEAD reward");
-      int leather = count(drops, "minecraft:leather");
+      require(count(drops, "minecraft:leather") == 0, "Cattle do not drop processed leather");
+      int hides = count(drops, "naturalist:hide");
       require(
-          leather >= (trait.equals("heavyweight") ? 1 : 0)
-              && leather <= (trait.equals("heavyweight") ? 4 : 2),
-          "Non-food trait materials keep native counts");
+          hides >= (trait.equals("heavyweight") ? 1 : 0)
+              && hides <= (trait.equals("heavyweight") ? 4 : 2),
+          "Raw hide keeps the native material range");
     } finally {
       NeoForge.EVENT_BUS.unregister(capture);
       cow.discard();

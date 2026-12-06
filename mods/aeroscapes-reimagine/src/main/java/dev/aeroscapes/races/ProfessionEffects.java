@@ -1,5 +1,6 @@
 package dev.aeroscapes.races;
 
+import dev.aeroscapes.progression.PracticeActions;
 import java.util.List;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
@@ -63,6 +64,11 @@ public final class ProfessionEffects {
   public static int preparedTraits(ItemStack stack) {
     var data = stack.get(DataComponents.CUSTOM_DATA);
     return data == null || !data.contains(MEAL) ? 0 : data.copyTag().getInt(MEAL);
+  }
+
+  public static String expeditionMeal(ItemStack stack) {
+    var data = stack.get(DataComponents.CUSTOM_DATA);
+    return data == null ? "" : data.copyTag().getString("aeroscapes_expedition_meal");
   }
 
   public static boolean isFeast(ItemStack stack) {
@@ -131,6 +137,17 @@ public final class ProfessionEffects {
 
   private static void tooltip(ItemTooltipEvent event) {
     int traits = preparedTraits(event.getItemStack());
+    switch (expeditionMeal(event.getItemStack())) {
+      case "warming_broth" ->
+          event
+              .getToolTip()
+              .add(Component.translatable("tooltip.aeroscapes_reimagine.warming_broth"));
+      case "restorative_soup" ->
+          event
+              .getToolTip()
+              .add(Component.translatable("tooltip.aeroscapes_reimagine.restorative_soup"));
+      default -> {}
+    }
     if ((traits & HEARTY) != 0)
       event.getToolTip().add(Component.translatable("tooltip.aeroscapes_reimagine.hearty_meal"));
     if ((traits & QUICK) != 0)
@@ -167,13 +184,39 @@ public final class ProfessionEffects {
     return learned(actor, "extra_harvest") && actor.getRandom().nextInt(10) == 0;
   }
 
-  public static void addProduce(List<ItemStack> drops, Entity actor) {
-    if (!extraHarvest(actor)) return;
-    for (ItemStack drop : drops) {
-      if (drop.is(PRODUCE) && !drop.is(Items.POISONOUS_POTATO)) {
-        drop.grow(1);
-        return;
+  public static void adjustHarvest(List<ItemStack> drops, Entity actor, Item seed) {
+    if (!PracticeActions.personal(actor)) return;
+    if (learned(actor, "extra_harvest")) {
+      if (extraHarvest(actor)) {
+        for (ItemStack drop : drops) {
+          if (isProduce(drop)) {
+            drop.grow(1);
+            return;
+          }
+        }
       }
+      return;
     }
+    boolean seedReserved = false;
+    for (ItemStack drop : drops) {
+      if (!isProduce(drop) || drop.is(Items.NETHER_WART)) continue;
+      int plantingStock = !seedReserved && drop.is(seed) ? 1 : 0;
+      seedReserved |= plantingStock > 0;
+      drop.setCount(plantingStock + subsistenceYield(drop.getCount() - plantingStock, actor));
+    }
+  }
+
+  private static boolean isProduce(ItemStack stack) {
+    return stack.is(PRODUCE) && !stack.is(Items.POISONOUS_POTATO);
+  }
+
+  private static int subsistenceYield(int amount, Entity actor) {
+    return amount / 2 + (amount % 2 == 1 && actor.getRandom().nextBoolean() ? 1 : 0);
+  }
+
+  public static int adjustPickedHarvest(int amount, Entity actor) {
+    if (!PracticeActions.personal(actor)) return amount;
+    if (learned(actor, "extra_harvest")) return amount + (extraHarvest(actor) ? 1 : 0);
+    return subsistenceYield(amount, actor);
   }
 }

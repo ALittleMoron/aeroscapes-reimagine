@@ -71,6 +71,17 @@ public final class TalentBudgetTest {
             && ProfessionDiscipline.COOKING.earned(1, false) == 0
             && ProfessionDiscipline.COOKING.earned(0, true) == 1,
         "Early smithing and starter credit belong to individual trees");
+    var farming = ProfessionDiscipline.FARMING;
+    require(
+        farming.earned(1, false) == 0
+            && farming.earned(2, false) == 1
+            && farming.earned(4, false) == 2,
+        "A farmer can earn the first two purchases with ordinary early work");
+    require(
+        ProfessionDiscipline.COOKING.earned(3, false) == 1
+            && ProfessionDiscipline.COOKING.earned(10, false) == 2
+            && ProfessionDiscipline.COOKING.earned(15, false) == 3,
+        "Ordinary Cooking practice funds all three one-point purchases");
     var enchanting = ProfessionDiscipline.ENCHANTING;
     require(
         enchanting.earned(4, false) == 0

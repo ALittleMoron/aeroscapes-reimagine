@@ -49,6 +49,7 @@
     "ProfessionEmiTransferMixin",
     "ProfessionJeiTransferMixin",
     "ProfessionCropMixin",
+    "ProfessionQuarkHarvestMixin",
     "ProfessionAgriCropMixin",
     "ProfessionPickedCropMixin",
     "ProfessionGlowBerryMixin",
@@ -67,6 +68,7 @@
     "TalentPracticeGateMixin",
     "TalentCategoryAccess",
     "SurvivalPlayerMixin",
+    "SurvivalMovementPracticeMixin",
     "SurvivalFoodDataMixin",
     "SurvivalLivingEntityMixin",
     "SurvivalEffectAccess"

@@ -40,6 +40,7 @@
     "HookRenderOrderMixin",
     "HookWorldRenderMixin",
     "HookLineMixin",
+    "HookHeadRenderingMixin",
     "HandleNativePoseMixin",
     "HandleNativeSwingMixin",
     "HookFirstPersonPoseMixin",

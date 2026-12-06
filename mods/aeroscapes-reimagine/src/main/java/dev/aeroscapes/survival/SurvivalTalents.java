@@ -39,7 +39,7 @@ public final class SurvivalTalents {
 
   private static int staminaCapacityBonus(Player player) {
     var ranks = CAPACITY_RANKS.get(race(player));
-    return (learned(player, "trailwise") ? 50 : 0)
+    return (hasTrailwise(player) ? 50 : 0)
         + (learned(player, "capacity_1") ? ranks.first() : 0)
         + (learned(player, "capacity_2") ? ranks.second() : 0)
         + (learned(player, "capacity_3") ? ranks.third() : 0);
@@ -116,6 +116,10 @@ public final class SurvivalTalents {
       case ELF -> 4;
       case GOBLIN -> 2;
     };
+  }
+
+  public static boolean hasTrailwise(Player player) {
+    return learned(player, "trailwise");
   }
 
   private static int ranks(Player player, String... nodes) {

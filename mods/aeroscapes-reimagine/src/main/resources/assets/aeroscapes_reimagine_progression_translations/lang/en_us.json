@@ -221,7 +221,7 @@
   "puffish_skills.aeroscapes_reimagine.farming.title": "Farming and Animal Husbandry",
   "puffish_skills.aeroscapes_reimagine.farming.description": "Work with crops to earn points for this tree.",
   "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.title": "Extra Harvest",
-  "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.description": "Personally harvesting a ripe crop has a 10% chance to yield one extra unit of its main produce.",
+  "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.description": "Personal harvest restores the ordinary amount of produce, with a 10% chance for one extra.",
   "puffish_skills.aeroscapes_reimagine.farming.careful_tilling.title": "Careful Tilling",
   "puffish_skills.aeroscapes_reimagine.farming.careful_tilling.description": "When tilling soil by hand, your hoe has a 25% chance to avoid the durability cost.",
   "puffish_skills.aeroscapes_reimagine.cooking.title": "Cooking",
@@ -324,5 +324,18 @@
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.title": "Master Patterns",
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.description": "Sew the advanced robes and most demanding specialist gear.",
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.title": "Quick Sewing III",
-  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Fast-sew a master pattern after sewing it by hand."
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Fast-sew a master pattern after sewing it by hand.",
+  "puffish_skills.aeroscapes_reimagine.farming.replant_crops.title": "Harvest and Replant",
+  "puffish_skills.aeroscapes_reimagine.farming.replant_crops.description": "Use a ripe crop on an ordinary bed to harvest and sow it again.",
+  "aeroscapes_reimagine.farming.replant_required": "Learn Harvest and Replant to do this in one action.",
+  "puffish_skills.aeroscapes_reimagine.farming.select_stock.title": "Selective Breeding",
+  "puffish_skills.aeroscapes_reimagine.farming.select_stock.description": "Choose breeding pairs with a Fertility Potion. Brushing gives 5 extra happiness and yields one extra tuft of rabbit fluff.",
+  "aeroscapes_reimagine.farming.select_stock_required": "Learn Selective Breeding to choose a pair.",
+  "puffish_skills.aeroscapes_reimagine.cooking.expedition_meals.title": "Expedition Meals",
+  "puffish_skills.aeroscapes_reimagine.cooking.expedition_meals.description": "Prepare warming broth and restorative chicken soup in a cooking pot.",
+  "aeroscapes_reimagine.cooking.expedition_meals_required": "A cook who has learned Expedition Meals must add the ingredients.",
+  "item.aeroscapes_reimagine.warming_broth": "Warming Broth",
+  "item.aeroscapes_reimagine.restorative_soup": "Restorative Chicken Soup",
+  "tooltip.aeroscapes_reimagine.warming_broth": "Warms you for 35 seconds",
+  "tooltip.aeroscapes_reimagine.restorative_soup": "Regeneration for 5 seconds"
 }

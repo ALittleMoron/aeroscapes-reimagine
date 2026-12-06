@@ -11,6 +11,10 @@
     "HusbandryDeedRadarMixin",
     "HusbandryHighlightMixin",
     "HusbandryBrushMixin",
+    "HusbandryPairingMixin",
+    "HusbandryFertilityBottleMixin",
+    "HusbandryLoveCauseAccess",
+    "HusbandryMatingOwnershipMixin",
     "HusbandryTroughMixin",
     "HusbandryTroughInteractionMixin",
     "HusbandryItemLanguageMixin",
@@ -19,7 +23,9 @@
   "client": [
     "HusbandryLedgerLocatorMixin",
     "FowlGeneticAppearanceMixin",
-    "HusbandryLedgerLanguageMixin"
+    "HusbandryLedgerLanguageMixin",
+    "CowGeneticTextureMixin",
+    "GoatGeneticTextureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

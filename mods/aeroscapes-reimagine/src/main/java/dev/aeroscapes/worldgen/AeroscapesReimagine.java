@@ -68,6 +68,7 @@ public final class AeroscapesReimagine {
     dev.aeroscapes.equipment.combat.Poisoner.register(modBus);
     dev.aeroscapes.equipment.combat.SmokeArrows.registerContent(modBus);
     dev.aeroscapes.survival.NutritionDeficits.register(modBus);
+    dev.aeroscapes.survival.StoneCups.register(modBus);
     if (ModList.get().isLoaded("neoorigins") && ModList.get().isLoaded("pehkui")) {
       dev.aeroscapes.races.RaceIdentity.register();
       dev.aeroscapes.races.ClassTraits.register(modBus);

@@ -960,5 +960,8 @@
   "item.aeroscapes_reimagine.cut_cloth": "Тканевая выкройка",
   "aeroscapes_reimagine.tailoring.pieces_for": "Выкройка: %s",
   "aeroscapes_reimagine:tailored_headwear_ordinary.label": "Обычное",
-  "aeroscapes_reimagine:tailored_headwear_poor.label": "Низкое"
+  "aeroscapes_reimagine:tailored_headwear_poor.label": "Низкое",
+  "item.aeroscapes_reimagine.stone_cup": "Каменная чашка",
+  "item.aeroscapes_reimagine.stone_cup_dirty_water": "Каменная чашка с неочищенной водой",
+  "item.aeroscapes_reimagine.stone_cup_purified_water": "Каменная чашка с очищенной водой"
 }

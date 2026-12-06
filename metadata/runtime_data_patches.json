@@ -212,6 +212,18 @@
       "version_id": "9058295",
       "filename": "minecolonies-1.1.1403-1.21.1.jar",
       "sha512": "9f19bbb911e9aeabbcbfaefc0947a0b0e492bfa006a0808726e80e87180c5da69d8e70ef40cb3d41394566ddf5bd359cf4962439e4ee00e3c7aaabe82b3e8f1f"
+    },
+    {
+      "project_id": "b7vOFSIp",
+      "version_id": "Y12rtT96",
+      "filename": "buzzier_bees-1.21.1-7.0.1.jar",
+      "sha512": "eac6e3ab7b25d23f6dd4676a35a68912e89ad03fe2cac1688065747a05bf04d08466fc9013131478ec0824600c6738b652dc269125c16a0d22e057d15c3fd2cf"
+    },
+    {
+      "project_id": "fHzhaX3z",
+      "version_id": "oQ0fb2cX",
+      "filename": "FungiDelight-1.21.1-1.3.jar",
+      "sha512": "f29830198fc93b9a6f45f52b0a8ad413d4dd2a96a4a064c57f2668137a539cd05cf238da4fa71d6b6968d4e5e07d0d4eb6652c215e2cfa68e56695f5baf677d2"
     }
   ],
   "resources": [
@@ -3600,7 +3612,7 @@
       "version": "jdOU7Pzu",
       "source": "data/hybrid_aquatic/loot_table/entities/dugong.json",
       "source_sha256": "8f7cbf3f731b119bcc66246119ffce60fd2a7c84d46f21ae7c3015415578dd94",
-      "result_json_sha256": "8b3a8e36a7d61b9b7b89722e76283fafc77368de93eed9bdd8ee0cc22d09e9bf"
+      "result_json_sha256": "0885db67f992f1ab2b750760f86a287dd32010db0fc94a146605e76d092a95bd"
     },
     {
       "id": "hybrid_aquatic:loot_table/entities/fangtooth.json",
@@ -3680,7 +3692,7 @@
       "version": "jdOU7Pzu",
       "source": "data/hybrid_aquatic/loot_table/entities/manatee.json",
       "source_sha256": "8f7cbf3f731b119bcc66246119ffce60fd2a7c84d46f21ae7c3015415578dd94",
-      "result_json_sha256": "8b3a8e36a7d61b9b7b89722e76283fafc77368de93eed9bdd8ee0cc22d09e9bf"
+      "result_json_sha256": "0885db67f992f1ab2b750760f86a287dd32010db0fc94a146605e76d092a95bd"
     },
     {
       "id": "hybrid_aquatic:loot_table/entities/sand_tiger_shark.json",
@@ -4212,6 +4224,70 @@
       "source": "data/minecolonies/worldgen/structure_set/empty_colony.json",
       "source_sha256": "b1ba30f256dbc3dda4aacc1c7937c8dfe30c828fbea824bcc81384e1e4324dbe",
       "result_json_sha256": "e767d5f62b0e7a7c7f9c8d83f17b366bc9def3c551ed298e2220d2dfbf465f55"
+    },
+    {
+      "id": "buzzier_bees:loot_table/entities/moobloom.json",
+      "provider": "b7vOFSIp",
+      "version": "Y12rtT96",
+      "source": "data/buzzier_bees/loot_table/entities/moobloom.json",
+      "source_sha256": "93d89a0bf0bc44443f297ecdee3a4e85a991cf290513177ca1a0798374c7782e",
+      "result_json_sha256": "e4e5311dafcd25b4f527757c5a695dee2e3f46b5fefea368ae932ba8089b380d"
+    },
+    {
+      "id": "farmersdelight:loot_modifiers/scavenging_leather.json",
+      "provider": "R2OftAxM",
+      "version": "rOESN0jP",
+      "source": "data/farmersdelight/loot_modifiers/scavenging_leather.json",
+      "source_sha256": "85894c503b6400aec0d2187fdf3c5a0de30231ed8b79147e808e350f3da79073",
+      "result_json_sha256": "0e97de47d3cba78661741e62b76d74a36cec929ee103d3930722073eab374dd9"
+    },
+    {
+      "id": "fungidelight:loot_table/entities/inky_cap_cow.json",
+      "provider": "fHzhaX3z",
+      "version": "oQ0fb2cX",
+      "source": "data/fungidelight/loot_table/entities/inky_cap_cow.json",
+      "source_sha256": "71e48f435d8dd5c8e49b8e4e06123c706b338cb475adb1bc3bc6eeb72c6cc51d",
+      "result_json_sha256": "1b3d923eb5cde711e7353be9a95c59af273dba5e58e581545eac61fbb41323c7"
+    },
+    {
+      "id": "fungidelight:loot_table/entities/morel_cow.json",
+      "provider": "fHzhaX3z",
+      "version": "oQ0fb2cX",
+      "source": "data/fungidelight/loot_table/entities/morel_cow.json",
+      "source_sha256": "70a1277396c5f27c7b9e8f5fdbebeb9a1bc36b6d21503bce078b4a072abe9c11",
+      "result_json_sha256": "c38e59b09983157c167ed6bc919702fe8ff2d88316d2c27cafb8e9f69a6f880f"
+    },
+    {
+      "id": "naturalist:loot_table/entities/deer.json",
+      "provider": "F8BQNPWX",
+      "version": "9Yn8ig4c",
+      "source": "data/naturalist/loot_table/entities/deer.json",
+      "source_sha256": "b7c6bdbef71cc8ed8517c21be964d6e97f6d301d256767b4ce065c50a6fc781f",
+      "result_json_sha256": "ec9e9ad7b592ee8c4bbf44373dd74e97cb896b5aadef456674d73b7c71c74a52"
+    },
+    {
+      "id": "naturalist:loot_table/entities/zebra.json",
+      "provider": "F8BQNPWX",
+      "version": "9Yn8ig4c",
+      "source": "data/naturalist/loot_table/entities/zebra.json",
+      "source_sha256": "09f3a078a9a9f82240b1e0913bd30e6da2cbff212b51edaa39c1184013e23ae1",
+      "result_json_sha256": "cd7f9fcd5ae2b8144c8789163f17c2e08274f3f765ddf2a019bf0e4b007321e5"
+    },
+    {
+      "id": "spawn:loot_table/entities/flukeshroom.json",
+      "provider": "rex9wwpz",
+      "version": "OgmUYgeL",
+      "source": "data/spawn/loot_table/entities/flukeshroom.json",
+      "source_sha256": "445fa109ca225163709234b9cc45e813d0e0293c8b699a515c75e861730a82ce",
+      "result_json_sha256": "10097286e324e8c0c7cbed700c034f1b2754082277a3d863356c06a6a9e837d4"
+    },
+    {
+      "id": "spawn:loot_table/entities/sea_cow.json",
+      "provider": "rex9wwpz",
+      "version": "OgmUYgeL",
+      "source": "data/spawn/loot_table/entities/sea_cow.json",
+      "source_sha256": "e5b9662fe98c7b82c5def41b1f96552f92d67f866cf93a9ca49274c60f640ca7",
+      "result_json_sha256": "ad96a2e8074ddb62ffd17c47a5578c5437d5a0bd5d9230ba5702cd1e111796c8"
     }
   ]
 }

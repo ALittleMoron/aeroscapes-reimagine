@@ -1397,5 +1397,34 @@
       "data/let_it_walk/recipe/crafting/cord.json"
     ],
     "reason": "Let It Walk cord uses three string to preserve the established two-string desert boot cut-pieces recipe."
+  },
+  {
+    "targets": {
+      "R2OftAxM": "rOESN0jP",
+      "LNytGWDc": "UjX6dr61",
+      "4HnO3el1": "OViKhK8K",
+      "curseforge:840254": "8597620"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/expedition_meals/restorative_soup.json",
+      "data/aeroscapes_reimagine/recipe/expedition_meals/warming_broth.json",
+      "data/aeroscapes_reimagine/recipe/expedition_meals/warming_broth_mixing.json"
+    ],
+    "reason": "Prepare transferable warming broth and restorative chicken soup in the cooking pot. Heated Create mixing prepares the warming broth from raw ingredients with extra salt and consumes one bowl."
+  },
+  {
+    "targets": {
+      "F8BQNPWX": "9Yn8ig4c"
+    },
+    "files": [
+      "data/minecraft/loot_table/entities/cow.json",
+      "data/minecraft/loot_table/entities/donkey.json",
+      "data/minecraft/loot_table/entities/horse.json",
+      "data/minecraft/loot_table/entities/llama.json",
+      "data/minecraft/loot_table/entities/mooshroom.json",
+      "data/minecraft/loot_table/entities/mule.json",
+      "data/minecraft/loot_table/entities/trader_llama.json"
+    ],
+    "reason": "Use Naturalist raw hides in the Minecraft 1.21.1 livestock tables. Retain the original loot pools, functions and Looting, and use the existing furnace recipe to obtain leather."
   }
 ]

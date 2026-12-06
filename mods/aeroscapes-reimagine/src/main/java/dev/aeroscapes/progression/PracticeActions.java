@@ -158,6 +158,10 @@ public final class PracticeActions {
     }
   }
 
+  public static void groom(Entity actor) {
+    award(actor, "farming", 4);
+  }
+
   public static void harvest(Entity actor) {
     award(actor, "farming", 3);
   }

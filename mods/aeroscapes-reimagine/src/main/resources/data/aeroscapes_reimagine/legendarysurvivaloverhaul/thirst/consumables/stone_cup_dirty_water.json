@@ -1,0 +1,15 @@
+[
+  {
+    "effects": [
+      {
+        "effect": "legendarysurvivaloverhaul:thirst",
+        "chance": 0.75,
+        "duration": 300,
+        "amplifier": 0
+      }
+    ],
+    "hydration": 3,
+    "properties": {},
+    "saturation": 0.0
+  }
+]

@@ -8389,6 +8389,17 @@
             }
           ]
         }
+      },
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "1",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
       }
     ]
   },
@@ -8719,6 +8730,17 @@
             }
           ]
         }
+      },
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "1",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
       }
     ]
   },
@@ -10709,6 +10731,154 @@
           "other_set": "minecraft:villages",
           "chunk_count": 14
         }
+      }
+    ]
+  },
+  {
+    "id": "buzzier_bees:loot_table/entities/moobloom.json",
+    "mod": "buzzier_bees",
+    "source": "data/buzzier_bees/loot_table/entities/moobloom.json",
+    "sha256": "93d89a0bf0bc44443f297ecdee3a4e85a991cf290513177ca1a0798374c7782e",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "farmersdelight:loot_modifiers/scavenging_leather.json",
+    "mod": "farmersdelight",
+    "source": "data/farmersdelight/loot_modifiers/scavenging_leather.json",
+    "sha256": "85894c503b6400aec0d2187fdf3c5a0de30231ed8b79147e808e350f3da79073",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "item"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "fungidelight:loot_table/entities/inky_cap_cow.json",
+    "mod": "fungidelight",
+    "source": "data/fungidelight/loot_table/entities/inky_cap_cow.json",
+    "sha256": "71e48f435d8dd5c8e49b8e4e06123c706b338cb475adb1bc3bc6eeb72c6cc51d",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "fungidelight:loot_table/entities/morel_cow.json",
+    "mod": "fungidelight",
+    "source": "data/fungidelight/loot_table/entities/morel_cow.json",
+    "sha256": "70a1277396c5f27c7b9e8f5fdbebeb9a1bc36b6d21503bce078b4a072abe9c11",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "naturalist:loot_table/entities/deer.json",
+    "mod": "naturalist",
+    "source": "data/naturalist/loot_table/entities/deer.json",
+    "sha256": "b7c6bdbef71cc8ed8517c21be964d6e97f6d301d256767b4ce065c50a6fc781f",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "naturalist:loot_table/entities/zebra.json",
+    "mod": "naturalist",
+    "source": "data/naturalist/loot_table/entities/zebra.json",
+    "sha256": "09f3a078a9a9f82240b1e0913bd30e6da2cbff212b51edaa39c1184013e23ae1",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "spawn:loot_table/entities/flukeshroom.json",
+    "mod": "spawn",
+    "source": "data/spawn/loot_table/entities/flukeshroom.json",
+    "sha256": "445fa109ca225163709234b9cc45e813d0e0293c8b699a515c75e861730a82ce",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
+      }
+    ]
+  },
+  {
+    "id": "spawn:loot_table/entities/sea_cow.json",
+    "mod": "spawn",
+    "source": "data/spawn/loot_table/entities/sea_cow.json",
+    "sha256": "e5b9662fe98c7b82c5def41b1f96552f92d67f866cf93a9ca49274c60f640ca7",
+    "edits": [
+      {
+        "op": "set",
+        "path": [
+          "pools",
+          "0",
+          "entries",
+          "0",
+          "name"
+        ],
+        "value": "naturalist:hide"
       }
     ]
   }

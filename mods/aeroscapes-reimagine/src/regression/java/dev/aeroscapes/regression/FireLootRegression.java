@@ -25,6 +25,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -98,6 +101,8 @@ final class FireLootRegression {
     if (!baseline) {
       RuntimeJsonPatchesRegression.verify(level);
       verifyModifiers(level, attacker, fire);
+      verifyRawHides(level, attacker);
+      HusbandryLootRegression.verify(level);
     }
     attacker.discard();
     field.discard();
@@ -222,6 +227,124 @@ final class FireLootRegression {
     for (LivingEntity victim : List.of(skeleton, excluded, pig, hoglin)) victim.discard();
     attacker.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
     LogUtils.getLogger().info("Fire global loot modifiers regression passed");
+  }
+
+  static void verifyRawHides(ServerLevel level) {
+    var attacker = entity(level, "minecraft:zombie");
+    try {
+      verifyRawHides(level, attacker);
+      HusbandryLootRegression.verify(level);
+      verifyLeatherContainers(level);
+      LogUtils.getLogger()
+          .info("Raw-hide loot, knife bonuses, and leather containers regression passed");
+    } finally {
+      attacker.discard();
+    }
+  }
+
+  private static void verifyRawHides(ServerLevel level, LivingEntity attacker) {
+    var source = level.damageSources().mobAttack(attacker);
+    var knife = item("farmersdelight:iron_knife");
+    var knifeTargets =
+        List.of(
+            "minecraft:cow",
+            "minecraft:mooshroom",
+            "minecraft:horse",
+            "minecraft:donkey",
+            "minecraft:mule",
+            "minecraft:llama",
+            "minecraft:trader_llama");
+    for (String type : knifeTargets) {
+      var victim = entity(level, type);
+      String table = victim.getLootTable().location().toString();
+      int totalHides = 0;
+      for (int seed = 1; seed <= 16; seed++) {
+        attacker.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+        var ordinary = roll(level, table, victim, source, seed);
+        attacker.setItemSlot(EquipmentSlot.MAINHAND, knife);
+        var scavenged = roll(level, table, victim, source, seed);
+        int hides = count(ordinary, "naturalist:hide");
+        require(
+            count(ordinary, "minecraft:leather") == 0
+                && count(scavenged, "minecraft:leather") == 0
+                && count(scavenged, "naturalist:hide") == hides + 1,
+            "Native drops and the knife bonus supply raw hides: " + type);
+        totalHides += hides;
+      }
+      require(totalHides > 0, "Observed a regular hide drop: " + type);
+      victim.discard();
+    }
+    attacker.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+    for (String type :
+        List.of(
+            "naturalist:boar",
+            "naturalist:deer",
+            "naturalist:zebra",
+            "buzzier_bees:moobloom",
+            "fungidelight:inky_cap_cow",
+            "fungidelight:morel_cow",
+            "spawn:flukeshroom",
+            "spawn:sea_cow",
+            "hybrid_aquatic:dugong",
+            "hybrid_aquatic:manatee")) {
+      var victim = entity(level, type);
+      String table = victim.getLootTable().location().toString();
+      int totalHides = 0;
+      for (int seed = 1; seed <= 16; seed++) {
+        var drops = roll(level, table, victim, source, seed);
+        require(count(drops, "minecraft:leather") == 0, "No processed leather on death: " + type);
+        totalHides += count(drops, "naturalist:hide");
+      }
+      require(totalHides > 0, "Observed a regular hide drop: " + type);
+      victim.discard();
+    }
+  }
+
+  private static void verifyLeatherContainers(ServerLevel level) {
+    var raw = new SingleRecipeInput(item("naturalist:hide"));
+    var drying =
+        level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, raw, level).orElseThrow();
+    var leather = drying.value().assemble(raw, level.registryAccess());
+    require(leather.is(Items.LEATHER) && leather.getCount() == 1, "One hide smelts to one leather");
+
+    var canteen =
+        CraftingInput.of(
+            3,
+            3,
+            List.of(
+                ItemStack.EMPTY,
+                item("aeroscapes_reimagine:forged_iron"),
+                ItemStack.EMPTY,
+                leather.copy(),
+                ItemStack.EMPTY,
+                leather.copy(),
+                leather.copy(),
+                leather.copy(),
+                leather.copy()));
+    var backpack =
+        CraftingInput.of(
+            3,
+            3,
+            List.of(
+                new ItemStack(Items.STRING),
+                leather.copy(),
+                new ItemStack(Items.STRING),
+                new ItemStack(Items.STRING),
+                new ItemStack(Items.CHEST),
+                new ItemStack(Items.STRING),
+                leather.copy(),
+                leather.copy(),
+                leather.copy()));
+    requireContainer(level, canteen, "legendarysurvivaloverhaul:canteen");
+    requireContainer(level, backpack, "sophisticatedbackpacks:backpack");
+  }
+
+  private static void requireContainer(ServerLevel level, CraftingInput input, String id) {
+    var result =
+        level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+    require(
+        result.value().assemble(input, level.registryAccess()).is(item(id).getItem()),
+        "Leather from a hide crafts " + id);
   }
 
   private static Death kill(LivingEntity victim, Consumer<LivingEntity> attack) {

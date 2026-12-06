@@ -10,5 +10,11 @@
     "y": 0,
     "definition": "quick_meal",
     "root": true
+  },
+  "expedition_meals": {
+    "x": 0,
+    "y": -50,
+    "definition": "expedition_meals",
+    "root": true
   }
 }

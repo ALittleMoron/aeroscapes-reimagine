@@ -9,8 +9,12 @@ import dev.aeroscapes.husbandry.GroomingReforges;
 import dev.aeroscapes.husbandry.HusbandryLanguage;
 import dev.aeroscapes.husbandry.TroughAutomation;
 import dev.aeroscapes.husbandry.TroughWaterAccess;
+import dev.aeroscapes.progression.ProfessionDiscipline;
+import dev.aeroscapes.progression.ProgressionBridge;
+import dev.aeroscapes.races.ProfessionProgression;
 import dev.architectury.networking.NetworkManager.PacketContext;
 import dev.architectury.utils.Env;
+import harmonised.pmmo.api.APIUtils;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
@@ -18,6 +22,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.RegistryAccess;
@@ -29,12 +34,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -46,6 +54,7 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ServerLevelData;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -54,6 +63,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
+import net.puffish.skillsmod.SkillsMod;
 import org.athisworkshop.animalhusbandry.Animalhusbandry;
 import org.athisworkshop.animalhusbandry.block.FeedingTroughBlock;
 import org.athisworkshop.animalhusbandry.block.FeedingTroughBlockEntity;
@@ -77,6 +87,7 @@ public final class HusbandryRegression {
     verifyTrough(level);
     verifyRecipesAndReforging(level);
     verifyAnimals(level);
+    verifyDeliberatePairing(level);
     verifyLanguage();
     verifyChickenTextures(level);
     long cared = herdWork(level, false);
@@ -527,6 +538,147 @@ public final class HusbandryRegression {
       player.setItemInHand(InteractionHand.MAIN_HAND, held);
       cow.discard();
     }
+  }
+
+  static void verifyDeliberatePairing(ServerLevel level) {
+    Vec3 position = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 22, 0);
+    UUID owner = UUID.randomUUID();
+    var male = EntityType.COW.create(level);
+    var female = EntityType.COW.create(level);
+    var rabbit = EntityType.RABBIT.create(level);
+    require(male != null && female != null && rabbit != null, "Livestock fixture entities exist");
+    var rabbitsArea = new AABB(position.add(3, 0, 0), position.add(3, 0, 0)).inflate(1, 3, 1);
+    try (var session = TestShipPlayerSession.create(level, owner, "HerdOwner", position, null)) {
+      var player = session.player;
+      ProgressionRegression.listPlayer(level, player, true);
+      try {
+        var foreign = UUID.randomUUID();
+        registerStock(level, male, position.add(1, 0, 0), owner, true);
+        registerStock(level, female, position.add(2, 0, 0), foreign, false);
+        registerStock(level, rabbit, position.add(3, 0, 0), owner, false);
+        interact(player, male, new ItemStack(Items.WHEAT));
+        require(
+            ModAttachments.getCareData(male).daysSinceFed == 0 && !male.isInLove(),
+            "Ordinary feeding remains available without beginning pairing");
+        var brush =
+            new ItemStack(
+                BuiltInRegistries.ITEM.get(ResourceLocation.parse("animalhusbandry:brush")));
+        long previousXp = APIUtils.getXp("farming", player);
+        interact(player, male, brush);
+        require(
+            APIUtils.getXp("farming", player) == previousXp + 4 && brush.getDamageValue() == 1,
+            "Successful care gives Farming XP before training");
+        interact(player, male, brush);
+        require(
+            APIUtils.getXp("farming", player) == previousXp + 4 && brush.getDamageValue() == 1,
+            "Repeated brushing before the next care day does not farm XP");
+
+        var potion =
+            new ItemStack(
+                BuiltInRegistries.ITEM.get(
+                    ResourceLocation.parse("animalhusbandry:fertility_potion")));
+        interact(player, male, potion);
+        require(
+            potion.getCount() == 1
+                && !male.isInLove()
+                && !ModAttachments.getCareData(male).isFertilityBoosted,
+            "Untrained owners keep the potion and cannot start deliberate pairing");
+
+        APIUtils.setLevel("farming", player, 2);
+        ProgressionBridge.sync(player);
+        SkillsMod.getInstance()
+            .tryUnlockSkill(player, ProfessionDiscipline.FARMING.category(), "select_stock", false);
+        require(
+            ProfessionProgression.learned(player, "select_stock"),
+            "Early Farming practice buys Selective Breeding");
+        var femaleCare = ModAttachments.getCareData(female);
+        femaleCare.isFertilityBoosted = true;
+        female.setInLove(null);
+        ModAttachments.setCareData(female, femaleCare);
+        interact(player, male, potion);
+        require(
+            potion.getCount() == 1
+                && male.isInLove()
+                && ModAttachments.getCareData(male).isFertilityBoosted,
+            "An outsider's preselected animal cannot be used as the second partner");
+        require(
+            !male.canMate(female) && !female.canMate(male),
+            "Native partner search cannot pair across ownership after the first selection");
+        male.spawnChildFromBreeding(level, female);
+        require(!femaleCare.isPregnant, "Final gestation rechecks the current ownership rules");
+        femaleCare.coOwners.add(owner);
+        femaleCare.isFertilityBoosted = false;
+        female.resetLove();
+        ModAttachments.setCareData(female, femaleCare);
+        interact(player, female, potion);
+        require(female.isInLove(), "A trained farmhand can complete an eligible pair");
+        require(
+            potion.isEmpty() && player.getMainHandItem().is(Items.GLASS_BOTTLE),
+            "Completing the pair consumes one potion and returns its bottle to the same hand");
+        male.spawnChildFromBreeding(level, female);
+        require(ModAttachments.getCareData(female).isPregnant, "Native pairing begins gestation");
+
+        Cow restored = EntityType.COW.create(level);
+        require(restored != null, "Pregnancy reload fixture exists");
+        try {
+          restored.load(female.saveWithoutId(new CompoundTag()));
+          require(
+              ModAttachments.getCareData(restored).isPregnant
+                  && ModAttachments.getCareData(restored).pregnancyTicks > 0,
+              "An existing pregnancy is kept when the animal is saved and reloaded");
+        } finally {
+          restored.discard();
+        }
+
+        var existingDrops = level.getEntitiesOfClass(ItemEntity.class, rabbitsArea);
+        interact(player, rabbit, brush);
+        var fluff =
+            BuiltInRegistries.ITEM.get(ResourceLocation.parse("animalhusbandry:rabbit_fluff"));
+        int produced =
+            level.getEntitiesOfClass(ItemEntity.class, rabbitsArea).stream()
+                .filter(drop -> !existingDrops.contains(drop) && drop.getItem().is(fluff))
+                .mapToInt(drop -> drop.getItem().getCount())
+                .sum();
+        int happiness = ModAttachments.getCareData(rabbit).happiness;
+        require(
+            happiness == 45, "Trained brushing should raise rabbit happiness to 45: " + happiness);
+        require(
+            produced == 2, "Trained brushing should drop two tufts of rabbit fluff: " + produced);
+        level.getEntitiesOfClass(ItemEntity.class, rabbitsArea).stream()
+            .filter(drop -> !existingDrops.contains(drop) && drop.getItem().is(fluff))
+            .forEach(ItemEntity::discard);
+      } finally {
+        ProgressionRegression.listPlayer(level, player, false);
+      }
+    } finally {
+      male.discard();
+      female.discard();
+      rabbit.discard();
+    }
+  }
+
+  private static void registerStock(
+      ServerLevel level, Animal animal, Vec3 position, UUID owner, boolean male) {
+    animal.moveTo(position);
+    animal.setAge(0);
+    require(level.addFreshEntity(animal), "Livestock registered for provider lookup");
+    var care = ModAttachments.getCareData(animal);
+    care.isDomesticated = true;
+    care.ownerUUID = owner;
+    care.daysSinceFed = 1;
+    care.daysSinceGroomed = 1;
+    care.happiness = 30;
+    ModAttachments.setCareData(animal, care);
+    var genetics = ModAttachments.getGenetics(animal);
+    genetics.initializeRandom(animal, animal.getRandom());
+    genetics.isMale = male;
+    genetics.trait = "none";
+    ModAttachments.setGenetics(animal, genetics);
+  }
+
+  private static void interact(ServerPlayer player, Animal animal, ItemStack stack) {
+    player.setItemInHand(InteractionHand.MAIN_HAND, stack);
+    player.interactOn(animal, InteractionHand.MAIN_HAND);
   }
 
   private static void invoke(

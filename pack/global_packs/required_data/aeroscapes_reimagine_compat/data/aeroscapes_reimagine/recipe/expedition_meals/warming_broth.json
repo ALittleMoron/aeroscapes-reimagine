@@ -1,0 +1,43 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "tag": "c:bones"
+    },
+    {
+      "tag": "c:mushrooms"
+    },
+    {
+      "item": "farmersdelight:onion"
+    }
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "experience": 0.4,
+  "cookingtime": 200,
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "farmersdelight:bone_broth",
+    "components": {
+      "minecraft:item_name": "{\"translate\":\"item.aeroscapes_reimagine.warming_broth\"}",
+      "minecraft:custom_data": {
+        "aeroscapes_expedition_meal": "warming_broth"
+      },
+      "minecraft:food": {
+        "nutrition": 8,
+        "saturation": 11.2,
+        "effects": [
+          {
+            "effect": {
+              "id": "legendarysurvivaloverhaul:hot_food",
+              "duration": 700,
+              "show_particles": false,
+              "show_icon": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

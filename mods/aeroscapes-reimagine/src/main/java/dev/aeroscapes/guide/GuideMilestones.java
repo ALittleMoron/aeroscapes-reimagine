@@ -15,6 +15,7 @@ public final class GuideMilestones {
           entry("island/knap", checkpoints("knap")),
           entry("island/stone_pick", checkpoints("stone_pick")),
           entry("island/stone_axe", checkpoints("stone_axe", "stone_shovel", "stone_hoe")),
+          entry("island/survival_talents", checkpoints("survival_talent")),
           entry("island/clean_water", checkpoints("clean_water")),
           entry("workshop/copper_ingots", checkpoints("copper_ingots")),
           entry("workshop/stone_anvil", checkpoints("stone_anvil")),

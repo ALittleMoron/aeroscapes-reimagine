@@ -13,6 +13,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.aeroscapes.survival.NutritionDeficits;
+import dev.aeroscapes.survival.StoneCups;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
@@ -27,6 +28,8 @@ import java.util.UUID;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.commands.arguments.EntityAnchorArgument;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -38,19 +41,24 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.GameRules;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
@@ -512,6 +520,153 @@ public final class SurvivalRegression {
     require(
         restored.getHydrationLevel() == 8 && restored.getSaturationLevel() == 1.5f,
         "Thirst state did not round trip");
+  }
+
+  static void verifyStoneCups(ServerLevel level) {
+    try (var session = openSession(level)) {
+      verifyStoneCups(level, session.player);
+    }
+  }
+
+  private static void verifyStoneCups(ServerLevel level, ServerPlayer player) {
+    var rock =
+        BuiltInRegistries.ITEM
+            .getOptional(ResourceLocation.parse("overgeared:knappable_rock"))
+            .orElseThrow();
+    var crafting =
+        CraftingInput.of(
+            3,
+            2,
+            List.of(
+                new ItemStack(rock),
+                ItemStack.EMPTY,
+                new ItemStack(rock),
+                ItemStack.EMPTY,
+                new ItemStack(rock),
+                ItemStack.EMPTY));
+    require(
+        level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, crafting, level).stream()
+            .noneMatch(
+                recipe ->
+                    recipe
+                        .value()
+                        .assemble(crafting, level.registryAccess())
+                        .is(StoneCups.EMPTY.get())),
+        "The old crafting grid shape no longer makes stone cups");
+
+    player.setGameMode(GameType.SURVIVAL);
+    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(rock));
+    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(rock));
+    require(
+        player
+            .gameMode
+            .useItem(player, level, player.getMainHandItem(), InteractionHand.MAIN_HAND)
+            .consumesAction(),
+        "A rock in each hand opens the knapping grid");
+    var knapping = player.containerMenu;
+    require(
+        BuiltInRegistries.MENU
+            .getKey(knapping.getType())
+            .equals(ResourceLocation.parse("overgeared:rock_knapping_menu")),
+        "The rocks open Overgeared's native knapping menu");
+    for (int chip : new int[] {1, 6, 7, 8}) knapping.clickMenuButton(player, chip);
+    knapping.clicked(knapping.slots.size() - 1, 0, ClickType.PICKUP, player);
+    var cup = knapping.getCarried();
+    require(
+        cup.is(StoneCups.EMPTY.get())
+            && cup.getCount() == 1
+            && player.getMainHandItem().isEmpty()
+            && player.getOffhandItem().is(rock)
+            && player.getOffhandItem().getCount() == 1,
+        "Knapping and collecting one cup consumes one rock and keeps the other");
+    knapping.setCarried(ItemStack.EMPTY);
+    player.closeContainer();
+    player.setNoGravity(true);
+    var water = player.blockPosition().below();
+    var previous = level.getBlockState(water);
+    var hand = InteractionHand.MAIN_HAND;
+    player.lookAt(EntityAnchorArgument.Anchor.EYES, Vec3.atCenterOf(water));
+    player.setItemInHand(hand, cup.copyWithCount(3));
+    try {
+      level.setBlockAndUpdate(
+          water, Blocks.WATER.defaultBlockState().setValue(LiquidBlock.LEVEL, 1));
+      require(
+          !player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().getCount() == 3,
+          "Flowing water cannot fill a cup");
+      level.setBlockAndUpdate(water, Blocks.WATER.defaultBlockState());
+      require(
+          player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+              && player.getMainHandItem().getCount() == 2
+              && player.getInventory().countItem(StoneCups.DIRTY.get()) == 1
+              && level.getFluidState(water).isSource(),
+          "Use on an intact source fills exactly one cup");
+    } finally {
+      level.setBlockAndUpdate(water, previous);
+    }
+
+    var unpurified = StoneCups.DIRTY.toStack();
+    var dirtyThirst = ThirstDataManager.getConsumable(unpurified);
+    require(
+        dirtyThirst != null && dirtyThirst.hydration == 3 && !dirtyThirst.effects.isEmpty(),
+        "Untreated cup retains the native hydration risk");
+    var smelting = new SingleRecipeInput(unpurified);
+    var smeltingRecipe =
+        level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, smelting, level).orElseThrow();
+    var purified = smeltingRecipe.value().assemble(smelting, level.registryAccess());
+    require(
+        purified.is(StoneCups.PURIFIED.get()) && purified.getCount() == 1,
+        "Smelting yields one purified cup");
+    require(
+        cup.getMaxStackSize() == 3
+            && unpurified.getMaxStackSize() == 3
+            && purified.getMaxStackSize() == 3,
+        "Every cup state stacks to three");
+
+    var milestone =
+        level
+            .getServer()
+            .getAdvancements()
+            .get(ResourceLocation.parse("aeroscapes_reimagine:guide/checkpoints/clean_water"));
+    require(milestone != null, "The clean-water guide checkpoint is loaded");
+    player.setItemInHand(hand, purified);
+    CriteriaTriggers.INVENTORY_CHANGED.trigger(player, player.getInventory(), purified);
+    require(
+        player.getAdvancements().getOrStartProgress(milestone).isDone(),
+        "Purified stone water completes the same guide checkpoint as a clean bottle");
+
+    ThirstAttachment thirst = AttachmentUtil.getThirstAttachment(player);
+    thirst.setHydrationLevel(2);
+    thirst.setSaturation(0);
+    int cupsBefore = player.getInventory().countItem(StoneCups.EMPTY.get());
+    int bottlesBefore = player.getInventory().countItem(Items.GLASS_BOTTLE);
+    player.setItemInHand(hand, purified.copyWithCount(2));
+    require(
+        player.gameMode.useItem(player, level, player.getMainHandItem(), hand).consumesAction()
+            && player.isUsingItem(),
+        "A thirsty player can drink from a purified cup");
+    require(player.getMainHandItem().getUseDuration(player) == 16, "Native drink duration");
+    try {
+      // Complete the real use on the synthetic connection without advancing the world clock.
+      var complete =
+          net.minecraft.world.entity.LivingEntity.class.getDeclaredMethod("completeUsingItem");
+      complete.setAccessible(true);
+      complete.invoke(player);
+    } catch (ReflectiveOperationException failure) {
+      throw new IllegalStateException("Complete the native drink", failure);
+    }
+    require(!player.isUsingItem(), "The native drink has finished");
+    require(
+        player.getMainHandItem().is(StoneCups.PURIFIED.get())
+            && player.getMainHandItem().getCount() == 1,
+        "Drinking consumes one filled cup: " + player.getMainHandItem());
+    require(
+        thirst.getHydrationLevel() == 6,
+        "One purified cup adds four hydration: " + thirst.getHydrationLevel());
+    require(
+        player.getInventory().countItem(StoneCups.EMPTY.get()) == cupsBefore
+            && player.getInventory().countItem(Items.GLASS_BOTTLE) == bottlesBefore,
+        "The drink leaves no empty container");
   }
 
   private static void verifyNutrition(ServerLevel level, TestShipPlayerSession session) {

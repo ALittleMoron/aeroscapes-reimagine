@@ -22,6 +22,8 @@ Crate Delight adds crates and bags for produce. Crops Love Rain makes crops grow
 
 The selection includes familiar food crops and decorative plants, including Farmer's Delight cabbage, onions, rice and tomatoes. Resource-producing AgriCraft plants are excluded. Create harvesters use the crop's genetic products and regrowth, leaving immature crops and empty sticks intact. Rakes, clippers and the trowel retain their native functions without reforging.
 
+Break mature crops and sow again by hand. With **Harvest and Replant**, use ripe wheat, carrots, potatoes or beetroot on an ordinary bed to harvest and replant in one action. **Extra Harvest** restores the usual amount from your manual harvest and occasionally adds another item. Before learning it, you harvest about half the produce while retaining planting stock. You can still gather ripe produce from AgriCraft crop sticks in place without a talent.
+
 ## Livestock care and inheritance
 
 [Animal Husbandry](https://modrinth.com/mod/animalhusbandry) adds sexes, inherited traits and appearance, ancestry, gestation and care for vanilla cows, sheep, pigs, chickens, goats and rabbits. These rules do not automatically extend to every creature added by other mods. Feed, water and groom domesticated animals; reachable troughs and brushing posts support routine care. The farm ledger retains animal statistics and genealogy, while location highlighting and deed-based searching are disabled.
@@ -29,6 +31,10 @@ The selection includes familiar food crops and decorative plants, including Farm
 Care time advances while the animal is loaded and an owner is online, including in another dimension. Sleep advances that active day; returning to an unloaded herd does not apply several absent days of neglect at once. Quality on a brush improves its happiness gain; ordinary brushing already fully cleans the animal. Angora clothing uses the normal armor reforging families. Its native powder-snow protection does not establish protection against every temperature source.
 
 Troughs accept suitable food through item transfer and water through Create pipes. A bucket represents sixteen drinking uses; food and water need separate troughs. Partial piped water cannot be withdrawn as a full bucket. Crouch-use an empty bucket to spill a partial remainder before switching the trough to food or refilling it by hand. Cooking physical raw eggs produces Farmer's Delight fried eggs in a furnace, smoker or campfire. Cooked eggs from existing stocks remain usable in shared egg recipes; egg powder is not a raw egg for these cooking routes. Animal Husbandry cheese slices participate in shared cheese recipes and nutrition, while Brewin' and Chewin's fermentation remains a separate route.
+
+Brushing animals earns Farming practice. **Selective Breeding** lets owners and farmhands choose two eligible animals with a Fertility Potion. Feed and water your stock as usual. Natural reproduction and existing pregnancies continue on their own. A trained player gives animals more happiness when brushing and gets one extra tuft of rabbit fluff.
+
+Cows, horses and other ordinary leather-producing livestock drop raw hides. Smelt them in a furnace to make leather for gear such as canteens. Naturalist boar hides use the same recipe.
 
 ## Cooking with machinery
 
@@ -38,6 +44,8 @@ The two melon-juice processing chains remain available. Select the desired fluid
 
 A kitchen can remain a small place for manual cooking or become part of an automated farm. Individual recipes and uses can be browsed through [EMI](../../quality-of-life/); the wider production group is described under [machines and logistics](../../engineering/mods/).
 
+With **Expedition Meals** in Cooking, add the ingredients yourself to a cooking pot to make **Warming Broth** or **Restorative Chicken Soup**. The broth warms the eater for 35 seconds and the soup grants five seconds of Regeneration. Anyone can eat the finished portion and receive its effect. A heated Create mixer can make warming broth from a bone, mushrooms, onion, a bowl and salt.
+
 ## Nutrition and drinking water
 
 [Nutritional Balance](https://www.curseforge.com/minecraft/mc-mods/nutritional-balance) tracks carbohydrates, proteins, fruits, vegetables and sugars. Each active nutrition penalty has its own status icon. Open the nutrition display from the inventory to see the five levels and the amount of each penalty. Hover over the status area for the thresholds or over a group for its target range. Food tooltips show what a meal supplies, and mixed dishes can replenish several groups.
@@ -45,6 +53,8 @@ A kitchen can remain a small place for manual cooking or become part of an autom
 Each group below 10 counts as a deficit. With one or more deficits, attack damage drops by 3. With three or more, movement is 20% slower and the regular stamina reserve is 20% smaller. With all five, breaking blocks is 30% slower and travel actions spend more stamina. Bring a group back to 10 to clear its deficit. The game refreshes the penalties about every 10 seconds. Ordinary hunger and natural health regeneration remain active.
 
 [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul) adds thirst and water quality. Untreated water can be drunk, but may cause a temporary thirst effect. Purify water in a furnace and carry it in bottles or canteens; use the recipe viewer for the exact ingredients and containers. Drinking water and nutrient groups are separate supplies.
+
+On an island without sand, hold a knappable rock in each hand and right-click the air to open the Overgeared grid. Leave the two outer cells of the top row and all three cells of the middle row to knap a stone cup. Use it on a water source and heat the filled cup in a furnace. Cups stack up to three and break after one drink.
 
 Heat, cold and wetness make suitable clothing, shelter and heat sources useful. Height alone does not make every island cold. Extreme exposure and prolonged dehydration can cause damage; replenish water and seek a suitable temperature before health becomes critical. Limb injuries and the mod's separate health overhaul are disabled.
 

@@ -1,0 +1,6 @@
+{
+  "parent": "aeroscapes_reimagine:item/stone_cup_dirty_water",
+  "textures": {
+    "water": "minecraft:block/light_blue_terracotta"
+  }
+}

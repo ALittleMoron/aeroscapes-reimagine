@@ -588,7 +588,7 @@
   "puffish_skills.aeroscapes_reimagine.farming.title": "Земледелие и животноводство",
   "puffish_skills.aeroscapes_reimagine.farming.description": "Занимайся посевами и урожаем, чтобы получать очки этого дерева.",
   "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.title": "Богатый урожай",
-  "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.description": "При ручном сборе спелой культуры с вероятностью 10% вы получите дополнительную единицу основного урожая.",
+  "puffish_skills.aeroscapes_reimagine.farming.extra_harvest.description": "Ручной сбор возвращает обычный урожай и с вероятностью 10% даёт ещё один плод.",
   "puffish_skills.aeroscapes_reimagine.farming.careful_tilling.title": "Бережная вспашка",
   "puffish_skills.aeroscapes_reimagine.farming.careful_tilling.description": "При ручной вспашке мотыга с вероятностью 25% сохраняет прочность.",
   "puffish_skills.aeroscapes_reimagine.cooking.title": "Кулинария",
@@ -691,5 +691,18 @@
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.title": "Мастерские выкройки",
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master.description": "Шейте сложные мантии и самое требовательное специальное снаряжение.",
   "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.title": "Быстрое шитьё III",
-  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Шейте мастерскую выкройку быстро после первой ручной работы."
+  "puffish_skills.aeroscapes_reimagine.tailoring.sewing_master_quick.description": "Шейте мастерскую выкройку быстро после первой ручной работы.",
+  "puffish_skills.aeroscapes_reimagine.farming.replant_crops.title": "Сбор с пересадкой",
+  "puffish_skills.aeroscapes_reimagine.farming.replant_crops.description": "Собирайте спелые растения на обычных грядках и сразу засеивайте их кнопкой использования.",
+  "aeroscapes_reimagine.farming.replant_required": "Изучите «Сбор с пересадкой», чтобы делать это одним действием.",
+  "puffish_skills.aeroscapes_reimagine.farming.select_stock.title": "Подбор пары",
+  "puffish_skills.aeroscapes_reimagine.farming.select_stock.description": "Подбирайте пары зельем плодовитости. Расчёсывание добавляет 5 единиц счастья и даёт дополнительный клочок кроличьего пуха.",
+  "aeroscapes_reimagine.farming.select_stock_required": "Изучите «Подбор пары», чтобы выбирать животных для разведения.",
+  "puffish_skills.aeroscapes_reimagine.cooking.expedition_meals.title": "Походная кухня",
+  "puffish_skills.aeroscapes_reimagine.cooking.expedition_meals.description": "Готовьте согревающий бульон и восстанавливающий куриный суп в котелке.",
+  "aeroscapes_reimagine.cooking.expedition_meals_required": "Ингредиенты должен положить повар, изучивший «Походную кухню».",
+  "item.aeroscapes_reimagine.warming_broth": "Согревающий бульон",
+  "item.aeroscapes_reimagine.restorative_soup": "Восстанавливающий куриный суп",
+  "tooltip.aeroscapes_reimagine.warming_broth": "Согревает в течение 35 секунд",
+  "tooltip.aeroscapes_reimagine.restorative_soup": "Регенерация на 5 секунд"
 }

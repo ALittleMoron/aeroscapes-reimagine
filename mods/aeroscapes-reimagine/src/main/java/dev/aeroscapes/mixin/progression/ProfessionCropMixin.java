@@ -1,7 +1,9 @@
 package dev.aeroscapes.mixin.progression;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.aeroscapes.progression.PracticeActions;
 import dev.aeroscapes.races.ProfessionEffects;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -28,8 +30,10 @@ abstract class ProfessionCropMixin {
       BlockEntity blockEntity,
       Entity actor,
       ItemStack tool) {
-    if (actor != null && ProfessionEffects.mature(state))
-      ProfessionEffects.addProduce(drops, actor);
-    return drops;
+    if (!PracticeActions.personal(actor) || !ProfessionEffects.mature(state)) return drops;
+    ProfessionEffects.adjustHarvest(drops, actor, state.getBlock().asItem());
+    var remaining = new ArrayList<>(drops);
+    remaining.removeIf(ItemStack::isEmpty);
+    return remaining;
   }
 }

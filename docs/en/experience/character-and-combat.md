@@ -71,7 +71,7 @@ To check your levels, open the inventory and click the **Skills** button with go
 
 ### Survival practice
 
-Open **Character → Talents → Survival** to see your level, progress to the next point and current balance. Hanging from a grappling hook, taking damage, healing and restoring hunger all earn experience. Food gives practice for the hunger it actually restores. Every talent uses the same points and opens through the connections shown in the tree.
+Open **Character → Talents → Survival** to see your level, progress to the next point and current balance. Hanging from a grappling hook, taking damage, healing and restoring hunger all earn experience. Sprinting and jumping also give a little experience. Food gives practice for the hunger it actually restores. Every talent uses the same points and opens through the connections shown in the tree.
 
 Learn talents for a larger stamina reserve, faster recovery at rest or extra hearts. After Deep Reserve III, Steady Effort reduces stamina use by 15%. Health ranks cost more than stamina ranks. Your race limits how much health and stamina you can gain from talents. Equipment bonuses stack separately. Each Strength rank adds one base damage to melee hits, including unarmed hits. Other ranks shorten poison and reduce knockback.
 
