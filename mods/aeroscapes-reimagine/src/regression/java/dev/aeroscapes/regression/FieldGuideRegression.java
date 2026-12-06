@@ -8,6 +8,8 @@ import com.klikli_dev.modonomicon.book.page.BookTextPage;
 import com.klikli_dev.modonomicon.bookstate.BookUnlockStateManager;
 import com.klikli_dev.modonomicon.data.BookDataManager;
 import com.mojang.logging.LogUtils;
+import dev.aeroscapes.guide.FieldGuide;
+import dev.aeroscapes.guide.GuideMilestones;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -95,6 +97,9 @@ public final class FieldGuideRegression {
       require(
           isUnlocked(session.player, "workshop/copper_ingots"),
           "Unlocked guide steps survive relog");
+      require(
+          isCompleted(session.player, "island/rock") && isCompleted(session.player, "island/knap"),
+          "Completed guide milestones survive relog with an empty inventory");
     }
 
     try (var session =
@@ -164,6 +169,7 @@ public final class FieldGuideRegression {
 
   private static void verifyProgression(ServerPlayer player) {
     refreshBook(player);
+    require(!isCompleted(player, "island/rock"), "An available article starts incomplete");
     require(
         isUnlocked(player, "island/rock"), "Flint and stone instructions are open at the start");
     require(!isUnlocked(player, "island/knap"), "Knapping waits until two stones are collected");
@@ -194,6 +200,11 @@ public final class FieldGuideRegression {
     for (var chapter : book.getCategories().values()) {
       require(!chapter.getEntries().isEmpty(), "Each chapter starts with readable entries");
       for (var entry : chapter.getEntries().values()) {
+        for (var milestone : GuideMilestones.completionSignals(entry.getId())) {
+          require(
+              player.server.getAdvancements().get(milestone) != null,
+              "Every guide milestone resolves to a loaded advancement: " + milestone);
+        }
         require(
             !entry.getDescription().isEmpty()
                 && !entry.getPages().isEmpty()
@@ -209,12 +220,15 @@ public final class FieldGuideRegression {
         }
       }
     }
+    verifyKnappingStoneRecipe(player.serverLevel());
 
     grantInventoryMilestone(player, "minecraft:oak_log", 1);
     grantInventoryMilestone(player, "minecraft:oak_planks", 4);
     grantInventoryMilestone(player, "minecraft:stick", 2);
     grantInventoryMilestone(player, "overgeared:knappable_rock", 1);
+    require(isCompleted(player, "island/rock"), "The first knapping stone completes its article");
     grantInventoryMilestone(player, "overgeared:stone_pickaxe_head", 1);
+    require(isCompleted(player, "island/knap"), "A completed action counts out of route order");
     refreshBook(player);
     require(
         !isUnlocked(player, "island/knap") && !isUnlocked(player, "island/stone_pick"),
@@ -237,11 +251,42 @@ public final class FieldGuideRegression {
     require(isUnlocked(player, "flight/throttle_place"), "Salvaged parts open hull construction");
     require(isUnlocked(player, "flight/preflight"), "A restored hull opens the flight checks");
     require(
+        isCompleted(player, "flight/refit") && !isCompleted(player, "flight/preflight"),
+        "The restored hull completes the refit and leaves the preflight check outstanding");
+    require(
         !isUnlocked(player, "flight/first_flight"),
         "Restoring equipment alone does not count as passing preflight");
     require(
         !BookUnlockStateManager.get().isReadFor(player, entry("flight/first_flight")),
         "Readable pages do not mark a future step read automatically");
+  }
+
+  private static void verifyKnappingStoneRecipe(ServerLevel level) {
+    String id = "aeroscapes_reimagine:knappable_rock_from_splitter";
+    String result = "overgeared:knappable_rock";
+    requireRecipeCard(level, entry("island/rock"), id, result);
+    for (String stone :
+        List.of(
+            "cobblestone",
+            "andesite",
+            "diorite",
+            "granite",
+            "sandstone",
+            "red_sandstone",
+            "netherrack",
+            "end_stone")) {
+      var splitter =
+          BuiltInRegistries.ITEM.get(ResourceLocation.parse("rocks:" + stone + "_splitter"));
+      var input = CraftingInput.of(1, 1, List.of(new ItemStack(splitter)));
+      var recipe =
+          level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+      var stack = recipe.value().assemble(input, level.registryAccess());
+      require(
+          recipe.id().equals(ResourceLocation.parse(id))
+              && stack.is(BuiltInRegistries.ITEM.get(ResourceLocation.parse(result)))
+              && stack.getCount() == 1,
+          "One " + stone + " fragment crafts exactly one knapping stone");
+    }
   }
 
   private static void verifyNetherGuide(ServerPlayer player, String chapterName) {
@@ -353,6 +398,11 @@ public final class FieldGuideRegression {
 
   private static boolean isUnlocked(ServerPlayer player, String id) {
     return BookUnlockStateManager.get().isUnlockedFor(player, entry(id));
+  }
+
+  private static boolean isCompleted(ServerPlayer player, String id) {
+    return GuideMilestones.completionSignals(entry(id).getId()).stream()
+        .anyMatch(milestone -> FieldGuide.done(player, milestone));
   }
 
   private static BookEntry entry(String id) {

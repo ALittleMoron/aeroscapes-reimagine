@@ -23,6 +23,7 @@
     "tools.WorkshopTongsReforgeMixin"
   ],
   "client": [
+    "FlintStoneUseMixin",
     "ForgingEmiLayoutMixin",
     "OvergearedConfigEntryLanguageMixin",
     "OvergearedConfigScreenLanguageMixin",

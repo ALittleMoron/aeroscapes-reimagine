@@ -12,7 +12,7 @@ New worlds use the **Island** world type. It applies the pack’s island generat
 
 ## Saved worlds
 
-Before `1.0.0`, updates may require a new world; migration of an older save is not guaranteed. From `1.0.0` onward, compatibility with existing worlds will be a requirement for updates. Each release explains the conditions for that transition.
+Before `1.0.0`, updates may require a new world. Saves created with `1.0.0` are the first supported starting point for updates. From that version onward, updates are expected to preserve your world and progress. If an update requires action, such as regenerating a dimension, the release notes will tell you before you install it what data you could lose, what to back up, and how to proceed.
 
 Create a new world for the Y−128…383 height and island layout described in [world generation](../experience/world/generation/). Generation changes apply to new chunks. Existing islands and structures are not rebuilt automatically, and lower layers are not added beneath explored terrain; boundaries between old and new terrain may differ.
 

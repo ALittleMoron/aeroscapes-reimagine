@@ -1,22 +1,46 @@
 package dev.aeroscapes.trees;
 
+import ht.treechop.common.chop.ChopUtil;
 import java.util.ArrayDeque;
 import java.util.HashSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 /** Soil and roots supported by the selected vanilla and Nature's Spirit trees. */
-final class TreeRoots {
+public final class TreeRoots {
   private TreeRoots() {}
 
-  static boolean supported(
-      ServerLevel level, BlockPos logPosition, BlockState log, BlockState soil) {
+  public static BlockPos detectionOrigin(Level level, BlockPos clicked) {
+    BlockState original = ChopUtil.getLogState(level, clicked);
+    if (!original.is(BlockTags.LOGS) || !vertical(original)) return clicked;
+
+    // TreeChop's default detector walks sideways and up from its starting block.
+    BlockPos base = clicked;
+    for (int distance = 1; distance < 320 && base.getY() > level.getMinBuildHeight(); distance++) {
+      BlockPos next = base.below();
+      BlockState log = ChopUtil.getLogState(level, next);
+      if (!log.is(original.getBlock()) || !vertical(log)) break;
+      base = next;
+    }
+    return !base.equals(clicked)
+            && supported(level, base, original, level.getBlockState(base.below()))
+        ? base
+        : clicked;
+  }
+
+  private static boolean vertical(BlockState state) {
+    return state.getOptionalValue(BlockStateProperties.AXIS).orElse(Direction.Axis.Y)
+        == Direction.Axis.Y;
+  }
+
+  static boolean supported(Level level, BlockPos logPosition, BlockState log, BlockState soil) {
     if (log.is(BlockTags.CRIMSON_STEMS)) return soil.is(Blocks.CRIMSON_NYLIUM);
     if (log.is(BlockTags.WARPED_STEMS)) return soil.is(Blocks.WARPED_NYLIUM);
     if (soil.is(BlockTags.DIRT) || soil.is(Blocks.MOSS_BLOCK)) return true;
@@ -45,7 +69,7 @@ final class TreeRoots {
         && sapling.orElseThrow().defaultBlockState().canSurvive(level, logPosition);
   }
 
-  private static boolean rootedMangrove(ServerLevel level, BlockPos start) {
+  private static boolean rootedMangrove(Level level, BlockPos start) {
     var pending = new ArrayDeque<BlockPos>();
     var visited = new HashSet<BlockPos>();
     pending.add(start);

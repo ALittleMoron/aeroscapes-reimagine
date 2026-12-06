@@ -5,9 +5,12 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.aeroscapes.equipment.ReforgeProfiles;
 import dev.aeroscapes.equipment.tools.ToolReforges;
+import dev.aeroscapes.trees.TreeRoots;
 import dev.aeroscapes.trees.TreeTransactions;
 import ht.treechop.api.ChopData;
 import ht.treechop.api.ChopDataImmutable;
+import ht.treechop.api.ITreeBlock;
+import ht.treechop.api.TreeData;
 import ht.treechop.common.block.ChoppedLogBlock;
 import ht.treechop.common.chop.ChopResult;
 import ht.treechop.common.chop.ChopUtil;
@@ -16,6 +19,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import org.spongepowered.asm.mixin.Mixin;
@@ -23,6 +27,25 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(value = ChopUtil.class, remap = false)
 public abstract class TreeChopTransactionMixin {
+  @WrapOperation(
+      method = "getTree",
+      at =
+          @At(
+              value = "INVOKE",
+              target =
+                  "Lht/treechop/api/ITreeBlock;getTree(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;)Lht/treechop/api/TreeData;"))
+  @SuppressWarnings("PMD.UnusedPrivateMethod")
+  private static TreeData aeroscapes$detectFromTrunkBase(
+      ITreeBlock detector, Level level, BlockPos clicked, Operation<TreeData> original) {
+    BlockPos base = TreeRoots.detectionOrigin(level, clicked);
+    TreeData detected = original.call(detector, level, base);
+    if (base.equals(clicked)
+        || detected != null && detected.streamLogs().anyMatch(clicked::equals)) {
+      return detected;
+    }
+    return original.call(detector, level, clicked);
+  }
+
   @WrapMethod(method = "chopUnsafe")
   @SuppressWarnings("PMD.UnusedPrivateMethod") // One frame spans the nested native felling event.
   private static boolean aeroscapes$transaction(

@@ -32,6 +32,15 @@ status: available
 - Gather Weavers Paradise plants, make and dye clothes, and wear them in separate slots for temperature protection.
 - Distinguish workshop parts by shape and see how far a blank has been heated.
 
+### 1.0.1
+
+- Long descriptions on the character creation screen scroll over the same blue background as short descriptions.
+- Axe strikes above the base of an intact rooted trunk can fell the whole tree.
+- Turn loose stone fragments from This Rocks! into Overgeared knapping stones.
+- Flint takes priority in either hand when used on stone.
+- Completed milestones show a green check on the Skyfarer’s Field Guide map.
+- Existing `1.0.0` worlds can open in `1.0.1` with their builds, inventory and progress. Back up the world before updating. To roll back, restore that copy and open it with `1.0.0`.
+
 ## 0.19.0
 
 - Build independent wheeled, tracked and walking vehicles with their own parts. Wheel sounds follow the road surface.

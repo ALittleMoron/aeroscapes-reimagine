@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      { "item": "rocks:cobblestone_splitter" },
+      { "item": "rocks:andesite_splitter" },
+      { "item": "rocks:diorite_splitter" },
+      { "item": "rocks:granite_splitter" },
+      { "item": "rocks:sandstone_splitter" },
+      { "item": "rocks:red_sandstone_splitter" },
+      { "item": "rocks:netherrack_splitter" },
+      { "item": "rocks:end_stone_splitter" }
+    ]
+  ],
+  "result": { "id": "overgeared:knappable_rock", "count": 1 }
+}

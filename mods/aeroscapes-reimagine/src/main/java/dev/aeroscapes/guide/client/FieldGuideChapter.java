@@ -8,7 +8,9 @@ import com.klikli_dev.modonomicon.bookstate.BookUnlockStateManager;
 import com.klikli_dev.modonomicon.client.gui.BookGuiManager;
 import com.klikli_dev.modonomicon.client.gui.book.BookAddress;
 import com.klikli_dev.modonomicon.client.gui.book.node.BookCategoryNodeScreen;
+import dev.aeroscapes.guide.GuideMilestones;
 import dev.aeroscapes.interfaceart.InterfaceArt;
+import dev.aeroscapes.mixin.guide.GuideAdvancementProgressAccess;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -21,6 +23,7 @@ import org.lwjgl.glfw.GLFW;
 public final class FieldGuideChapter extends BookCategoryNodeScreen {
   private static final String TEXT = "book.aeroscapes_reimagine.field_guide.ui.";
   private static final int GOLD = 0xffe9c084;
+  private static final int COMPLETED = 0xff88d3a2;
   private static final int BORDER = 0xff627b96;
   private static final int PANEL = 0xff1b2b3d;
   private static final int SHADOW = 0xff111b29;
@@ -102,7 +105,7 @@ public final class FieldGuideChapter extends BookCategoryNodeScreen {
       }
     }
     for (BookEntry entry : entries) {
-      renderNode(graphics, entry, hovered == entry, ready(entry));
+      renderNode(graphics, entry, hovered == entry, ready(entry), completed(entry));
     }
     graphics.pose().popPose();
     graphics.disableScissor();
@@ -150,13 +153,31 @@ public final class FieldGuideChapter extends BookCategoryNodeScreen {
   }
 
   private static void renderNode(
-      GuiGraphics graphics, BookEntry entry, boolean hovered, boolean ready) {
+      GuiGraphics graphics, BookEntry entry, boolean hovered, boolean ready, boolean completed) {
     int x = nodeX(entry);
     int y = nodeY(entry);
-    graphics.fill(x, y, x + NODE_SIZE, y + NODE_SIZE, hovered || ready ? GOLD : BORDER);
+    graphics.fill(
+        x,
+        y,
+        x + NODE_SIZE,
+        y + NODE_SIZE,
+        completed ? COMPLETED : hovered || ready ? GOLD : BORDER);
     graphics.fill(x + 1, y + 1, x + NODE_SIZE - 1, y + NODE_SIZE - 1, PANEL);
     graphics.fill(x + 3, y + 3, x + NODE_SIZE - 3, y + NODE_SIZE - 3, SHADOW);
     entry.getIcon().render(graphics, x + 5, y + 5);
+    if (completed) renderCheck(graphics, x + NODE_SIZE - 9, y + NODE_SIZE - 8);
+  }
+
+  private static void renderCheck(GuiGraphics graphics, int x, int y) {
+    graphics.pose().pushPose();
+    graphics.pose().translate(0, 0, 200);
+    graphics.fill(x, y, x + 8, y + 7, SHADOW);
+    graphics.fill(x + 1, y + 3, x + 2, y + 5, COMPLETED);
+    graphics.fill(x + 2, y + 4, x + 4, y + 6, COMPLETED);
+    graphics.fill(x + 4, y + 3, x + 5, y + 5, COMPLETED);
+    graphics.fill(x + 5, y + 2, x + 6, y + 4, COMPLETED);
+    graphics.fill(x + 6, y + 1, x + 7, y + 3, COMPLETED);
+    graphics.pose().popPose();
   }
 
   @Override
@@ -167,7 +188,9 @@ public final class FieldGuideChapter extends BookCategoryNodeScreen {
     List<Component> tooltip = new ArrayList<>();
     tooltip.add(Component.translatable(entry.getName()).withStyle(ChatFormatting.GOLD));
     boolean alternative = entry.getCondition() instanceof BookOrCondition;
-    if (!ready(entry) || alternative) {
+    if (completed(entry)) {
+      tooltip.add(Component.translatable(TEXT + "completed").withStyle(ChatFormatting.GREEN));
+    } else if (!ready(entry) || alternative) {
       var requirements = Component.empty();
       for (BookEntryParent link : entry.getParents()) {
         if (!requirements.getSiblings().isEmpty()) {
@@ -234,6 +257,19 @@ public final class FieldGuideChapter extends BookCategoryNodeScreen {
   private boolean ready(BookEntry entry) {
     var player = Minecraft.getInstance().player;
     return player != null && BookUnlockStateManager.get().isUnlockedFor(player, entry);
+  }
+
+  private static boolean completed(BookEntry entry) {
+    var connection = Minecraft.getInstance().getConnection();
+    if (connection == null) return false;
+    var advancements = connection.getAdvancements();
+    var progress = ((GuideAdvancementProgressAccess) advancements).aeroscapes$advancementProgress();
+    for (var id : GuideMilestones.completionSignals(entry.getId())) {
+      var holder = advancements.get(id);
+      if (holder != null && progress.containsKey(holder) && progress.get(holder).isDone())
+        return true;
+    }
+    return false;
   }
 
   private boolean showsMap() {

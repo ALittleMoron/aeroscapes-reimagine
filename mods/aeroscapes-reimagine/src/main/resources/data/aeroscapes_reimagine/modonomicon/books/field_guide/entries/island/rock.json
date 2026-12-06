@@ -11,6 +11,10 @@
       "type": "modonomicon:text",
       "title": "book.aeroscapes_reimagine.field_guide.island.rock.name",
       "text": "book.aeroscapes_reimagine.field_guide.island.rock.text"
+    },
+    {
+      "type": "modonomicon:crafting_recipe",
+      "recipe_id_1": "aeroscapes_reimagine:knappable_rock_from_splitter"
     }
   ],
   "description": "book.aeroscapes_reimagine.field_guide.island.rock.summary"

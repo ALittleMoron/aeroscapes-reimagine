@@ -29,7 +29,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.CycleButton;
-import net.minecraft.client.gui.components.FittingMultiLineTextWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.GenericMessageScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -359,7 +358,7 @@ final class RaceScreen extends Screen implements ChangeView {
           text("rotate"), x, bottom - 51, previewWidth, 18, () -> rotation = (rotation + 45) % 360);
     } else {
       addRenderableWidget(
-          new FittingMultiLineTextWidget(
+          new CharacterDescriptionWidget(
                   right, contentY, rightWidth - 9, bottom - 34 - contentY, details(), font)
               .setColor(TEXT));
       button(
@@ -772,7 +771,7 @@ final class RaceScreen extends Screen implements ChangeView {
             (graphics, mouseX, mouseY, partialTick) ->
                 graphics.renderOutline(column - 1, y - 1, columnWidth + 2, 20, GOLD));
       addRenderableWidget(
-          new FittingMultiLineTextWidget(
+          new CharacterDescriptionWidget(
                   column + 3,
                   y + 24,
                   columnWidth - 6,

@@ -20,6 +20,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -67,7 +68,7 @@ public final class TreeTransactions {
     return transaction != null && transaction.bonusTrigger != null;
   }
 
-  public static boolean onShip(ServerLevel level, BlockPos position) {
+  public static boolean onShip(Level level, BlockPos position) {
     return Sable.HELPER.getContaining(level, position) != null;
   }
 

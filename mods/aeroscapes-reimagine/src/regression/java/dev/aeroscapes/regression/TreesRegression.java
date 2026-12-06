@@ -103,6 +103,25 @@ public final class TreesRegression {
               verifyDropsAndSave(level, bounds, logs);
             });
       }
+      runCase(
+          level,
+          before,
+          bounds,
+          failures,
+          "upper-trunk",
+          () -> {
+            prepare(level, origin, 10);
+            ItemStack axe = equip(player);
+            BlockPos target = origin.above();
+            breakLog(player, target);
+            require(
+                !level.getBlockState(origin).isAir() && !level.getBlockState(target).isAir(),
+                "An axe strike above the base progresses the rooted tree");
+            fell(player, target, 16);
+            require(level.getBlockState(origin).isAir(), "Felling from above includes the base");
+            require(axe.getDamageValue() == 15, "The upper strike retains full tree wear");
+            verifyDropsAndSave(level, bounds, 10);
+          });
       runCase(level, before, bounds, failures, "manual", () -> verifyManual(level, player, origin));
       runCase(
           level,

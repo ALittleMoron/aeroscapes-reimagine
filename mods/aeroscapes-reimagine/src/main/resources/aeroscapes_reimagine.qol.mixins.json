@@ -106,6 +106,7 @@
     "technique.BetterCombatTempoClientMixin",
     "guide.FieldGuideBookmarksMixin",
     "guide.FieldGuideScreenMixin",
+    "guide.GuideAdvancementProgressAccess",
     "engineering.LadleAssemblyEmiMixin",
     "CompassNatureScreenMixin",
     "CompassExplorerScreenMixin",
