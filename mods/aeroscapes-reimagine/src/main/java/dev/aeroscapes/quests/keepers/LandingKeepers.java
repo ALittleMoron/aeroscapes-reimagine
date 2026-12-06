@@ -74,6 +74,7 @@ public final class LandingKeepers {
     keeper.getPersistentData().putString(SCENE, scene);
     keeper.setNoAi(true);
     keeper.setPersistenceRequired();
+    keeper.setInvulnerable(true);
     keeper.moveTo(point, facing.toYRot(), 0);
     level.addFreshEntity(keeper);
   }
@@ -82,6 +83,7 @@ public final class LandingKeepers {
     if (!(event.getLevel() instanceof ServerLevel level)
         || !(event.getEntity() instanceof Villager keeper)
         || !isKeeper(keeper)) return;
+    keeper.setInvulnerable(true);
     var server = level.getServer();
     server.tell(new TickTask(server.getTickCount(), () -> initialize(level, keeper)));
   }

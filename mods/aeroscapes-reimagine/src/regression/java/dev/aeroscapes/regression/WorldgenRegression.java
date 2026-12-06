@@ -457,6 +457,18 @@ public final class WorldgenRegression {
                   }));
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.mineshaftLoot")) {
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> {
+                    MineshaftLootRegression.verify(level);
+                    LOGGER.info("Mineshaft loot regression passed");
+                  }));
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.professions")) {
       event
           .getServer()

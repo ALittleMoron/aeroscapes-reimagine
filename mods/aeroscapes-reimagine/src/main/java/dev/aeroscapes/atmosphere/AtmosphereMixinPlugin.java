@@ -86,6 +86,10 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions =
           Map.of(
               "carryon", "2.2.6", "simulated", "1.3.2", "create", "6.0.10", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("CoalFurnaceQuickMoveMixin")) {
+      versions = Map.of("neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("GalosphereMineshaftMapMixin")) {
+      versions = Map.of("galosphere", "1.5.3", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.inventory.")) {
       versions = Map.of("curios", "9.5.1+1.21.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("AquaticArmorPlayerMixin")) {
@@ -337,6 +341,11 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
     } else if (mixinClassName.endsWith("NotEnoughAnimationsCarryOnMixin")) {
       versions =
           Map.of("carryon", "2.2.6", "notenoughanimations", "1.12.2", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("PunchyPlayerAnimatorHandsMixin")) {
+      versions = Map.of("punchy", "3.0", "playeranimator", "2.0.4+1.21.1", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("ContainerSlotAnimationMixin")
+        || mixinClassName.endsWith("TinyItemAnimationAccess")) {
+      versions = Map.of("curios", "9.5.1+1.21.1", "tia", "1.2.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("PunchyCarryOnMixin")) {
       versions = Map.of("carryon", "2.2.6", "punchy", "3.0", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("ThirdPersonArmRenderMixin")) {

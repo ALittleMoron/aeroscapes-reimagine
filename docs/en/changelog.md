@@ -32,6 +32,15 @@ status: available
 - Gather Weavers Paradise plants, make and dye clothes, and wear them in separate slots for temperature protection.
 - Distinguish workshop parts by shape and see how far a blank has been heated.
 
+### 1.0.2
+
+- Keep landing-site keepers safe from ordinary damage, including on existing saves where they are still present.
+- Restore normal item icon sizes after placing accessories while keeping the pickup animation.
+- Use a single first-person hand renderer during spellcasting.
+- Reduce excess grass brightness in the shadowless MakeUp Ultra Fast profile.
+- Shift-click coal into the fuel slot when it has room, while keeping the coke recipe.
+- Limit the Forgotten Ruins map search when opening mineshaft loot chests and minecarts.
+
 ### 1.0.1
 
 - Long descriptions on the character creation screen scroll over the same blue background as short descriptions.

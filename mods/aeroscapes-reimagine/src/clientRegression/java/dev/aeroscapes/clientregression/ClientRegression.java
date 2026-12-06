@@ -44,6 +44,8 @@ public final class ClientRegression {
               "0.15.0", "keeper-trade", KeeperClientScenario::addNoDestination, Scope.MILESTONE),
           new Scenario(
               "0.15.0", "keeper-waypoint", KeeperClientScenario::addDestination, Scope.RELEASE),
+          new Scenario(
+              "1.0.2", "curios-slot-animation", CuriosSlotAnimationCase::add, Scope.RELEASE),
           new Scenario("0.15.0", "freight-journal", FreightClientCase::add, Scope.RELEASE),
           new Scenario(
               "0.15.0",

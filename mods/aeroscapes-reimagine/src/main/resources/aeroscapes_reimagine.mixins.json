@@ -12,6 +12,7 @@
     "TownsteadDedicatedServerMixin",
     "SupplementariesTooltipSideMixin",
     "LandingKeeperMobMixin",
+    "GalosphereMineshaftMapMixin",
     "StaffOfLifeReforgeMixin",
     "ScarfItemEquipMixin",
     "ScarfPlayerEquipMixin",

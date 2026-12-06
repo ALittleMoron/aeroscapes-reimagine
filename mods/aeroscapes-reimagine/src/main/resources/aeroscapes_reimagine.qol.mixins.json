@@ -5,6 +5,7 @@
   "plugin": "dev.aeroscapes.atmosphere.AtmosphereMixinPlugin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "inventory.CoalFurnaceQuickMoveMixin",
     "inventory.AccessoryItemUseMixin",
     "inventory.CuriosQuickEquipMixin",
     "inventory.SpecialistArmorQuickMoveMixin",

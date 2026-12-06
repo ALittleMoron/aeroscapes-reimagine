@@ -42,7 +42,7 @@ public abstract class MakeUpBlockLightMixin {
         || !expectedHash.equals(Hashing.sha256().hashString(source, UTF_8).toString()))
       return source;
     return switch (include) {
-      case "src/light_vertex.glsl" -> aeroscapes$weakBlockLight(source);
+      case "src/light_vertex.glsl" -> aeroscapes$grassLighting(aeroscapes$weakBlockLight(source));
       case "common/deferred_fragment.glsl" -> aeroscapes$netherFog(source);
       case "common/skytextured_fragment.glsl" -> aeroscapes$endSkyTextures(source);
       case "common/skybasic_vertex.glsl" -> aeroscapes$endStarTint(source);
@@ -60,6 +60,24 @@ public abstract class MakeUpBlockLightMixin {
         candleColor += CANDLE_BASELIGHT * (0.95 * weakBlockLight * max(1.0 - 2.25 * weakBlockLight, 0.0));
 
         #ifdef DYN_HAND_LIGHT\
+        """);
+  }
+
+  private static String aeroscapes$grassLighting(String source) {
+    return source.replace(
+        "        omniStrength = 1.0;",
+        """
+                #if !defined SHADOW_CASTING && !defined THE_END && !defined NETHER
+                    bool grass = mc_Entity.x == ENTITY_SMALLGRASS
+                        || mc_Entity.x == ENTITY_LOWERGRASS || mc_Entity.x == ENTITY_UPPERGRASS;
+                    if (grass) {
+                        directLightStrength = clamp(astroLightStrength * (2.0 * dayNightMix - 1.0), 0.0, 1.0);
+                    } else {
+                        omniStrength = 1.0;
+                    }
+                #else
+                    omniStrength = 1.0;
+                #endif\
         """);
   }
 

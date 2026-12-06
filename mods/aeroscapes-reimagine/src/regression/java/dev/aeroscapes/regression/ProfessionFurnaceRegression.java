@@ -12,7 +12,9 @@ import net.minecraft.world.inventory.AbstractFurnaceMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
@@ -35,6 +37,8 @@ final class ProfessionFurnaceRegression {
         var category = ProfessionDiscipline.COOKING.category();
         SkillsMod.getInstance().unlockSkill(cook, category, "hearty_meal");
         SkillsMod.getInstance().unlockSkill(cook, category, "quick_meal");
+        verifyCoalQuickMove(level, pos, cook, Blocks.FURNACE, RecipeType.SMELTING);
+        verifyCoalQuickMove(level, pos, cook, Blocks.BLAST_FURNACE, RecipeType.BLASTING);
         cooked = verifyStation(level, pos, Blocks.FURNACE, cook, new ItemStack(Items.BEEF));
         verifyStation(level, pos, Blocks.SMOKER, cook, new ItemStack(Items.BEEF));
         for (var recipe : level.getRecipeManager().getAllRecipesFor(RecipeType.BLASTING)) {
@@ -67,6 +71,44 @@ final class ProfessionFurnaceRegression {
                       - 1)
               < 0.001,
           "Guest receives the furnace cook's extra saturation");
+    }
+  }
+
+  private static void verifyCoalQuickMove(
+      ServerLevel level,
+      BlockPos pos,
+      ServerPlayer player,
+      Block block,
+      RecipeType<? extends AbstractCookingRecipe> type) {
+    var coal = new ItemStack(Items.COAL, 4);
+    require(
+        level.getRecipeManager().getRecipeFor(type, new SingleRecipeInput(coal), level).isPresent(),
+        "Coal still has a coke recipe in " + block);
+    var previous = level.getBlockState(pos);
+    try {
+      level.setBlockAndUpdate(pos, block.defaultBlockState());
+      var furnace = (AbstractFurnaceBlockEntity) level.getBlockEntity(pos);
+      var menu = (AbstractFurnaceMenu) furnace.createMenu(3, player.getInventory(), player);
+      player.getInventory().setItem(0, coal.copy());
+      menu.clicked(30, 0, ClickType.QUICK_MOVE, player);
+      require(
+          furnace.getItem(0).isEmpty()
+              && furnace.getItem(1).is(Items.COAL)
+              && furnace.getItem(1).getCount() == 4
+              && player.getInventory().getItem(0).isEmpty(),
+          "Shift-clicking coal fills the empty fuel slot in " + block);
+
+      furnace.setItem(1, new ItemStack(Items.COAL, coal.getMaxStackSize()));
+      player.getInventory().setItem(0, coal.copy());
+      menu.clicked(30, 0, ClickType.QUICK_MOVE, player);
+      require(
+          furnace.getItem(0).is(Items.COAL)
+              && furnace.getItem(0).getCount() == 4
+              && player.getInventory().getItem(0).isEmpty(),
+          "Shift-clicking coal falls back to the coke recipe when fuel is full in " + block);
+      furnace.clearContent();
+    } finally {
+      level.setBlockAndUpdate(pos, previous);
     }
   }
 
