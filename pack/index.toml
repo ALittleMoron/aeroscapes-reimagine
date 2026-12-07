@@ -354,7 +354,7 @@ hash = "eb5a9936705c4f80fddbc630a4d2224a394bee83a4d147da76fe5fa168f42c62"
 
 [[files]]
 file = "config/vanillin-client.toml"
-hash = "50afa67b41e1a206785abe1431425b33707da051cd2cc15ecaddf57703614e70"
+hash = "c47dbed672c444d6161facfdeebd2a1a1d6ae5610c277bbe7540541475953313"
 
 [[files]]
 file = "config/visuality/config.toml"
@@ -8883,7 +8883,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "7e8bda0ca6503c3f5aa8a920b1f948d0f3807674d8d59f2565095e0383fef2bd"
+hash = "f71bc59ea52eaddbbbd4d6485c81f0dd5fb48a173f45dd4238d9fe40bb42baed"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -8899,7 +8899,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "c2435e5b09b6dc3c8e74f1579a8e3417821b624b5a4b8021930fd11322c9135d"
+hash = "658bfc57016998a89c07961275e7e019c7923e3dfb55c2f2b3e9e16efe93ac73"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -10546,7 +10546,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "06687d249595570cc53b93be62484126dabfe548bf65de9f444fdf2d37964aa2"
+hash = "8b625ba6a60c8b66aac33dc05fc97f833b7b187c7f5b1f15c648cd0111368ad0"
 
 [[files]]
 file = "polytone_options.json"
@@ -10729,6 +10729,10 @@ file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/atlases/b
 hash = "18b8f837c156d99cde94e34c484b2577970b57b42ccd92601e6911e74bec2c1b"
 
 [[files]]
+file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/blockstates/mangrove_propagule.json"
+hash = "e998333bc8725513a4ad5e3c3c5b15cd9a7aac44a740b504e20c7ee4446067bd"
+
+[[files]]
 file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/fallingleaves/settings/flowering_azalea_leaves.json"
 hash = "31c6a28688bfb9d951f4d0b86d8e66c20b80b48b029f51764b7f9df0464af29d"
 
@@ -10767,6 +10771,10 @@ hash = "dc028aeb3a33598163431e9cd48ba7f00683cb8220caef1ec7d3e0cdc097d1bb"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/sounds/items/moo.json"
 hash = "d17b410782750d5c0eba20749921a824cbeb81e2bcced10859bbdc9c87f217a9"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/textures/block/crop/nether_wart/nether_wart_medium0.png"
+hash = "caded7493e396e8a80084b0a733a946151192dcd3dc5b320a9efecbe9c333503"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/minecraft/textures/environment/moon_phases.png"
@@ -10887,6 +10895,10 @@ hash = "f0891b6ceca93538ffadc0f4aa1357967140edd0c17701770070dde3ca40a768"
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-atmosphere/assets/yo_hooks/textures/entity/hook_rope.png"
 hash = "57a4406d86f3c33de2637bc1c015be6c1424e86aafed449262e1fc8cac6cbc13"
+
+[[files]]
+file = "resourcepacks/aeroscapes-reimagine-atmosphere/licenses/Crops-3D-MIT.txt"
+hash = "37015d13fe7f4efb44bcbf53da6c767164ef0be5346ff3579d025119402997d8"
 
 [[files]]
 file = "resourcepacks/aeroscapes-reimagine-atmosphere/licenses/celestial-artwork-GPL-3.0.txt"
@@ -26410,6 +26422,11 @@ hash = "24c1f3d260305f2c2a562c092c1920bf673331838d6c6b796b3cdab274616492"
 metafile = true
 
 [[files]]
+file = "resourcepacks/armory-conglomery.pw.toml"
+hash = "12ae22553cdfdbd1493c0d770f99ba9e2c302da281909f5d1d5d80833ee4e9fe"
+metafile = true
+
+[[files]]
 file = "resourcepacks/better-leaves.pw.toml"
 hash = "08c000809fa315f44e8254b40be90e345d696c5ec6658939184f1824f4ff96ce"
 metafile = true
@@ -26425,6 +26442,11 @@ hash = "bc001aefc2d87920da760062aa0fc5eda117e4a9684ad1d0922dbc3be5e426ae"
 metafile = true
 
 [[files]]
+file = "resourcepacks/crops-3d-reforged.pw.toml"
+hash = "10ec3a50fe2b70a17a447f2725e4b06c6e9e1840ef2eea7fdd029c163b033105"
+metafile = true
+
+[[files]]
 file = "resourcepacks/extended-illumina-not-enough-animations.pw.toml"
 hash = "ef6b6c56cfb83ad2fc636576e6a9f09b52a63ae0af2950abd56ab054c62e66aa"
 metafile = true
@@ -26432,6 +26454,21 @@ metafile = true
 [[files]]
 file = "resourcepacks/fa-player-extension.pw.toml"
 hash = "953ace5562e5c6bfb3a6edc0b5c3021031ec0f7b65efe94819d6e66fd79b118a"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fancy-crops.pw.toml"
+hash = "6832dac766c9bfce51401fb78117390d304a47c7dfedfa5809f91ac28ae51c07"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations-details.pw.toml"
+hash = "300cfd086f2ea4c8692624fb1e11ab35f17e2425760667e64daeb531e35f728a"
+metafile = true
+
+[[files]]
+file = "resourcepacks/fresh-animations-objects.pw.toml"
+hash = "a76761b3feee23814478db874155cd1ad8adbc90b8ac3df9ae0171b68b754e60"
 metafile = true
 
 [[files]]
@@ -26460,8 +26497,23 @@ hash = "b0fea23d3341f00124c72a759304ff1ecfbc9b91d5e59cf9e120e1b3a0d5b746"
 metafile = true
 
 [[files]]
+file = "resourcepacks/improved-cake.pw.toml"
+hash = "e7c0a3b6126b283bca9d5762c9ed332c01c71602c4cb5bcd0e0f352d0429a3c2"
+metafile = true
+
+[[files]]
 file = "resourcepacks/refined-tools.pw.toml"
 hash = "18a2da582cdf6b74d3340abda0c366194edd56a190d2eadd45bbe859ef83f95e"
+metafile = true
+
+[[files]]
+file = "resourcepacks/simple-grass-flowers.pw.toml"
+hash = "ed07e4acc9ea70b3c0b07d84f0acb1978a5c860f7bf4f168226813ab02eed5ac"
+metafile = true
+
+[[files]]
+file = "resourcepacks/wild-vanilla.pw.toml"
+hash = "16bec15655810c3ebb1c47bfdad104f1b69c679b77c78c5117440a0a70de4bad"
 metafile = true
 
 [[files]]

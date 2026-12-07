@@ -36,9 +36,17 @@ For racial appearance, prepared abilities and plans for action combat, see [char
 
 [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations) gives existing creatures more expressive movement and poses. Entity Model Features and Entity Texture Features provide its client rendering support. The player animation setup remains a separate layer.
 
-[Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) adds a matching quiver to the backs of skeletons, strays and bogged. The pack's client adapter retains their current Fresh Animations models and movement, including the bogged's mushrooms. These are visual details, with no new equipment or ammunition rules. Keep Quivers directly above Fresh Animations in **Options → Resource Packs**; new installations select this order automatically.
+[Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) adds a matching quiver to the backs of skeletons, strays and bogged. The pack's client adapter retains their current Fresh Animations models and movement, including the bogged's mushrooms. These are visual details, with no new equipment or ammunition rules. Keep Quivers above Fresh Animations in **Options → Resource Packs**; new installations select this order automatically.
+
+[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) adds features such as ears, fins and tails to existing creatures. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) animates chests, shulker boxes, boats and minecarts. Keep both above Fresh Animations in the resource pack list.
+
+[Armory Conglomery](https://modrinth.com/resourcepack/armory-conglomery) remodels equipped vanilla armor and its smithing trims through Entity Model Features. Keep it above Fresh Animations: Player Extension so the leggings use the matching armor textures.
 
 [Motschen’s Better Leaves](https://modrinth.com/resourcepack/better-leaves) gives tree canopies a fuller silhouette. It covers vanilla and Quark foliage, most Nature’s Spirit leaves and Chipped’s leaf variants. Nature’s Spirit coconut leaves retain their original model. The pack changes leaf appearance rather than tree generation.
+
+[Wild Vanilla](https://modrinth.com/resourcepack/wildvanilla) remodels vegetation such as ferns, flowers and mushrooms. [Simple Grass Flowers](https://modrinth.com/resourcepack/simple-grass-flowers) scatters small details across grass blocks, podzol, mycelium and nylium. Better Leaves keeps priority for tree canopies.
+
+[Fancy Crops](https://modrinth.com/resourcepack/fancy-crops) gives wheat, carrots, potatoes, beetroot and sugar cane new models and covers Farmer’s Delight onions and cabbage. [Crops 3D Reforged](https://www.curseforge.com/minecraft/texture-packs/crops-3d-reforged/files/7215691) adds models for Nether wart, melon and pumpkin stems, potted fungi and other plants. AgriCraft crops on sticks keep their own shapes and can pick up the shared textures. [Improved Cake](https://modrinth.com/resourcepack/improved-cake) changes the placed cake, down to its last slice.
 
 [Falling Leaves](https://modrinth.com/mod/fallingleavesforge) adds drifting leaf particles. Cherry blossoms retain their existing particles, and the pack leaves flowering azalea petals to Subtle Effects to avoid a second ambient leaf effect on those blocks.
 

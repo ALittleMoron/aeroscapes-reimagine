@@ -14,6 +14,30 @@ listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
 The companion uses SWAY's public block registration to extend the existing
 plant behavior to BetterNether, Luminous: Nether and BetterEnd.
 
+## Island and workshop visuals in 1.3.0
+
+The GitHub `.mrpack` lists all eight resource packs as client-only downloads
+from their original hosts. Each upstream ZIP stays byte-identical. The artifact
+manifest records its exact filename, size, hashes and source.
+
+| Resource pack | Author and published terms | Exact file |
+| --- | --- | --- |
+| Wild Vanilla 1.0 | erikoussoren. CC BY 4.0. | [Modrinth](https://modrinth.com/resourcepack/wildvanilla/version/A8LWI5Oe) |
+| Simple Grass Flowers 2.0.0 | 2DWisp. All Rights Reserved. The project FAQ permits modpack inclusion with credit. | [Modrinth](https://modrinth.com/resourcepack/simple-grass-flowers/version/Cd4Xa7Sr) |
+| Crops 3D Reforged for 1.21.1 | MoCreaturesRemade. MIT. Original assets by NinthWorld. | [CurseForge](https://www.curseforge.com/minecraft/texture-packs/crops-3d-reforged/files/7215691) |
+| (Bee's) Fancy Crops 1.3 | bebebea_loste. All Rights Reserved. | [Modrinth](https://modrinth.com/resourcepack/fancy-crops/version/ZJEBZjg6) |
+| Fresh Animations: Objects 2.1.2 | FreshLX. All Rights Reserved. The published terms permit inclusion in modpacks and restrict redistribution. | [Modrinth](https://modrinth.com/resourcepack/fresh-animations-objects/version/AIGgXNdl) |
+| Fresh Animations: Details 2.4.1 | FreshLX. All Rights Reserved. The published terms permit inclusion in modpacks and restrict redistribution. | [Modrinth](https://modrinth.com/resourcepack/fresh-animations-details/version/eqPgdlCz) |
+| Armory Conglomery 2.2 | lukidonu. All Rights Reserved. | [Modrinth](https://modrinth.com/resourcepack/armory-conglomery/version/SBhzosuy) |
+| Improved Cake r0.1 | dekvalm. All Rights Reserved. | [Modrinth](https://modrinth.com/resourcepack/improved-cake/version/NC5lITGp) |
+
+The 1.21.1 Crops 3D Reforged ZIP changes the pack descriptor to format 34.
+Its assets are byte-identical to the original Crops 3D 1.2.0. The Aeroscapes
+atmosphere layer supplies the missing `nether_wart_medium0.png` by including
+the original `nether_wart_medium1.png` under the path requested by the model.
+The published MIT declaration and upstream attribution accompany the copy in
+[`Crops-3D-MIT.txt`](../pack/resourcepacks/aeroscapes-reimagine-atmosphere/licenses/Crops-3D-MIT.txt). [Original Crops 3D 1.2.0](https://www.curseforge.com/minecraft/texture-packs/crops-3d/files/4087715)
+
 ## Island vehicles and ports in 0.19.0
 
 Offroad: Narrow Roads supplies wheel mounts and a compact tire for the bundled

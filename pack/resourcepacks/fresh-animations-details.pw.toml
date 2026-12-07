@@ -1,0 +1,12 @@
+name = "Fresh Animations: Details"
+filename = "FA+Details-v2.4.1.zip"
+side = "client"
+
+[download]
+url = "https://cdn.modrinth.com/data/lctgpCsu/versions/eqPgdlCz/FA%2BDetails-v2.4.1.zip"
+hash-format = "sha512"
+hash = "73316e24b135f5771e6c1e344defcca88e0acd484425399bf67c84214dd644a8d1f022aeff21bbdee69b773b6b3aa0c923afe17d982e9df44b7cb8091c26f5dc"
+
+[update.modrinth]
+mod-id = "lctgpCsu"
+version = "eqPgdlCz"

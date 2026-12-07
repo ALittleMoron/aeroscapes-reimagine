@@ -276,6 +276,38 @@ LGPL-3.0-only. Official unchanged client artifacts provide the rendering engines
 https://modrinth.com/mod/entity-model-features/version/197m3VoU
 https://modrinth.com/mod/entitytexturefeatures/version/lwNx1nD1
 
+Island and workshop visuals in 1.3.0 use these original client downloads:
+
+Wild Vanilla 1.0, by erikoussoren. CC BY 4.0.
+https://modrinth.com/resourcepack/wildvanilla/version/A8LWI5Oe
+https://creativecommons.org/licenses/by/4.0/
+
+Simple Grass Flowers 2.0.0, by 2DWisp. All Rights Reserved. The project FAQ
+permits modpack inclusion with credit.
+https://modrinth.com/resourcepack/simple-grass-flowers/version/Cd4Xa7Sr
+
+Crops 3D Reforged for 1.21.1, by MoCreaturesRemade, with artwork from
+NinthWorld's Crops 3D 1.2.0. Both project listings declare MIT. The atmosphere
+resource pack supplies a missing Nether wart sprite path using the original
+sprite from the pinned archive. Full notice:
+resourcepacks/aeroscapes-reimagine-atmosphere/licenses/Crops-3D-MIT.txt.
+https://www.curseforge.com/minecraft/texture-packs/crops-3d-reforged/files/7215691
+https://www.curseforge.com/minecraft/texture-packs/crops-3d/files/4087715
+
+(Bee's) Fancy Crops 1.3, by bebebea_loste. All Rights Reserved.
+https://modrinth.com/resourcepack/fancy-crops/version/ZJEBZjg6
+
+Fresh Animations: Objects 2.1.2 and Details 2.4.1, by FreshLX. All Rights
+Reserved. The published terms allow modpack inclusion and restrict rehosting.
+https://modrinth.com/resourcepack/fresh-animations-objects/version/AIGgXNdl
+https://modrinth.com/resourcepack/fresh-animations-details/version/eqPgdlCz
+
+Armory Conglomery 2.2, by lukidonu. All Rights Reserved.
+https://modrinth.com/resourcepack/armory-conglomery/version/SBhzosuy
+
+Improved Cake r0.1, by dekvalm. All Rights Reserved.
+https://modrinth.com/resourcepack/improved-cake/version/NC5lITGp
+
 Motschen's Better Leaves 9.6: Motschen; MIT.
 Unchanged original resourcepack retains its embedded copyright and license.
 https://modrinth.com/resourcepack/better-leaves/version/w4ReEpuG

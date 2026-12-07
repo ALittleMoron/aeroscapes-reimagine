@@ -20,4 +20,14 @@ status: available
 
 [Interactive Foliage](https://modrinth.com/mod/mc2-interactive-foliage) от KartO и [SWAY API](https://modrinth.com/mod/sway) от RazorPlay01 оживляют растения, когда игроки проходят мимо.
 
+Ресурспаки для растений и культур создали erikoussoren, 2DWisp, NinthWorld,
+MoCreaturesRemade и bebebea_loste. Текстура адского нароста, использованная для
+совместимости, сохраняет исходную лицензию MIT в `resourcepacks/aeroscapes-reimagine-atmosphere/licenses/Crops-3D-MIT.txt`.
+[Wild Vanilla](https://modrinth.com/resourcepack/wildvanilla/version/A8LWI5Oe) · [Simple Grass Flowers](https://modrinth.com/resourcepack/simple-grass-flowers/version/Cd4Xa7Sr) ·
+[Crops 3D](https://www.curseforge.com/minecraft/texture-packs/crops-3d/files/4087715) · [Crops 3D Reforged](https://www.curseforge.com/minecraft/texture-packs/crops-3d-reforged/files/7215691) · [Fancy Crops](https://modrinth.com/resourcepack/fancy-crops/version/ZJEBZjg6)
+
+Оба дополнения Fresh Animations создал FreshLX. Armory Conglomery выпустил lukidonu, а Improved Cake создал dekvalm.
+[Objects](https://modrinth.com/resourcepack/fresh-animations-objects/version/AIGgXNdl) · [Details](https://modrinth.com/resourcepack/fresh-animations-details/version/eqPgdlCz) · [Armory Conglomery](https://modrinth.com/resourcepack/armory-conglomery/version/SBhzosuy) ·
+[Improved Cake](https://modrinth.com/resourcepack/improved-cake/version/NC5lITGp)
+
 Русская локализация дополнена выбранными переводами [BMP Translations / BMProjects](https://github.com/BMProjects-Development/BMP-Translations) под CC BY-SA 4.0, [Create: Food](https://modrinth.com/mod/create-food) от AverageAnime и соавторов под GPL-3.0-only, [Item Descriptions](https://modrinth.com/mod/item-descriptions) от cassiancc и соавторов под MIT и [Jade](https://modrinth.com/mod/jade) от Snownee и соавторов под CC BY-NC-SA 4.0. Переводы настроек на основе [Quark](https://modrinth.com/mod/quark) и [Zeta](https://modrinth.com/mod/zeta) сохраняют CC BY-NC-SA 3.0. Остальные дополнения перевода подготовлены для Reimagine. В уведомлениях собственного мода указаны выбранные источники, изменения и отдельные тексты лицензий.

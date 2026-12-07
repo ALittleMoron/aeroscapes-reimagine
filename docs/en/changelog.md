@@ -4,6 +4,14 @@ description: Version history.
 status: available
 ---
 
+## 1.3.0
+
+- See fuller plants and small flowers, clover and stones on natural surfaces.
+- Recognize growth stages on remodeled field crops, including onions and cabbage.
+- See new creature details and animations on containers, boats and minecarts.
+- Wear remodeled vanilla armor with visible smithing trims.
+- See the new cake model and every slice as the cake is eaten.
+
 ## 1.2.0
 
 - Practice with the ordinary bow at close range. Learn Steady Aim to draw faster, shoot farther and reduce spread.

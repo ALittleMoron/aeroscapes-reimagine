@@ -36,9 +36,17 @@ status: available
 
 [Fresh Animations](https://modrinth.com/resourcepack/fresh-animations) делает движения и позы существ выразительнее. Entity Model Features и Entity Texture Features обеспечивают его работу на клиенте. Анимации самого персонажа остаются отдельным слоем.
 
-[Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) добавляет подходящие по виду колчаны на спины скелетов, зимогоров и болотников. Клиентский адаптер сборки сохраняет их текущие модели и движения Fresh Animations, включая грибы болотника. Это визуальная деталь без новых предметов экипировки и правил расходования стрел. В **Options → Resource Packs** держи Quivers непосредственно над Fresh Animations; в новых установках этот порядок выбран автоматически.
+[Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) добавляет подходящие по виду колчаны на спины скелетов, зимогоров и болотников. Клиентский адаптер сборки сохраняет их текущие модели и движения Fresh Animations, включая грибы болотника. Это визуальная деталь без новых предметов экипировки и правил расходования стрел. В **Options → Resource Packs** держи Quivers выше Fresh Animations; в новых установках этот порядок выбран автоматически.
+
+[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) добавляет знакомым существам детали вроде ушей, плавников и хвостов. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) анимирует сундуки, шалкеровые ящики, лодки и вагонетки. В списке ресурспаков оба расширения должны быть выше Fresh Animations.
+
+[Armory Conglomery](https://modrinth.com/resourcepack/armory-conglomery) меняет модели надетой ванильной брони и её кузнечной отделки через Entity Model Features. Держи его выше Fresh Animations: Player Extension, чтобы поножи использовали текстуры от новой брони.
 
 [Motschen’s Better Leaves](https://modrinth.com/resourcepack/better-leaves) придаёт кронам более пышный силуэт. Он охватывает ванильную листву, листву Quark, большинство видов Nature’s Spirit и варианты листвы Chipped. Кокосовая листва Nature’s Spirit сохраняет исходную модель. Меняется вид листьев, а не генерация деревьев.
+
+[Wild Vanilla](https://modrinth.com/resourcepack/wildvanilla) меняет модели растений, в том числе папоротников, цветов и грибов. [Simple Grass Flowers](https://modrinth.com/resourcepack/simple-grass-flowers) добавляет мелкие детали на дёрн, подзол, мицелий и нилий. За кроны деревьев по-прежнему отвечает Better Leaves.
+
+[Fancy Crops](https://modrinth.com/resourcepack/fancy-crops) меняет модели пшеницы, моркови, картофеля, свёклы и сахарного тростника, а также лука и капусты из Farmer’s Delight. [Crops 3D Reforged](https://www.curseforge.com/minecraft/texture-packs/crops-3d-reforged/files/7215691) добавляет модели адского нароста, стеблей арбуза и тыквы, грибов в горшках и других растений. Культуры на опорах AgriCraft сохраняют свои модели и могут использовать общие текстуры. [Improved Cake](https://modrinth.com/resourcepack/improved-cake) меняет вид установленного торта вплоть до последнего куска.
 
 [Falling Leaves](https://modrinth.com/mod/fallingleavesforge) добавляет частицы падающих листьев. У вишни сохраняются существующие частицы, а лепестки цветущей азалии остаются за Subtle Effects, чтобы на этих блоках не появлялся второй фоновый эффект листвы.
 
