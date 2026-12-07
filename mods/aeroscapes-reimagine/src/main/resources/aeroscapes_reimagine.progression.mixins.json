@@ -4,6 +4,9 @@
   "package": "dev.aeroscapes.mixin.progression",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "OrdinaryBowFovMixin",
+    "PunchyOrdinaryBowDrawMixin",
+    "PunchyOrdinaryBowPullMixin",
     "SkillPanelScreenHandlerMixin",
     "ProjectMmoSkillNoticeMixin",
     "TravelerTitleNoticeMixin",

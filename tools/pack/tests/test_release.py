@@ -200,22 +200,26 @@ def test_release_recovers_draft_without_replacing_verified_asset(tmp_path: Path)
     assert not fresh.release.prerelease
 
 
-def test_docs_status_lists_only_published_releases() -> None:
+@pytest.mark.parametrize(
+    ("tags", "expected"),
+    [
+        (("v0.1.9", "v0.2.0-test.1", "v0.1.10"), "v0.1.10"),
+        (("v0.2.0-test.2", "v0.2.0-test.10"), "v0.2.0-test.10"),
+    ],
+    ids=["stable-preferred", "only-prereleases"],
+)
+def test_docs_links_to_one_release_and_the_archive(tags: tuple[str, ...], expected: str) -> None:
     from aeroscapes_pack.github_release import Release
-    from aeroscapes_pack.release_docs import release_listing
+    from aeroscapes_pack.release_docs import release_links
 
-    releases = (
-        Release(1, "v0.1.0-test.1", False, True, "", True),
-        Release(2, "v0.1.0", False, False, "", True),
-        Release(3, "v0.2.0", True, False),
-    )
-    english = release_listing(releases, "owner/repo", "en")
-    russian = release_listing(releases, "owner/repo", "ru")
-    assert "0.1.0-test.1" in english
-    assert "prerelease" in english
-    assert "0.1.0" in russian
-    assert "стабильная" in russian
-    assert "0.2.0" not in english
+    releases = tuple(
+        Release(index, tag, False, "-" in tag, "", True) for index, tag in enumerate(tags, 1)
+    ) + (Release(4, "v0.3.0", True, False),)
+    for locale in ("en", "ru"):
+        links = release_links(releases, "owner/repo", locale)
+        assert links.count("/releases/tag/") == 1
+        assert f"(https://github.com/owner/repo/releases/tag/{expected})" in links
+        assert "(https://github.com/owner/repo/releases)" in links
 
 
 @pytest.mark.parametrize("has_release", [False, True])
@@ -261,6 +265,7 @@ def test_documentation_uses_published_assets_and_ignores_stale_commit(
         ).read_text()
         if has_release:
             assert "https://github.com/owner/repo/releases/tag/v0.1.0" in installation
+            assert "(https://github.com/owner/repo/releases)" in installation
             assert "status: available" in installation
         else:
             assert "https://github.com/owner/repo/releases/tag/" not in installation

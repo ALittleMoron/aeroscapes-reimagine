@@ -1,5 +1,6 @@
 package dev.aeroscapes.mixin.progression;
 
+import dev.aeroscapes.equipment.combat.RangedProficiency;
 import dev.aeroscapes.races.ClassTraits;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.BowItem;
@@ -10,6 +11,10 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(BowItem.class)
 abstract class ClassBowMixin {
+  private static final float UNDERTRAINED_VELOCITY = 0.76F;
+  private static final float UNDERTRAINED_STEADY_SPREAD = 1.25F;
+  private static final float UNDERTRAINED_UNSTEADY_SPREAD = 2.0F;
+
   @ModifyArgs(
       method = "releaseUsing",
       at =
@@ -20,8 +25,18 @@ abstract class ClassBowMixin {
   @SuppressWarnings("PMD.UnusedPrivateMethod")
   private void aeroscapes$classBow(Args args) {
     if (args.get(1) instanceof ServerPlayer player) {
-      args.set(5, ClassTraits.bowVelocity(player, args.get(7), args.get(5)));
-      args.set(6, ClassTraits.bowSpread(player, args.get(6)));
+      boolean full = args.get(7);
+      float velocity = ClassTraits.bowVelocity(player, full, args.get(5));
+      float spread = ClassTraits.bowSpread(player, args.get(6));
+      if (RangedProficiency.untrainedOrdinaryBow(args.get(3), player)) {
+        velocity *= UNDERTRAINED_VELOCITY;
+        spread *=
+            full && ClassTraits.steadyBowStance(player)
+                ? UNDERTRAINED_STEADY_SPREAD
+                : UNDERTRAINED_UNSTEADY_SPREAD;
+      }
+      args.set(5, velocity);
+      args.set(6, spread);
     }
   }
 }

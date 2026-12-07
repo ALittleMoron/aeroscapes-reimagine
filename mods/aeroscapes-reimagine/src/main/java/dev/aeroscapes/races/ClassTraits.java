@@ -114,12 +114,15 @@ public final class ClassTraits {
   }
 
   public static float bowSpread(ServerPlayer player, float spread) {
-    return player.onGround()
-            && !player.isPassenger()
-            && player.getKnownMovement().horizontalDistanceSqr() < 1.0E-5
-            && hasCombatTalent(player, "steady_aim")
+    return steadyBowStance(player) && hasCombatTalent(player, "steady_aim")
         ? spread * 0.5F
         : spread;
+  }
+
+  public static boolean steadyBowStance(ServerPlayer player) {
+    return player.onGround()
+        && !player.isPassenger()
+        && player.getKnownMovement().horizontalDistanceSqr() < 1.0E-5;
   }
 
   public static float openingDamage(

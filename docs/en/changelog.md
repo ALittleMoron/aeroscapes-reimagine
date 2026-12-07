@@ -4,6 +4,10 @@ description: Version history.
 status: available
 ---
 
+## 1.2.0
+
+- Practice with the ordinary bow at close range. Learn Steady Aim to draw faster, shoot farther and reduce spread.
+
 ## 1.1.0
 
 - Earn a small amount of Survival experience from sprinting and jumping. The field guide marks Survival Talents complete after the first purchase.

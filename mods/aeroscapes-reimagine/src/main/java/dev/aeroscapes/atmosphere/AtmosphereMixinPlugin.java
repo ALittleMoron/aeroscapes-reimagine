@@ -563,6 +563,9 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("treechop", "0.19.3", "pmmo", "2.10.47", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.progression.ToolHandling")) {
       versions = Map.of("pmmo", "2.10.47", "puffish_skills", "0.19.2", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("PunchyOrdinaryBowDrawMixin")
+        || mixinClassName.endsWith("PunchyOrdinaryBowPullMixin")) {
+      versions = Map.of("punchy", "3.0", "pmmo", "2.10.47", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.progression.")) {
       versions = Map.of("pmmo", "2.10.47", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("FirstPersonBodyMixin")) {

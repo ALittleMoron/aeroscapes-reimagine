@@ -75,11 +75,12 @@ GitHub Pages must use GitHub Actions as its source. Follow the
 [publication setup](../pack/README.md#one-time-setup) before enabling it.
 Local builds and previews do not publish anything or change remote settings.
 
-Deployment inserts download links from verified immutable GitHub releases into
-the neutral installation instructions in an ephemeral checkout. Numbered
-changelog headings and compatibility pages remain unchanged. Main is checked again immediately before
-deployment. The site carries `noindex, nofollow`; publishing it does not provide
-private hosting.
+Deployment adds two links to the installation guide in an ephemeral checkout.
+One points to the latest verified stable GitHub release, or the latest verified
+prerelease if there is no stable release. The other points to the GitHub release
+archive. Numbered changelog headings and compatibility pages remain unchanged.
+Main is checked again immediately before deployment. The site carries
+`noindex, nofollow`; publishing it does not provide private hosting.
 
 Framework references: [Astro collections](https://docs.astro.build/en/guides/content-collections/),
 [Starlight locales](https://starlight.astro.build/guides/i18n/),

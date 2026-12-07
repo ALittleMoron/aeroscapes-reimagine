@@ -16,7 +16,9 @@ Wooden and stone swords and axes work at full speed from the start, as does the 
 
 ## Ranged weapons
 
-The ordinary bow works at full speed from the start. For the crossbow, Starlight Bow and autoloader crossbow, reach Ranged level 2, 6 or 10 respectively, then spend one Ranger point on the named talent under **Talents → Classes → Ranger**. Before training, drawing or reloading takes 45% longer.
+Use an ordinary bow from the start and practice on nearby targets to earn your first Ranger point. Without training, it takes 45% longer to draw and arrows fly slower. Spread increases further when you move or release early. Learn **Steady Aim** for one point under **Talents → Classes → Ranger** to restore normal handling. With the talent, standing still on the ground also halves bow shot spread.
+
+For the crossbow, Starlight Bow and autoloader crossbow, reach Ranged level 2, 6 or 10 respectively, then spend one Ranger point on the named talent in the same tree. Drawing or reloading takes 45% longer before you learn the weapon's talent.
 
 ## Armor training
 

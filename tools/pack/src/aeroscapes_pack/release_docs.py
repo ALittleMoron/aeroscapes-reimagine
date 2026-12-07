@@ -16,29 +16,29 @@ from aeroscapes_pack.models import Project
 from aeroscapes_pack.release import version_key
 
 
-def release_listing(releases: tuple[Release, ...], repository: str, locale: str) -> str:
-    published = [
+def release_links(releases: tuple[Release, ...], repository: str, locale: str) -> str:
+    published = (
         release for release in releases if not release.draft and release.tag.startswith("v")
-    ]
-    published.sort(key=lambda release: version_key(release.tag[1:]), reverse=True)
-    if not published:
+    )
+    latest = max(
+        published,
+        key=lambda release: (not release.prerelease, version_key(release.tag[1:])),
+        default=None,
+    )
+    if latest is None:
         return (
             "No public versions are available yet."
             if locale == "en"
             else "Публичных версий пока нет."
         )
-    lines = []
-    for release in published:
-        kind = (
-            ("prerelease" if release.prerelease else "stable")
-            if locale == "en"
-            else ("предварительная" if release.prerelease else "стабильная")
-        )
-        lines.append(
-            f"- [{release.tag[1:]}](https://github.com/{repository}/releases/tag/"
-            f"{release.tag}) — {kind}"
-        )
-    return "\n".join(lines)
+    if locale == "en":
+        label = "Latest prerelease" if latest.prerelease else "Latest stable release"
+        archive = "Release archive on GitHub"
+    else:
+        label = "Последний предрелиз" if latest.prerelease else "Последний стабильный выпуск"
+        archive = "Архив выпусков на GitHub"
+    url = f"https://github.com/{repository}/releases"
+    return f"[{label} {latest.tag[1:]}]({url}/tag/{latest.tag}) · [{archive}]({url})"
 
 
 def checked_releases(github: GitHub) -> tuple[Release, ...]:
@@ -119,15 +119,15 @@ def prepare(project: Project, github: GitHub, commit: str) -> bool:
         )
         if introduction not in content:
             raise PackError(f"Installation instruction marker changed in {install}")
-        listing = release_listing(releases, github.repository, locale)
+        links = release_links(releases, github.repository, locale)
         if private and releases:
             notice = (
                 "These downloads require repository access because the repository is private."
                 if locale == "en"
                 else "Для скачивания нужен доступ к репозиторию: он закрытый."
             )
-            listing = notice + "\n\n" + listing
-        content = content.replace(introduction, introduction + "\n\n" + listing, 1)
+            links = notice + "\n\n" + links
+        content = content.replace(introduction, introduction + "\n\n" + links, 1)
         if releases and not private:
             content = content.replace("status: partial", "status: available", 1)
         install.write_text(content, encoding="utf-8")

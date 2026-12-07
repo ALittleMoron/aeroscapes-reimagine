@@ -55,6 +55,10 @@ public final class RangedReforges {
     return reforgeBowDrawTime(stack) * RangedProficiency.drawTime(stack, user);
   }
 
+  public static float untrainedOrdinaryBowDrawTime(ItemStack stack, LivingEntity user) {
+    return RangedProficiency.untrainedOrdinaryBow(stack, user) ? bowDrawTime(stack, user) : 1.0F;
+  }
+
   private static float reforgeBowDrawTime(ItemStack stack) {
     return switch (ReforgeProfiles.path(stack)) {
       case "ranged_poor_with_bow_drag" -> 1.15F;

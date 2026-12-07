@@ -203,6 +203,9 @@ the milestone before integration, move its entries into the milestone's own
 section and preserve the integrated patches. Publication requires a non-empty
 section for the target version itself and uses only that section from the
 checked source snapshot. Keep checks and remaining owner acceptance in the handoff.
+Describe effects players can notice when playing, launching or updating the
+pack. Include a code or infrastructure change when it has such an effect. Keep
+website and internal maintenance in their owning documentation or commit history.
 The owned mod and build tools retain their independent versions.
 
 A version increment does not guarantee saved-world compatibility. Describe any

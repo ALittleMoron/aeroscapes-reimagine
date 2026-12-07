@@ -1,6 +1,8 @@
 package dev.aeroscapes.regression;
 
 import com.cyberday1.neoorigins.event.PlayerLifecycleEvents;
+import com.herobrot.tieredneo.api.ModifierUtils;
+import com.herobrot.tieredneo.api.TieredNeoAPI;
 import dev.aeroscapes.equipment.combat.BerserkerTechniques;
 import dev.aeroscapes.equipment.combat.GroundFootwork;
 import dev.aeroscapes.equipment.combat.MartialArchery;
@@ -19,6 +21,7 @@ import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
 import harmonised.pmmo.api.APIUtils;
+import harmonised.pmmo.storage.Experience.XpLevel;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.item.weapons.AutoloaderCrossbow;
 import java.util.HashMap;
@@ -61,6 +64,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
+import net.neoforged.neoforge.event.entity.EntityEvent;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.ArrowLooseEvent;
@@ -124,6 +128,7 @@ final class MartialClassRegression {
           if (role == CharacterClass.WARRIOR) {
             verifyShieldShove(session);
             verifyLastStand(player);
+            verifyOrdinaryBowProficiency(player);
           }
         } finally {
           ProgressionRegression.listPlayer(level, player, false);
@@ -134,6 +139,7 @@ final class MartialClassRegression {
     verifyDisengage(level, pos, 5);
     verifyDisengage(level, pos, 3);
     verifySmokeArrow(level, pos);
+    verifyUntrainedPoisonerBow(level, pos);
     verifyDuelistSidestep(level, pos);
   }
 
@@ -830,6 +836,48 @@ final class MartialClassRegression {
       ownedArrows(player).forEach(AbstractArrow::discard);
       MartialTechniques.reset(player);
       clock.setGameTime(start);
+    }
+  }
+
+  private static void verifyUntrainedPoisonerBow(ServerLevel level, Vec3 position) {
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "PoisonerNovice", position, null)) {
+      var player = session.player;
+      chooseFixtureRanger(level, player);
+      require(!learnHandling(player, "steady_aim"), "This Ranger starts with Bow Stride");
+      var technique = MartialTechnique.POISONER_BOW_SHOT;
+      for (String node :
+          List.of("light_weapon_handling", "poisoner_prepared_hit", "poisoner_bow_shot"))
+        setCombatTalent(player, node);
+      prepare(player, 0, technique);
+      PreparedAbilities.select(player, 0);
+      player.setNoGravity(true);
+      player.setItemInHand(InteractionHand.MAIN_HAND, Items.BOW.getDefaultInstance());
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW, 2));
+      var clock = level.getServer().getWorldData().overworldData();
+      long start = clock.getGameTime();
+      try {
+        castBow(session, technique);
+        bowTicks(player, BowItem.MAX_DRAW_DURATION);
+        require(
+            player.isUsingItem()
+                && ownedArrows(player).isEmpty()
+                && player.getOffhandItem().getCount() == 2
+                && cooldown(session, technique) == 0,
+            "An untrained Poisoner is still drawing at the trained release time");
+        bowTicks(player, 10);
+        var arrows = ownedArrows(player);
+        require(
+            arrows.size() == 1
+                && arrows.getFirst().isCritArrow()
+                && player.getOffhandItem().getCount() == 1
+                && cooldown(session, technique) > 0,
+            "An untrained Poisoner still fires one paid arrow with a longer draw");
+      } finally {
+        ownedArrows(player).forEach(AbstractArrow::discard);
+        MartialTechniques.reset(player);
+        clock.setGameTime(start);
+      }
     }
   }
 
@@ -1736,6 +1784,142 @@ final class MartialClassRegression {
           "Ranger launch speed at " + draw + " ticks");
       arrows.getFirst().discard();
     }
+  }
+
+  private static void verifyOrdinaryBowProficiency(ServerPlayer player) {
+    var originalPosition = player.position();
+    player.absMoveTo(player.getX(), player.level().getMaxBuildHeight() + 8.0, player.getZ(), 0, 0);
+    player.setOnGround(true);
+    player.setKnownMovement(Vec3.ZERO);
+    player.setDeltaMovement(Vec3.ZERO);
+    var bow = Items.BOW.getDefaultInstance();
+    var reforged = bow.copy();
+    var velocityTier = ResourceLocation.parse("aeroscapes_reimagine:bow_exceptional_velocity");
+    ModifierUtils.applyTierToStack(
+        reforged, velocityTier, TieredNeoAPI.getTierAttribute(velocityTier));
+    Consumer<EntityEvent.EntityConstructing> seedArrow =
+        event -> {
+          if (event.getEntity() instanceof Arrow arrow) arrow.getRandom().setSeed(120L);
+        };
+    NeoForge.EVENT_BUS.addListener(EntityEvent.EntityConstructing.class, seedArrow);
+    try {
+      var early = ordinaryShot(player, bow, BowItem.MAX_DRAW_DURATION);
+      require(!early.isCritArrow(), "A novice bow is not fully drawn after 20 ticks");
+      double earlySpread = shotDeviation(player, early);
+      early.discard();
+
+      double noviceMovingSpread = movingShotDeviation(player, bow, 30);
+      double noviceDrop = dropAtRange(player, bow, 30);
+      double noviceReforgedSpeed = ordinaryShotSpeed(player, reforged, 30);
+      var full = ordinaryShot(player, bow, 30);
+      require(full.isCritArrow(), "A novice can fully draw the ordinary bow");
+      double noviceSpeed = full.getDeltaMovement().length();
+      close(noviceReforgedSpeed, noviceSpeed * 1.15, "Velocity reforge stacks before training");
+      double noviceStillSpread = shotDeviation(player, full);
+      require(
+          earlySpread > noviceStillSpread * 1.4 && noviceMovingSpread > noviceStillSpread * 1.4,
+          "Moving or releasing early worsens a novice's aim");
+
+      var target = opponent(player, 0, 8);
+      target.setNoAi(true);
+      target.setNoGravity(true);
+      try {
+        APIUtils.setLevel("ranger", player, 2);
+        APIUtils.setXp("ranger", player, XpLevel.getXpForNextLevel(2));
+        ProgressionBridge.sync(player);
+        require(!learnHandling(player, "steady_aim"), "First practice point has yet to be earned");
+        long archery = APIUtils.getXp("archery", player);
+        for (int tick = 0; tick < 12 && !full.isRemoved(); tick++) full.tick();
+        require(target.getHealth() < target.getMaxHealth(), "A novice hits a target at 8 blocks");
+        require(
+            APIUtils.getLevel("ranger", player) == 3 && APIUtils.getXp("archery", player) > archery,
+            "The real hit advances the novice's Ranger and Archery practice");
+      } finally {
+        full.discard();
+        target.discard();
+      }
+
+      ProgressionBridge.sync(player);
+      require(learnHandling(player, "steady_aim"), "A Warrior buys Steady Aim with practice");
+      var trained = ordinaryShot(player, bow, BowItem.MAX_DRAW_DURATION);
+      require(trained.isCritArrow(), "A trained bow is fully drawn after 20 ticks");
+      double trainedSpeed = trained.getDeltaMovement().length();
+      require(
+          trainedSpeed > noviceSpeed * 1.25, "The trained bow launches arrows faster at full draw");
+      double trainedStillSpread = shotDeviation(player, trained);
+      trained.discard();
+      close(
+          ordinaryShotSpeed(player, reforged, BowItem.MAX_DRAW_DURATION),
+          trainedSpeed * 1.15,
+          "Velocity reforge stacks after training");
+      double trainedMovingSpread = movingShotDeviation(player, bow, BowItem.MAX_DRAW_DURATION);
+      double trainedDrop = dropAtRange(player, bow, BowItem.MAX_DRAW_DURATION);
+      require(trainedDrop + 1.0 < noviceDrop, "Trained arrows drop less over the same 32 blocks");
+      require(
+          trainedStillSpread < trainedMovingSpread * 0.6
+              && trainedMovingSpread < noviceMovingSpread * 0.55,
+          "Steady Aim improves moving shots and retains the stationary aim bonus");
+    } finally {
+      NeoForge.EVENT_BUS.unregister(seedArrow);
+      ownedArrows(player).forEach(AbstractArrow::discard);
+      player.setPos(originalPosition);
+    }
+  }
+
+  private static double dropAtRange(ServerPlayer player, ItemStack bow, int draw) {
+    var arrow = ordinaryShot(player, bow, draw);
+    var origin = arrow.position();
+    double targetZ = origin.z + 32.0;
+    try {
+      for (int tick = 0; tick < 24 && !arrow.isRemoved(); tick++) {
+        var before = arrow.position();
+        arrow.tick();
+        if (arrow.getZ() >= targetZ) {
+          double fraction = (targetZ - before.z) / (arrow.getZ() - before.z);
+          return origin.y - (before.y + fraction * (arrow.getY() - before.y));
+        }
+      }
+      throw new IllegalStateException("The full draw did not reach the 32-block sample");
+    } finally {
+      arrow.discard();
+    }
+  }
+
+  private static AbstractArrow ordinaryShot(ServerPlayer player, ItemStack bow, int draw) {
+    player.setItemInHand(InteractionHand.MAIN_HAND, bow);
+    player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.ARROW, 2));
+    player.startUsingItem(InteractionHand.MAIN_HAND);
+    Items.BOW.releaseUsing(bow, player.level(), player, bow.getUseDuration(player) - draw);
+    player.stopUsingItem();
+    var arrows = ownedArrows(player);
+    require(
+        player.getOffhandItem().getCount() == 1 && arrows.size() == 1,
+        "An ordinary bow shot consumes one arrow and launches it");
+    return arrows.getFirst();
+  }
+
+  private static double ordinaryShotSpeed(ServerPlayer player, ItemStack bow, int draw) {
+    var arrow = ordinaryShot(player, bow, draw);
+    double speed = arrow.getDeltaMovement().length();
+    arrow.discard();
+    return speed;
+  }
+
+  private static double movingShotDeviation(ServerPlayer player, ItemStack bow, int draw) {
+    player.setKnownMovement(new Vec3(0.14, 0, 0));
+    try {
+      var arrow = ordinaryShot(player, bow, draw);
+      double spread = shotDeviation(player, arrow);
+      arrow.discard();
+      return spread;
+    } finally {
+      player.setKnownMovement(Vec3.ZERO);
+    }
+  }
+
+  private static double shotDeviation(ServerPlayer player, AbstractArrow arrow) {
+    var velocity = arrow.getDeltaMovement().subtract(player.getKnownMovement());
+    return Math.hypot(velocity.x, velocity.y) / velocity.z;
   }
 
   private static void verifyRangedProficiency(ServerPlayer player) {
