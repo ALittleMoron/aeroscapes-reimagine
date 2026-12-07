@@ -76,7 +76,7 @@ public final class HomeLifeRegression {
       paths(level, session.player);
     }
     LogUtils.getLogger()
-        .info("Household meal display, flower clipping and path wear regression passed");
+        .info("Household meal display, flower clipping and shovel paths regression passed");
   }
 
   private static void plateRecipes(ServerLevel level) {
@@ -272,33 +272,26 @@ public final class HomeLifeRegression {
   }
 
   private static void paths(ServerLevel level, ServerPlayer player) {
-    compareWear(level, player, PATH, Blocks.GRASS_BLOCK, Blocks.DIRT_PATH, Blocks.DIRT);
-    compareWear(level, player, PATH.east(), Blocks.DIRT_PATH, Blocks.COARSE_DIRT, Blocks.DIRT);
-    compareWear(
-        level, player, PATH.east(2), Blocks.DIRT_PATH, Blocks.DIRT_PATH, Blocks.COBBLESTONE);
-    compareWear(level, player, PATH.east(3), Blocks.OAK_PLANKS, Blocks.OAK_PLANKS, Blocks.DIRT);
-  }
-
-  private static void compareWear(
-      ServerLevel level,
-      ServerPlayer player,
-      BlockPos path,
-      Block start,
-      Block expected,
-      Block base) {
-    level.setBlockAndUpdate(path.below(), base.defaultBlockState());
-    level.setBlockAndUpdate(path, start.defaultBlockState());
-    level.removeBlock(path.above(), false);
-    for (int step = 0; step < 6_144; step++) {
-      double offset = (step % 2 == 0) ? -0.24 : 0.24;
-      double surface = start == Blocks.DIRT_PATH ? 0.9375 : 1;
-      player.setPos(path.getX() + 0.5 + offset, path.getY() + surface, path.getZ() + 0.5);
-      player.move(MoverType.SELF, new Vec3(-offset, -0.08, 0));
-      if (start != expected && level.getBlockState(path).is(expected)) break;
+    level.setBlockAndUpdate(PATH.below(), Blocks.DIRT.defaultBlockState());
+    level.removeBlock(PATH.above(), false);
+    for (Block surface : List.of(Blocks.GRASS_BLOCK, Blocks.DIRT, Blocks.DIRT_PATH)) {
+      level.setBlockAndUpdate(PATH, surface.defaultBlockState());
+      double height = surface == Blocks.DIRT_PATH ? 0.9375 : 1;
+      for (int step = 0; step < 2_048; step++) {
+        double offset = (step % 2 == 0) ? -0.24 : 0.24;
+        player.setPos(PATH.getX() + 0.5 + offset, PATH.getY() + height, PATH.getZ() + 0.5);
+        player.move(MoverType.SELF, new Vec3(-offset, -0.08, 0));
+        require(level.getBlockState(PATH).is(surface), "Footsteps preserve " + surface);
+      }
     }
+
+    level.setBlockAndUpdate(PATH, Blocks.GRASS_BLOCK.defaultBlockState());
+    var shovel = new ItemStack(item("overgeared:copper_shovel"));
+    player.setItemInHand(HAND, shovel);
     require(
-        level.getBlockState(path).is(expected),
-        "Native footsteps leave " + expected + " above " + base);
+        shovel.useOn(new UseOnContext(player, HAND, top(PATH))).consumesAction()
+            && level.getBlockState(PATH).is(Blocks.DIRT_PATH),
+        "A shovel still makes a path from grass");
   }
 
   private static void rightClick(ServerPlayer player, BlockPos position) {

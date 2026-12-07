@@ -18,6 +18,7 @@ import com.simibubi.create.content.processing.sequenced.SequencedAssemblyRecipe;
 import dev.aeroscapes.races.ProfessionEffects;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -28,6 +29,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -40,11 +42,13 @@ import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
+import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
 import vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput;
 import vectorwing.farmersdelight.common.registry.ModRecipeTypes;
@@ -57,23 +61,29 @@ public final class RecipeCompatibilityRegression {
     eggs(level);
     cutting(level);
     copiedIngredients(level);
+    colonyCooking(level);
     creamCheese(level);
     processing(level);
     filteredAlternatives(level);
     drinkRoundTrips(level);
     engineeringPatterns(level);
     System.out.println(
-        "Recipe compatibility regression passed: physical eggs, kitchens, native basin conservation, processing and selectors");
+        "Recipe compatibility regression passed: physical eggs, kitchens, native basin"
+            + " conservation, processing and selectors");
   }
 
   static ItemStack mixWarmingBroth(ServerLevel level) {
+    return mixWarmingBroth(level, "farmersdelight:onion");
+  }
+
+  private static ItemStack mixWarmingBroth(ServerLevel level, String onion) {
     var recipe =
         (BasinRecipe) recipe(level, "aeroscapes_reimagine:expedition_meals/warming_broth_mixing");
     var ordinaryIngredients =
         List.of(
             stack("minecraft:bone"),
             stack("minecraft:red_mushroom"),
-            stack("farmersdelight:onion"),
+            stack(onion),
             stack("minecraft:bowl"));
     var machineIngredients = new ArrayList<>(ordinaryIngredients);
     machineIngredients.add(stack("createfood:salt"));
@@ -96,6 +106,10 @@ public final class RecipeCompatibilityRegression {
               && Component.translatable("item.aeroscapes_reimagine.warming_broth")
                   .equals(serving.get(DataComponents.ITEM_NAME)),
           "The heated basin consumes the bowl and returns one named warming broth");
+      machineIngredients.set(2, stack("minecolonies:garlic"));
+      heated.load(machineIngredients, List.of());
+      require(!BasinRecipe.match(heated.basin, recipe), "Garlic cannot replace the broth onion");
+      machineIngredients.set(2, stack(onion));
       machineIngredients.set(0, serving.copy());
       heated.load(machineIngredients, List.of());
       require(
@@ -373,6 +387,407 @@ public final class RecipeCompatibilityRegression {
       items.add(ingredient.getItems()[0].copy());
     }
     items.set(changed, stack(accepted));
+    return items;
+  }
+
+  private static void colonyCooking(ServerLevel level) {
+    String salad = "farmersdelight:mixed_salad";
+    for (String cabbage : List.of("farmersdelight:cabbage_leaf", "minecolonies:cabbage")) {
+      for (String tomato : List.of("farmersdelight:tomato", "minecolonies:tomato")) {
+        var input =
+            mealsGrid(ingredientStacks(cabbage, tomato, "minecraft:beetroot", "minecraft:bowl"));
+        var matches =
+            level.getRecipeManager().getAllRecipesFor(RecipeType.CRAFTING).stream()
+                .filter(holder -> holder.value().matches(input, level))
+                .map(holder -> holder.id())
+                .toList();
+        require(
+            matches.equals(List.of(id(salad))), "Mixed salad has one crafting result: " + matches);
+        var recipe = crafting(level, salad);
+        result(recipe.assemble(input, level.registryAccess()), salad, 1);
+        require(
+            recipe.getRemainingItems(input).stream().allMatch(ItemStack::isEmpty),
+            "Mixed salad uses one bowl per portion");
+      }
+    }
+    require(
+        !crafting(level, salad)
+            .matches(
+                mealsGrid(
+                    ingredientStacks(
+                        "minecolonies:cabbage",
+                        "minecolonies:tomato",
+                        "minecolonies:eggplant",
+                        "minecraft:bowl")),
+                level),
+        "Mixed salad still needs beetroot");
+
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/cabbage_rolls",
+        "farmersdelight:cabbage_rolls",
+        1,
+        false,
+        Map.of(0, List.of("cabbage")),
+        "farmersdelight:cabbage",
+        "minecraft:chicken");
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/cooked_rice",
+        "farmersdelight:cooked_rice",
+        1,
+        true,
+        Map.of(0, List.of("rice")),
+        "farmersdelight:rice");
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/dumplings",
+        "farmersdelight:dumplings",
+        2,
+        false,
+        Map.of(1, List.of("cabbage")),
+        "farmersdelight:wheat_dough",
+        "farmersdelight:cabbage_leaf",
+        "farmersdelight:onion",
+        "minecraft:brown_mushroom");
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/fried_rice",
+        "farmersdelight:fried_rice",
+        1,
+        true,
+        Map.of(0, List.of("rice"), 3, List.of("onion")),
+        "farmersdelight:rice",
+        "minecraft:egg",
+        "minecraft:carrot",
+        "farmersdelight:onion");
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/ratatouille",
+        "farmersdelight:ratatouille",
+        1,
+        true,
+        Map.of(
+            0,
+            List.of("tomato"),
+            1,
+            List.of("onion"),
+            3,
+            List.of("eggplant", "bell_pepper", "butternut_squash")),
+        "farmersdelight:tomato",
+        "farmersdelight:onion",
+        "minecraft:beetroot",
+        "farmersdelight:onion");
+    potAlternatives(
+        level,
+        "farmersdelight:cooking/tomato_sauce",
+        "farmersdelight:tomato_sauce",
+        1,
+        true,
+        Map.of(0, List.of("tomato"), 1, List.of("tomato")),
+        "farmersdelight:tomato",
+        "farmersdelight:tomato");
+    potAlternatives(
+        level,
+        "aeroscapes_reimagine:expedition_meals/warming_broth",
+        "farmersdelight:bone_broth",
+        1,
+        true,
+        Map.of(2, List.of("onion")),
+        "minecraft:bone",
+        "minecraft:red_mushroom",
+        "farmersdelight:onion");
+    potAlternatives(
+        level,
+        "aeroscapes_reimagine:expedition_meals/restorative_soup",
+        "farmersdelight:chicken_soup",
+        1,
+        true,
+        Map.of(3, List.of("onion")),
+        "minecraft:chicken",
+        "minecraft:carrot",
+        "minecraft:potato",
+        "farmersdelight:onion",
+        "minecraft:honey_bottle");
+    require(
+        ItemStack.matches(mixWarmingBroth(level), mixWarmingBroth(level, "minecolonies:onion")),
+        "Both onions make the same warming broth in a heated mixer");
+
+    var soyMilk =
+        colonyCraft(
+            level,
+            "soy_milk",
+            "large_soy_milk_bottle",
+            1,
+            ingredientStacks("minecolonies:large_water_bottle", "minecolonies:soybean"));
+    var rawNoodles =
+        colonyCraft(level, "raw_noodle", "raw_noodle", 1, ingredientStacks("minecolonies:durum"));
+    colonyDish(
+        level,
+        "pepper_hummus",
+        "pepper_hummus",
+        2,
+        false,
+        List.of(),
+        ingredientStacks(
+            "minecolonies:bell_pepper",
+            "minecolonies:bell_pepper",
+            "minecolonies:garlic",
+            "minecolonies:onion",
+            "minecolonies:chickpea",
+            "minecolonies:chickpea"));
+    var largeBottle = List.of(stack("minecolonies:large_empty_bottle"));
+    colonyDish(
+        level,
+        "corn_chowder",
+        "corn_chowder",
+        2,
+        true,
+        largeBottle,
+        ingredientStacks(
+            "minecolonies:garlic", "minecolonies:corn", "minecolonies:large_milk_bottle"));
+    colonyDish(
+        level,
+        "soy_corn_chowder",
+        "corn_chowder",
+        2,
+        true,
+        largeBottle,
+        List.of(
+            stack("minecolonies:garlic"),
+            stack("minecolonies:onion"),
+            stack("minecolonies:corn"),
+            soyMilk));
+    colonyDish(
+        level,
+        "pea_soup",
+        "pea_soup",
+        2,
+        true,
+        largeBottle,
+        ingredientStacks(
+            "minecolonies:onion", "minecolonies:peas", "minecolonies:large_milk_bottle"));
+    colonyDish(
+        level,
+        "pasta_tomato",
+        "pasta_tomato",
+        1,
+        true,
+        List.of(),
+        List.of(
+            rawNoodles,
+            stack("minecolonies:tomato"),
+            stack("minecolonies:onion"),
+            stack("minecolonies:garlic")));
+    colonyDish(
+        level,
+        "mint_tea",
+        "mint_tea",
+        2,
+        false,
+        List.of(stack("minecolonies:large_empty_bottle"), new ItemStack(Items.GLASS_BOTTLE)),
+        ingredientStacks(
+            "minecolonies:mint",
+            "minecolonies:mint",
+            "minecolonies:large_water_bottle",
+            "minecraft:honey_bottle"));
+
+    for (String pepper : List.of("minecraft:nether_wart", "minecolonies:nether_pepper")) {
+      cut(level, pepper, "createfood:paprika", 2);
+      var input = new SingleRecipeInput(stack(pepper));
+      RecipeType<MillingRecipe> milling = AllRecipeTypes.MILLING.getType();
+      var matches =
+          level.getRecipeManager().getAllRecipesFor(milling).stream()
+              .filter(holder -> holder.value().matches(input, level))
+              .toList();
+      require(
+          matches.size() == 1
+              && matches
+                  .getFirst()
+                  .id()
+                  .equals(id("createfood:create/milling/paprika_from_milling")),
+          "One native paprika milling route for " + pepper);
+      var outputs = matches.getFirst().value().getRollableResults();
+      require(
+          outputs.size() == 2
+              && outputs.getFirst().getChance() == 1
+              && outputs.get(1).getChance() == 0.5f,
+          "Paprika milling retains guaranteed and bonus output");
+      result(outputs.getFirst().getStack(), "createfood:paprika", 2);
+      result(outputs.get(1).getStack(), "createfood:paprika", 1);
+    }
+    System.out.println(
+        "MineColonies cooking regression passed: all 15 crops, six pot dishes and native"
+            + " remainders");
+  }
+
+  private static void potAlternatives(
+      ServerLevel level,
+      String recipeId,
+      String output,
+      int count,
+      boolean bowl,
+      Map<Integer, List<String>> alternatives,
+      String... original) {
+    var recipe = (CookingPotRecipe) recipe(level, recipeId);
+    require(
+        recipe.getIngredients().size() == original.length,
+        "Original pot ingredient count: " + recipeId);
+    var accepted = ingredientStacks(original);
+    var originalResult = cookingResult(level, recipeId, accepted);
+    result(originalResult, output, count);
+    require(
+        bowl ? recipe.getOutputContainer().is(Items.BOWL) : recipe.getOutputContainer().isEmpty(),
+        "Original pot serving containers: " + recipeId);
+    for (var entry : alternatives.entrySet()) {
+      for (String crop : entry.getValue()) {
+        var alternative = stack("minecolonies:" + crop);
+        for (int slot = 0; slot < original.length; slot++) {
+          boolean intended = alternatives.getOrDefault(slot, List.of()).contains(crop);
+          require(
+              recipe.getIngredients().get(slot).test(alternative) == intended,
+              "Colony crop is limited to its intended ingredient: "
+                  + recipeId
+                  + " / "
+                  + crop
+                  + " / "
+                  + slot);
+        }
+        var trial = ingredientStacks(original);
+        trial.set(entry.getKey(), alternative);
+        require(
+            ItemStack.matches(cookingResult(level, recipeId, trial), originalResult),
+            "Colony substitution preserves the full result: " + recipeId + " / " + crop);
+      }
+    }
+    var combined = ingredientStacks(original);
+    alternatives.forEach(
+        (slot, crops) -> combined.set(slot, stack("minecolonies:" + crops.getFirst())));
+    require(
+        ItemStack.matches(cookingResult(level, recipeId, combined), originalResult),
+        "All intended colony substitutions work together: " + recipeId);
+  }
+
+  private static ItemStack cookingResult(
+      ServerLevel level, String expected, List<ItemStack> items) {
+    var inventory = new ItemStackHandler(CookingPotBlockEntity.MEAL_DISPLAY_SLOT);
+    for (int slot = 0; slot < items.size(); slot++) inventory.setStackInSlot(slot, items.get(slot));
+    var input = new RecipeWrapper(inventory);
+    var matches =
+        level.getRecipeManager().getAllRecipesFor(ModRecipeTypes.COOKING.get()).stream()
+            .filter(holder -> holder.value().matches(input, level))
+            .toList();
+    require(
+        matches.size() == 1 && matches.getFirst().id().equals(id(expected)),
+        "One native cooking recipe matches "
+            + items
+            + ": "
+            + matches.stream().map(holder -> holder.id()).toList());
+    return matches.getFirst().value().assemble(input, level.registryAccess());
+  }
+
+  private static void colonyDish(
+      ServerLevel level,
+      String nativeRecipe,
+      String output,
+      int portions,
+      boolean bowl,
+      List<ItemStack> remainders,
+      List<ItemStack> ingredients) {
+    String recipeName = nativeRecipe.equals("pasta_tomato") ? "tomato_pasta" : nativeRecipe;
+    String recipeId = "aeroscapes_reimagine:minecolonies_cooking/" + recipeName;
+    var nativeInputs = new ArrayList<>(ingredients);
+    if (bowl)
+      for (int serving = 0; serving < portions; serving++)
+        nativeInputs.add(new ItemStack(Items.BOWL));
+    var nativeOutput = colonyCraft(level, nativeRecipe, output, portions, nativeInputs);
+    require(
+        ItemStack.matches(cookingResult(level, recipeId, ingredients), nativeOutput),
+        "Native crafting and pot yield the same portions: " + recipeId);
+
+    var spawn = level.getSharedSpawnPos();
+    var pos = new BlockPos(spawn.getX() + 4, level.getMaxBuildHeight() - 8, spawn.getZ() + 4);
+    var area = new AABB(pos).inflate(1);
+    var previousDrops = level.getEntitiesOfClass(ItemEntity.class, area);
+    var previous = level.getBlockState(pos);
+    var previousHeat = level.getBlockState(pos.below());
+    require(
+        level.getBlockEntity(pos) == null && level.getBlockEntity(pos.below()) == null,
+        "Cooking fixture must not overwrite existing block entities");
+    try {
+      level.setBlockAndUpdate(pos.below(), Blocks.MAGMA_BLOCK.defaultBlockState());
+      level.setBlockAndUpdate(
+          pos, BuiltInRegistries.BLOCK.get(id("farmersdelight:cooking_pot")).defaultBlockState());
+      var pot = (CookingPotBlockEntity) level.getBlockEntity(pos);
+      require(pot != null, "Native cooking pot initializes");
+      var inventory = Objects.requireNonNull(pot).getInventory();
+      for (int slot = 0; slot < ingredients.size(); slot++)
+        inventory.setStackInSlot(slot, ingredients.get(slot).copy());
+      var recipe = (CookingPotRecipe) recipe(level, recipeId);
+      for (int tick = 0; tick < recipe.getCookTime(); tick++)
+        CookingPotBlockEntity.cookingTick(level, pos, pot.getBlockState(), pot);
+      for (int slot = 0; slot < CookingPotBlockEntity.MEAL_DISPLAY_SLOT; slot++)
+        require(
+            inventory.getStackInSlot(slot).isEmpty(),
+            "Pot consumes each ingredient once: " + recipeId);
+      if (bowl) {
+        require(
+            ItemStack.matches(pot.getMeal(), nativeOutput)
+                && inventory.getStackInSlot(CookingPotBlockEntity.OUTPUT_SLOT).isEmpty(),
+            "A bowl is required for each cooked serving: " + recipeId);
+        var bowls = new ItemStack(Items.BOWL, portions);
+        for (int serving = 0; serving < portions; serving++)
+          require(
+              ItemStack.matches(pot.useHeldItemOnMeal(bowls), nativeOutput.copyWithCount(1)),
+              "Native pot serves one portion per bowl: " + recipeId);
+        require(
+            bowls.isEmpty() && pot.getMeal().isEmpty(),
+            "The full batch uses exactly the supplied bowls");
+      } else {
+        require(
+            ItemStack.matches(
+                inventory.getStackInSlot(CookingPotBlockEntity.OUTPUT_SLOT), nativeOutput),
+            "The full batch is ready without extra serving containers: " + recipeId);
+      }
+      var drops =
+          level.getEntitiesOfClass(ItemEntity.class, area, item -> !previousDrops.contains(item));
+      require(
+          drops.size() == remainders.size()
+              && remainders.stream()
+                  .allMatch(
+                      expected ->
+                          drops.stream()
+                              .anyMatch(item -> ItemStack.matches(expected, item.getItem()))),
+          "Pot returns the native ingredient containers once: " + recipeId);
+    } finally {
+      level.setBlockAndUpdate(pos, previous);
+      level.setBlockAndUpdate(pos.below(), previousHeat);
+      level
+          .getEntitiesOfClass(ItemEntity.class, area, item -> !previousDrops.contains(item))
+          .forEach(ItemEntity::discard);
+    }
+  }
+
+  private static ItemStack colonyCraft(
+      ServerLevel level, String recipeName, String output, int count, List<ItemStack> ingredients) {
+    var input = mealsGrid(ingredients);
+    var recipe = crafting(level, "minecolonies:" + recipeName);
+    require(
+        recipe.matches(input, level), "Native MineColonies crafting remains usable: " + recipeName);
+    var outputStack = recipe.assemble(input, level.registryAccess());
+    result(outputStack, "minecolonies:" + output, count);
+    return outputStack;
+  }
+
+  private static CraftingInput mealsGrid(List<ItemStack> items) {
+    var grid = new ArrayList<>(items);
+    while (grid.size() < 6) grid.add(ItemStack.EMPTY);
+    return CraftingInput.of(3, 2, grid);
+  }
+
+  private static List<ItemStack> ingredientStacks(String... names) {
+    var items = new ArrayList<ItemStack>(names.length);
+    for (String name : names) items.add(stack(name));
     return items;
   }
 

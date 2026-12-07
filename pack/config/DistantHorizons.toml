@@ -16,7 +16,7 @@ enableAutoUpdater = false
 enableSilentUpdates = false
 
 [common.worldGenerator]
-generatorPlan = "CHUNKS_ONLY"
+generatorPlan = "DISABLED"
 chunkGeneratorMode = "INTERNAL_SERVER"
 
 [common.multiThreading]

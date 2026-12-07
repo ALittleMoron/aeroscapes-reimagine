@@ -1,0 +1,42 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "tag": "c:paprika_ingredient"
+        },
+        {
+          "item": "minecolonies:nether_pepper"
+        }
+      ]
+    }
+  ],
+  "tool": {
+    "tag": "c:tools/knife"
+  },
+  "result": [
+    {
+      "item": {
+        "count": 2,
+        "id": "createfood:paprika"
+      }
+    }
+  ],
+  "neoc:conditions": [
+    {
+      "type": "c:not",
+      "value": {
+        "type": "c:tag_empty",
+        "tag": "c:chili_pepper"
+      }
+    }
+  ],
+  "neoforge:conditions": [
+    {
+      "type": "createfood:enabled",
+      "id": "paprika"
+    }
+  ]
+}

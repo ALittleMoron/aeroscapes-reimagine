@@ -1,0 +1,59 @@
+{
+  "type": "farmersdelight:cooking",
+  "experience": 1.0,
+  "ingredients": [
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "tag": "c:crops/tomato"
+        },
+        {
+          "item": "minecolonies:tomato"
+        }
+      ]
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "tag": "c:crops/onion"
+        },
+        {
+          "item": "minecolonies:onion"
+        }
+      ]
+    },
+    {
+      "item": "minecraft:beetroot"
+    },
+    {
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "type": "neoforge:difference",
+          "base": {
+            "tag": "c:foods/vegetable"
+          },
+          "subtracted": {
+            "item": "minecraft:melon_slice"
+          }
+        },
+        {
+          "item": "minecolonies:eggplant"
+        },
+        {
+          "item": "minecolonies:bell_pepper"
+        },
+        {
+          "item": "minecolonies:butternut_squash"
+        }
+      ]
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 1,
+    "id": "farmersdelight:ratatouille"
+  }
+}

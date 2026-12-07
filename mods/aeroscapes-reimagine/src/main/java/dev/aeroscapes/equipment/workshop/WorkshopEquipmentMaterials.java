@@ -102,6 +102,7 @@ public final class WorkshopEquipmentMaterials {
           "tide:golden_fishing_rod",
           "tide:iron_fishing_rod",
           "tide:netherite_fishing_rod",
+          "yo_hooks:copper_grappling_hook",
           "yo_hooks:diamond_grappling_hook",
           "yo_hooks:gold_grappling_hook",
           "yo_hooks:iron_grappling_hook",

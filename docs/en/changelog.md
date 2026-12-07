@@ -12,6 +12,15 @@ status: available
 - Wear remodeled vanilla armor with visible smithing trims.
 - See the new cake model and every slice as the cake is eaten.
 
+### 1.3.2
+
+- Use MineColonies crops in Farmer’s Delight recipes and prepare colony dishes in its cooking pot.
+- Forge copper blanks, then assemble a copper grappling hook with a chain and a stick.
+- Find the Terralith Old Refinery less often in newly generated terrain.
+- Walking keeps grass, dirt and paths intact. Use a shovel to make a path.
+- Ordinary water drops play a single sound when they land.
+- Distant terrain fills in as you explore. Full background generation is optional.
+
 ### 1.3.1
 
 - MineColonies racks, graves, warehouse and citizen inventories, and recipe teaching screens use the Island Atlas palette.

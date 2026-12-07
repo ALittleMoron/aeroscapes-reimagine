@@ -9,7 +9,15 @@
       "tag": "c:mushrooms"
     },
     {
-      "item": "farmersdelight:onion"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "farmersdelight:onion"
+        },
+        {
+          "item": "minecolonies:onion"
+        }
+      ]
     },
     {
       "item": "minecraft:bowl"

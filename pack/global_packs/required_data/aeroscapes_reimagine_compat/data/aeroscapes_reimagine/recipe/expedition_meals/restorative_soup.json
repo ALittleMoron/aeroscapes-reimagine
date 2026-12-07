@@ -11,7 +11,15 @@
       "item": "minecraft:potato"
     },
     {
-      "item": "farmersdelight:onion"
+      "type": "neoforge:compound",
+      "children": [
+        {
+          "item": "farmersdelight:onion"
+        },
+        {
+          "item": "minecolonies:onion"
+        }
+      ]
     },
     {
       "item": "minecraft:honey_bottle"

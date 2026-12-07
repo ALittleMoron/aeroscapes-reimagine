@@ -1,0 +1,25 @@
+{
+  "type": "farmersdelight:cooking",
+  "ingredients": [
+    {
+      "item": "minecolonies:garlic"
+    },
+    {
+      "item": "minecolonies:onion"
+    },
+    {
+      "item": "minecolonies:corn"
+    },
+    {
+      "item": "minecolonies:large_soy_milk_bottle"
+    }
+  ],
+  "container": {
+    "id": "minecraft:bowl"
+  },
+  "recipe_book_tab": "meals",
+  "result": {
+    "count": 2,
+    "id": "minecolonies:corn_chowder"
+  }
+}

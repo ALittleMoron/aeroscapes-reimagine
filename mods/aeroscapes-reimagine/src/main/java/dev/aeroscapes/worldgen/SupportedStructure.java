@@ -1,6 +1,7 @@
 package dev.aeroscapes.worldgen;
 
 import com.mojang.datafixers.util.Either;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.HashMap;
@@ -25,6 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
+import net.minecraft.world.level.levelgen.RandomSupport;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -50,7 +52,10 @@ public final class SupportedStructure extends Structure {
                       Structure.DIRECT_CODEC.fieldOf("delegate").forGetter(value -> value.delegate),
                       StringRepresentable.fromEnum(TerrainCheck::values)
                           .optionalFieldOf("terrain_check", TerrainCheck.FLOOR)
-                          .forGetter(value -> value.terrainCheck))
+                          .forGetter(value -> value.terrainCheck),
+                      Codec.floatRange(0.0F, 1.0F)
+                          .optionalFieldOf("placement_chance", 1.0F)
+                          .forGetter(value -> value.placementChance))
                   .apply(instance, SupportedStructure::new));
 
   public enum TerrainCheck implements StringRepresentable {
@@ -92,6 +97,7 @@ public final class SupportedStructure extends Structure {
       DeferredRegister.create(Registries.STRUCTURE_TYPE, "aeroscapes_reimagine");
   private static final DeferredHolder<StructureType<?>, StructureType<SupportedStructure>> TYPE =
       TYPES.register("supported", () -> () -> CODEC);
+  private static final long PLACEMENT_CHANCE_SALT = 0x2c2d225c3bd23100L;
   private static final int SAMPLE_STEP = 4;
   public static final int ARENA_SHELL_DEPTH = 3;
   public static final int DISCOVERY_APPROACH_LENGTH = 3;
@@ -104,8 +110,9 @@ public final class SupportedStructure extends Structure {
 
   private final Structure delegate;
   private final TerrainCheck terrainCheck;
+  private final float placementChance;
 
-  public SupportedStructure(Structure delegate, TerrainCheck terrainCheck) {
+  private SupportedStructure(Structure delegate, TerrainCheck terrainCheck, float placementChance) {
     super(
         new StructureSettings(
             delegate.biomes(),
@@ -114,6 +121,7 @@ public final class SupportedStructure extends Structure {
             delegate.terrainAdaptation()));
     this.delegate = delegate;
     this.terrainCheck = terrainCheck;
+    this.placementChance = placementChance;
   }
 
   /** Call once from the existing mod constructor with its injected mod event bus. */
@@ -143,6 +151,8 @@ public final class SupportedStructure extends Structure {
 
   @Override
   protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+    if (placementChance < 1.0F && placementDraw(context) >= placementChance)
+      return Optional.empty();
     Optional<GenerationStub> nativeStub =
         terrainCheck == TerrainCheck.TEMPLATE_SEABED
             ? SeabedProjection.call(
@@ -274,6 +284,13 @@ public final class SupportedStructure extends Structure {
     }
     // Returning the original lazy consumer would reroll its assembly when generate() asks again.
     return Optional.of(new GenerationStub(stub.position(), Either.right(builder)));
+  }
+
+  private static float placementDraw(GenerationContext context) {
+    // The native assembly and weighted retry keep their own random streams.
+    long seed = RandomSupport.mixStafford13(context.seed() ^ PLACEMENT_CHANCE_SALT);
+    long candidate = RandomSupport.mixStafford13(seed ^ context.chunkPos().toLong());
+    return (candidate >>> 40) * 0x1.0p-24F;
   }
 
   private static boolean supportedMarineSurface(

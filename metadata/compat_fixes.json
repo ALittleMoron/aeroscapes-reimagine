@@ -1403,7 +1403,8 @@
       "R2OftAxM": "rOESN0jP",
       "LNytGWDc": "UjX6dr61",
       "4HnO3el1": "OViKhK8K",
-      "curseforge:840254": "8597620"
+      "curseforge:840254": "8597620",
+      "curseforge:245506": "9058295"
     },
     "files": [
       "data/aeroscapes_reimagine/recipe/expedition_meals/restorative_soup.json",
@@ -1498,5 +1499,40 @@
       "data/overgeared/tags/block/needs_copper_tool.json"
     ],
     "reason": "Apply the Overgeared copper minimum to every member of the Minecraft iron ore family. Copper and steel inherit the NeoForge netherite requirement used by Iron's Spells 'n Spellbooks mithril."
+  },
+  {
+    "targets": {
+      "R2OftAxM": "rOESN0jP",
+      "curseforge:245506": "9058295"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/corn_chowder.json",
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/mint_tea.json",
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/pea_soup.json",
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/pepper_hummus.json",
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/soy_corn_chowder.json",
+      "data/aeroscapes_reimagine/recipe/minecolonies_cooking/tomato_pasta.json",
+      "data/farmersdelight/recipe/cooking/cabbage_rolls.json",
+      "data/farmersdelight/recipe/cooking/cooked_rice.json",
+      "data/farmersdelight/recipe/cooking/dumplings.json",
+      "data/farmersdelight/recipe/cooking/fried_rice.json",
+      "data/farmersdelight/recipe/cooking/ratatouille.json",
+      "data/farmersdelight/recipe/cooking/tomato_sauce.json",
+      "data/farmersdelight/recipe/mixed_salad.json"
+    ],
+    "reason": "Use MineColonies crops as alternatives in matching Farmer's Delight recipes and cook selected native colony dishes with their original ingredients, yields and containers."
+  },
+  {
+    "targets": {
+      "4HnO3el1": "OViKhK8K",
+      "LNytGWDc": "UjX6dr61",
+      "R2OftAxM": "rOESN0jP",
+      "curseforge:245506": "9058295"
+    },
+    "files": [
+      "data/createfood/recipe/create/milling/paprika_from_milling.json",
+      "data/createfood/recipe/farmersdelight/cutting/paprika_from_cutting.json"
+    ],
+    "reason": "Accept MineColonies Nether pepper in the installed milling and cutting recipes for paprika while preserving their existing inputs and conditions."
   }
 ]

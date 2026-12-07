@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/DistantHorizons.toml"
-hash = "c4fbddef52eceabdf81c31758b42c770590b3df582fad6bd51c343f5cdaedc9d"
+hash = "2feba7dfd644252dba05e4aab0fe184f7088058edcfdfd0e04e33edd574c2a11"
 
 [[files]]
 file = "config/Luminous_Nether_Server_Configuration.toml"
@@ -365,6 +365,10 @@ file = "config/visuality/particle_emitters/block_ambient.json"
 hash = "b06102e86e0f9e46e99762a36a3af271cb56f492d68694326c61c82c7414f293"
 
 [[files]]
+file = "config/waterdripsound.json"
+hash = "4a30c9be3f878a9b2ecf59f5e0ada934c9d7e390f09c232597a46d5b4e929a50"
+
+[[files]]
 file = "config/waystones-common.toml"
 hash = "a2397acae1af827c1bb7af83eabeff28e7be2d9a3ae98967d243a8d982dce032"
 
@@ -494,19 +498,43 @@ hash = "9ad49ec5ba813ee473b9ab8199503eefca544fac3db00d11a1b3dcc189eae509"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/expedition_meals/restorative_soup.json"
-hash = "f3ff5df1375f03fee5adb21d6b1ba4a104a0775582a0f69b052b29829bf7cce9"
+hash = "333c49fd445d5e7feefd79ceb0cf9533d04942674c55a6fa3b2638c7c5c87131"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/expedition_meals/warming_broth.json"
-hash = "026c6796fc14efa99ecdcce53203e8b2d5fbb550cb50879ee1f67f682838e81f"
+hash = "5d6ee73c836fc2ff99bbae73cf092d0c752202ff1446a3f34ec2afe8a4b65fb0"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/expedition_meals/warming_broth_mixing.json"
-hash = "0b000ad5674c3f34ca3ddc0f16a2f5085a7502022d99f123ff60417baa38f30b"
+hash = "3818bb48ac8dc8e9d0b34138b4dc2ba32edd5b5b5ded6fdb12a7addc7f5a120a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/milling/cacao_nibs.json"
 hash = "a699405f3ab0dd712ad2729803b1368b352b701f938c43a9389311e9425b8dd2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/corn_chowder.json"
+hash = "2e390d71e16845f562c16e8d16cbcac3104c3d16a5f141805eabef250b695856"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/mint_tea.json"
+hash = "c1d1de02414d1d35cebdf887230b0ec4d3b9c27fe3b5048fa464a77ce8d820fe"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/pea_soup.json"
+hash = "bf7c1ed57c03784fa6d6af424805414d2f6412a773757740f4dd1cc1a7aa52e3"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/pepper_hummus.json"
+hash = "574bbf6ae183d254f9e9608846829a17553bf0c88407fc623000eb4ebca37ac7"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/soy_corn_chowder.json"
+hash = "8f8238f85c66914476ea9438fbcafb2f47b643a2e768e6159e673a256876d089"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/minecolonies_cooking/tomato_pasta.json"
+hash = "030d0471cbccd0eba31ea075d538021fc35fb9fac4481955efda2428d5b2226b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/port_construction/andesite_sheet.json"
@@ -925,6 +953,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createdeco/r
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createfood/recipe/create/milling/paprika_from_milling.json"
+hash = "afca82f73d13ff3d9190085ecf2494c4a321ecd8aa4f9547233969598bb69200"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createfood/recipe/farmersdelight/cutting/paprika_from_cutting.json"
+hash = "0d2a07213adf90369b137fa911025cec49a25e0ba9e21b5c4b44b4d5bd22b9ab"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/createfood/recipe/minecraft/campfire_cooking/ginger_cookie_from_campfire_cooking.json"
 hash = "f105a54d9f7cedf0d805b768d83819a5eef531f81a8c3a21fd0ed75ffab734cb"
 
@@ -975,6 +1011,34 @@ hash = "1844ad6c29ae59afbea9955b21640b6808a48c1aad756f8a7e59c00ea935108e"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/delightfulcreators/recipe/crafting/pumpkin_pie_from_cutting.json"
 hash = "8a2b1457d821fd292f18adec2932a6701c6d10186aa55b1d605b2e261dc305ac"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/cabbage_rolls.json"
+hash = "791723a04958962e4e63e3ae4963b502d3802b2b7a76addedc73f9ca334b73ee"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/cooked_rice.json"
+hash = "5a877978ded90426d91469f8907b75421c446984dca8dc48f83053c783f2a9af"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/dumplings.json"
+hash = "19f46bc1091c65cc1d28bfc9a85b518abd5a282ddede00d0d17d7499cbd3472f"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/fried_rice.json"
+hash = "c523dcb542b8d069818b22239809135361cb9c55574f955cd755c69e4499ecaa"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/ratatouille.json"
+hash = "eda0eeab22c0140881eaa659ff8c18b69cde368e4072a1752730949ece880da2"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/cooking/tomato_sauce.json"
+hash = "748fee729c8e16471a735df18f6ccbf420447aca0073529ecdc2ee12d833f8eb"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/farmersdelight/recipe/mixed_salad.json"
+hash = "053c5f52a20ae52245cb5ec2272c5ef6c14a676b46e5247dd132ce672ad93a25"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/fluidlogistics/recipe/copper_bucket.json"
@@ -1430,7 +1494,7 @@ hash = "8bfba315a3e7a5ade68b4e03aa0e83e71aa8e0326200033362f73863dfc9d4b3"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/terralith/worldgen/structure/underground/old_refinery.json"
-hash = "ba9f4208fa658df37dc79c963b27c26ba4b5abe17f302d7fbe9d310f1f46c936"
+hash = "180a71ec9e4d575c16d8d799e213c1e8339ad3243f26a9754a316c86b0469741"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/terralith/worldgen/structure/underground/sunken_tower.json"
@@ -5581,6 +5645,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_
 hash = "36e5f51e7e93e9d5e5d3d1c2e74d02d07ff0352ddd5b055ac4ce1f674fe87120"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/copper_grappling_hook.json"
+hash = "156a4b33cbf8e4aad2b95fee1f406f204726ba2599e54f877a5b66ce88c50ef0"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/copper_hook_head.json"
+hash = "f0abe3a62b43c8aac2ad23752729c72ca2406c8acccde8981531a0e0b1024ec3"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_forging/data/aeroscapes_reimagine/recipe/forge_fitting_andesite_alloy.json"
 hash = "0043f32f7917a4594eea9446f47b82dd567ef0bda86f55494a0b81faf04224f4"
 
@@ -6567,10 +6639,6 @@ hash = "54099600758b7557a769230e42cfa629eb1c8cdbbf5c52be3866c7723c6e726e"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/construction_blocks.json"
 hash = "d7478937502fbe2155605f801465a970350d58790b5bc442df9253d8102a0524"
-
-[[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/earthen_path_foundations.json"
-hash = "a3b5ad1735d2a4a148aa1a03f42b89c364dd362e4f6430ec59a7c3c4d8bca85a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/block/garden_bird_perches.json"
@@ -8899,7 +8967,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "392127fa8f15747289fec12dafdb011925c5e87c454b62a6070eadad1bec5ddd"
+hash = "62864f0114bcc014c2164fa56dccf661cab45e637c4df7c21b0d0a9bb4586e5f"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -8963,7 +9031,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "5fa793f4de14cdb186eb71b9e64f9d2b3ad39f6284f291b57da7df7ee5913c89"
+hash = "1df938d1ef11e31b7e0bd33fee6cec4a37b2956120a0557fc8aefcf5c4f67435"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"

@@ -66,7 +66,7 @@ These resourcepacks and the small atmosphere integration pack are selected in ne
 
 Players and nearby creatures leave footprints on suitable solid surfaces. The prints fade after a few seconds. Adjust or turn off the effect in **Mods → Imprint → Config**. [Imprint](https://modrinth.com/mod/imprint)
 
-[AmbientSounds](https://modrinth.com/mod/ambientsounds) adds environmental sound, while [Sounds](https://modrinth.com/mod/sound) supplies material footsteps and expands everyday interaction sounds. [Drip Sounds](https://modrinth.com/mod/dripsounds) adds sounds for dripping particles. [Subtle Effects](https://modrinth.com/mod/subtle-effects) supplies waterfall mist, water splashes and ripples, fireflies, sparks and other small details.
+[AmbientSounds](https://modrinth.com/mod/ambientsounds) adds environmental sound, while [Sounds](https://modrinth.com/mod/sound) supplies material footsteps and expands everyday interaction sounds. [Subtle Effects](https://modrinth.com/mod/subtle-effects) adds sounds for landing droplets and visual effects such as waterfall mist, water splashes and ripples, fireflies and sparks.
 
 The **Aeroscapes Reimagine atmosphere integration** resourcepack gives milk buckets the same liquid interaction sound as water buckets instead of a cow's voice. Keep it enabled for this adjustment.
 
@@ -116,13 +116,13 @@ Vanillin uses Flywheel to render vanilla chests, shulker boxes and bells.
 
 [Distant Horizons](https://modrinth.com/mod/distanthorizons) draws simplified terrain beyond Minecraft's normal render distance. The starting radius is 64 chunks, about 1,024 blocks from the player. Nearby terrain keeps normal block detail; distant islands become less detailed. This does not extend simulation, creature visibility or interactions, and moving ships are not included in the distant terrain.
 
-New distant areas fill in gradually. Background generation uses CPU time and adds chunks to the world, increasing save and backup size. Previously explored terrain can reuse the saved distant view. For updates and rollback, follow the [saved-world guidance](../../../known-issues/).
+In singleplayer, the pack turns off background generation to reduce processor load and save growth. Unexplored terrain stays out of the distant view until the game loads it during exploration or you prepare it manually. The mod can reuse the saved distant view of explored areas. For updates and rollback, follow the [saved-world guidance](../../../known-issues/).
 
 Spyglass zoom draws finer distant terrain, sometimes after a short delay. Once the horizontal detail reaches one block, further zoom enlarges the same geometry. Both supplied shaders use averaged block colors for distant terrain. Thin surfaces and distant water remain approximate. During fast flight, gaps can appear while nearby chunks replace the distant view.
 
-Open the mod's menu from the video settings to adjust distance. Reducing distance lowers the rendering load; disabling distant generation stops the creation of new distant areas. Rendering has a separate switch: hiding the distant view does not stop background generation.
+Open the mod's menu from the video settings to adjust the radius. A smaller radius reduces the rendering load. For terrain preparation before flying, set **Distant Generator Plan** to **Chunks Only** and **Chunk Generator Mode** to **Full - Save Chunks**. This uses processor time and adds full chunks to the save. Return the plan to **Disabled** for ordinary exploration.
 
-For distant islands, use the **Chunks Only** generation plan and **Full - Save Chunks** mode. Surface-only generation can misrepresent them. The pack uses **High** vertical quality and leaves cave culling off to preserve more of the lower layers, overhangs and overlapping islands. Lowering vertical quality saves memory at the cost of some of these details.
+Surface-only generation can misrepresent distant islands. The pack uses **High** vertical quality and leaves cave culling off to preserve more of the lower layers, overhangs and overlapping islands. Lowering vertical quality saves memory at the cost of some of these details.
 
 ## Shaders
 

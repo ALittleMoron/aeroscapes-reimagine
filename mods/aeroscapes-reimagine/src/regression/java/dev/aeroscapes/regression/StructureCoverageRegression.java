@@ -23,9 +23,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ChunkLevel;
@@ -33,22 +35,29 @@ import net.minecraft.server.level.ChunkResult;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
+import net.minecraft.world.level.levelgen.structure.PoolElementStructurePiece;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
+import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.levelgen.structure.placement.ConcentricRingsStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.RandomSpreadStructurePlacement;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
+import net.minecraft.world.level.levelgen.structure.pools.SinglePoolElement;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.storage.loot.LootTable;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 
-/** Finite native selected-start collection, promoting only new IDs to origin/root FULL chunks. */
+/** Finite census and FULL witnesses for native structure starts. */
 public final class StructureCoverageRegression {
   private static final Logger LOGGER = LogUtils.getLogger();
   private static final TicketType<UUID> TICKET =
@@ -65,7 +74,8 @@ public final class StructureCoverageRegression {
     NeoForge.EVENT_BUS.addListener(audit.tickListener);
     NeoForge.EVENT_BUS.addListener(audit.stopListener);
     LOGGER.info(
-        "Structure coverage started: seed={} targets={} groups={} STARTS-level={} FULL-level={} output={}",
+        "Structure coverage started: seed={} targets={} groups={} STARTS-level={} FULL-level={}"
+            + " output={}",
         audit.plan.seed,
         audit.targets.size(),
         audit.groups.size(),
@@ -79,6 +89,9 @@ public final class StructureCoverageRegression {
   private record BlockWitness(
       String structure, String rootPieceType, BlockPos local, String block) {}
 
+  private record TemplateBarrelWitness(
+      ResourceLocation template, int barrels, ResourceLocation table) {}
+
   private record Plan(
       long seed,
       Set<String> targets,
@@ -91,8 +104,10 @@ public final class StructureCoverageRegression {
       int deadlineSeconds,
       int requestTimeoutSeconds,
       boolean requireAllTargets,
+      boolean census,
       List<Center> centers,
       List<BlockWitness> blockWitnesses,
+      Map<String, TemplateBarrelWitness> templateBarrelWitnesses,
       JsonObject original) {
     private static Plan read(Path path) {
       try {
@@ -152,13 +167,6 @@ public final class StructureCoverageRegression {
                     center.has("set") ? identifier(center.get("set"), "center set") : null));
           }
         }
-        boolean require = false;
-        if (json.has("require_all_target_positives")) {
-          JsonElement value = json.get("require_all_target_positives");
-          if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean())
-            throw new IllegalArgumentException("require_all_target_positives must be boolean");
-          require = value.getAsBoolean();
-        }
         List<BlockWitness> blockWitnesses = new ArrayList<>();
         if (json.has("block_witnesses")) {
           for (JsonElement value : array(json, "block_witnesses")) {
@@ -176,6 +184,26 @@ public final class StructureCoverageRegression {
                     identifier(witness.get("block"), "witness block")));
           }
         }
+        Map<String, TemplateBarrelWitness> templateBarrelWitnesses = new TreeMap<>();
+        if (json.has("template_barrel_witnesses")) {
+          for (JsonElement value : array(json, "template_barrel_witnesses")) {
+            if (!value.isJsonObject())
+              throw new IllegalArgumentException("Template barrel witness must be an object");
+            JsonObject witness = value.getAsJsonObject();
+            String structure = identifier(witness.get("structure"), "barrel witness structure");
+            int barrels = number(witness, "barrels").intValueExact();
+            if (barrels < 1)
+              throw new IllegalArgumentException("Barrel witness count must be positive");
+            var template =
+                ResourceLocation.parse(identifier(witness.get("template"), "barrel template"));
+            var table =
+                ResourceLocation.parse(identifier(witness.get("loot_table"), "barrel loot table"));
+            if (templateBarrelWitnesses.putIfAbsent(
+                    structure, new TemplateBarrelWitness(template, barrels, table))
+                != null)
+              throw new IllegalArgumentException("Duplicate barrel witness for " + structure);
+          }
+        }
         return new Plan(
             seed,
             Set.copyOf(targets),
@@ -187,9 +215,11 @@ public final class StructureCoverageRegression {
             positive(json, "root_full_budget", 64),
             positive(json, "deadline_seconds", 1200),
             positive(json, "request_timeout_seconds", 120),
-            require,
+            flag(json, "require_all_target_positives"),
+            flag(json, "census"),
             List.copyOf(centers),
             List.copyOf(blockWitnesses),
+            Map.copyOf(templateBarrelWitnesses),
             json.deepCopy());
       } catch (IOException | ArithmeticException exception) {
         throw new IllegalArgumentException(
@@ -222,6 +252,8 @@ public final class StructureCoverageRegression {
     private final Set<Long> seen = new HashSet<>();
     private final Map<String, Long> selected = new TreeMap<>();
     private final Map<String, Long> returnedStatuses = new TreeMap<>();
+    private final Set<Structure> memberStructures = new HashSet<>();
+    private final JsonArray candidateOutcomes = new JsonArray();
     private final CompletableFuture<List<ChunkPos>> rings;
     private long enumerated;
     private long duplicatePositions;
@@ -249,6 +281,7 @@ public final class StructureCoverageRegression {
       this.targets = Set.copyOf(targets);
       this.centers = List.copyOf(centers);
       this.budget = budget;
+      structureSet.structures().forEach(member -> memberStructures.add(member.structure().value()));
       if (placement instanceof ConcentricRingsStructurePlacement concentric) {
         rings = level.getChunkSource().getGeneratorState().ringPositions.get(concentric);
         if (rings == null) throw new IllegalStateException("Missing native ring future " + id);
@@ -430,6 +463,9 @@ public final class StructureCoverageRegression {
       for (String target : targets)
         if (!coverage.containsKey(target))
           throw new IllegalArgumentException("Unknown target structure " + target);
+      for (String target : plan.templateBarrelWitnesses.keySet())
+        if (!targets.contains(target))
+          throw new IllegalArgumentException("Barrel witness structure is not targeted " + target);
       for (String target : plan.samplePieceIndices.keySet())
         if (!targets.contains(target))
           throw new IllegalArgumentException("Sample piece structure is not targeted " + target);
@@ -499,16 +535,12 @@ public final class StructureCoverageRegression {
       }
       groups.sort(
           Comparator.comparing(group -> group.level.dimension().location() + "/" + group.id));
-      boolean trace = false;
-      if (plan.original.has("trace_structure_commits")) {
-        JsonElement value = plan.original.get("trace_structure_commits");
-        if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean())
-          throw new IllegalArgumentException("trace_structure_commits must be boolean");
-        trace = value.getAsBoolean();
-      }
       Set<Structure> traced = new HashSet<>();
       targets.forEach(id -> traced.add(coverage.get(id).structure));
-      commitTrace = trace ? StructureCommitObserver.arm(server, traced) : null;
+      commitTrace =
+          flag(plan.original, "trace_structure_commits")
+              ? StructureCommitObserver.arm(server, traced)
+              : null;
     }
 
     private List<Center> centers(String dimension, String set, Set<String> biomes) {
@@ -525,6 +557,7 @@ public final class StructureCoverageRegression {
       if (done || event.getServer() != server) return;
       try {
         if (System.nanoTime() - started >= plan.deadlineSeconds * 1_000_000_000L) {
+          if (plan.census) throw new IllegalStateException("Native census deadline exhausted");
           finish("deadline_exhausted", null);
           return;
         }
@@ -539,7 +572,8 @@ public final class StructureCoverageRegression {
           nextProgress = System.nanoTime() + 10_000_000_000L;
           write("running");
           LOGGER.info(
-              "Structure coverage progress: positives={} eligibleMissing={} FULL-origins={} root-FULL={} phase={}",
+              "Structure coverage progress: positives={} eligibleMissing={} FULL-origins={}"
+                  + " root-FULL={} phase={}",
               positiveCount(),
               missingCount(),
               fullOrigins,
@@ -560,17 +594,17 @@ public final class StructureCoverageRegression {
       if (request != null) {
         ChunkAccess chunk = request.poll(plan.requestTimeoutSeconds);
         if (chunk == null) return false;
-        if (phase == 0) inspectStarts(chunk);
+        if (phase == 0) inspectStarts(chunk, request.position);
         else if (phase == 1) inspectOrigin(chunk);
         else inspectRoot(chunk);
         return true;
       }
       if (heldOrigin != null) return nextWitness();
-      if (missingCount() == 0) {
+      if (!plan.census && missingCount() == 0) {
         finish("all_eligible_targets_positive", null);
         return false;
       }
-      if (fullOrigins >= plan.fullOriginBudget) {
+      if (!plan.census && fullOrigins >= plan.fullOriginBudget) {
         finish("full_origin_budget_exhausted", null);
         return false;
       }
@@ -579,7 +613,9 @@ public final class StructureCoverageRegression {
         Group group = groups.get(groupIndex);
         groupIndex = (groupIndex + 1) % groups.size();
         if (group.exhausted
-            || group.targets.stream().allMatch(id -> coverage.get(id).positive != null)) continue;
+            || (!plan.census
+                && group.targets.stream().allMatch(id -> coverage.get(id).positive != null)))
+          continue;
         available = true;
         if (group.rings != null && !group.rings.isDone()) continue;
         ChunkPos next = group.next(plan.regionRadius);
@@ -597,40 +633,72 @@ public final class StructureCoverageRegression {
         current = group;
         group.startsRequests++;
         phase = 0;
-        request = new Request(group.level, next, ChunkStatus.STRUCTURE_STARTS);
+        if (plan.census) {
+          // Waiting on the native chunk task here avoids a tick of polling per census origin.
+          ChunkAccess starts =
+              group
+                  .level
+                  .getChunkSource()
+                  .getChunk(next.x, next.z, ChunkStatus.STRUCTURE_STARTS, true);
+          inspectStarts(starts, next);
+        } else {
+          request = new Request(group.level, next, ChunkStatus.STRUCTURE_STARTS);
+        }
         return true;
       }
       if (!available) finish("native_candidate_budgets_exhausted", null);
       return false;
     }
 
-    private void inspectStarts(ChunkAccess chunk) {
+    private void inspectStarts(ChunkAccess chunk, ChunkPos position) {
+      if (chunk == null
+          || !chunk.getPos().equals(position)
+          || !chunk.getPersistedStatus().isOrAfter(ChunkStatus.STRUCTURE_STARTS))
+        throw new IllegalStateException(
+            "Native STRUCTURE_STARTS request returned an invalid chunk " + position);
       current.returnedStatuses.merge(chunk.getPersistedStatus().getName(), 1L, Long::sum);
       List<Coverage> selected = new ArrayList<>();
+      JsonObject outcome = plan.census ? new JsonObject() : null;
+      JsonObject targetPieces = plan.census ? new JsonObject() : null;
+      JsonArray setMembers = plan.census ? new JsonArray() : null;
       for (var entry : chunk.getAllStarts().entrySet()) {
         StructureStart start = entry.getValue();
         if (start == null || !start.isValid() || start.getPieces().isEmpty()) continue;
         ResourceLocation id = registry.getKey(entry.getKey());
         if (id == null)
           throw new IllegalStateException("Selected start has an unregistered structure");
-        if (!start.getChunkPos().equals(request.position))
+        if (!start.getChunkPos().equals(position))
           throw new IllegalStateException("Selected native start has a different origin chunk");
         Coverage row = coverage.get(id.toString());
         row.selectedStarts++;
         current.selected.merge(row.id, 1L, Long::sum);
         if (targets.contains(row.id) && row.positive == null) selected.add(row);
+        if (plan.census) {
+          if (current.memberStructures.contains(entry.getKey())) setMembers.add(row.id);
+          if (current.targets.contains(row.id)) {
+            var serialization = StructurePieceSerializationContext.fromLevel(current.level);
+            targetPieces.addProperty(
+                row.id, start.createTag(serialization, position).get("Children").toString());
+          }
+        }
+      }
+      if (plan.census) {
+        outcome.add("origin_chunk", chunk(position));
+        outcome.add("set_members_present", setMembers);
+        outcome.add("target_pieces_snbt", targetPieces);
+        current.candidateOutcomes.add(outcome);
       }
       selected.sort(Comparator.comparing(row -> row.id));
-      if (selected.isEmpty()) {
-        request.close();
+      Request starts = request;
+      if (selected.isEmpty() || fullOrigins >= plan.fullOriginBudget) {
+        if (starts != null) starts.close();
         request = null;
         return;
       }
       witnesses = List.copyOf(selected);
       witnessIndex = 0;
-      Request starts = request;
-      request = new Request(starts.level, starts.position, ChunkStatus.FULL);
-      starts.close();
+      request = new Request(current.level, position, ChunkStatus.FULL);
+      if (starts != null) starts.close();
       phase = 1;
       fullOrigins++;
       current.fullPromotions++;
@@ -812,14 +880,41 @@ public final class StructureCoverageRegression {
         blockWitnesses.add(proof);
       }
       result.add("checked_block_witnesses", blockWitnesses);
+      var barrelWitness = plan.templateBarrelWitnesses.get(entry.id);
+      if (barrelWitness != null) {
+        result.add("native_template_barrels", templateBarrels(entry, start, root, barrelWitness));
+        BlockPos locatePosition = current.placement.getLocatePos(heldOrigin.position);
+        var holder = registry.getHolder(ResourceLocation.parse(entry.id)).orElseThrow();
+        var found =
+            heldOrigin
+                .level
+                .getChunkSource()
+                .getGenerator()
+                .findNearestMapStructure(
+                    heldOrigin.level,
+                    HolderSet.direct(holder),
+                    heldOrigin.position.getMiddleBlockPosition(0),
+                    0,
+                    false);
+        if (found == null
+            || !found.getSecond().equals(holder)
+            || !found.getFirst().equals(locatePosition))
+          throw new IllegalStateException(
+              "Native locate did not return the FULL start for " + entry.id);
+        result.add("native_locate", block(found.getFirst()));
+      }
       result.addProperty("origin_status", originChunk.getPersistedStatus().getName());
       result.addProperty("root_status", rootChunk.getPersistedStatus().getName());
       result.addProperty(
           "proven",
-          "Natural valid start at its actual origin FULL chunk; first-piece center chunk also FULL with a native reference to that origin and root bounds intersecting build height. "
+          "Natural valid start at its actual origin FULL chunk; first-piece center chunk also FULL"
+              + " with a native reference to that origin and root bounds intersecting build height."
+              + " "
               + (sampleIndex == 0
                   ? ""
-                  : "The sampled-piece center chunk is additionally FULL with its native origin reference and bounds intersecting build height; block commits are sampled from that chunk. ")
+                  : "The sampled-piece center chunk is additionally FULL with its native origin"
+                      + " reference and bounds intersecting build height; block commits are"
+                      + " sampled from that chunk. ")
               + "This does not prove every room/block of the full assembly or client appearance.");
       entry.positive = result;
       LOGGER.info(
@@ -830,6 +925,45 @@ public final class StructureCoverageRegression {
           start.getPieces().size(),
           rootChunk.getPos());
       write("running");
+    }
+
+    private JsonArray templateBarrels(
+        Coverage entry, StructureStart start, StructurePiece root, TemplateBarrelWitness witness) {
+      ServerLevel level = heldOrigin.level;
+      if (start.getPieces().size() != 1
+          || !(root instanceof PoolElementStructurePiece piece)
+          || !(piece.getElement() instanceof SinglePoolElement element)
+          || element.template.left().filter(witness.template::equals).isEmpty())
+        throw new IllegalStateException("Unexpected single-piece barrel template for " + entry.id);
+      var template = level.getStructureManager().get(witness.template).orElseThrow();
+      var settings = new StructurePlaceSettings().setRotation(piece.getRotation());
+      var barrels = template.filterBlocks(piece.getPosition(), settings, Blocks.BARREL);
+      if (barrels.size() != witness.barrels)
+        throw new IllegalStateException("Unexpected template barrel count for " + entry.id);
+      var lootTable = ResourceKey.create(Registries.LOOT_TABLE, witness.table);
+      if (server.reloadableRegistries().getLootTable(lootTable) == LootTable.EMPTY)
+        throw new IllegalStateException("Missing native loot table " + witness.table);
+      JsonArray evidence = new JsonArray();
+      for (var barrel : barrels) {
+        BlockPos position = barrel.pos();
+        ChunkPos barrelChunk = new ChunkPos(position);
+        var full = level.getChunk(barrelChunk.x, barrelChunk.z);
+        requireFull(full);
+        if (!full.getReferencesForStructure(entry.structure).contains(heldOrigin.position.toLong())
+            || !full.getBlockState(position).is(Blocks.BARREL)
+            || !(full.getBlockEntity(position)
+                instanceof RandomizableContainerBlockEntity container)
+            || !lootTable.equals(container.getLootTable())
+            || barrel.nbt() == null
+            || !barrel.nbt().getString("LootTable").equals(witness.table.toString()))
+          throw new IllegalStateException(
+              "Missing native barrel or unopened loot table for " + entry.id + " at " + position);
+        JsonObject proof = new JsonObject();
+        proof.add("position", block(position));
+        proof.addProperty("loot_table", witness.table.toString());
+        evidence.add(proof);
+      }
+      return evidence;
     }
 
     private int samplePieceIndex(Coverage entry, StructureStart start) {
@@ -911,7 +1045,8 @@ public final class StructureCoverageRegression {
         throw new IllegalStateException(
             "Required target positives remain finite-missing; see " + output);
       LOGGER.info(
-          "Structure coverage collection completed: positives={} finiteMissing={} FULL-origins={} root-FULL={} termination={} output={}",
+          "Structure coverage collection completed: positives={} finiteMissing={} FULL-origins={}"
+              + " root-FULL={} termination={} output={}",
           positiveCount(),
           missingCount(),
           fullOrigins,
@@ -932,8 +1067,16 @@ public final class StructureCoverageRegression {
       report.add("plan", plan.original.deepCopy());
       report.addProperty(
           "scope",
-          "Finite native structure-set candidates. Only actually selected new target IDs promote their origin and root-piece chunk to FULL. Missing/excluded/not-targeted are explicit; one seed never proves global absence. No /place, config/weights/biome overrides or shared future cancellation.");
+          "Finite native structure-set candidates. Only actually selected new target IDs promote"
+              + " their origin and root-piece chunk to FULL. Missing/excluded/not-targeted are"
+              + " explicit; one seed never proves global absence. No /place, config/weights/biome"
+              + " overrides or shared future cancellation.");
       report.addProperty("candidate_ticket_status", "STRUCTURE_STARTS");
+      if (plan.census)
+        report.addProperty(
+            "census_scope",
+            "All placement-approved origins through the native STRUCTURE_STARTS task, with FULL"
+                + " evidence sampled separately.");
       report.addProperty(
           "candidate_ticket_level", ChunkLevel.byStatus(ChunkStatus.STRUCTURE_STARTS));
       report.addProperty("full_ticket_level", ChunkLevel.byStatus(ChunkStatus.FULL));
@@ -1003,11 +1146,19 @@ public final class StructureCoverageRegression {
         row.addProperty("structure_starts_requests", group.startsRequests);
         row.addProperty("full_origin_promotions", group.fullPromotions);
         row.addProperty("exhausted", group.exhausted);
+        if (plan.census) {
+          row.addProperty(
+              "structure_generation_seed",
+              group.level.getChunkSource().getGeneratorState().getLevelSeed());
+          row.add("native_candidate_outcomes", group.candidateOutcomes);
+        }
         row.addProperty(
             "candidate_order",
             group.rings == null
-                ? "Square region perimeters; each perimeter coordinate visits all relevant centers before advancing; native potential chunk and isStructureChunk"
-                : "Native ordered ring positions, without changing ring futures or preferred-biome search");
+                ? "Square region perimeters; each perimeter coordinate visits all relevant centers"
+                    + " before advancing; native potential chunk and isStructureChunk"
+                : "Native ordered ring positions, without changing ring futures or preferred-biome"
+                    + " search");
         JsonArray centers = new JsonArray();
         for (Center center : group.centers) {
           JsonObject point = new JsonObject();
@@ -1023,7 +1174,8 @@ public final class StructureCoverageRegression {
         row.add("native_start_counts_in_candidate_chunks", selected);
         row.addProperty(
             "start_count_scope",
-            "All native starts in chunks requested for this probe set; not attributed weighted outcomes of this set");
+            "All native starts in chunks requested for this probe set; not attributed weighted"
+                + " outcomes of this set");
         JsonObject returnedStatuses = new JsonObject();
         group.returnedStatuses.forEach(returnedStatuses::addProperty);
         row.add("candidate_returned_status_counts", returnedStatuses);
@@ -1102,6 +1254,14 @@ public final class StructureCoverageRegression {
         new int[] {box.minX(), box.minY(), box.minZ(), box.maxX(), box.maxY(), box.maxZ()})
       result.add(value);
     return result;
+  }
+
+  private static boolean flag(JsonObject object, String key) {
+    if (!object.has(key)) return false;
+    JsonElement value = object.get(key);
+    if (!value.isJsonPrimitive() || !value.getAsJsonPrimitive().isBoolean())
+      throw new IllegalArgumentException(key + " must be boolean");
+    return value.getAsBoolean();
   }
 
   private static JsonArray array(JsonObject object, String key) {

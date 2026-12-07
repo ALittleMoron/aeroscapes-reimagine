@@ -67,7 +67,7 @@ Farmer’s Delight and its additions expand ingredients and cooking. Create’s 
 
 Comforts adds portable sleeping bags and hammocks without changing the player’s spawn point. Comfortable Campfires gives nearby players Farmer’s Delight’s Comfort effect while the campfire is lit.
 
-Set an ordinary supported meal down by sneaking and using it on a table. Break a displayed bowl to retrieve its serving. Keep servings with cooking talent bonuses for eating. Place cobblestone, stone bricks or mud bricks directly under earthen paths to prevent wear. [Display Delight](https://modrinth.com/mod/display-delight)
+Set an ordinary supported meal down by sneaking and using it on a table. Break a displayed bowl to retrieve its serving. Keep servings with cooking talent bonuses for eating. [Display Delight](https://modrinth.com/mod/display-delight)
 
 Put a filled water cauldron outside for local birds. Set a barrel sideways on a wooden fence to make a covered perch. Leave the sky open and give birds two clear blocks above the stations. Wild birds may rest in a nearby empty Animal Husbandry nest.
 

@@ -1,13 +1,19 @@
 package dev.aeroscapes.regression;
 
+import com.herobrot.tieredneo.api.TieredNeoAPI;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
+import dev.aeroscapes.equipment.workshop.ManualForgeAnvil;
 import dev.aeroscapes.equipment.workshop.WorkshopManufacture;
+import harmonised.pmmo.api.APIUtils;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ClientInformation;
@@ -15,17 +21,26 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.Container;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerLevelAccess;
+import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.SmithingRecipeInput;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BucketPickup;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -43,6 +58,8 @@ public final class ShipProgressionRegression {
     verifyLoot(level);
     verifyFieldGuide(level);
     verifyToolRecipes(level);
+    verifyCopperHook(level);
+    verifyHigherHooks(level);
     smelt(level, "minecraft:raw_iron", "minecraft:iron_ingot");
     smelt(level, "minecraft:raw_copper", "minecraft:copper_ingot");
     smelt(level, "create:raw_zinc", "create:zinc_ingot");
@@ -405,13 +422,216 @@ public final class ShipProgressionRegression {
     }
   }
 
-  private static void craft(
+  private static void verifyCopperHook(ServerLevel level) {
+    ItemStack ironChain = craftChain(level, "minecraft:iron");
+    ItemStack zincChain = craftChain(level, "create:zinc");
+    String head = "yo_hooks:copper_hook_head";
+    String hook = "yo_hooks:copper_grappling_hook";
+    String blank = "aeroscapes_reimagine:forged_copper";
+    String ingot = "minecraft:copper_ingot";
+    String copperNugget = "overgeared:copper_nugget";
+    rejectCraft(level, head, craftingInput(2, ingot, ingot, copperNugget, ingot));
+    rejectCraft(level, head, craftingInput(2, blank, blank, "minecraft:iron_nugget", blank));
+    rejectCraft(level, hook, hookInput(stack(head), stack("farmersdelight:rope")));
+    if (!WorkshopManufacture.allowed(null, stack(hook), false)
+        || !WorkshopManufacture.finishedEquipment(stack(hook)))
+      throw new IllegalStateException("Copper hook must be ungated finished equipment");
+
+    BlockPos position = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 16);
+    BlockState original = level.getBlockState(position);
+    try (var session =
+        TestShipPlayerSession.create(
+            level,
+            UUID.randomUUID(),
+            "CopperHook",
+            Vec3.atBottomCenterOf(position.above()),
+            null)) {
+      ServerPlayer player = session.player;
+      ProgressionRegression.listPlayer(level, player, true);
+      try {
+        player.gameMode.changeGameModeForPlayer(GameType.SURVIVAL);
+        ItemStack blanks = selectCopperBlanks(level, position, player);
+        level.setBlockAndUpdate(position, Blocks.CRAFTING_TABLE.defaultBlockState());
+        var menu =
+            new CraftingMenu(
+                2, player.getInventory(), ContainerLevelAccess.create(level, position));
+        player.containerMenu = menu;
+        for (var chain : List.of(ironChain, zincChain)) {
+          ItemStack nugget = stack(chain == ironChain ? copperNugget : "create:copper_nugget");
+          ItemStack headStack =
+              takeCopperCraft(
+                  player,
+                  menu,
+                  "copper_hook_head",
+                  CraftingInput.of(
+                      2, 2, List.of(blanks.split(1), blanks.split(1), nugget, blanks.split(1))));
+          long practice = APIUtils.getXp("smithing", player);
+          var finished =
+              takeCopperCraft(player, menu, "copper_grappling_hook", hookInput(headStack, chain));
+          if (!finished.isDamageableItem() || finished.getDamageValue() != 0)
+            throw new IllegalStateException(
+                "Crafted copper hook durability should start undamaged, got "
+                    + finished.getDamageValue()
+                    + " of "
+                    + finished.getMaxDamage());
+          if (!finished.has(TieredNeoAPI.tierComponentType()))
+            throw new IllegalStateException(
+                "Crafted copper hook did not receive its workshop quality");
+          long gained = APIUtils.getXp("smithing", player) - practice;
+          if (gained != 20)
+            throw new IllegalStateException(
+                "Crafted copper hook gave " + gained + " Smithing XP, expected 20");
+        }
+      } finally {
+        ProgressionRegression.listPlayer(level, player, false);
+      }
+    } finally {
+      level.setBlockAndUpdate(position, original);
+    }
+    LogUtils.getLogger()
+        .info(
+            "Copper hook regression passed: stone recipe selection, both nugget providers, iron and"
+                + " zinc chains, crafting quality and practice");
+  }
+
+  private static ItemStack craftChain(ServerLevel level, String metal) {
+    return craft(
+        level, 1, "minecraft:chain", 1, metal + "_nugget", metal + "_ingot", metal + "_nugget");
+  }
+
+  private static CraftingInput hookInput(ItemStack head, ItemStack chain) {
+    var grid = NonNullList.withSize(9, ItemStack.EMPTY);
+    grid.set(2, head);
+    grid.set(4, chain);
+    grid.set(6, stack("minecraft:stick"));
+    return CraftingInput.of(3, 3, grid);
+  }
+
+  private static ItemStack selectCopperBlanks(
+      ServerLevel level, BlockPos position, ServerPlayer player) {
+    var stone =
+        BuiltInRegistries.BLOCK.get(ResourceLocation.parse("overgeared:stone_smithing_anvil"));
+    level.setBlockAndUpdate(position, stone.defaultBlockState());
+    var entity = level.getBlockEntity(position);
+    if (!(entity instanceof Container anvil) || !(entity instanceof ManualForgeAnvil forge))
+      throw new IllegalStateException("Missing Overgeared stone forging anvil");
+
+    var expected = ResourceLocation.parse("aeroscapes_reimagine:forge_fitting_copper");
+    try {
+      // Check the live stone inventory and recipe; native completion applies minigame quality.
+      var selectedRecipe = entity.getClass().getMethod("getCurrentRecipeHolder");
+      var hasRecipe = entity.getClass().getMethod("hasRecipe");
+      anvil.setItem(0, stack("overgeared:heated_copper_ingot"));
+      anvil.setItem(2, stack("overgeared:heated_copper_ingot"));
+      if (!(selectedRecipe.invoke(entity) instanceof Optional<?> selection)
+          || !(selection.orElse(null) instanceof RecipeHolder<?> recipe)
+          || !recipe.id().equals(expected)
+          || !Boolean.TRUE.equals(hasRecipe.invoke(entity))
+          || !forge.aeroscapes$prepareStrike(player))
+        throw new IllegalStateException(
+            "Stone forge did not select the ungated copper blank recipe");
+
+      ItemStack result = recipe.value().getResultItem(level.registryAccess());
+      if (!result.is(item("aeroscapes_reimagine:forged_copper")) || result.getCount() != 2)
+        throw new IllegalStateException("Stone forge recipe did not yield two copper blanks");
+      return result.copyWithCount(3 * result.getCount());
+    } catch (ReflectiveOperationException exception) {
+      throw new IllegalStateException("Could not check the Overgeared stone forge", exception);
+    } finally {
+      anvil.clearContent();
+    }
+  }
+
+  private static ItemStack takeCopperCraft(
+      ServerPlayer player, CraftingMenu menu, String path, CraftingInput input) {
+    ServerLevel level = player.serverLevel();
+    var matches = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level);
+    var recipeId = ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", path);
+    Item output = item("yo_hooks:" + path);
+    if (matches.size() != 1
+        || !matches.getFirst().id().equals(recipeId)
+        || matches.getFirst().value().getRemainingItems(input).stream()
+            .anyMatch(stack -> !stack.isEmpty()))
+      throw new IllegalStateException("Unexpected crafting matches or remainders for " + recipeId);
+    for (int y = 0; y < input.height(); y++)
+      for (int x = 0; x < input.width(); x++) menu.getSlot(1 + 3 * y + x).set(input.getItem(x, y));
+    menu.clicked(0, 0, ClickType.PICKUP, player);
+    var result = menu.getCarried();
+    if (!result.is(output)
+        || result.getCount() != 1
+        || menu.slots.subList(1, 10).stream().anyMatch(slot -> slot.hasItem()))
+      throw new IllegalStateException(
+          "Crafting table did not consume inputs and produce " + recipeId);
+    menu.setCarried(ItemStack.EMPTY);
+    return result;
+  }
+
+  private static void rejectCraft(ServerLevel level, String output, CraftingInput input) {
+    if (level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level).stream()
+        .anyMatch(
+            recipe -> recipe.value().assemble(input, level.registryAccess()).is(item(output))))
+      throw new IllegalStateException("Unexpected substitution while crafting " + output);
+  }
+
+  private static void verifyHigherHooks(ServerLevel level) {
+    for (String material : List.of("iron", "gold")) {
+      String blank = "aeroscapes_reimagine:forged_" + material;
+      craft(
+          level,
+          2,
+          "yo_hooks:" + material + "_hook_head",
+          1,
+          blank,
+          blank,
+          "minecraft:" + material + "_nugget",
+          blank);
+    }
+    processingData(
+        level,
+        "yo_hooks:diamond_hook_head",
+        "overgeared:forging",
+        "yo_hooks:diamond_hook_head",
+        1,
+        "minecraft:diamond",
+        "",
+        "minecraft:diamond",
+        "",
+        "minecraft:diamond",
+        "");
+    for (String material : List.of("iron", "gold", "diamond", "netherite"))
+      craft(
+          level,
+          "yo_hooks:" + material + "_grappling_hook",
+          1,
+          hookInput(stack("yo_hooks:" + material + "_hook_head"), stack("minecraft:chain")));
+    for (String part : List.of("hook_head", "grappling_hook")) {
+      var input =
+          new SmithingRecipeInput(
+              stack("minecraft:netherite_upgrade_smithing_template"),
+              stack("yo_hooks:diamond_" + part),
+              stack("aeroscapes_reimagine:forged_netherite"));
+      var netherite = "yo_hooks:netherite_" + part;
+      var recipe =
+          level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow();
+      var output = recipe.value().assemble(input, level.registryAccess());
+      if (!output.is(item(netherite)) || output.getCount() != 1)
+        throw new IllegalStateException("Unexpected smithing result for " + netherite);
+    }
+  }
+
+  private static CraftingInput craftingInput(int width, String... slots) {
+    return CraftingInput.of(
+        width,
+        slots.length / width,
+        Arrays.stream(slots).map(ShipProgressionRegression::stack).toList());
+  }
+
+  private static ItemStack craft(
       ServerLevel level, int width, String output, int count, String... slots) {
-    CraftingInput input =
-        CraftingInput.of(
-            width,
-            slots.length / width,
-            java.util.Arrays.stream(slots).map(ShipProgressionRegression::stack).toList());
+    return craft(level, output, count, craftingInput(width, slots));
+  }
+
+  private static ItemStack craft(ServerLevel level, String output, int count, CraftingInput input) {
     var recipe =
         level
             .getServer()
@@ -424,6 +644,7 @@ public final class ShipProgressionRegression {
     if (recipe.value().getRemainingItems(input).stream()
         .anyMatch(remaining -> !remaining.isEmpty()))
       throw new IllegalStateException("Unexpected crafting remainder for " + output);
+    return actual;
   }
 
   private static void smelt(ServerLevel level, String inputId, String outputId) {
