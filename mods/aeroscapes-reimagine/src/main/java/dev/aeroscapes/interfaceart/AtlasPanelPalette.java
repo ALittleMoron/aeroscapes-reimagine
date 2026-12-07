@@ -239,6 +239,7 @@ public final class AtlasPanelPalette {
     boolean barrel =
         texture.getNamespace().equals("sophisticatedstorage")
             && texture.getPath().equals("textures/gui/limited_barrels.png");
+    boolean colonyContainer = texture.getNamespace().equals("minecolonies");
     boolean pottergeistInventory = texture.equals(POTTERGEIST_INVENTORY);
     if (pottergeistInventory) erasePottergeistInventoryLabel(image);
     boolean ritualPanel = texture.equals(RITUAL_PANEL);
@@ -272,7 +273,7 @@ public final class AtlasPanelPalette {
               default -> original;
             };
         // Leave the painted tool rack and the transmog preview windows alone.
-        if (pottergeistInventory || ritualPanel) {
+        if (pottergeistInventory || ritualPanel || colonyContainer) {
           changed = INSET_CHROME_COLORS.getOrDefault(original, original);
         } else if (workbench && (x >= 80 || y < 146)) {
           changed = WORKBENCH_COLORS.getOrDefault(original, changed);

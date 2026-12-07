@@ -460,6 +460,13 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("forgematica", "0.4.3+mc1.21.1", "mafglib", "0.4.3+mc1.21.1");
     } else if (mixinClassName.endsWith("AdvancementCriterionLanguageMixin")) {
       versions = Map.of("betteradvancements", "0.4.3.21", "zeta", "1.1-40");
+    } else if (mixinClassName.endsWith("ArmoryArmorLayerMixin")
+        || mixinClassName.endsWith("ArmoryEmfMixin")) {
+      versions = Map.of("neoforge", "21.1.248", "entity_model_features", "3.3.12");
+    } else if (mixinClassName.endsWith("RaceInventoryPreviewMixin")) {
+      versions = Map.of("neoforge", "21.1.248", "pehkui", "3.9.2+1.21.1");
+    } else if (mixinClassName.endsWith("AnimalHusbandryDetailsMixin")) {
+      versions = Map.of("neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("QuiverEmfMixin")) {
       versions = Map.of("entity_model_features", "3.3.12");
     } else if (mixinClassName.endsWith("StaffOfLifeFoilMixin")) {

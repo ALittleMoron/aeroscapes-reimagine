@@ -31,6 +31,8 @@ public final class ClientRegression {
   private static final String PREFIX = "aeroscapes.clientRegression.";
   private static final List<Scenario> SCENARIOS =
       List.of(
+          new Scenario(
+              "1.3.1", "visual-compatibility", VisualCompatibilityCase::add, Scope.EXPLICIT),
           new Scenario("1.1.1", "jade-harvest-tools", JadeHarvestToolsCase::add, Scope.RELEASE),
           new Scenario("1.1.1", "workshop-tabs", WorkshopTabsCase::add, Scope.RELEASE),
           new Scenario(

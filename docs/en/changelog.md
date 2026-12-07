@@ -12,6 +12,13 @@ status: available
 - Wear remodeled vanilla armor with visible smithing trims.
 - See the new cake model and every slice as the cake is eaten.
 
+### 1.3.1
+
+- MineColonies racks, graves, warehouse and citizen inventories, and recipe teaching screens use the Island Atlas palette.
+- Cows, pigs, chickens and sheep use Fresh Animations models that match the coats they inherit through Animal Husbandry.
+- Armory Conglomery shoulder pieces sit over slim arms, and the left cuff follows the correct texture orientation. Equipment without Armory textures uses its own armor model.
+- The equipped character in the inventory has the same body proportions as in the world.
+
 ## 1.2.0
 
 - Practice with the ordinary bow at close range. Learn Steady Aim to draw faster, shoot farther and reduce spread.

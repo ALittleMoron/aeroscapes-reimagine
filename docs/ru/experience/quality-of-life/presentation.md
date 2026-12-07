@@ -38,7 +38,7 @@ status: available
 
 [Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) добавляет подходящие по виду колчаны на спины скелетов, зимогоров и болотников. Клиентский адаптер сборки сохраняет их текущие модели и движения Fresh Animations, включая грибы болотника. Это визуальная деталь без новых предметов экипировки и правил расходования стрел. В **Options → Resource Packs** держи Quivers выше Fresh Animations; в новых установках этот порядок выбран автоматически.
 
-[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) добавляет знакомым существам детали вроде ушей, плавников и хвостов. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) анимирует сундуки, шалкеровые ящики, лодки и вагонетки. В списке ресурспаков оба расширения должны быть выше Fresh Animations.
+[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) добавляет знакомым существам детали вроде ушей, плавников и хвостов. Коровы, свиньи, куры и овцы используют базовые модели Fresh Animations, чтобы на них правильно отображались наследуемые окрасы Animal Husbandry. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) анимирует сундуки, шалкеровые ящики, лодки и вагонетки. В списке ресурспаков оба расширения должны быть выше Fresh Animations.
 
 [Armory Conglomery](https://modrinth.com/resourcepack/armory-conglomery) меняет модели надетой ванильной брони и её кузнечной отделки через Entity Model Features. Держи его выше Fresh Animations: Player Extension, чтобы поножи использовали текстуры от новой брони.
 

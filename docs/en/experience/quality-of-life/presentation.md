@@ -38,7 +38,7 @@ For racial appearance, prepared abilities and plans for action combat, see [char
 
 [Fresh Animations: Quivers](https://modrinth.com/resourcepack/fresh-animations-quivers) adds a matching quiver to the backs of skeletons, strays and bogged. The pack's client adapter retains their current Fresh Animations models and movement, including the bogged's mushrooms. These are visual details, with no new equipment or ammunition rules. Keep Quivers above Fresh Animations in **Options → Resource Packs**; new installations select this order automatically.
 
-[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) adds features such as ears, fins and tails to existing creatures. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) animates chests, shulker boxes, boats and minecarts. Keep both above Fresh Animations in the resource pack list.
+[Fresh Animations: Details](https://modrinth.com/resourcepack/fresh-animations-details) adds features such as ears, fins and tails to existing creatures. Cows, pigs, chickens and sheep use the base Fresh Animations models so their inherited Animal Husbandry coats fit. [Fresh Animations: Objects](https://modrinth.com/resourcepack/fresh-animations-objects) animates chests, shulker boxes, boats and minecarts. Keep both above Fresh Animations in the resource pack list.
 
 [Armory Conglomery](https://modrinth.com/resourcepack/armory-conglomery) remodels equipped vanilla armor and its smithing trims through Entity Model Features. Keep it above Fresh Animations: Player Extension so the leggings use the matching armor textures.
 

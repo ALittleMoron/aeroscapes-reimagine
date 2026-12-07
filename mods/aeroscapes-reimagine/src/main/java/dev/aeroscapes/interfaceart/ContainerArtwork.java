@@ -66,6 +66,8 @@ public final class ContainerArtwork {
           "com.tom.storagemod.screen.FilingCabinetScreen", texture("generic_54"),
           "com.tom.storagemod.screen.ItemFilterScreen", texture("dispenser"),
           "com.ninni.spawn.client.inventory.OctoductScreen", texture("dispenser"),
+          "com.minecolonies.core.client.gui.containers.WindowBrewingstandCrafting",
+              texture("brewing_stand"),
           "org.violetmoon.quark.content.management.client.screen.HeldShulkerBoxScreen",
               texture("shulker_box"));
 
