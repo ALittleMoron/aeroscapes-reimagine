@@ -97,6 +97,19 @@ def changelog_section(source: str, version: str) -> str:
     return contents
 
 
+def release_changelog_sections(root: Path, version: str) -> tuple[str, str]:
+    english = root / "CHANGELOG.md"
+    russian = root / "CHANGELOG.ru.md"
+    if not english.exists() and not russian.exists():
+        # The publisher can still consume a checked snapshot from before the site moved.
+        english = root / "docs/en/changelog.md"
+        russian = root / "docs/ru/changelog.md"
+    return (
+        changelog_section(english.read_text(encoding="utf-8"), version),
+        changelog_section(russian.read_text(encoding="utf-8"), version),
+    )
+
+
 def release_decision(version: str, published: tuple[str, ...], matches: bool | None) -> str:
     """Require a strictly newer version or unchanged content for an existing release."""
     key = version_key(version)

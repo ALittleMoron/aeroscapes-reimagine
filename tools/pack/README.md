@@ -42,7 +42,7 @@ audit does not establish a successful Minecraft client start.
 
 ## Automated releases
 
-CI verifies source, Java, Python, documentation and workflow definitions, then
+CI verifies source, Java, Python and workflow definitions, then
 builds and verifies a `.mrpack`. Branch pushes and pull requests run these checks;
 PRs receive no publication credentials. Only successful **main push** exports are
 retained as immutable Actions artifacts. Tags do not trigger duplicate pack CI.
@@ -62,8 +62,8 @@ A separate publication workflow wakes after main CI, every 30 minutes, or throug
 names; intermediate commits inside one push are not separate releases. A
 repository variable, `RELEASE_QUEUE_STATE`, records progress and any publication
 started from a successful CI attempt. The coordinator exits while waiting for CI,
-so waiting successors cannot occupy all runners. One workflow lock covers GitHub,
-channel reconciliation and the entire Pages deployment. Wakeups may coalesce
+so waiting successors cannot occupy all runners. One workflow lock covers GitHub
+publication and channel reconciliation. Wakeups may coalesce
 because each run discovers the pending work again.
 
 Release notes come from the current version's EN/RU sections in that exact head
@@ -81,7 +81,7 @@ selects release versions that include a complete client ZIP alongside the
 `make build-release-client-zip` runs on the checked main push. For a selected
 version, the publisher retrieves both artifacts from the same successful run attempt,
 checks the full ZIP against the archived commit and verifies the ZIP and SHA-256
-on the draft before making the release immutable. See the [installation guide](../../docs/en/install.md#install-from-the-full-zip)
+on the draft before making the release immutable. See the [installation guide](https://alittlemore-craft.github.io/docs/en/install/#install-from-the-full-zip)
 for the player procedure.
 
 ### One-time setup
@@ -101,14 +101,12 @@ settings for you.
    commit. Do not change it or manually edit/delete the queue state after starting.
 2. Create repository secret `RELEASE_TOKEN` with a repository-scoped fine-grained
    GitHub token: **Contents write, Workflows write, Variables write, Actions read,
-   Administration read**. This token is required for persistent reconciliation
-   even when only Pages is enabled. Keep it out of files and logs. Publication
+   Administration read**. Use a token whose resource owner is the organization
+   that owns the pack repository. Keep it out of files and logs. Publication
    steps receive it; historical source snapshots are parsed, never executed with it.
 3. Enable GitHub immutable releases. Allow the token to create `v<version>` tags
    under repository tag rules. Set `RELEASE_ENABLED=true` to enable GitHub releases.
-4. To enable Pages, choose GitHub Actions as its source, permit the `github-pages`
-   environment to deploy automatically, and set `PAGES_ENABLED=true`.
-5. Modrinth is optional and disabled when `MODRINTH_ENABLED` is unset or `false`;
+4. Modrinth is optional and disabled when `MODRINTH_ENABLED` is unset or `false`;
    its project/token variables can remain unconfigured. To enable it later for
    an existing Modrinth **modpack** project, set `MODRINTH_PROJECT_ID`, secret
    `MODRINTH_TOKEN` with version-creation access, and `MODRINTH_ENABLED=true`.
@@ -121,9 +119,9 @@ settings for you.
    [profile sources, artwork provenance and enablement instructions](publishing/modrinth/README.md)
    before enabling it. A local `make modrinth-profile-check` validates the text and
    selected icon without network access; it also runs in `make verify`.
-6. Leave `CURSEFORGE_ENABLED` unset or `false`. Its separate workflow and exporter
+5. Leave `CURSEFORGE_ENABLED` unset or `false`. Its separate workflow and exporter
    are retained, but its outstanding requirements below prevent publication.
-7. Push the intended release version to main after initializing the baseline.
+6. Push the intended release version to main after initializing the baseline.
    The baseline commit itself is not published, including after a manual dispatch.
    If it already contains the intended first version, a subsequent checked push
    can publish that still-unpublished version without another version bump.
@@ -142,11 +140,10 @@ upload placeholders may be removed only inside a draft.
 
 Scheduled runs reconcile a failed or missed publication wakeup. GitHub publication
 and each channel report their own result. A Modrinth or CurseForge failure does
-not prevent the other channels or Pages from running. Project moderation is a
+not prevent the other channels from running. Project moderation is a
 separate state from successful upload; no workflow can automatically approve it.
-Pages describes verified published GitHub files, flags private downloads, and
-checks main again immediately before deployment. Invalid published checksums fail
-visibly. The workflow lock prevents an older deployment overtaking a newer one.
+The [documentation site](https://alittlemore-craft.github.io/docs/) is deployed
+independently by ALittleMore Craft Docs.
 
 A successful CI attempt is saved before the first GitHub release write. Its
 original artifact is reused after ambiguous release/checkpoint responses; source
@@ -169,7 +166,7 @@ for 90 days (repository retention policy may impose a lower limit); GitHub's
 rerun limits still apply. GitHub may delay/drop scheduled events or disable
 inactive schedules, so this is not a guarantee against service outages. Protect
 main from history rewrites and avoid `[skip ci]` on publication pushes. First
-acceptance requires a real GitHub Actions prerelease, Pages deployment and
+acceptance requires a real GitHub Actions prerelease and
 Modrinth upload/retry with the configured credentials. Local API tests do not
 establish that acceptance.
 
@@ -204,7 +201,7 @@ and verify a durable upload journal with an explicit initialization/recovery
 contract or an authoritative pending-file reconciliation capability. A public
 file list alone cannot prove an ambiguous upload did not succeed. This disabled
 preflight is not a completed unattended CurseForge publisher. It consumes no
-CurseForge token and cannot affect GitHub, Modrinth or Pages. Its optional workflow
+CurseForge token. Its checks run independently of GitHub and Modrinth publication. Its optional workflow
 requires `CURSEFORGE_PROJECT_ID` only when explicitly enabled.
 
 ### Local client ZIPs

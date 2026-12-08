@@ -11,7 +11,7 @@ name: Reconcile publications
 permissions:
   contents: read
 # Wakeups may coalesce: the coordinator discovers every actual CI push itself.
-# Hold the lock through publication and Pages to prevent deployment reversal.
+# Hold the lock through GitHub publication and channel reconciliation.
 concurrency:
   group: release-reconciliation
   cancel-in-progress: false
@@ -23,13 +23,10 @@ jobs:
               || (github.event.workflow_run.event == 'push'
                   && github.event.workflow_run.head_repository.full_name
                      == github.repository))
-          && (vars.RELEASE_ENABLED == 'true' || vars.PAGES_ENABLED == 'true'
-              || vars.MODRINTH_ENABLED == 'true'
+          && (vars.RELEASE_ENABLED == 'true' || vars.MODRINTH_ENABLED == 'true'
               || vars.CURSEFORGE_ENABLED == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    outputs:
-      docs_commit: ${{ steps.queue.outputs.docs_commit }}
     steps:
       # checkout v7.0.1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -44,7 +41,6 @@ jobs:
           enable-cache: false
       - run: make pack-sync
       - name: Reconcile checked main pushes
-        id: queue
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
           RELEASE_ENABLED: ${{ vars.RELEASE_ENABLED }}
@@ -59,19 +55,6 @@ jobs:
     secrets:
       RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
       MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-  deploy:
-    if: >-
-      ${{ !cancelled() && needs.reconcile.outputs.docs_commit != ''
-          && vars.PAGES_ENABLED == 'true' }}
-    needs: reconcile
-    permissions:
-      actions: read
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/deploy.yml
-    with:
-      commit: ${{ needs.reconcile.outputs.docs_commit }}
   curseforge:
     if: >-
       ${{ !cancelled() && needs.reconcile.result != 'skipped'

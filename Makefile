@@ -1,8 +1,7 @@
 .DEFAULT_GOAL := verify
-.PHONY: sync pack-sync verify quality lint format typecheck security deadcode yaml workflows check test build refresh bootstrap companion companion-check source-archive docs-check docs-build docs-preview ci-java ci-npm docs-sync smoke-ship release-check release-reconcile release-docs release-docs-current docs-format release-modrinth release-curseforge curseforge-check modrinth-profile-check
+.PHONY: sync pack-sync verify quality lint format typecheck security deadcode yaml workflows check test build refresh bootstrap companion companion-check source-archive ci-java smoke-ship release-check release-reconcile release-modrinth release-curseforge curseforge-check modrinth-profile-check
 
 UV ?= uv
-NPM ?= npm
 PACK_TOOLS := tools/pack
 MOD_PROJECT := mods/aeroscapes-reimagine
 UV_RUN := $(UV) run --locked --project $(PACK_TOOLS)
@@ -17,19 +16,12 @@ export JAVA_HOME
 ci-java:
 	tools/ci/install-java.sh
 
-ci-npm:
-	tools/ci/install-npm.sh
-
-docs-sync:
-	tools/ci/docs-sync.sh
-
 pack-sync:
 	$(UV) sync --locked --project $(PACK_TOOLS)
 
 sync: pack-sync
-	cd tools/docs && $(NPM) ci --ignore-scripts
 
-verify: quality check test docs-check modrinth-profile-check
+verify: quality check test modrinth-profile-check
 
 quality: lint typecheck security deadcode yaml workflows companion-check
 
@@ -40,19 +32,9 @@ lint:
 format:
 	cd $(PACK_TOOLS) && $(UV) run --locked ruff format src tests
 	cd $(MOD_PROJECT) && ./gradlew --no-daemon spotlessApply
-	cd tools/docs && $(NPM) run format
-
-docs-check:
-	cd tools/docs && $(NPM) run check
-
-docs-build:
-	cd tools/docs && $(NPM) run build
 
 smoke-ship: companion-check
 	tools/pack/scripts/ship-smoke.sh "$(JAVA_BINARY)" "$(EULA_FILE)"
-
-docs-preview:
-	cd tools/docs && $(NPM) run preview
 
 .PHONY: model-preview
 SUBJECT ?= hexcasting:staff/oak
@@ -117,15 +99,6 @@ release-reconcile:
 
 release-check:
 	$(UV_RUN) python -m aeroscapes_pack.release_check
-
-release-docs:
-	$(UV_RUN) python -m aeroscapes_pack.release_docs
-
-release-docs-current:
-	$(UV_RUN) python -m aeroscapes_pack.release_docs --check-current
-
-docs-format:
-	cd tools/docs && $(NPM) run format
 
 release-modrinth:
 	$(UV_RUN) python -m aeroscapes_pack.modrinth_release

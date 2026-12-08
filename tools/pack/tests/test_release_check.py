@@ -159,14 +159,13 @@ def test_ci_entry_point_checks_both_changelogs_before_success(
     (tmp_path / "pack/pack.toml").write_text('version = "0.1.1"\n')
     (tmp_path / "toolchain.json").write_text("{}")
     for locale in ("en", "ru"):
-        directory = tmp_path / "docs" / locale
-        directory.mkdir(parents=True)
+        filename = "CHANGELOG.md" if locale == "en" else "CHANGELOG.ru.md"
         content = "## 0.2.0\n\n### 0.1.1\n\n- Current changes\n"
         if locale == "ru":
             content = "## 0.2.0\n\n### 0.1.1\n\n" + notes + "\n"
             if notes == "duplicate":
                 content += "## 0.1.1\n\n- Another section\n"
-        (directory / "changelog.md").write_text(content)
+        (tmp_path / filename).write_text(content)
     write_archive(tmp_path / "dist/aeroscapes-reimagine-0.1.1.mrpack")
     event = tmp_path / "event.json"
     event.write_text(

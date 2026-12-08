@@ -14,7 +14,7 @@ from aeroscapes_pack.github_release import checksum, file_checksum, publish_rele
 from aeroscapes_pack.local_client_zip import verify_client_zip
 from aeroscapes_pack.models import Project, load_artifacts
 from aeroscapes_pack.pack import check_project, verify_mrpack
-from aeroscapes_pack.release import changelog_section, version_key
+from aeroscapes_pack.release import release_changelog_sections, version_key
 from aeroscapes_pack.release_client_zip import MAX_RELEASE_ASSET_BYTES, release_zip_name
 from aeroscapes_pack.runtime import executable, run_command
 
@@ -38,14 +38,7 @@ def release_body(
     if previous_commit is not None:
         git(git_root, "merge-base", "--is-ancestor", previous_commit, commit)
     generated = github.generated_notes(f"v{version}", commit, previous)
-    english = changelog_section(
-        (project.root / "docs/en/changelog.md").read_text(),
-        version,
-    )
-    russian = changelog_section(
-        (project.root / "docs/ru/changelog.md").read_text(),
-        version,
-    )
+    english, russian = release_changelog_sections(project.root, version)
     revision = f"{previous_commit}..{commit}" if previous_commit is not None else commit
     log = git(git_root, "log", "--format=%H%x09%s", revision)
     commits: list[str] = []
@@ -57,8 +50,7 @@ def release_body(
         commits.append(
             f"- [{sha[:7]}](https://github.com/{github.repository}/commit/{sha}) {subject}"
         )
-    owner, name = github.repository.split("/", 1)
-    site = f"https://{owner}.github.io/{name}/"
+    site = "https://alittlemore-craft.github.io/docs/"
     body = (
         f"## English\n\n{english}\n\n## Русский\n\n{russian}\n\n"
         f"## Pull requests\n\n{generated}\n\n## Commits\n\n"

@@ -234,16 +234,14 @@ def reconcile(project: Project, github: GitHub, baseline: str, *, publish: bool)
 def main() -> int:
     try:
         github = GitHub(os.environ.get("GITHUB_REPOSITORY", ""), os.environ.get("GITHUB_TOKEN", ""))
-        docs_commit = reconcile(
+        checked_commit = reconcile(
             Project.discover(Path.cwd()),
             github,
             os.environ.get("RELEASE_BASELINE_SHA", ""),
             publish=os.environ.get("RELEASE_ENABLED") == "true",
         )
-        output = os.environ.get("GITHUB_OUTPUT")
-        if output is not None and output != "":
-            with Path(output).open("a", encoding="utf-8") as stream:
-                stream.write(f"docs_commit={docs_commit}\n")
+        if checked_commit:
+            print(f"Reconciled checked main commit {checked_commit}")
     except EXPECTED_ERRORS as error:
         print(error_message(error), file=sys.stderr)
         return 1

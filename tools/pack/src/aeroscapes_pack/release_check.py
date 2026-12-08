@@ -11,7 +11,7 @@ from aeroscapes_pack.github_release import checksum, content_fingerprint
 from aeroscapes_pack.models import Project
 from aeroscapes_pack.release import (
     archive_fingerprint,
-    changelog_section,
+    release_changelog_sections,
     release_decision,
     require_release_title,
     version_key,
@@ -87,10 +87,7 @@ def main() -> int:
         artifact = project.root / "dist" / f"aeroscapes-reimagine-{version}.mrpack"
         github = GitHub(repository, os.environ.get("GITHUB_TOKEN", ""))
         if check_candidate(github, version, artifact, title):
-            for locale in ("en", "ru"):
-                changelog_section(
-                    (project.root / "docs" / locale / "changelog.md").read_text(), version
-                )
+            release_changelog_sections(project.root, version)
             print(f"Release integration checked: {version}")
         else:
             print(f"Export matches published {version}: no new pack release")

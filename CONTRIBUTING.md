@@ -8,7 +8,7 @@ Python 3.14.10 is selected by [`tools/pack/.python-version`](tools/pack/.python-
 
 Builds require JDK 25 through `JAVA_HOME` and `JAVA_HOME_25_X64`, plus JDK 21 through `JAVA_HOME_21_X64` for NeoForge's Minecraft artifact tooling. Gradle discovers both explicit paths; a runtime JRE is insufficient. The owned mod retains Java 21 bytecode. [`toolchain.json`](toolchain.json) pins the pack runtime; CI verifies and extracts that Corretto archive directly because setup-java's Corretto provider accepts only a major version. CI configures both build JDKs. The owning Gradle wrapper, plugin/tool versions and dependency verification remain in [`mods/aeroscapes-reimagine/`](mods/aeroscapes-reimagine/). Compilation uses `-Xlint:all -Werror`; checks include Spotless, PMD and policy tests. Gradle dependencies are hash-verified and cache under `.cache/gradle/`.
 
-Documentation is a separate [`tools/docs/`](tools/docs/) Node project: Node 26.13.0, npm 12.2.2, Astro 7.4.10, Starlight 0.42.10, TypeScript 6.0.3, Prettier 3.9.10 with `prettier-plugin-astro` 1.1.2, and `@astrojs/check` 0.9.12. Owning manifests/lock are authoritative. Select an already installed pinned Node through `PATH` or mise; do not update global tools. Locked installation uses `npm ci --ignore-scripts`, with npm cache in `.cache/npm/`.
+Player documentation and its site checks live in [ALittleMore Craft Docs](https://github.com/alittlemore-craft/docs). See its [published site](https://alittlemore-craft.github.io/docs/).
 
 Go 1.27.4 runs the pinned actionlint module in [`tools/actions/`](tools/actions/) during `make verify`; its manifest and checksum lock own those tooling dependencies. Packwiz bootstrap/refresh/export also needs Go. Packwiz's commit and download installer hashes live in [`toolchain.json`](toolchain.json). `make verify` does not invoke Minecraft. Tool execution and headless checks target the current POSIX environment; Windows and extra Python versions are not supported claims.
 
@@ -21,7 +21,7 @@ make sync
 make verify
 ```
 
-`make sync` installs both locked Python and documentation dependencies. `uv sync --locked` already rejects an outdated lock; adding a preceding lock check repeats the same contract. CI uses locked commands and does not rewrite locks during verification.
+`make sync` installs the locked Python environment. `uv sync --locked` already rejects an outdated lock; adding a preceding lock check repeats the same contract. CI uses locked commands and does not rewrite locks during verification.
 
 | Command                | Scope                                                                                                |
 | ---------------------- | ---------------------------------------------------------------------------------------------------- |
@@ -35,11 +35,8 @@ make verify
 | `make test`            | Python behavior tests                                                                                |
 | `make companion-check` | Java compilation/checks, policy tests, regression-JAR build and equality of built/pack companion JAR |
 | `make companion`       | Same owned-mod checks, then explicitly copy the JAR into `pack/`; follow with `make refresh`         |
-| `make docs-check`      | Documentation format, Astro/TypeScript checks, Node tests, static build and local links              |
-| `make docs-build`      | Build the local public documentation site                                                            |
-| `make docs-preview`    | Preview the built site locally; this is not publication                                              |
 | `make quality`         | Supported language/tooling quality checks and companion comparison                                   |
-| `make verify`          | Full supported checks, including docs-check, data and behavior, without Minecraft                    |
+| `make verify`          | Full supported pack checks, including data and behavior, without Minecraft                    |
 | `make format`          | Apply the supported formatters; verify again afterward                                               |
 | `make bootstrap`       | Obtain/check the pinned packwiz tool                                                                 |
 | `make refresh`         | Refresh the packwiz index after an intentional pack edit                                             |
@@ -69,7 +66,7 @@ A shared panel can still leave a separate screen unthemed, and a mod can inherit
 vanilla text colors while using an overridden background. Check the drawn regions,
 labels and control states offline before identifying the gaps that require a live client.
 
-New Python dev tools belong in the dev group through `uv add --project tools/pack --dev name==version`; explain their role/overlap and update the lock in the same change. Update only the dependency relevant to the task and run `make sync verify` afterward. npm dependency changes likewise update the owning exact manifest and lock together.
+New Python dev tools belong in the dev group through `uv add --project tools/pack --dev name==version`; explain their role/overlap and update the lock in the same change. Update only the dependency relevant to the task and run `make sync verify` afterward. Documentation dependencies are maintained in ALittleMore Craft Docs.
 
 Before accepting the first owned source in another language, choose and pin its real formatter and linter/type checker/compiler for the selected version, integrate it into `make verify` and CI, and run it. Do not add hypothetical unused toolchains. JSON/TOML and workflow YAML already have checks.
 
@@ -105,7 +102,7 @@ Do not repeatedly sample a live client with `jcmd Thread.print`: full dumps can 
 
 ## Documentation changes
 
-Keep `docs/en/` and `docs/ru/` paired by meaning, facts and implementation status.
+Keep the English and Russian pages in [ALittleMore Craft Docs](https://github.com/alittlemore-craft/docs) paired by meaning, facts and implementation status.
 Describe the current player experience and useful choices; mark planned systems
 explicitly. Explain implementation details only where they help the player use
 a setting or understand a practical limitation.
@@ -116,9 +113,10 @@ changes and required player actions. Exclude internal diagnostics, test fixtures
 unchanged behavior and experiments or reversals that never reached a release.
 Describe an optimization by its player benefit without inventing measured gains.
 Keep developer diagnostics in this guide or the owning project README. Use the
-current target version in both changelogs, with adjacent factual bullets and no blank
-lines between them. See the [site guide](tools/docs/README.md) for routes, page
-status, formatting and media attribution.
+current target version in [English](CHANGELOG.md) and [Russian](CHANGELOG.ru.md),
+with adjacent factual bullets and no blank lines between them. These files supply
+the automated GitHub release notes. Refresh the copies in the documentation
+repository when documenting the new version.
 
 Dependency origins and distribution constraints are documented in
 [metadata](metadata/README.md) and the owning license notices. Exact pins and hashes
@@ -126,7 +124,7 @@ remain in the manifests and metadata rather than a second manual inventory.
 
 ## Pack versioning
 
-The [release guide](docs/en/releases.md) owns the meaning of the three version
+The [release guide](https://alittlemore-craft.github.io/docs/en/releases/) owns the meaning of the three version
 parts and the project's milestones. Use plain `major.minor.patch` numbers.
 Accumulate a change group under its selected target until integration into main;
 preparatory commits and local exports retain that number. A separate substantive
@@ -210,7 +208,7 @@ The owned mod and build tools retain their independent versions.
 
 A version increment does not guarantee saved-world compatibility. Describe any
 affected content or migration separately and follow the
-[saved-world guidance](docs/en/known-issues.md#saved-worlds).
+[saved-world guidance](https://alittlemore-craft.github.io/docs/en/known-issues/#saved-worlds).
 
 ## Weather and ship fixture
 
