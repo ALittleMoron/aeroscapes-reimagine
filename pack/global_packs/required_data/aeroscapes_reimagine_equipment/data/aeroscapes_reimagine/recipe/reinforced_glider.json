@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "aeroscapes_reimagine:reinforced_glider_canopy"
+  },
+  "base": {
+    "item": "aeroscapes_reimagine:woven_glider"
+  },
+  "addition": {
+    "item": "aeroscapes_reimagine:forged_iron"
+  },
+  "result": {
+    "id": "aeroscapes_reimagine:reinforced_glider",
+    "count": 1
+  }
+}

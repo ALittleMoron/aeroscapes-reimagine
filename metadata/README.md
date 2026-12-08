@@ -685,21 +685,13 @@ hooks, the three conditional hook perks and block-only aquatic crates retain
 their provider behavior. Three missing fish records restore the complete native
 52-item aquatic fishing selection without adding a separate ordinary-rod mode.
 
-[Paragliders](https://www.curseforge.com/minecraft/mc-mods/paragliders) retains
-native templates and rewards. Its surface and underground structures use the
-existing support wrappers; a narrow native rotation repair updates template
-bounds before generation checks and chunk references. [Yori3o’s Grappling Hooks](https://modrinth.com/mod/yori3os-grappling-hooks)
-retains its own motion and ship compatibility.
-
-The gliding-only stamina setup also guards the glider provider's client exhaustion path:
-disabling running costs does not by itself stop the provider from cancelling
-sprint/swimming every depleted tick. The client adapter conditions only those
-two cancellation calls on the running-cost setting, active gliding or its exit
-tick, preserving one-time pose cleanup after an exhausted landing. Native
-glider pose transitions, stamina updates and elytra exhaustion remain intact.
-`paragliderExhaustionTest` executes the pinned native update bytecode against a
-client-free fixture, including the original failure and forty stable depleted
-ticks with the guard.
+The companion mod owns the shared stamina reserve, its HUD and character
+sheet data, and three handheld gliders. Existing course and landing
+reforges apply across the three tiers. Loading supported saves converts old
+gliders and drinks to owned items and retires statue blocks and currency.
+[Yori3o’s Grappling Hooks](https://modrinth.com/mod/yori3os-grappling-hooks)
+retains its own motion and ship compatibility while drawing from the
+shared reserve.
 
 [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul)
 supplies thirst and temperature without its health or limb modules. Independently

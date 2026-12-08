@@ -1702,30 +1702,27 @@
     },
     "movement_031": {
       "selected_providers": {
-        "curseforge:289240": "7795089",
         "t1p8V2nl": "lf4DqQBf"
       },
       "resources": {
         "en_us": {
           "resource": "assets/aeroscapes_reimagine_movement_translations/lang/en_us.json",
-          "entries": 92,
-          "sha256": "f2d1e8eb2ce58e803fb7cfaab66ffc6d512fc869081953d53b1ad5a406edf1c2"
+          "entries": 4,
+          "sha256": "f0c9fa01c36b626769caa5e07e93ff21b0b46e519b79386a15272aa7ad57b4d5"
         },
         "ru_ru": {
           "resource": "assets/aeroscapes_reimagine_movement_translations/lang/ru_ru.json",
-          "entries": 303,
-          "sha256": "a1cee9c33ca6cfde870c9d765e4a036a00589c822bc993f2b5456a01ebbb26ca"
+          "entries": 4,
+          "sha256": "2db5baa0300313a6109c849cdfcd42f21bc748da4e53cea26fa95a663be392e0"
         }
       },
       "routes": {
-        "paraglider": "21.1.5 JAR contains 211 English entries and no Russian. Independently authored complete Russian supplement covers names, nested vessel/elixir preview components, dialogues, commands, HUD settings and native NeoForge common/server/player-state configuration. Three native command singular-prefix aliases supplied in EN/RU. 51 exact original-value English label corrections make raw camelCase/state captions readable; provider/player-changed text remains preserved. 26 complete config comment blocks use existing SHA256 literal lookup; dynamic native default/range lines remain untouched. Native TotwCompatConfigOption labels receive declaring-class aliases; literal extra-wheel labels and No Preview fallback use exact class/method-scoped client mixins. Technical Dir8 position codes, numeric coordinates, paths, command syntax and genuine mod-brand entries remain unchanged. 51 exact Catnip humanized state/config captions were computed with the pinned Ponder1.0.82 method body and Minecraft Commons Lang3.14.0; hashes map its post-humanization display strings, preserving config IDs. The ambiguous Ascending caption is scoped to Paraglider in Catnip entry/title display, preserving the shared sort-order translation. Exact Ponder1.0.82+mc1.21.1 guard; config identities unchanged.",
         "yo_hooks": "5.4.0 JAR has matching 76 EN/RU keys; all active registered names, enchantments, range/damage tooltips and generated YACL settings translated upstream. Only equalities are three genuine mod-brand/category labels. Four literal screen category names are translated through exact ConfigScreenFactory.create adapter. Native parameter labels concatenate already translated item/suffix values; booleans/sliders render through existing YACL. Absent Vivecraft means VR controls unavailable, not an unlocalized enabled UI."
       },
       "source_review": {
-        "paraglider": "Exact author revision53dc49464be242f5396c587ebfa20e16d21d10b8, 21.1.5 descriptors/registered resources/config/movement compared to distributed JAR using Vineflower1.10.1 and javap; no reproducible-build claim.",
         "yo_hooks": "Author revision4794df07f2d5a9f2a389999300051fb2c5c33683, 5.4.0, multi-version source compared to exact NeoForge1.21.1 JAR. SableCompat, controls, offhand UUID ownership and configuration screen verified against distributed bytecode."
       },
-      "authorship": "Additional Russian text and English display labels independently authored; original expected English strings retain Paraglider GPLv3 terms. Yori native MIT dictionaries are unchanged. No provider archive modified.",
+      "authorship": "Hook configuration category labels are independently authored. Native Yori language dictionaries retain their MIT terms.",
       "client_acceptance": "Actual screens/input, uninterrupted suspended mining, glider/hook interaction, shader/camera composition and moving-ship behavior require owner graphical acceptance; static source and server fixtures do not establish it."
     },
     "survival_031": {

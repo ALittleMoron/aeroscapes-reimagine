@@ -1,5 +1,6 @@
 package dev.aeroscapes.survival;
 
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.client.TalentClient;
 import dev.aeroscapes.races.Race;
@@ -14,8 +15,6 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.fml.ModList;
 import net.puffish.skillsmod.SkillsMod;
 import net.puffish.skillsmod.api.Skill;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.contents.Contents;
 
 public final class SurvivalTalents {
   private static final ResourceLocation HEALTH_MODIFIER =
@@ -77,16 +76,15 @@ public final class SurvivalTalents {
   }
 
   public static void refreshStamina(ServerPlayer player) {
-    var contents = Contents.get();
-    var capacity = player.getAttribute(contents.maxStamina());
+    var capacity = player.getAttribute(StaminaReserve.MAX_STAMINA);
     boolean capacityChanged =
         updateStaminaModifier(capacity, STAMINA_CAPACITY_MODIFIER, staminaCapacityBonus(player));
     updateStaminaModifier(
-        player.getAttribute(contents.staminaRecovery()),
+        player.getAttribute(StaminaReserve.RECOVERY),
         STAMINA_RECOVERY_MODIFIER,
         0.1 * ranks(player, "recovery_1", "recovery_2", "recovery_3"));
     if (capacityChanged) {
-      Stamina stamina = Stamina.get(player);
+      StaminaReserve stamina = StaminaReserve.get(player);
       double maximum = stamina.maxStamina();
       if (stamina.stamina() > maximum) stamina.setStamina(maximum);
     }

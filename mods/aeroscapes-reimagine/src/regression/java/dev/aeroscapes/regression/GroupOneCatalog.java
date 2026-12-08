@@ -19,7 +19,6 @@ public final class GroupOneCatalog {
           "hybrid_aquatic",
           "tide",
           "hapi",
-          "paraglider",
           "yo_hooks",
           "legendarysurvivaloverhaul",
           "nutritionalbalance");

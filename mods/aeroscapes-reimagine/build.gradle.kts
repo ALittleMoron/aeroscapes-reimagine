@@ -307,7 +307,6 @@ dependencies {
   explorationApi("maven.modrinth:architectury-api:1IiqEQGl")
   explorationApi("maven.modrinth:teallib:lZTBRemW")
   explorationApi("maven.modrinth:farmers-delight:rOESN0jP")
-  explorationApi("curse.maven:paragliders-289240:7795089")
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
@@ -1100,12 +1099,20 @@ val orePresentationContractTest =
     systemProperty("java.awt.headless", "true")
   }
 
-val paragliderExhaustionTest =
-  tasks.register<JavaExec>("paragliderExhaustionTest") {
+val staminaReserveTest =
+  tasks.register<JavaExec>("staminaReserveTest") {
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.movement.ParagliderExhaustionTest"
+    mainClass = "dev.aeroscapes.movement.StaminaReserveTest"
+  }
+
+val gliderDescentTest =
+  tasks.register<JavaExec>("gliderDescentTest") {
+    group = "verification"
+    dependsOn(tasks.named(policy.classesTaskName))
+    classpath = policy.runtimeClasspath
+    mainClass = "dev.aeroscapes.movement.glider.GliderDescentTest"
   }
 
 val seatedRiderAnimationTest =
@@ -1253,7 +1260,8 @@ tasks.check {
     heldEquipmentRenderingTest,
     rodModelContractTest,
     previewRasterTest,
-    paragliderExhaustionTest,
+    staminaReserveTest,
+    gliderDescentTest,
     seatedRiderAnimationTest,
     hookHangMathTest,
     spellMouseGestureTest,

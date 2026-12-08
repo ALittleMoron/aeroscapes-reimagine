@@ -9,6 +9,8 @@ import com.cyberday1.neoorigins.service.CreatorAccess;
 import com.mojang.logging.LogUtils;
 import dev.aeroscapes.camera.ClimbableCameraFade;
 import dev.aeroscapes.magic.MagicPractice;
+import dev.aeroscapes.movement.SharedStamina;
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
@@ -48,11 +50,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import sfiomn.legendarysurvivaloverhaul.api.temperature.TemperatureUtil;
-import tictim.paraglider.api.movement.Movement;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.api.vessel.VesselContainer;
-import tictim.paraglider.contents.Contents;
-import tictim.paraglider.impl.movement.PlayerMovement;
 
 final class RaceFoundationRegression {
   private static final List<String> ORBS =
@@ -183,7 +180,7 @@ final class RaceFoundationRegression {
                 Profession.BLACKSMITH,
                 "material_repair"),
             "Rejected out-of-range appearance");
-        ((PlayerMovement) Movement.get(player)).update();
+        SharedStamina.tick(player);
         var originalSlot = player.getInventory().selected;
         var newSlot = (originalSlot + 1) % 9;
         var selectSlot =
@@ -424,7 +421,7 @@ final class RaceFoundationRegression {
           case ELF -> 900;
         };
     close(player.getMaxHealth(), health, race + " initial health");
-    close(Stamina.get(player).maxStamina(), stamina, race + " initial stamina");
+    close(StaminaReserve.get(player).maxStamina(), stamina, race + " initial stamina");
     close(
         player.getAttributeValue(Attributes.SNEAKING_SPEED),
         race == Race.GOBLIN ? 0.42 : 0.3,
@@ -438,12 +435,23 @@ final class RaceFoundationRegression {
         player.getAttributeValue(Attributes.MOVEMENT_SPEED),
         player.getAttributeBaseValue(Attributes.MOVEMENT_SPEED) * speed,
         race + " speed");
-    var vessels = VesselContainer.get(player);
-    require(vessels.giveHeartContainers(40, false, false) == 20, "Native heart ceiling");
-    require(vessels.giveStaminaVessels(20, false, false) == 10, "Native vessel ceiling");
-    ((PlayerMovement) Movement.get(player)).update();
-    close(player.getMaxHealth(), health + 40, race + " intrinsic health ceiling");
-    close(Stamina.get(player).maxStamina(), stamina + 2000, race + " intrinsic stamina ceiling");
+    var legacyHealth =
+        new AttributeModifier(
+            ResourceLocation.parse("aeroscapes_reimagine:test_legacy_health"),
+            40,
+            AttributeModifier.Operation.ADD_VALUE);
+    var legacyStamina =
+        new AttributeModifier(
+            ResourceLocation.parse("aeroscapes_reimagine:test_legacy_stamina"),
+            2000,
+            AttributeModifier.Operation.ADD_VALUE);
+    player.getAttribute(Attributes.MAX_HEALTH).addOrReplacePermanentModifier(legacyHealth);
+    player.getAttribute(StaminaReserve.MAX_STAMINA).addOrReplacePermanentModifier(legacyStamina);
+    close(player.getMaxHealth(), health + 40, race + " health with legacy progression");
+    close(
+        StaminaReserve.get(player).maxStamina(),
+        stamina + 2000,
+        race + " reserve with legacy progression");
 
     // Comparable open cold exposure and a roofed, heated position at identical coordinates.
     var level = player.serverLevel();
@@ -465,14 +473,14 @@ final class RaceFoundationRegression {
           DataComponents.ATTRIBUTE_MODIFIERS,
           ItemAttributeModifiers.EMPTY
               .withModifierAdded(Attributes.MAX_HEALTH, bonus, EquipmentSlotGroup.CHEST)
-              .withModifierAdded(Contents.get().maxStamina(), bonus, EquipmentSlotGroup.CHEST));
+              .withModifierAdded(StaminaReserve.MAX_STAMINA, bonus, EquipmentSlotGroup.CHEST));
       player.setItemSlot(EquipmentSlot.CHEST, tunic);
       player.doTick();
       player.setPos(Vec3.atBottomCenterOf(start));
       close(
           player.getMaxHealth(), health + 44, race + " worn health bonus beyond intrinsic ceiling");
       close(
-          Stamina.get(player).maxStamina(),
+          StaminaReserve.get(player).maxStamina(),
           stamina + 2004,
           race + " worn stamina bonus beyond intrinsic ceiling");
       float clothed = TemperatureUtil.getPlayerTargetTemperature(player);
@@ -495,7 +503,10 @@ final class RaceFoundationRegression {
       player.doTick();
     }
     close(player.getMaxHealth(), health + 40, race + " health after removing gear");
-    close(Stamina.get(player).maxStamina(), stamina + 2000, race + " stamina after removing gear");
+    close(
+        StaminaReserve.get(player).maxStamina(),
+        stamina + 2000,
+        race + " stamina after removing gear");
     return bare;
   }
 

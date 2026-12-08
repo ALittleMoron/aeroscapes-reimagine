@@ -3,6 +3,7 @@ package dev.aeroscapes.races;
 import com.cyberday1.neoorigins.api.NeoOriginsAPI;
 import com.cyberday1.neoorigins.api.origin.SetOriginResult;
 import com.cyberday1.neoorigins.attachment.OriginAttachments;
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.TalentRefunds;
@@ -22,7 +23,6 @@ import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.EntityInvulnerabilityCheckEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import tictim.paraglider.api.stamina.Stamina;
 
 public final class RaceIdentity {
   private static final String NAMESPACE = "aeroscapes_reimagine";
@@ -371,9 +371,9 @@ public final class RaceIdentity {
     boolean firstSelection = race(player) == null;
     float health = player.getHealth();
     float previousHealth = player.getMaxHealth();
-    var stamina = ModList.get().isLoaded("paraglider") ? Stamina.get(player) : null;
-    double storedStamina = stamina == null ? 0 : stamina.stamina();
-    double previousStamina = stamina == null ? 0 : stamina.maxStamina();
+    var stamina = StaminaReserve.get(player);
+    double storedStamina = stamina.stamina();
+    double previousStamina = stamina.maxStamina();
     var result =
         NeoOriginsAPI.setOrigin(
             player, LAYER, ResourceLocation.fromNamespaceAndPath(NAMESPACE, race.id()));
@@ -385,10 +385,8 @@ public final class RaceIdentity {
     RaceTraits.applyBody(player, race);
     float gain = firstSelection ? player.getMaxHealth() - previousHealth : 0;
     player.setHealth(Math.clamp(health + gain, firstSelection ? 1 : 0, player.getMaxHealth()));
-    if (stamina != null) {
-      double staminaGain = firstSelection ? stamina.maxStamina() - previousStamina : 0;
-      stamina.setStamina(Math.clamp(storedStamina + staminaGain, 0, stamina.maxStamina()), false);
-    }
+    double staminaGain = firstSelection ? stamina.maxStamina() - previousStamina : 0;
+    stamina.setStamina(storedStamina + staminaGain);
     return true;
   }
 

@@ -813,17 +813,6 @@
   },
   {
     "targets": {
-      "curseforge:289240": "7795089",
-      "owned:aeroscapes_reimagine": "0.1.0"
-    },
-    "files": [
-      "data/paraglider/worldgen/structure/tarrey_town_goddess_statue.json",
-      "data/paraglider/worldgen/structure/underground_horned_statue.json"
-    ],
-    "reason": "Retain native statue templates, placement and rewards while requiring natural surface support for the Goddess statue and a complete natural host for the underground Horned Statue in the layered island generator. Nether statue retains native placement."
-  },
-  {
-    "targets": {
       "curseforge:840254": "8597620"
     },
     "files": [],

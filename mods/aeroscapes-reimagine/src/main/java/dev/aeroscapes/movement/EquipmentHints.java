@@ -21,9 +21,6 @@ public final class EquipmentHints {
     if (stack.is(Items.FISHING_ROD)
         || (id.getNamespace().equals("tide") && id.getPath().endsWith("_fishing_rod")))
       hint = "rod";
-    if (id.getNamespace().equals("paraglider")) {
-      if (id.getPath().equals("paraglider") || id.getPath().equals("deku_leaf")) hint = "glider";
-    }
     if (hint == null) return;
     for (int line = 1; line <= 3; line++)
       event

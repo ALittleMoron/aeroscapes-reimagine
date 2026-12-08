@@ -1,23 +1,17 @@
 package dev.aeroscapes.equipment;
 
 import dev.aeroscapes.movement.HookReforgeSpeed;
+import dev.aeroscapes.movement.glider.GliderFlight;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
-import tictim.paraglider.ParagliderUtils;
-import tictim.paraglider.api.movement.Movement;
 
 public final class GliderReforge {
   private GliderReforge() {}
 
   public static String profile(Player player) {
-    if (!Movement.get(player).state().paragliding()) return "";
-    var main = player.getMainHandItem();
-    var off = player.getOffhandItem();
-    if (deployed(main)) return ReforgeProfiles.path(main);
-    return deployed(off) ? ReforgeProfiles.path(off) : "";
+    return GliderFlight.isOpen(player) ? ReforgeProfiles.path(player.getMainHandItem()) : "";
   }
 
   public static float steering(Player player, float inputSpeed) {
@@ -72,9 +66,17 @@ public final class GliderReforge {
     return ModList.get().isLoaded("yo_hooks") && HookReforgeSpeed.taut(player);
   }
 
-  private static boolean deployed(ItemStack stack) {
-    if (stack.isEmpty()) return false;
-    var capability = ParagliderUtils.getCaps(stack);
-    return capability != null && capability.isParagliding(stack);
+  public static Vec3 limitLanding(Player player, Vec3 movement, boolean hasStamina) {
+    String profile = profile(player);
+    String baseline = ReforgeProfiles.basePath(profile);
+    if (movement.y >= 0
+        || (!baseline.equals("glider_epic") && !baseline.equals("glider_legendary_catch"))
+        || player.level().noCollision(player, player.getBoundingBox().move(0, -1.25, 0))) {
+      return movement;
+    }
+    if (profile.equals("glider_legendary_catch") && player.isShiftKeyDown() && hasStamina) {
+      return new Vec3(movement.x * 0.65, Math.max(movement.y, -0.025), movement.z * 0.65);
+    }
+    return new Vec3(movement.x, Math.max(movement.y, -0.035), movement.z);
   }
 }

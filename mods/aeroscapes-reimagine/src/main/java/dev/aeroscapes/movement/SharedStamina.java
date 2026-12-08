@@ -3,92 +3,106 @@ package dev.aeroscapes.movement;
 import com.yori3o.yo_hooks.common.compat.sable.SableCompat;
 import com.yori3o.yo_hooks.common.entity.HookEntity;
 import com.yori3o.yo_hooks.common.util.interfaces.PlayerWithHookData;
+import dev.aeroscapes.movement.glider.GliderFlight;
 import dev.aeroscapes.survival.SurvivalTalents;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import java.util.Map;
 import java.util.WeakHashMap;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jetbrains.annotations.Nullable;
-import tictim.paraglider.api.movement.MovementPlugin;
-import tictim.paraglider.api.movement.ParagliderPlayerStates;
-import tictim.paraglider.api.plugin.ParagliderPlugin;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.config.Cfg;
 
-@ParagliderPlugin
-public final class SharedStamina implements MovementPlugin {
+@EventBusSubscriber(modid = "aeroscapes_reimagine")
+public final class SharedStamina {
   static final int GRACE_TICKS = 18;
-  private static final ResourceLocation HOOK = id("hook_suspension");
-  private static final ResourceLocation CLIMBING = id("climbing");
-  private static final ResourceLocation HOLDING_CLIMBABLE = id("holding_climbable");
-  private static final ResourceLocation HANDLE = id("handle_grip");
-  private static final ResourceLocation ZIPLINE = id("zipline");
-  private static final ResourceLocation POWERED_CONVEYOR = id("powered_conveyor");
-  private static final ResourceLocation RESTING_IN_SHALLOWS = id("resting_in_shallows");
+  private static final ResourceLocation LEGACY_EXHAUSTION =
+      ResourceLocation.fromNamespaceAndPath("paraglider", "exhaustion");
+  private static final AttributeModifier EXHAUSTION =
+      new AttributeModifier(
+          StaminaReserve.id("stamina_exhaustion"),
+          -0.3,
+          AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+
   private static final Map<ServerPlayer, Sample> SAMPLES = new WeakHashMap<>();
 
-  @Override
-  public void registerNewStates(PlayerStateRegister register) {
-    register.register(HOOK, -3.0);
-    register.register(CLIMBING, -3.0);
-    register.register(HOLDING_CLIMBABLE, 0.0);
-    register.register(HANDLE, -3.0);
-    register.register(ZIPLINE, -0.5);
-    register.register(POWERED_CONVEYOR, ParagliderPlayerStates.ON_VEHICLE_STAMINA_DELTA);
-    register.register(RESTING_IN_SHALLOWS, ParagliderPlayerStates.IDLE_STAMINA_DELTA);
+  private SharedStamina() {}
+
+  @SubscribeEvent
+  public static void playerTick(PlayerTickEvent.Post event) {
+    Player player = event.getEntity();
+    if (player instanceof ServerPlayer server) {
+      tick(server);
+    } else if (player.isLocalPlayer() && blocksFastMovement(player)) {
+      stopFastMovement(player);
+    }
   }
 
-  @Override
-  public void registerStateConnections(PlayerStateConnectionRegister register) {
-    var idle = ParagliderPlayerStates.IDLE;
-    register.connect(idle, ZIPLINE, context -> sample(context.player()).zipline, 6.75);
-    register.connect(idle, HANDLE, context -> sample(context.player()).handle, 6.5);
-    register.connect(idle, POWERED_CONVEYOR, context -> sample(context.player()).conveyor, 6.25);
-    register.connect(idle, HOOK, context -> sample(context.player()).hook != null, 5.5);
-
-    // Native priorities are 5 for fast swimming, 4 for water, 3 for gliding, 2 for sprinting.
-    register.connect(idle, CLIMBING, context -> sample(context.player()).ascending, 3.75);
-    register.connect(idle, HOLDING_CLIMBABLE, context -> sample(context.player()).holding, 3.5);
-    // A carried sprint flag must not outrank free fall once descent begins.
-    register.connect(
-        idle,
-        ParagliderPlayerStates.MIDAIR,
-        context -> context.player().isSprinting() && context.accumulatedFallDistance() > 0,
-        2.5);
-    register.connect(
-        idle,
-        RESTING_IN_SHALLOWS,
-        context -> {
-          ServerPlayer player = context.player();
-          return player.isInWater() && player.onGround() && !player.isUnderWater();
-        },
-        4.25);
+  public static void tick(ServerPlayer player) {
+    if (!player.isAlive()) return;
+    var reserve = StaminaReserve.get(player);
+    Sample sample = beforeUpdate(player, reserve);
+    boolean gliding = GliderFlight.update(player, reserve.hasAvailableStamina());
+    Activity activity = activity(player, sample, gliding);
+    reserve.tick(delta(player, activity), activity.recoveryDelay);
+    afterUpdate(player, reserve, activity);
+    StaminaNetwork.sync(player, reserve);
   }
 
-  @Override
-  public void modifyRegisteredStates(PlayerStateModifier modifier) {
-    modifier.changeDefaultStaminaDelta(ParagliderPlayerStates.RUNNING, -5.0);
-    modifier.changeDefaultStaminaDelta(ParagliderPlayerStates.UNDERWATER, -3.0);
-    modifier.changeDefaultStaminaDelta(ParagliderPlayerStates.BREATHING_UNDERWATER, -3.0);
-    modifier.changeDefaultStaminaDelta(ParagliderPlayerStates.FLYING, 0.0);
+  private static Activity activity(ServerPlayer player, Sample sample, boolean gliding) {
+    if (player.isSpectator()) return Activity.UNSUPPORTED;
+    if (player.getAbilities().flying)
+      return player.isCreative() ? Activity.SUPPORTED : Activity.UNSUPPORTED;
+    if (player.isFallFlying()) return Activity.UNSUPPORTED;
+    if (sample.zipline) return Activity.ZIPLINE;
+    if (sample.handle) return Activity.HANDLE;
+    if (sample.conveyor || player.isPassenger()) return Activity.SUPPORTED;
+    if (sample.hook != null) return Activity.HOOK;
+    if (player.isSwimming()) return Activity.SWIMMING;
+    if (player.isInWater())
+      return player.onGround() && !player.isUnderWater() ? Activity.SUPPORTED : Activity.WADING;
+    if (sample.ascending) return Activity.CLIMBING;
+    if (sample.holding) return Activity.UNSUPPORTED;
+    if (gliding) return Activity.GLIDING;
+    if (player.isSprinting() && !player.isUsingItem() && !sample.falling) return Activity.RUNNING;
+    return player.onGround() ? Activity.SUPPORTED : Activity.UNSUPPORTED;
+  }
+
+  private static double delta(ServerPlayer player, Activity activity) {
+    if (activity.rate > 0) {
+      return adjusted(activity.rate, player.getAttributeValue(StaminaReserve.RECOVERY) - 1);
+    }
+    if (activity.rate == 0 || player.isCreative()) return 0;
+    double efficiency = player.getAttributeValue(StaminaReserve.EFFICIENCY) - 1;
+    if (activity.efficiency != null)
+      efficiency += player.getAttributeValue(activity.efficiency) - 1;
+    return adjusted(activity.rate, efficiency) * SurvivalTalents.staminaCost(player);
+  }
+
+  private static double adjusted(double delta, double efficiency) {
+    if (!Double.isFinite(efficiency)) return delta;
+    double factor = 1 + Math.abs(efficiency);
+    return (delta > 0) == (efficiency > 0) ? delta * factor : delta / factor;
   }
 
   public static boolean blocksFastMovement(Player player) {
-    return !player.isCreative()
-        && !player.isPassenger()
-        && Cfg.get().runningConsumesStamina()
-        && Stamina.get(player).isDepleted();
+    return !player.isCreative() && !player.isPassenger() && StaminaReserve.get(player).isDepleted();
   }
 
   public static boolean blocksHookReel(Player player) {
-    return !player.isCreative() && !player.onGround() && Stamina.get(player).isDepleted();
+    return !player.isCreative() && !player.onGround() && StaminaReserve.get(player).isDepleted();
   }
 
   static void clear(ServerPlayer player) {
@@ -101,7 +115,16 @@ public final class SharedStamina implements MovementPlugin {
         && !player.onGround()
         && !player.isPassenger()
         && player.onClimbable()
-        && Stamina.get(player).isDepleted();
+        && StaminaReserve.get(player).isDepleted();
+  }
+
+  public static boolean blocksGlider(ServerPlayer player) {
+    Sample sample = sample(player);
+    return sample.hook != null
+        || sample.holding
+        || sample.zipline
+        || sample.handle
+        || sample.conveyor;
   }
 
   /** Reports a native anchored rope bearing weight even when the player stays still. */
@@ -114,13 +137,13 @@ public final class SharedStamina implements MovementPlugin {
     return unsupportedHook(player) != null;
   }
 
-  public static void beforeUpdate(ServerPlayer player) {
+  private static Sample beforeUpdate(ServerPlayer player, StaminaReserve reserve) {
     SurvivalTalents.refreshStamina(player);
     Sample sample = sample(player);
     boolean supported = player.onGround() || player.isPassenger();
     sample.zipline = hasSimulated() && StaminaShipTravel.onZipline(player);
     sample.conveyor = !sample.zipline && hasSimulated() && StaminaShipTravel.onConveyor(player);
-    if ((supported && !sample.zipline) || !Stamina.get(player).isDepleted()) {
+    if ((supported && !sample.zipline) || !reserve.isDepleted()) {
       sample.exhaustionTick = Integer.MIN_VALUE;
       sample.warned = null;
     }
@@ -141,21 +164,34 @@ public final class SharedStamina implements MovementPlugin {
             && hasSimulated()
             && StaminaShipTravel.onHandle(player);
     if (blocksFastMovement(player)) stopFastMovement(player);
+    return sample;
   }
 
-  public static void afterUpdate(ServerPlayer player, ResourceLocation state) {
+  private static void afterUpdate(ServerPlayer player, StaminaReserve reserve, Activity activity) {
     if (blocksFastMovement(player)) stopFastMovement(player);
-    if (player.isCreative() || !Stamina.get(player).isDepleted()) return;
-    if (state.equals(HOOK)) {
-      exhausted(player, Restraint.HOOK);
-    } else if (state.equals(HANDLE)) {
-      exhausted(player, Restraint.HANDLE);
-    } else if (state.equals(ZIPLINE)) {
-      exhausted(player, Restraint.ZIPLINE);
+    applyExhaustionSpeed(
+        player, reserve.isDepleted() && !player.isCreative() && !player.isSpectator());
+    if (player.isCreative() || !reserve.isDepleted()) return;
+    switch (activity) {
+      case HOOK -> exhausted(player, Restraint.HOOK);
+      case HANDLE -> exhausted(player, Restraint.HANDLE);
+      case ZIPLINE -> exhausted(player, Restraint.ZIPLINE);
+      default -> {}
     }
   }
 
-  private static void stopFastMovement(ServerPlayer player) {
+  private static void applyExhaustionSpeed(ServerPlayer player, boolean exhausted) {
+    var speed = player.getAttribute(Attributes.MOVEMENT_SPEED);
+    if (speed == null) return;
+    speed.removeModifier(LEGACY_EXHAUSTION);
+    if (exhausted) {
+      if (!speed.hasModifier(EXHAUSTION.id())) speed.addTransientModifier(EXHAUSTION);
+    } else {
+      speed.removeModifier(EXHAUSTION.id());
+    }
+  }
+
+  private static void stopFastMovement(Player player) {
     if (player.isSprinting()) player.setSprinting(false);
     if (player.isSwimming()) player.setSwimming(false);
   }
@@ -187,7 +223,8 @@ public final class SharedStamina implements MovementPlugin {
   }
 
   private static @Nullable HookEntity unsupportedHook(Player player) {
-    if (!player.isAlive()
+    if (!ModList.get().isLoaded("yo_hooks")
+        || !player.isAlive()
         || player.isCreative()
         || player.isSpectator()
         || player.onGround()
@@ -227,8 +264,27 @@ public final class SharedStamina implements MovementPlugin {
     return SAMPLES.computeIfAbsent(player, key -> new Sample());
   }
 
-  private static ResourceLocation id(String path) {
-    return ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", path);
+  private enum Activity {
+    SUPPORTED(20, 0, null),
+    UNSUPPORTED(0, 0, null),
+    RUNNING(-5, 10, StaminaReserve.RUNNING_EFFICIENCY),
+    SWIMMING(-6, 10, StaminaReserve.SWIMMING_EFFICIENCY),
+    WADING(-3, 10, null),
+    CLIMBING(-3, 10, null),
+    HOOK(-3, 10, null),
+    HANDLE(-3, 10, null),
+    ZIPLINE(-0.5, 10, null),
+    GLIDING(-3, 10, StaminaReserve.GLIDING_EFFICIENCY);
+
+    private final double rate;
+    private final int recoveryDelay;
+    private final @Nullable Holder<Attribute> efficiency;
+
+    Activity(double rate, int recoveryDelay, @Nullable Holder<Attribute> efficiency) {
+      this.rate = rate;
+      this.recoveryDelay = recoveryDelay;
+      this.efficiency = efficiency;
+    }
   }
 
   private enum Restraint {
@@ -249,6 +305,7 @@ public final class SharedStamina implements MovementPlugin {
     private boolean climbing;
     private double height;
     private boolean ascending;
+    private boolean falling;
     private boolean holding;
     private HookEntity hook;
     private HookEntity slippingHook;
@@ -271,6 +328,7 @@ public final class SharedStamina implements MovementPlugin {
                   .y;
       double rise = currentHeight - height;
       boolean sameBody = level == currentLevel && body == currentBody;
+      falling = !player.onGround() && (player.fallDistance > 0 || sameBody && rise < 0);
       boolean onClimbable =
           !player.isInWaterOrBubble() && !player.isPassenger() && player.onClimbable();
       ascending =

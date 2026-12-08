@@ -2,6 +2,8 @@ package dev.aeroscapes.regression;
 
 import com.cyberday1.neoorigins.event.PlayerLifecycleEvents;
 import dev.aeroscapes.guide.FieldGuide;
+import dev.aeroscapes.movement.SharedStamina;
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.TalentRefunds;
@@ -31,9 +33,6 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.puffish.skillsmod.SkillsMod;
 import net.puffish.skillsmod.api.Skill;
-import tictim.paraglider.api.movement.Movement;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.impl.movement.ServerPlayerMovement;
 
 final class SurvivalTalentRegression {
   private SurvivalTalentRegression() {}
@@ -67,8 +66,8 @@ final class SurvivalTalentRegression {
         for (int tick = 0; tick < 60; tick++) player.tick();
         verifyMovementPractice(player);
         verifyPractice(player);
-        ((ServerPlayerMovement) Movement.get(player)).update();
-        baseCapacity = Stamina.get(player).maxStamina();
+        SharedStamina.tick(player);
+        baseCapacity = StaminaReserve.get(player).maxStamina();
         verifyPurchases(level, player);
         player.setHealth(player.getMaxHealth());
         expectedHealth = player.getHealth();
@@ -133,14 +132,13 @@ final class SurvivalTalentRegression {
               "Choose " + race + " for the native reserve comparison");
           APIUtils.setLevel(SurvivalProgression.SKILL, player, 19);
           ProgressionBridge.refresh(player);
-          var movement = (ServerPlayerMovement) Movement.get(player);
-          var stamina = Stamina.get(player);
-          movement.update();
+          var stamina = StaminaReserve.get(player);
+          SharedStamina.tick(player);
           close(stamina.maxStamina(), reserves[0], race + " starts with its racial reserve");
           for (int index = 0; index < nodes.size(); index++) {
             String node = nodes.get(index);
             buy(player, node);
-            movement.update();
+            SharedStamina.tick(player);
             close(stamina.maxStamina(), reserves[index + 1], race + " gains reserve from " + node);
           }
           require(
@@ -221,9 +219,8 @@ final class SurvivalTalentRegression {
     require(
         skills.getSkillState(player, tree, "poison_1").orElseThrow() == Skill.State.LOCKED,
         "Ordinary tree prerequisites still govern purchase");
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    movement.update();
-    var stamina = Stamina.get(player);
+    SharedStamina.tick(player);
+    var stamina = StaminaReserve.get(player);
     double initialCapacity = stamina.maxStamina();
     require(!FieldGuide.completed(player, "survival_talent"), "Guide starts incomplete");
     buy(player, "trailwise");
@@ -234,7 +231,7 @@ final class SurvivalTalentRegression {
     require(
         FieldGuide.completed(player, "survival_talent"),
         "Purchasing Trailwise completes the guide checkpoint");
-    movement.update();
+    SharedStamina.tick(player);
     require(skills.getPointsLeft(player, tree).orElseThrow() == 0, "Trailwise spends the point");
     close(stamina.maxStamina(), initialCapacity + 50, "Trailwise raises the native reserve");
 
@@ -315,24 +312,22 @@ final class SurvivalTalentRegression {
   }
 
   private static double sprintCost(ServerPlayer player) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    var stamina = Stamina.get(player);
+    var stamina = StaminaReserve.get(player);
     stamina.setStamina(100);
     player.setOnGround(true);
     player.setSprinting(true);
-    movement.update();
+    SharedStamina.tick(player);
     player.setSprinting(false);
     return 100 - stamina.stamina();
   }
 
   private static double restingRecovery(ServerPlayer player) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    Stamina stamina = Stamina.get(player);
-    stamina.setStamina(100);
-    movement.setRecoveryDelay(0);
+    StaminaReserve stamina = StaminaReserve.get(player);
     player.setOnGround(true);
     player.setSprinting(false);
-    movement.update();
+    for (int tick = 0; tick < 10; tick++) SharedStamina.tick(player);
+    stamina.setStamina(100);
+    SharedStamina.tick(player);
     return stamina.stamina() - 100;
   }
 
@@ -391,9 +386,8 @@ final class SurvivalTalentRegression {
   }
 
   private static void verifyRefund(ServerPlayer player, double baseCapacity) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    movement.update();
-    var stamina = Stamina.get(player);
+    SharedStamina.tick(player);
+    var stamina = StaminaReserve.get(player);
     stamina.setStamina(stamina.maxStamina());
     stamina.setExtraStamina(50);
     var current = RaceIdentity.identityGrants(player);
@@ -415,7 +409,7 @@ final class SurvivalTalentRegression {
     require(
         skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 5,
         "Redistribution temporarily deducts only the loss");
-    movement.update();
+    SharedStamina.tick(player);
     close(
         stamina.maxStamina(), baseCapacity, "Refund returns stamina to its pre-purchase capacity");
     close(stamina.stamina(), stamina.maxStamina(), "Refund clamps the current reserve");

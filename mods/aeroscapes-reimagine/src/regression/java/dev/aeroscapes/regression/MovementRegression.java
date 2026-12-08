@@ -6,8 +6,8 @@ import com.simibubi.create.content.kinetics.chainConveyor.ServerChainConveyorHan
 import com.yori3o.yo_hooks.common.entity.HookEntity;
 import com.yori3o.yo_hooks.common.util.interfaces.PlayerWithHookData;
 import dev.aeroscapes.movement.SharedStamina;
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.movement.StaminaShipTravel;
-import dev.aeroscapes.progression.SurvivalProgression;
 import dev.simulated_team.simulated.content.blocks.handle.HandleBlockEntity;
 import dev.simulated_team.simulated.content.blocks.handle.ServerHandleHoldingHandler;
 import dev.simulated_team.simulated.content.blocks.rope.strand.server.ServerLevelRopeManager;
@@ -31,7 +31,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,28 +41,14 @@ import net.minecraft.world.level.block.ScaffoldingBlock;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.storage.loot.LootParams;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
-import tictim.paraglider.api.movement.Movement;
-import tictim.paraglider.api.movement.ParagliderPlayerStates;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.api.vessel.VesselContainer;
-import tictim.paraglider.config.Cfg;
-import tictim.paraglider.config.FeatureCfg;
-import tictim.paraglider.impl.movement.RemotePlayerMovement;
-import tictim.paraglider.impl.movement.ServerPlayerMovement;
 
-/** Loaded native rewards, progression, movement policy and offhand item ownership. */
+/** Exercises the shared reserve, movement and offhand equipment on a real player. */
 public final class MovementRegression {
   private MovementRegression() {}
 
   public static void verify(ServerLevel level) {
-    verifySettings();
-    verifyOrbLoot(level);
-    SurvivalStatueRegression.verifyRetiredExchange(level);
     UUID identity = UUID.fromString("b7a29954-311f-4940-b367-c8b388cc0093");
     Vec3 position = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 40, 0);
     CompoundTag saved;
@@ -81,161 +66,53 @@ public final class MovementRegression {
       verifyOffhandHook(level, player);
       verifyReforgedHook(level, player);
       HookMiningRegression.verify(level, player);
-      SurvivalStatueRegression.verifyLegacy(player, false);
-      verifyElderGuardianLoot(level, player);
-      player.getInventory().setItem(0, new ItemStack(item("paraglider:spirit_orb"), 4));
+      verifyElixirs(level, player);
+      var stamina = resetStamina(player, 417);
+      stamina.setExtraStamina(83);
       saved = player.saveWithoutId(new CompoundTag());
     }
     try (var session =
         TestShipPlayerSession.create(level, identity, "MovementFixture", position, saved)) {
+      var stamina = StaminaReserve.get(session.player);
       require(
-          session.player.getInventory().countItem(item("paraglider:spirit_orb")) == 4,
-          "Legacy Spirit Orbs must persist after reloading");
-      VesselContainer vessels = VesselContainer.get(session.player);
-      require(
-          vessels.heartContainer() == 0
-              && vessels.staminaVessel() == 0
-              && vessels.essence() == 0
-              && SurvivalProgression.legacyCredit(session.player) == 6,
-          "Legacy credit and retired bonuses must persist after reloading");
-    }
-    try (var session =
-        TestShipPlayerSession.create(
-            level,
-            UUID.fromString("3231fc2d-e2a6-4986-bdfc-0a09d269e2a2"),
-            "EssenceFixture",
-            position,
-            null)) {
-      SurvivalStatueRegression.verifyLegacy(session.player, true);
+          stamina.stamina() == 417 && stamina.extraStamina() == 83,
+          "Regular and extra reserve must survive a player save and reload independently");
     }
   }
 
-  private static void verifyOrbLoot(ServerLevel level) {
-    Item orb = item("paraglider:spirit_orb");
-    Vec3 origin = Vec3.atCenterOf(level.getSharedSpawnPos());
-    var blockParams =
-        new LootParams.Builder(level)
-            .withParameter(LootContextParams.ORIGIN, origin)
-            .withParameter(LootContextParams.TOOL, new ItemStack(Items.IRON_PICKAXE))
-            .withParameter(LootContextParams.BLOCK_STATE, Blocks.SPAWNER.defaultBlockState())
-            .create(LootContextParamSets.BLOCK);
-    var spawnerLoot =
-        level
-            .getServer()
-            .reloadableRegistries()
-            .getLootTable(Blocks.SPAWNER.getLootTable())
-            .getRandomItems(blockParams, 1532L);
-    require(count(spawnerLoot, orb) == 0, "Spawner loot must not include a Spirit Orb");
-    var chestParams =
-        new LootParams.Builder(level)
-            .withParameter(LootContextParams.ORIGIN, origin)
-            .create(LootContextParamSets.CHEST);
-    for (var chest :
-        List.of(
-            "ancient_city",
-            "bastion_bridge",
-            "bastion_hoglin_stable",
-            "bastion_other",
-            "bastion_treasure",
-            "buried_treasure",
-            "desert_pyramid",
-            "jungle_temple",
-            "nether_bridge",
-            "stronghold_corridor",
-            "stronghold_crossing",
-            "stronghold_library",
-            "trial_chambers/reward",
-            "trial_chambers/reward_ominous",
-            "underwater_ruin_big",
-            "underwater_ruin_small",
-            "woodland_mansion")) {
-      var loot =
-          level
-              .getServer()
-              .reloadableRegistries()
-              .getLootTable(
-                  ResourceKey.create(
-                      Registries.LOOT_TABLE,
-                      ResourceLocation.withDefaultNamespace("chests/" + chest)))
-              .getRandomItems(chestParams, 1532L);
-      require(count(loot, orb) == 0, "Chest loot must not include a Spirit Orb: " + chest);
-    }
-  }
-
-  private static void verifyElderGuardianLoot(ServerLevel level, ServerPlayer player) {
-    var guardian = java.util.Objects.requireNonNull(EntityType.ELDER_GUARDIAN.create(level));
-    var params =
-        new LootParams.Builder(level)
-            .withParameter(LootContextParams.ORIGIN, player.position())
-            .withParameter(LootContextParams.THIS_ENTITY, guardian)
-            .withParameter(
-                LootContextParams.DAMAGE_SOURCE, level.damageSources().playerAttack(player))
-            .withParameter(LootContextParams.ATTACKING_ENTITY, player)
-            .withParameter(LootContextParams.DIRECT_ATTACKING_ENTITY, player)
-            .withParameter(LootContextParams.LAST_DAMAGE_PLAYER, player)
-            .create(LootContextParamSets.ENTITY);
-    var loot =
-        level
-            .getServer()
-            .reloadableRegistries()
-            .getLootTable(guardian.getLootTable())
-            .getRandomItems(params, 1532L);
+  private static void verifyElixirs(ServerLevel level, ServerPlayer player) {
+    var stamina = resetStamina(player, 200);
+    var energy = new ItemStack(item("aeroscapes_reimagine:energizing_elixir_2"));
+    var endurance = item("aeroscapes_reimagine:enduring_elixir_1");
+    var empty = energy.finishUsingItem(level, player);
     require(
-        count(loot, item("paraglider:spirit_orb")) == 0,
-        "Elder guardian loot must not include a Spirit Orb");
-  }
-
-  private static int count(List<ItemStack> stacks, Item item) {
-    return stacks.stream().filter(stack -> stack.is(item)).mapToInt(ItemStack::getCount).sum();
-  }
-
-  private static void verifySettings() {
-    Cfg config = Cfg.get();
+        empty.is(Items.GLASS_BOTTLE) && stamina.stamina() == stamina.maxStamina(),
+        "Drinking an energizing elixir refills the regular reserve and returns a bottle");
     require(
-        config.updraft() && config.paraglidingConsumesStamina() && config.runningConsumesStamina(),
-        "Gliding, updrafts, and sprint and swim costs must be enabled");
+        Math.abs(player.getAttributeValue(StaminaReserve.EFFICIENCY) - 1.5) < 0.0001,
+        "Energizing II applies the existing temporary efficiency effect");
+    stamina.setStamina(150);
     require(
-        config.startingHearts() == 10
-            && config.maxHeartContainers() == 20
-            && config.startingStamina() == 1000
-            && config.maxStaminaVessels() == 10
-            && config.staminaIncreasePerVessel() == 200,
-        "Native health and stamina progression changed");
-    FeatureCfg features = FeatureCfg.get();
+        new ItemStack(endurance).finishUsingItem(level, player).is(Items.GLASS_BOTTLE),
+        "Drinking an enduring elixir returns a bottle");
+    new ItemStack(endurance).finishUsingItem(level, player);
     require(
-        !features.enableSpiritOrbGens()
-            && !features.enableHeartContainers()
-            && !features.enableStaminaVessels()
-            && features.enableVillageStructures(),
-        "Spirit Orbs and permanent purchases must be retired while village statues remain");
-    require(
-        config.spiritOrbLoots()
-            && config.spawnerSpiritOrbDrops() == 1.0
-            && config.trialSpiritOrbDrops() == 2.0
-            && config.ominousTrialSpiritOrbDrops() == 4.0
-            && config.enderDragonDropsVessel()
-            && config.witherDropsVessel()
-            && config.raidGivesVessel()
-            && config.elderGuardianDropsSpiritOrb(),
-        "Native survival reward sources changed");
+        stamina.stamina() == 150 && stamina.extraStamina() == 500,
+        "Enduring reserve stays separate and does not stack with repeated drinks");
   }
 
   private static void verifySprintingAndGliding(ServerPlayer player) {
-    ServerPlayerMovement movement = (ServerPlayerMovement) Movement.get(player);
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     player.setOnGround(true);
-    movement.update();
-    Stamina stamina = Stamina.get(player);
+    SharedStamina.tick(player);
+    StaminaReserve stamina = StaminaReserve.get(player);
     stamina.setStamina(1000);
     player.setSprinting(true);
-    for (int tick = 0; tick < 199; tick++) movement.update();
+    for (int tick = 0; tick < 199; tick++) SharedStamina.tick(player);
     require(
-        movement.state().id().equals(ResourceLocation.parse("paraglider:running"))
-            && movement.staminaDelta() == -5.0
-            && stamina.stamina() == 5.0
-            && !stamina.isDepleted(),
+        stamina.stamina() == 5.0 && !stamina.isDepleted(),
         "A 1000-unit starting reserve must permit 199 full sprint ticks");
-    movement.update();
+    SharedStamina.tick(player);
     require(
         stamina.stamina() == 0.0 && stamina.isDepleted() && !player.isSprinting(),
         "The 200th sprint tick must deplete the reserve and stop sprinting");
@@ -246,31 +123,31 @@ public final class MovementRegression {
 
     stamina.setDepleted(false);
     stamina.setStamina(500);
-    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(item("paraglider:paraglider")));
+    player.setItemInHand(
+        InteractionHand.MAIN_HAND, new ItemStack(item("aeroscapes_reimagine:woven_glider")));
     player.setOnGround(false);
     player.setSprinting(true);
     player.setPos(player.getX(), player.getY() - 2.0, player.getZ());
-    movement.update();
+    player.setDeltaMovement(0, -0.3, 0);
+    player.fallDistance = 2;
+    SharedStamina.tick(player);
     require(
-        movement.state().paragliding()
-            && movement.staminaDelta() < 0.0
-            && stamina.stamina() < 500.0,
-        "Native gliding did not continue consuming the same reserve with a carried sprint flag");
+        stamina.stamina() == 497.0,
+        "Gliding did not continue consuming the same reserve with a carried sprint flag");
     player.setSprinting(false);
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     double remaining = stamina.stamina();
-    for (int tick = 0; tick < 40; tick++) movement.update();
+    for (int tick = 0; tick < 40; tick++) SharedStamina.tick(player);
     require(stamina.stamina() == remaining, "Unsupported midair ticks recovered stamina");
     player.setOnGround(true);
-    movement.update();
+    SharedStamina.tick(player);
     require(stamina.stamina() > remaining, "Stamina did not recover on supported ground");
   }
 
   private static void verifyFallingSprint(ServerPlayer player) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
     var start = player.position();
     try {
-      Stamina stamina = resetStamina(player, 500);
+      StaminaReserve stamina = resetStamina(player, 500);
       player.setOnGround(true);
       player.setSprinting(true);
       tickMovement(player);
@@ -279,28 +156,20 @@ public final class MovementRegression {
       player.setOnGround(false);
       player.setPos(start.add(0, 0.25, 0));
       tickMovement(player);
-      require(
-          movement.state().is(ParagliderPlayerStates.RUNNING) && stamina.stamina() == 490,
-          "The upward sprint jump keeps its original cost");
+      require(stamina.stamina() == 490, "The upward sprint jump keeps its original cost");
 
-      movement.setRecoveryDelay(0);
-      for (int tick = 0; tick < 6; tick++) {
+      for (int tick = 0; tick < 14; tick++) {
         player.setPos(player.position().add(0, -0.05, 0));
         tickMovement(player);
         require(
-            player.isSprinting()
-                && movement.state().is(ParagliderPlayerStates.MIDAIR)
-                && movement.staminaDelta() == 0
-                && stamina.stamina() == 490,
+            player.isSprinting() && stamina.stamina() == 490,
             "A carried sprint flag must neither spend nor restore stamina while falling");
       }
 
       player.setPos(start);
       player.setOnGround(true);
       tickMovement(player);
-      require(
-          movement.state().is(ParagliderPlayerStates.RUNNING) && stamina.stamina() == 485,
-          "Sprint charging resumes on landing");
+      require(stamina.stamina() == 485, "Sprint charging resumes on landing");
     } finally {
       player.setPos(start);
       player.setSprinting(false);
@@ -314,18 +183,17 @@ public final class MovementRegression {
         () -> {
           player.setOnGround(true);
           player.setSprinting(true);
-          verifyNoCreativeDebit(player, ParagliderPlayerStates.RUNNING);
-          var prediction = new RemotePlayerMovement(player);
-          prediction.syncMovement(ParagliderPlayerStates.RUNNING, 0, 0);
-          require(prediction.staminaDelta() == 0, "Client sprint prediction respects Creative");
+          verifyNoCreativeDebit(player);
 
           player.setSprinting(false);
           player.setItemInHand(
-              InteractionHand.MAIN_HAND, new ItemStack(item("paraglider:paraglider")));
+              InteractionHand.MAIN_HAND, new ItemStack(item("aeroscapes_reimagine:woven_glider")));
           try {
             player.setOnGround(false);
             player.setPos(start.add(0, -2, 0));
-            verifyNoCreativeDebit(player, ParagliderPlayerStates.PARAGLIDING);
+            player.setDeltaMovement(0, -0.3, 0);
+            player.fallDistance = 2;
+            verifyNoCreativeDebit(player);
           } finally {
             player.setPos(start);
             player.setOnGround(true);
@@ -346,18 +214,13 @@ public final class MovementRegression {
       player.setSwimming(false);
       require(player.isInWater(), "Swimming fixture did not touch water");
 
-      var movement = (ServerPlayerMovement) Movement.get(player);
       var stamina = resetStamina(player, 500);
       tickMovement(player);
-      require(
-          stamina.stamina() == 497 && movement.staminaDelta() == -3,
-          "Ordinary swimming did not spend the shared reserve");
+      require(stamina.stamina() == 497, "Ordinary swimming did not spend the shared reserve");
       player.setSprinting(true);
       player.setSwimming(true);
       tickMovement(player);
-      require(
-          stamina.stamina() == 491 && movement.staminaDelta() == -6,
-          "Fast swimming charged the wrong rate or charged twice");
+      require(stamina.stamina() == 491, "Fast swimming charged the wrong rate or charged twice");
 
       stamina.setStamina(1);
       tickMovement(player);
@@ -376,10 +239,10 @@ public final class MovementRegression {
             player.setOnGround(false);
             player.setSprinting(false);
             player.setSwimming(false);
-            verifyNoCreativeDebit(player, ParagliderPlayerStates.UNDERWATER);
+            verifyNoCreativeDebit(player);
             player.setSprinting(true);
             player.setSwimming(true);
-            verifyNoCreativeDebit(player, ParagliderPlayerStates.SWIMMING);
+            verifyNoCreativeDebit(player);
             player.setSprinting(false);
             player.setSwimming(false);
           });
@@ -412,7 +275,7 @@ public final class MovementRegression {
       inCreative(
           player,
           () -> {
-            verifyNoCreativeDebit(player, ParagliderPlayerStates.MIDAIR);
+            verifyNoCreativeDebit(player);
             require(hook.isControlledBy(player), "Creative retains the attached grappling hook");
           });
 
@@ -473,8 +336,7 @@ public final class MovementRegression {
             player,
             () -> {
               player.setPos(player.position().add(0, 0.125, 0));
-              verifyNoCreativeDebit(
-                  player, ResourceLocation.parse("aeroscapes_reimagine:climbing"));
+              verifyNoCreativeDebit(player);
             });
         stamina.setStamina(0);
         stamina.setDepleted(true);
@@ -511,13 +373,26 @@ public final class MovementRegression {
       require(handle.hasPlayer(), "Native handle did not register the player");
 
       player.setOnGround(true);
-      tickMovement(player);
-      require(stamina.stamina() > 500, "The held handle charged while standing on support");
+      for (int tick = 0; tick < 11; tick++) {
+        tickMovement(player);
+        require(stamina.stamina() >= 500, "The handle charged while standing on support");
+      }
+      require(stamina.stamina() > 500, "A supported grip recovers after previous exertion");
+
       stamina.setStamina(500);
       player.setOnGround(false);
       tickMovement(player);
       require(stamina.stamina() == 497, "Unsupported handle did not spend stamina");
+      player.setOnGround(true);
+      for (int tick = 0; tick < 10; tick++) {
+        tickMovement(player);
+        require(stamina.stamina() == 497, "Support honors the recovery delay after hanging");
+      }
+      tickMovement(player);
+      require(stamina.stamina() > 497, "A supported grip resumes recovery after ten ticks");
+
       stamina.setStamina(1);
+      player.setOnGround(false);
       tickMovement(player);
       require(stamina.isDepleted() && handle.hasPlayer(), "Handle skipped its exhaustion grace");
       for (int tick = 0; tick < 19; tick++) tickMovement(player);
@@ -533,8 +408,7 @@ public final class MovementRegression {
             handle.startGrabbingServer(player.getUUID(), 2);
             require(handle.hasPlayer(), "Creative can re-grab a handle when stamina is empty");
             try {
-              verifyNoCreativeDebit(
-                  player, ResourceLocation.parse("aeroscapes_reimagine:handle_grip"));
+              verifyNoCreativeDebit(player);
             } finally {
               handle.stopGrabbingServer(player.getUUID());
             }
@@ -594,7 +468,7 @@ public final class MovementRegression {
             require(
                 StaminaShipTravel.onZipline(player),
                 "Creative can rejoin a zipline when stamina is empty");
-            verifyNoCreativeDebit(player, ResourceLocation.parse("aeroscapes_reimagine:zipline"));
+            verifyNoCreativeDebit(player);
           });
     } finally {
       new RopeRidingPacket(ropeId, true).handle(context);
@@ -616,26 +490,22 @@ public final class MovementRegression {
     }
   }
 
-  private static void verifyNoCreativeDebit(ServerPlayer player, ResourceLocation expectedState) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    Stamina stamina = resetStamina(player, 500);
+  private static void verifyNoCreativeDebit(ServerPlayer player) {
+    StaminaReserve stamina = resetStamina(player, 500);
     stamina.setExtraStamina(80);
     try {
       tickMovement(player);
       require(
-          movement.state().is(expectedState)
-              && movement.staminaDelta() == 0
-              && stamina.stamina() == 500
-              && stamina.extraStamina() == 80,
-          "Creative travel must preserve both reserves in " + expectedState);
+          stamina.stamina() == 500 && stamina.extraStamina() == 80,
+          "Creative travel must preserve both reserves");
     } finally {
       stamina.setExtraStamina(0);
     }
   }
 
-  private static Stamina resetStamina(ServerPlayer player, double amount) {
-    Movement.get(player).setRecoveryDelay(0);
-    Stamina stamina = Stamina.get(player);
+  // Restore the fixture reserves without bypassing the movement recovery delay.
+  private static StaminaReserve resetStamina(ServerPlayer player, double amount) {
+    StaminaReserve stamina = StaminaReserve.get(player);
     stamina.setDepleted(false);
     stamina.setExtraStamina(0);
     stamina.setStamina(amount);
@@ -644,7 +514,7 @@ public final class MovementRegression {
 
   private static void tickMovement(ServerPlayer player) {
     player.tickCount++;
-    ((ServerPlayerMovement) Movement.get(player)).update();
+    SharedStamina.tick(player);
   }
 
   private record RopeContext(ServerPlayer player) implements ServerPacketContext {

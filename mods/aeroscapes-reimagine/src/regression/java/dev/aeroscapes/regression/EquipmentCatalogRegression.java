@@ -32,7 +32,7 @@ public final class EquipmentCatalogRegression {
           "(?i).*(Wrench|Hammer|Trowel|SawItem|Knife|Spear|Dagger|Brush|SandPaper|Slingshot|CrabClaw|CaptureNet|CreatureNet|HookItem|StorageTool|EchoBell"
               + "|WorkbenchItem|Pickarang|RopeDart|BombItem|SludgeCharge|Launcher|Compass|Quill|Monstrometer|Gauge|MeterItem|FishFinder|PocketWatch|Thermometer|Whistle|CastingNet"
               + "|BubbleBlower|Abacus|LinkedController|Worldshaper|SymmetryWand|Zapper|ExtendoGrip|SuperGlue|Clipboard|WirelessTerminal|InventoryConfigurator|PaintKit|EnderLinker"
-              + "|CameraItem|InterplanarProjector|InstrumentItem|SpectreBoundSpyglass|KeyItem|Paraglider).*");
+              + "|CameraItem|InterplanarProjector|InstrumentItem|SpectreBoundSpyglass|KeyItem|GliderItem).*");
   private static final Set<String> CUSTOM_IDS =
       Set.of(
           "chipped:saw",

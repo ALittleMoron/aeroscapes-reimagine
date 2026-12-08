@@ -33,15 +33,14 @@ public final class StaminaZiplineNetwork {
 
   @SubscribeEvent
   public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
-    if (event.getEntity() instanceof ServerPlayer player && ModList.get().isLoaded("paraglider")) {
+    if (event.getEntity() instanceof ServerPlayer player) {
       SharedStamina.clear(player);
     }
   }
 
   @SubscribeEvent
   public static void cloned(PlayerEvent.Clone event) {
-    if (event.getOriginal() instanceof ServerPlayer player
-        && ModList.get().isLoaded("paraglider")) {
+    if (event.getOriginal() instanceof ServerPlayer player) {
       SharedStamina.clear(player);
     }
   }

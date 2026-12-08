@@ -253,18 +253,6 @@ file = "config/overgeared-common.toml"
 hash = "c1f5019f51c7c7deebf4456a85bcd127b73652b849b70378f9ac8fd6d37b5281"
 
 [[files]]
-file = "config/paraglider-common.toml"
-hash = "583cd2477ca5cfad44ac1b4e43f09c8f7b34daa7248f9e5a5dd4c75122da7add"
-
-[[files]]
-file = "config/paraglider-player-states.toml"
-hash = "325d0d9e64ba23943d1514260626e60ccf4695e421b08168c7b21f55196d2b57"
-
-[[files]]
-file = "config/paraglider-server.toml"
-hash = "7174f7ee95356592d396bb5b1cb734eb7ad97632e8c152c3f32b1a67d9e9f761"
-
-[[files]]
 file = "config/particlerain/config.json"
 hash = "37e1fec6dec64bf22d238d68deef6ebeec7fd93f9b91176c9966af8a529f4e97"
 
@@ -282,7 +270,7 @@ hash = "0065fe7a7a44de86a351b5ddbda619289c22f13b9a77661cdcaf5dde3535cd03"
 
 [[files]]
 file = "config/punchy/punchy_config.json"
-hash = "77c29ef58c926ad64d55cf9dfbda16283b61f65bd7731fe1ab2782bd495d15f9"
+hash = "3ccd0de2ac650d135671cd9cef4fe378ce3bda5e4a12d1568836be96e463ce08"
 
 [[files]]
 file = "config/punchy/triggerable-keybindings.json"
@@ -1339,14 +1327,6 @@ hash = "dac179936a2ecc81d57f6fdd251930610a210a880f9c3bb703566894dc087cc9"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/overgeared/tags/block/needs_copper_tool.json"
 hash = "23aa58ee310fbec4e036d90b35537be0d5c84c85541d350b384e2634f9639a1b"
-
-[[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_compat/data/paraglider/worldgen/structure/tarrey_town_goddess_statue.json"
-hash = "483cfd96e869d385cd4e32389398e9902f468128f076577aad1541cd14c726e6"
-
-[[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_compat/data/paraglider/worldgen/structure/underground_horned_statue.json"
-hash = "a80875433c33ab6a773a18dc7e1f5d5b17997c0383224d44c022e59264882925"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/rsgauges/loot_table/blocks/industrial_blinking_led.json"
@@ -4089,6 +4069,14 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "93f0b46d44d168eb64c31fb2560adcc7d25c22cc1127743e5f2770a0977bf20c"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/basic_glider.json"
+hash = "4f2a4bb7dda3b767870ace1301bc636e02e27ce66b3c72d2e961a2bc73e2de93"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/reinforced_glider.json"
+hash = "0899bc89a6fe9b290d1ff3eaf4466d4d3178ecd5136e1907c61c636e36567af7"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/cincinnasite_axe_head.json"
 hash = "65852d1fe038b6304d2361f515f8deff3cf2194ddabfb6b5cfa239a910382d97"
 
@@ -4163,6 +4151,10 @@ hash = "25acea796555190e5f212dc473e488ed7035774b6b24bf94a63aeea3f93bee5f"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/workshop/end_nether/worked_thallasium_hammer_head.json"
 hash = "1f738deedcdb3b0a307090df3b82d3182daf254a68627e08b4e7adb63d17b207"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/recipe/woven_glider.json"
+hash = "431f1b3aaeebe586adaeb5a2be94fbe600b98482c023b8140425184772b2a9e1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/aeronautics_aviators_goggles.json"
@@ -4395,6 +4387,10 @@ hash = "7e43ed957dc4c43b97b61219f6221f73f29e1d7e535ccb7f667604df48c9f1bd"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/galosphere_spectre_bound_spyglass.json"
 hash = "55208dfe51af7d984bab31cda0d9c69b37e0d7a6b315108bba4e97b0f9a61525"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/gliders.json"
+hash = "bf415a8b58d61acd584e077cce293d66c0d5074eebd8c90467717f452359b9e0"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/gold_grappling_hook.json"
@@ -4689,14 +4685,6 @@ file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscape
 hash = "6b957e2e8fbd232670d966e9f588b6a1217c3bed9f2979600aa54d024506cb9d"
 
 [[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/paraglider_deku_leaf.json"
-hash = "35ce3f38c00af68b41c0064e932a0892446745b0917460aa679ec1ee4402e8c6"
-
-[[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/paraglider_paraglider.json"
-hash = "a9e1d5cd9a5a85c5972003b6253af950e7b5711c5f1e04b6c1ebc9a75643be39"
-
-[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/reforge_items/quark_flamerang.json"
 hash = "234f00f38ac9054114207e10229959adaba24650c019026241d5ab9775212928"
 
@@ -4962,7 +4950,7 @@ hash = "5e9ad06bd47650cf336a0a52dfa8e52945d0a18baf8ec9d10ee244873c2f9737"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/glider.json"
-hash = "9fb3bbee84f50341d555732e5e3bf180b3ad318cac11ece363f8da944c9b89a3"
+hash = "2bff1b6becaa572865607ca906c90326cf6b88b78a550a3c6e4e8495ddf8b4aa"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_equipment/data/aeroscapes_reimagine/tags/item/equipment_quality/grooming.json"
@@ -6314,7 +6302,7 @@ hash = "6fd07ed3384e762f4250b669eeae735ab7937fe618f7ecd9e06384f69ecd03c6"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/powers/dwarf_stamina.json"
-hash = "b884d359f2c0955d0e709f09c4df5922f7ff3905940d219c4f6c95dc6102c4e2"
+hash = "2804e656beff52a7af4d2ccc0cc0f90f737f0fec7299c53882c5ad6c9621d663"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/powers/elf_health.json"
@@ -6326,7 +6314,7 @@ hash = "3fec1a7d2d019bad4ba6cbcf494efcf7761f1ee431aaa893a33e7600664b230d"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/powers/elf_stamina.json"
-hash = "305c2224a07e897636b79d8bbfde8ddf9e045c55d3641e0ec99e0f478088b86c"
+hash = "5dfde57057e0ca4782eaf40938e6ffd898e28527c69f6b39ecb9086d505bf95a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/powers/goblin_health.json"
@@ -6338,7 +6326,7 @@ hash = "8cfa95d613ea5749bcfd8b26c1251cb829511a05c52bce7f63f3b2a107ff7e1a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/origins/powers/goblin_stamina.json"
-hash = "336155b03fe581c8bc2161c8c9c0a21e3eb4d3f5dd46d5d52892736a6041fe34"
+hash = "397c366da936322049c081e7b8281d1bb6f754932ea892f0cc7c18c2d009fb4b"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/puffish_skills/categories/axe_handling/category.json"
@@ -6662,7 +6650,7 @@ hash = "e9cc731a280f28a97a105299831567dc2b3b92e2ecee789857df92651025eb37"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/item/unavailable_in_survival.json"
-hash = "44e7316f6cb017a8e2169605acbc76826cdb6640c9fb4101c01dbc771b204272"
+hash = "300e42341f886990d0ba33a4b57c2e9a24bbda99b09e19bffdba3135fd50eea2"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/aeroscapes_reimagine/tags/worldgen/biome/frost_free.json"
@@ -7165,10 +7153,6 @@ file = "global_packs/required_data/aeroscapes_reimagine_rules/data/neoorigins/or
 hash = "9151908f75de9e772c6c001797eee03cf76c8accf6303d72703ee1e133ef1613"
 
 [[files]]
-file = "global_packs/required_data/aeroscapes_reimagine_rules/data/paraglider/advancement/pray_to_the_goddess.json"
-hash = "c5c4ddb50391a573c0fd12d7ef584e2c46ee401cf61136ac0b94b97da499b311"
-
-[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_rules/data/pmmo/config/anticheese.json"
 hash = "2435a48e3f1bf12d9b0b153bf3514765badaa799ea04c92c37424f85e1ad6d68"
 
@@ -7437,6 +7421,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscape
 hash = "701382dbc212b372c249605dc85731ac077933ec8928c17e46b4eb69217aafb5"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/reinforced_glider_canopy.json"
+hash = "8ea6f51f6ffa4888fa767bbd28b8779c83d1f26e9b0999e99d23e51a54a1434c"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_boots.json"
 hash = "e2b01866670017cd11e53c7a362cffb05d0113c7fdab513c810c482a9620588a"
 
@@ -7451,6 +7439,10 @@ hash = "20c8145442e39b851289c05ab75c08c97b949073d12f215397c0a74466895d1e"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/windward_leggings.json"
 hash = "64736aa69f0ea9a9ae031043da05e70b0585ec3c67885dc19b4fd4a377b0d738"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/aeroscapes_reimagine/woven_glider_canopy.json"
+hash = "ba9f63f4c6cbf39261094c6583305474838358b84e0a641f7e558ea1ad2ea8e1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/cut_pieces/animalhusbandry/angora_hood.json"
@@ -7813,6 +7805,10 @@ file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscape
 hash = "21b11674b18c3fb0d8292095cf7c12bca82ef4054ec3f1cd8d1e0222d1655629"
 
 [[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/aeroscapes_reimagine/woven_glider_canopy.json"
+hash = "cf32fa06432337141b46ea903b963e999e0315674f9bc9e22807b974676a02b0"
+
+[[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/basic/animalhusbandry/angora_hood.json"
 hash = "933ec911dadbc1d2d9901382617666470111239f479524338a696702c4dc322f"
 
@@ -8035,6 +8031,10 @@ hash = "8432aeeac1cf73654b9408711d068b547e401d0d7d1a29cc40865ac2efbb1dc3"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/duskstride_leggings.json"
 hash = "4d2c8603d6033493e1b3d21ab7377610f72bed959e0c219a079e363086a0a01e"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/reinforced_glider_canopy.json"
+hash = "9d078a549239bd6ec2fd58685d8ae47a47fa714aaeb213d11165cbf253a754f1"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_tailoring/data/aeroscapes_reimagine/recipe/tailoring/reinforced/aeroscapes_reimagine/windward_boots.json"
@@ -8951,7 +8951,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "f71bc59ea52eaddbbbd4d6485c81f0dd5fb48a173f45dd4238d9fe40bb42baed"
+hash = "a4f74a5939970560548a74ea79d05589fe36fc17d2098a1cfcbd7e23c4f32ca4"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -8967,7 +8967,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "62864f0114bcc014c2164fa56dccf661cab45e637c4df7c21b0d0a9bb4586e5f"
+hash = "81447a9e1de29383804ce38aa56b33f63ddb83da0e19a48e73594647c4766ecd"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9031,7 +9031,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "1df938d1ef11e31b7e0bd33fee6cec4a37b2956120a0557fc8aefcf5c4f67435"
+hash = "1f5f7402f1aa15e7b6dc473969a6d2698970951dcc4ca60ca4d4dfc20864abbe"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -10145,11 +10145,6 @@ metafile = true
 [[files]]
 file = "mods/pandas-falling-trees.pw.toml"
 hash = "8bb48d0db6eb54af0eb7023fa33ad2d8bd62ac709bcfd70fdc124b5e84234585"
-metafile = true
-
-[[files]]
-file = "mods/paragliders.pw.toml"
-hash = "44486bd3712c86bb5be070ddac94684ede8f3253a9ab2ba26e87834fff8cbd56"
 metafile = true
 
 [[files]]

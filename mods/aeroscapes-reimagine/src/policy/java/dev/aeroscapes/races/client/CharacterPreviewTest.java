@@ -61,7 +61,8 @@ public final class CharacterPreviewTest {
             var stats = CharacterDetails.StartingAttributes.of(race, role, starter);
             require(
                 stats.hearts() == 10 + powers.getOrDefault("minecraft:generic.max_health", 0.0) / 2
-                    && stats.stamina() == 1000 + powers.getOrDefault("paraglider:max_stamina", 0.0)
+                    && stats.stamina()
+                        == 1000 + powers.getOrDefault("aeroscapes_reimagine:max_stamina", 0.0)
                     && stats.walkPercent()
                         == Math.round(
                             100

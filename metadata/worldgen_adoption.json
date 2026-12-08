@@ -1801,6 +1801,11 @@
       "output": "data/minecraft/tags/block/overworld_carver_replaceables.json",
       "sha256": "f4aaf2246a539004251e5f57b1c61e0b7a31f9fcab29bbbd12f981d793a59ea9",
       "reason": "Authored additive carver-only tag for verified bulk basalt, cobble, ice and chalk island substrates; no ore/base-stone tags or provider tag contents are changed."
+    },
+    {
+      "output": "data/minecraft/tags/item/dyeable.json",
+      "sha256": "2bff1b6becaa572865607ca906c90326cf6b88b78a550a3c6e4e8495ddf8b4aa",
+      "reason": "Permit vanilla dye crafting for the three owned glider tiers."
     }
   ]
 }

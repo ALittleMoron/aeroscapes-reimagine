@@ -1,5 +1,6 @@
 package dev.aeroscapes.movement;
 
+import dev.aeroscapes.movement.glider.GliderFlight;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.sublevel.ClientSubLevel;
 import dev.simulated_team.simulated.content.blocks.handle.HandleBlock;
@@ -26,7 +27,6 @@ import org.joml.Matrix4f;
 import org.joml.Quaternionf;
 import org.joml.Vector3d;
 import org.joml.Vector3f;
-import tictim.paraglider.api.movement.Movement;
 
 public final class HandleHangingPose {
   private static final float PALM = 8.5f;
@@ -201,7 +201,7 @@ public final class HandleHangingPose {
         && !player.isFallFlying()
         && !player.isInWaterOrBubble()
         && !player.isSwimming()
-        && !Movement.get(player).state().paragliding();
+        && !GliderFlight.isOpen(player);
   }
 
   private record Holders(@Nullable ClientLevel level, Set<UUID> players) {}

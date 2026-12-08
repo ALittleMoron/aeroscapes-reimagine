@@ -577,9 +577,6 @@ Lithostitched: Apollo and contributors; MIT; selected archive embeds Apollib 1.2
 https://modrinth.com/mod/lithostitched/version/cZu4cHY3
 Tide: Lightning64 and contributors; MPL-2.0.
 https://modrinth.com/mod/tide/version/1ki6UyqV
-Paragliders: Tictim and contributors; GPL-3.0-only.
-https://www.curseforge.com/minecraft/mc-mods/paragliders/files/7795089
-https://github.com/Tictim/Paraglider/tree/53dc49464be242f5396c587ebfa20e16d21d10b8
 Yori3o's Grappling Hooks: yori3o and contributors; MIT.
 https://modrinth.com/mod/yori3os-grappling-hooks/version/lf4DqQBf
 Its hook_rope.png chain texture is recolored by Aeroscapes Reimagine; the original
@@ -598,8 +595,6 @@ https://github.com/dannydjdk/Nutritional-Balance/tree/fce213e966b395b16ae30a801a
 Original third-party notices remain in their unchanged archives. Owned field-level
 placement, fishing, display and survival integration and authored EN/RU text
 accompany corresponding source in licenses/aeroscapes-reimagine-source.zip.
-Paragliders' small structure definitions retain their upstream GPL terms inside
-the owned placement wrappers; provider templates and assets are not copied.
 Exact artifacts, source comparisons and channel parity: metadata/artifacts.json
 and metadata/curseforge.json. These records do not authorize publication.
 

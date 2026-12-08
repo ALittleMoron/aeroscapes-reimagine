@@ -812,6 +812,12 @@ public final class WorldgenRegression {
       LOGGER.info("Group three fauna regression passed");
       return;
     }
+    String gliders = System.getProperty("aeroscapes.regression.gliders");
+    if (gliders != null) {
+      GliderRegression.runDedicated(level, Path.of(gliders));
+      LOGGER.info("Glider regression passed");
+      return;
+    }
     String archeology = System.getProperty("aeroscapes.regression.archeology");
     if (archeology != null) {
       GroupThreeArcheologyRegression.run(level, Path.of(archeology));
@@ -861,6 +867,12 @@ public final class WorldgenRegression {
     }
     String groupOneCatalog = System.getProperty("aeroscapes.regression.groupOneCatalog");
     if (groupOneCatalog != null) GroupOneCatalog.write(level, Path.of(groupOneCatalog));
+    String paragliderMigration = System.getProperty("aeroscapes.regression.paragliderMigration");
+    if (paragliderMigration != null) {
+      ParagliderMigrationRegression.verify(level, paragliderMigration);
+      LOGGER.info("Paraglider migration regression passed: phase={}", paragliderMigration);
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.statues")) {
       StatueGenerationRegression.run(event.getServer());
       LOGGER.info("Statue generation regression passed");

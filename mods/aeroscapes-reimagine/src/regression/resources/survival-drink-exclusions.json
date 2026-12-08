@@ -11,12 +11,12 @@
     "reason": "Existing non-hydration effect consumables retain their provider role; no new thirst/stamina or trial-omen integration.",
     "ids": [
       "minecraft:ominous_bottle",
-      "paraglider:energizing_elixir_1",
-      "paraglider:energizing_elixir_2",
-      "paraglider:energizing_elixir_3",
-      "paraglider:enduring_elixir_1",
-      "paraglider:enduring_elixir_2",
-      "paraglider:enduring_elixir_3"
+      "aeroscapes_reimagine:energizing_elixir_1",
+      "aeroscapes_reimagine:energizing_elixir_2",
+      "aeroscapes_reimagine:energizing_elixir_3",
+      "aeroscapes_reimagine:enduring_elixir_1",
+      "aeroscapes_reimagine:enduring_elixir_2",
+      "aeroscapes_reimagine:enduring_elixir_3"
     ]
   },
   "component_driven_canteen": {

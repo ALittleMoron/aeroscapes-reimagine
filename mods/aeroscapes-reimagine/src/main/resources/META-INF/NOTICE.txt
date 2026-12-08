@@ -323,7 +323,6 @@ https://modrinth.com/mod/hybrid-api
 https://modrinth.com/mod/lithostitched
 https://modrinth.com/mod/geckolib
 https://modrinth.com/mod/tide
-https://www.curseforge.com/minecraft/mc-mods/paragliders
 https://modrinth.com/mod/yori3os-grappling-hooks
 https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul
 https://www.curseforge.com/minecraft/mc-mods/nutritional-balance
@@ -332,8 +331,7 @@ created with AI-assisted deterministic ImageMagick composition. The interface
 resource pack supplies the attack icon for the provider's effect.
 Provider archives, textures and templates remain unchanged and are not merged
 into this JAR. Independently authored language supplements do not replace the
-providers' complete dictionaries. Paragliders structure-placement definitions
-in the pack retain their upstream GPL-3.0-only terms. Hybrid Aquatic retains
+providers' complete dictionaries. Hybrid Aquatic retains
 All Rights Reserved; its original English matching strings are not relicensed.
 Legendary Survival Overhaul's archive declares MIT while its provider page says
 All Rights Reserved and linked license file contains Forge boilerplate. Preserve

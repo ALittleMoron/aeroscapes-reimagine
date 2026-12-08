@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "weaversparadise:wool_cloth"
+    },
+    {
+      "item": "weaversparadise:wool_cloth"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ],
+  "result": {
+    "id": "aeroscapes_reimagine:cut_cloth",
+    "components": {
+      "minecraft:custom_data": {
+        "pattern": "aeroscapes_reimagine/reinforced_glider_canopy"
+      }
+    }
+  }
+}

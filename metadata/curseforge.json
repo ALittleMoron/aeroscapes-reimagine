@@ -2310,21 +2310,6 @@
       "verification": "Primary source is this unchanged official CurseForge file; downloaded and locally rehashed against the pinned SHA-512, SHA-1 and size."
     },
     {
-      "slug": "paragliders",
-      "primary_project_id": "curseforge:289240",
-      "primary_sha512": "b2d986b5eb21b12ad59b0b4ac3f4ac00457562031064eada7870c023f22ba06b57712d67a0a11e4914ad4ebba51860ee37060b8b20baee1efa16738f97802434",
-      "status": "hosted",
-      "project_id": 289240,
-      "file_id": 7795089,
-      "filename": "Paraglider-neoforge-21.1.5.jar",
-      "sha512": "b2d986b5eb21b12ad59b0b4ac3f4ac00457562031064eada7870c023f22ba06b57712d67a0a11e4914ad4ebba51860ee37060b8b20baee1efa16738f97802434",
-      "sha1": "39043f24e897fade07a138bb8d60bfe08d8103b1",
-      "file_size": 658184,
-      "parity": "exact",
-      "review": {},
-      "verification": "Primary source is this unchanged official CurseForge file; downloaded and locally rehashed against the pinned SHA-512, SHA-1 and size."
-    },
-    {
       "slug": "yori3os-grappling-hooks",
       "primary_project_id": "t1p8V2nl",
       "primary_sha512": "8cbbeff4052bf2952c8f7e9dd5c31b0a7dd7a26533104d9f470d808b7e0a268cc856e87d3a765a2ca298a5e2b431d60aeb1f37a69089b8317bf5d8ca04346354",

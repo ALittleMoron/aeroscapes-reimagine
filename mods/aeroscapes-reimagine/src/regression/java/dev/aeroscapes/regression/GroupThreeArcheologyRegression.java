@@ -3,6 +3,9 @@ package dev.aeroscapes.regression;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import dev.aeroscapes.movement.SharedStamina;
+import dev.aeroscapes.movement.StaminaReserve;
+import dev.aeroscapes.movement.glider.GliderFlight;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -42,9 +45,6 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import tictim.paraglider.api.movement.Movement;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.impl.movement.ServerPlayerMovement;
 
 /** Loaded workbench, archeology-table, reward and movement integration contracts. */
 public final class GroupThreeArcheologyRegression {
@@ -130,6 +130,7 @@ public final class GroupThreeArcheologyRegression {
             null)) {
       report.add("native_identifying", identify(level, position));
       report.add("native_mobility", mobility(level, session.player));
+      report.add("owned_gliders", GliderRegression.run(level, session.player));
     }
     try {
       Files.writeString(
@@ -144,10 +145,7 @@ public final class GroupThreeArcheologyRegression {
         level,
         1,
         3,
-        List.of(
-            new ItemStack(Items.FEATHER),
-            new ItemStack(Items.IRON_INGOT),
-            new ItemStack(Items.STICK)),
+        List.of(new ItemStack(Items.FEATHER), forged("iron"), new ItemStack(Items.STICK)),
         "iron_brush");
     craft(
         level,
@@ -160,7 +158,7 @@ public final class GroupThreeArcheologyRegression {
         new SmithingRecipeInput(
             new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE),
             stack("diamond_brush"),
-            new ItemStack(Items.NETHERITE_INGOT));
+            forged("netherite"));
     var upgrade =
         level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, smithing, level).orElseThrow();
     require(
@@ -334,7 +332,7 @@ public final class GroupThreeArcheologyRegression {
     return result;
   }
 
-  private static JsonObject mobility(ServerLevel level, ServerPlayer player) {
+  static JsonObject mobility(ServerLevel level, ServerPlayer player) {
     var enchantment =
         level
             .registryAccess()
@@ -344,19 +342,23 @@ public final class GroupThreeArcheologyRegression {
                     Registries.ENCHANTMENT,
                     ResourceLocation.parse("betterarcheology:soaring_winds")));
     ItemStack glider =
-        new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse("paraglider:paraglider")));
+        new ItemStack(
+            BuiltInRegistries.ITEM.get(
+                ResourceLocation.parse("aeroscapes_reimagine:woven_glider")));
     require(
         !glider.supportsEnchantment(enchantment),
         "Handheld paraglider unexpectedly accepts Soaring Winds");
     player.setItemInHand(InteractionHand.MAIN_HAND, glider);
-    ServerPlayerMovement movement = (ServerPlayerMovement) Movement.get(player);
+    var stamina = StaminaReserve.get(player);
     player.setOnGround(true);
-    movement.update();
+    SharedStamina.tick(player);
     player.setOnGround(false);
     player.setPos(player.getX(), player.getY() - 2.0, player.getZ());
-    Stamina.get(player).setStamina(500.0);
-    movement.update();
-    require(movement.state().paragliding(), "Native handheld gliding did not start");
+    stamina.setStamina(500.0);
+    player.fallDistance = 2;
+    player.setDeltaMovement(0, -0.5, 0);
+    SharedStamina.tick(player);
+    require(GliderFlight.isOpen(player), "Owned handheld gliding did not start");
     player.setDeltaMovement(Vec3.ZERO);
     player.setXRot(-90);
     player.startFallFlying();
@@ -370,10 +372,10 @@ public final class GroupThreeArcheologyRegression {
             && totem.getDamageValue() == 0
             && !player.getCooldowns().isOnCooldown(totem.getItem())
             && player.getDeltaMovement().lengthSqr() == 0,
-        "Native gliding no longer blocks offhand item use without spending the totem");
+        "Owned gliding no longer blocks offhand item use without spending the totem");
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
-    movement.update();
-    require(!movement.state().paragliding(), "Stowing the handheld glider did not close it");
+    SharedStamina.tick(player);
+    require(!GliderFlight.isOpen(player), "Stowing the handheld glider did not close it");
     require(
         player.gameMode.useItem(player, level, totem, InteractionHand.OFF_HAND).consumesAction(),
         "Native midair torrent totem use was rejected after stowing the glider");
@@ -391,13 +393,16 @@ public final class GroupThreeArcheologyRegression {
     player.setItemInHand(InteractionHand.MAIN_HAND, glider);
     // Controlled controller inputs establish redeployment, not a measured flight trajectory.
     player.setPos(player.getX(), player.getY() + 2.0, player.getZ());
-    movement.update();
-    require(!movement.state().paragliding(), "Glider opened before the upward sample ended");
+    SharedStamina.tick(player);
+    require(!GliderFlight.isOpen(player), "Glider opened before the upward sample ended");
     player.setPos(player.getX(), player.getY() - 2.0, player.getZ());
-    movement.update();
+    player.fallDistance = 2;
+    player.setDeltaMovement(0, -0.5, 0);
+    double beforeGlide = stamina.stamina();
+    SharedStamina.tick(player);
     require(
-        movement.state().paragliding() && movement.staminaDelta() < 0,
-        "Native gliding did not resume on descent after the torrent dash");
+        GliderFlight.isOpen(player) && stamina.stamina() < beforeGlide,
+        "Owned gliding did not resume on descent after the torrent dash");
     player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
     player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
     ItemStack elytra = new ItemStack(Items.ELYTRA);
@@ -426,6 +431,11 @@ public final class GroupThreeArcheologyRegression {
     result.addProperty("legacy_soaring_winds_elytra_keeps_enchantment_without_flight", true);
     result.addProperty("trajectory_and_client_controls_pending", true);
     return result;
+  }
+
+  private static ItemStack forged(String metal) {
+    var id = ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "forged_" + metal);
+    return new ItemStack(BuiltInRegistries.ITEM.getOptional(id).orElseThrow());
   }
 
   private static ItemStack stack(String path) {

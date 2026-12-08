@@ -77,7 +77,10 @@
     "DramaticDoorsChippedRecipesMixin",
     "EnchantingTableLockMixin",
     "EnchantingTableMenuLockMixin",
-    "VillageStartingLandingMixin"
+    "VillageStartingLandingMixin",
+    "ParagliderChunkMigrationMixin",
+    "ParagliderItemMigrationMixin",
+    "ParagliderPlayerMigrationMixin"
   ],
   "client": ["WorldCreationIslandMixin", "GeckoLibAnimationFileMixin"],
   "injectors": {

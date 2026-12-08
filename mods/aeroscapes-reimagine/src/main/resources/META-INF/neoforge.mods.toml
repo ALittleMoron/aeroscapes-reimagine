@@ -7,6 +7,7 @@ modId = "aeroscapes_reimagine"
 version = "0.1.0"
 displayName = "Aeroscapes Reimagine"
 description = "Owned island generation, natural spawning and adapted native structures."
+enumExtensions = "META-INF/enumextensions.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.mixins.json"

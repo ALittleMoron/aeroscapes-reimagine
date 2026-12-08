@@ -1,0 +1,9 @@
+{
+  "parent": "aeroscapes_reimagine:item/glider_folded",
+  "textures": {
+    "canvas": "aeroscapes_reimagine:item/glider/canvas",
+    "binding": "minecraft:block/brown_wool",
+    "frame": "minecraft:block/stripped_oak_log",
+    "particle": "#canvas"
+  }
+}

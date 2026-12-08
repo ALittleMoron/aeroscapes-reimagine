@@ -10802,45 +10802,6 @@
     "dependency_note": "Exact0.14.0 beta requires PandaLib>=0.6.0 and Minecraft1.21.1. Owned adapter supplies TreeChop bounded log/leaf set, native animated fall and saved pending drops; Sable mass felling disabled."
   },
   {
-    "slug": "paragliders",
-    "name": "Paragliders",
-    "project_id": "curseforge:289240",
-    "version_id": "7795089",
-    "version": "21.1.5",
-    "filename": "Paraglider-neoforge-21.1.5.jar",
-    "sha512": "b2d986b5eb21b12ad59b0b4ac3f4ac00457562031064eada7870c023f22ba06b57712d67a0a11e4914ad4ebba51860ee37060b8b20baee1efa16738f97802434",
-    "sha1": "39043f24e897fade07a138bb8d60bfe08d8103b1",
-    "file_size": 658184,
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21.1"
-    ],
-    "license": {
-      "id": "GPL-3.0-only",
-      "name": "GNU General Public License v3.0 only",
-      "url": "https://github.com/Tictim/Paraglider/blob/53dc49464be242f5396c587ebfa20e16d21d10b8/LICENSE"
-    },
-    "source_url": "https://github.com/Tictim/Paraglider",
-    "dependencies": [],
-    "status": "included",
-    "origin": "Owner-selected travel equipment for 0.3.1",
-    "source": {
-      "type": "curseforge",
-      "project_id": 289240,
-      "file_id": 7795089,
-      "url": "https://edge.forgecdn.net/files/7795/089/Paraglider-neoforge-21.1.5.jar"
-    },
-    "artifact_audit": {
-      "source_revision": "53dc49464be242f5396c587ebfa20e16d21d10b8",
-      "source_comparison": "Exact distributed artifact descriptor, registered content, configuration, controls and movement logic compared with version-matching author source and Vineflower decompilation; graphical behavior remains owner acceptance."
-    }
-  },
-  {
     "slug": "particle-core",
     "name": "Particle Core",
     "project_id": "RSeLon5O",

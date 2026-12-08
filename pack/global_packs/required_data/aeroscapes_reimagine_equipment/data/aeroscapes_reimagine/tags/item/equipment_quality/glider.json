@@ -1,6 +1,8 @@
 {
+  "replace": false,
   "values": [
-    "paraglider:paraglider",
-    "paraglider:deku_leaf"
+    "aeroscapes_reimagine:basic_glider",
+    "aeroscapes_reimagine:woven_glider",
+    "aeroscapes_reimagine:reinforced_glider"
   ]
 }

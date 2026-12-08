@@ -1,0 +1,10 @@
+{
+  "items": [
+    "aeroscapes_reimagine:basic_glider",
+    "aeroscapes_reimagine:woven_glider",
+    "aeroscapes_reimagine:reinforced_glider"
+  ],
+  "base": [
+    "minecraft:leather"
+  ]
+}

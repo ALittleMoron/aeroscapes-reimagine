@@ -1,12 +1,10 @@
 package dev.aeroscapes.survival;
 
+import dev.aeroscapes.movement.StaminaReserve;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.neoforged.fml.ModList;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.contents.Contents;
 
 final class NutritionStamina {
   static final int CAPACITY_PERCENT = 20;
@@ -25,16 +23,14 @@ final class NutritionStamina {
   private NutritionStamina() {}
 
   static void update(ServerPlayer player, int deficient) {
-    if (!ModList.get().isLoaded("paraglider")) return;
-    var contents = Contents.get();
-    var capacity = player.getAttribute(contents.maxStamina());
+    var capacity = player.getAttribute(StaminaReserve.MAX_STAMINA);
     setModifier(capacity, CAPACITY, deficient >= NutritionDeficits.MOVEMENT_TIER);
     setModifier(
-        player.getAttribute(contents.staminaEfficiency()),
+        player.getAttribute(StaminaReserve.EFFICIENCY),
         EXPENDITURE,
         deficient >= NutritionDeficits.MINING_TIER);
     if (capacity != null) {
-      var stamina = Stamina.get(player);
+      var stamina = StaminaReserve.get(player);
       if (stamina.stamina() > stamina.maxStamina()) stamina.setStamina(stamina.maxStamina());
     }
   }

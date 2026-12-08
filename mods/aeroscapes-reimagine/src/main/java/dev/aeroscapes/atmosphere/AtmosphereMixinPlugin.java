@@ -235,6 +235,10 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("MeleeRecoveryMixin")) {
       versions = Map.of("pmmo", "2.10.47", "puffish_skills", "0.19.2", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("GliderGeyserLiftMixin")) {
+      versions = Map.of("rocks", "1.8.0", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("GliderSteeringReforgeMixin")) {
+      versions = Map.of("neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.reforge.")) {
       var pins =
           new java.util.HashMap<>(Map.of("tieredneo", "1.2.0+1.21.1", "neoforge", "21.1.248"));
@@ -277,7 +281,6 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       if (mixinClassName.contains("BuilderChipped")) pins.put("chipped", "4.0.2");
       if (mixinClassName.contains("DivinationRodReforge")) pins.put("theurgy", "1.79.0");
       if (mixinClassName.contains("CuttingBoard")) pins.put("farmersdelight", "1.2.11a");
-      if (mixinClassName.contains("Glider")) pins.put("paraglider", "21.1.5");
       if (mixinClassName.contains(".Tide")) pins.put("tide", "2.1.1");
       versions = pins;
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.Compass")) {

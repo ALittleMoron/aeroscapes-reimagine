@@ -16,7 +16,6 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3d;
-import tictim.paraglider.api.stamina.Stamina;
 
 public final class StaminaShipTravel {
   private static final int ROPE_HEARTBEAT_TIMEOUT = 20;
@@ -130,7 +129,7 @@ public final class StaminaShipTravel {
   }
 
   private static boolean exhaustedInAir(ServerPlayer player) {
-    return !player.isCreative() && !player.onGround() && Stamina.get(player).isDepleted();
+    return !player.isCreative() && !player.onGround() && StaminaReserve.get(player).isDepleted();
   }
 
   private static boolean validZipline(ServerPlayer player, UUID ropeId) {

@@ -1,0 +1,12 @@
+{
+  "item.aeroscapes_reimagine.basic_glider": "Простой параплан",
+  "item.aeroscapes_reimagine.woven_glider": "Тканый параплан",
+  "item.aeroscapes_reimagine.reinforced_glider": "Усиленный параплан",
+  "item.aeroscapes_reimagine.woven_glider_canopy": "Сшитое крыло параплана",
+  "item.aeroscapes_reimagine.reinforced_glider_canopy": "Усиленное крыло параплана",
+  "aeroscapes_reimagine.glider.hint.deploy": "Держите в основной руке, чтобы раскрыть параплан при падении.",
+  "aeroscapes_reimagine.glider.hint.toggle": "%s: сложить или снова раскрыть параплан.",
+  "aeroscapes_reimagine.glider.hint.draft_basic": "Восходящие потоки замедляют падение, но не поднимают этот параплан.",
+  "aeroscapes_reimagine.glider.hint.draft_lift": "Огонь, горящие костры и активные гейзеры поднимают раскрытый параплан.",
+  "aeroscapes_reimagine.glider.hint.exhaustion": "Без выносливости параплан раскрывается лишь ненадолго между падениями."
+}

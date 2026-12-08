@@ -38,7 +38,6 @@ public final class SkyLifeContractTest {
     birds();
     whaleFall();
     journal(root);
-    geyser(root);
     auroraOwnership(root);
     System.out.println("Sky life contracts passed");
   }
@@ -313,22 +312,6 @@ public final class SkyLifeContractTest {
         }
       }
     }
-  }
-
-  private static void geyser(Path root) throws IOException {
-    JsonObject source =
-        read(
-            root.resolve(
-                "mods/aeroscapes-reimagine/src/main/resources/data/aeroscapes_reimagine/paraglider/wind_sources/geyser.json"));
-    require(
-        source
-            .getAsJsonObject("conditions")
-            .getAsJsonObject("properties")
-            .get("active")
-            .getAsString()
-            .equals("true"),
-        "Geyser lift only while the geyser is active");
-    require(source.get("height").getAsInt() < 10, "Geyser lift is shorter than a campfire's");
   }
 
   /**

@@ -3,6 +3,7 @@ package dev.aeroscapes.movement;
 import com.yori3o.yo_hooks.common.compat.sable.SableCompat;
 import com.yori3o.yo_hooks.common.entity.HookEntity;
 import com.yori3o.yo_hooks.common.util.interfaces.PlayerWithHookData;
+import dev.aeroscapes.movement.glider.GliderFlight;
 import java.util.Map;
 import java.util.UUID;
 import java.util.WeakHashMap;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
-import tictim.paraglider.api.movement.Movement;
 
 /** A temporary locomotion overlay; native action handlers and item state remain authoritative. */
 public final class HookHangingPose {
@@ -139,7 +139,7 @@ public final class HookHangingPose {
   }
 
   private static boolean nativeAction(AbstractClientPlayer player, InteractionHand hookHand) {
-    if (Movement.get(player).state().paragliding()) return true;
+    if (GliderFlight.isOpen(player)) return true;
     if (player.swinging && player.swingingArm == hookHand) return true;
     if (player.isUsingItem()
         && (player.getUsedItemHand() == hookHand

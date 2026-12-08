@@ -23,10 +23,6 @@ public final class MovementMixinPlugin implements IMixinConfigPlugin {
       versions.put("sable", "2.0.6");
     }
     if (mixinClassName.contains(".HookReforge")) versions.put("tieredneo", "1.2.0+1.21.1");
-    else versions.put("paraglider", "21.1.5");
-    if (mixinClassName.contains("ForeignConfiguration")
-        || mixinClassName.endsWith("CatnipConfigurationAccess"))
-      versions.put("ponder", "1.0.82+mc1.21.1");
     if (mixinClassName.endsWith("HookItemCaptureMixin")
         || mixinClassName.endsWith("HookItemOwnerMixin")
         || mixinClassName.endsWith("HookRenderOrderMixin")

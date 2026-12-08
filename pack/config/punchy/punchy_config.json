@@ -16,8 +16,14 @@
     "minecraft:cake",
     "minecraft:white_candle",
     "minecraft:light_gray_candle",
-    "paraglider:paraglider",
-    "paraglider:deku_leaf",
+    "aeroscapes_reimagine:basic_glider",
+    "aeroscapes_reimagine:woven_glider",
+    "aeroscapes_reimagine:reinforced_glider",
     "supplementaries:slingshot"
-  ]
+  ],
+  "blacklistApplyDualHanded": {
+    "aeroscapes_reimagine:basic_glider": true,
+    "aeroscapes_reimagine:woven_glider": true,
+    "aeroscapes_reimagine:reinforced_glider": true
+  }
 }

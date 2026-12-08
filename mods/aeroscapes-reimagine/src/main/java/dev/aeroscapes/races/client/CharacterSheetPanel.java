@@ -2,6 +2,7 @@ package dev.aeroscapes.races.client;
 
 import static dev.aeroscapes.races.client.RaceVisuals.text;
 
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.client.InventorySkillsPanel;
 import dev.aeroscapes.progression.client.ScrollViewport;
@@ -32,8 +33,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.neoforged.fml.ModList;
-import tictim.paraglider.api.stamina.Stamina;
 
 final class CharacterSheetPanel extends AbstractWidget {
   private static final int GOLD = 0xffe9c084;
@@ -303,8 +302,7 @@ final class CharacterSheetPanel extends AbstractWidget {
                     100
                         * player.getAttributeValue(Attributes.MOVEMENT_SPEED)
                         / player.getAttributeBaseValue(Attributes.MOVEMENT_SPEED));
-    var stamina =
-        player != null && ModList.get().isLoaded("paraglider") ? Stamina.get(player) : null;
+    var stamina = player == null ? null : StaminaReserve.get(player);
     long staminaMax = stamina == null ? stats.stamina() : Math.round(stamina.maxStamina());
     double reach = player == null ? stats.blockReach() : player.blockInteractionRange();
     var number =

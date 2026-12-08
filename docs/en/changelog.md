@@ -4,6 +4,17 @@ description: Version history.
 status: available
 ---
 
+## 1.4.0
+
+- Craft a basic glider and upgrade it twice. Better gliders travel farther and descend more slowly. Upgrades preserve name, dye and reforge.
+- Glide with the same stamina reserve used for running, swimming, climbing and hanging. Brew elixirs to refill it or carry a temporary reserve.
+- Fold and reopen a glider with Use. At zero stamina, short emergency openings alternate with longer falls. Land with an open glider to avoid fall damage.
+- Ride an updraft above fire, a lit campfire or an active geyser with a woven or reinforced glider. A basic glider slows its descent in the current.
+- Existing gliders become woven gliders, and old elixirs keep their effects. Spirit Orbs and deity statues are retired. Survival progress and earned permanent bonuses carry over. Back up the world before updating. To roll back, restore the backup with the matching previous pack.
+- Hold the control bar with both hands in flight. Look up to see the three-dimensional canopy. The inventory keeps a flat icon for each tier.
+- Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
+- The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
+
 ## 1.3.0
 
 - See fuller plants and small flowers, clover and stones on natural surfaces.

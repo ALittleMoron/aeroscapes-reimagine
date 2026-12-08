@@ -12,6 +12,8 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import dev.aeroscapes.movement.SharedStamina;
+import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.survival.NutritionDeficits;
 import dev.aeroscapes.survival.StoneCups;
 import java.io.IOException;
@@ -76,12 +78,6 @@ import sfiomn.legendarysurvivaloverhaul.api.thirst.ThirstUtil;
 import sfiomn.legendarysurvivaloverhaul.common.attachments.thirst.ThirstAttachment;
 import sfiomn.legendarysurvivaloverhaul.config.Config;
 import sfiomn.legendarysurvivaloverhaul.util.AttachmentUtil;
-import tictim.paraglider.api.movement.Movement;
-import tictim.paraglider.api.movement.ParagliderPlayerStates;
-import tictim.paraglider.api.stamina.Stamina;
-import tictim.paraglider.api.stamina.StaminaEfficiencyLogic;
-import tictim.paraglider.contents.Contents;
-import tictim.paraglider.impl.movement.ServerPlayerMovement;
 
 /** Native server-player nutrition, drinking, recipe and persistence boundaries. */
 public final class SurvivalRegression {
@@ -835,7 +831,7 @@ public final class SurvivalRegression {
     sword.forEachModifier(
         EquipmentSlot.MAINHAND,
         (attribute, modifier) -> player.getAttribute(attribute).addTransientModifier(modifier));
-    ((ServerPlayerMovement) Movement.get(player)).update();
+    SharedStamina.tick(player);
     var normal = NutritionAttributes.of(player);
     require(normal.attack() >= 8, "Native weapon modifiers did not equip");
 
@@ -882,7 +878,7 @@ public final class SurvivalRegression {
     verifyNutrientPenalties(session, normal, 1, "The first requirement immediately below ten");
     proteins.setValue(0);
     verifyNutrientPenalties(session, normal, 2, "Two deficiencies still only reduce attack damage");
-    var stamina = Stamina.get(player);
+    var stamina = StaminaReserve.get(player);
     stamina.setStamina(stamina.maxStamina());
     stamina.setExtraStamina(120);
     vegetables.setValue(0);
@@ -1056,12 +1052,10 @@ public final class SurvivalRegression {
   }
 
   private static void verifySprintCost(ServerPlayer player, double efficiency, String scenario) {
-    var movement = (ServerPlayerMovement) Movement.get(player);
-    var stamina = Stamina.get(player);
+    var stamina = StaminaReserve.get(player);
     double reserve = stamina.stamina();
     double extraReserve = stamina.extraStamina();
     boolean depleted = stamina.isDepleted();
-    int recoveryDelay = movement.recoveryDelay();
     boolean grounded = player.onGround();
     boolean sprinting = player.isSprinting();
     try {
@@ -1072,25 +1066,18 @@ public final class SurvivalRegression {
       stamina.setDepleted(false);
       player.setOnGround(true);
       player.setSprinting(true);
-      movement.update();
-      double expected = StaminaEfficiencyLogic.applyEfficiency(-5, efficiency);
+      SharedStamina.tick(player);
+      double expected = efficiency < 0 ? -5 * (1 - efficiency) : -5 / (1 + efficiency);
       require(
-          movement.state().is(ParagliderPlayerStates.RUNNING)
-              && near(movement.staminaDelta(), expected)
-              && near(stamina.stamina() - probeReserve, expected),
+          near(stamina.stamina() - probeReserve, expected),
           scenario
-              + " sprint stamina cost: state="
-              + movement.state().id()
-              + ", predicted="
-              + movement.staminaDelta()
-              + ", actual="
+              + " sprint stamina cost: actual="
               + (stamina.stamina() - probeReserve)
               + ", expected="
               + expected);
     } finally {
       player.setSprinting(sprinting);
       player.setOnGround(grounded);
-      movement.setRecoveryDelay(recoveryDelay);
       stamina.setDepleted(depleted);
       stamina.setExtraStamina(extraReserve);
       stamina.setStamina(reserve);
@@ -1124,18 +1111,16 @@ public final class SurvivalRegression {
       double staminaCapacity,
       double sprintEfficiency) {
     static NutritionAttributes of(ServerPlayer player) {
-      var gliding = Contents.get();
-      // Paragliders sums both modifiers' offsets from the neutral attribute value of one.
       double efficiency =
-          player.getAttributeValue(gliding.staminaEfficiency())
-              + player.getAttributeValue(gliding.runningStaminaEfficiency())
+          player.getAttributeValue(StaminaReserve.EFFICIENCY)
+              + player.getAttributeValue(StaminaReserve.RUNNING_EFFICIENCY)
               - 2;
       return new NutritionAttributes(
           player.getAttributeValue(Attributes.ATTACK_DAMAGE),
           player.getAttributeValue(Attributes.MOVEMENT_SPEED),
           player.getAttributeValue(Attributes.BLOCK_BREAK_SPEED),
           player.getDigSpeed(Blocks.STONE.defaultBlockState(), player.blockPosition()),
-          Stamina.get(player).maxStamina(),
+          StaminaReserve.get(player).maxStamina(),
           efficiency);
     }
   }

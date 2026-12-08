@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "enum": "net/minecraft/client/model/HumanoidModel$ArmPose",
+      "name": "AEROSCAPES_REIMAGINE_GLIDER",
+      "constructor": "(ZLnet/neoforged/neoforge/client/IArmPoseTransformer;)V",
+      "parameters": {
+        "class": "dev/aeroscapes/movement/glider/GliderPresentation",
+        "field": "ARMS"
+      }
+    }
+  ]
+}
