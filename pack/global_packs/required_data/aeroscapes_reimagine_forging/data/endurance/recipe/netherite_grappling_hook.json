@@ -3,13 +3,13 @@
     "item": "minecraft:netherite_upgrade_smithing_template"
   },
   "base": {
-    "item": "yo_hooks:diamond_hook_head"
+    "item": "endurance:diamond_grappling_hook"
   },
   "addition": {
     "item": "aeroscapes_reimagine:forged_netherite"
   },
   "result": {
-    "id": "yo_hooks:netherite_hook_head",
+    "id": "endurance:netherite_grappling_hook",
     "count": 1
   },
   "type": "minecraft:smithing_transform"

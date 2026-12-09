@@ -80,6 +80,7 @@
     "ArmoryArmorLayerMixin",
     "ArmoryEmfMixin",
     "RaceInventoryPreviewMixin",
+    "MidnightLibLookAndFeelMixin",
     "PuzzleLoadingOverlayMixin",
     "RodCaptureTraceMixin",
     "RodLineTraceMixin",

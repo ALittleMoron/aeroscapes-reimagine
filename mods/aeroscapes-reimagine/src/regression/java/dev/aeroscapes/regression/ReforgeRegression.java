@@ -11,6 +11,8 @@ import dev.aeroscapes.equipment.combat.RangedReforges;
 import dev.aeroscapes.magic.PreparedAbilities;
 import dev.aeroscapes.magic.SpellKnowledge;
 import dev.aeroscapes.progression.ProgressionBridge;
+import io.github.alittlemorecraft.endurance.hook.HookItem;
+import io.github.alittlemorecraft.endurance.hook.Hooks;
 import io.redspace.ironsspellbooks.api.magic.MagicData;
 import io.redspace.ironsspellbooks.api.magic.MagicHelper;
 import io.redspace.ironsspellbooks.api.magic.SpellSelectionManager;
@@ -38,6 +40,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -185,10 +188,6 @@ final class ReforgeRegression {
             "irons_spellbooks:graybeard_staff",
             "irons_spellbooks:iron_spell_book",
             "irons_spellbooks:mana_ring",
-            "yo_hooks:copper_grappling_hook",
-            "aeroscapes_reimagine:basic_glider",
-            "aeroscapes_reimagine:woven_glider",
-            "aeroscapes_reimagine:reinforced_glider",
             "minecraft:brush",
             "betterarcheology:iron_brush",
             "naturalist:capture_net",
@@ -259,6 +258,7 @@ final class ReforgeRegression {
       require(looseArrow(player, fineBow) > normalCharge, "Fine bow charges faster");
       require(looseArrow(player, poorBow) < normalCharge, "Poor bow charges slower");
 
+      verifyTravelEquipment(level, player);
       verifyCollector(player);
       verifyAutoloader(player);
       verifyWeaponSpell(player, "spellbreaker", SpellRegistry.COUNTERSPELL_SPELL.get(), 1);
@@ -283,6 +283,111 @@ final class ReforgeRegression {
       verifyPaidCasting(player);
       verifyEngineering(player);
     }
+  }
+
+  private static void verifyTravelEquipment(ServerLevel level, ServerPlayer player) {
+    var hookMaterials =
+        java.util.Map.of(
+            "copper", Items.COPPER_INGOT,
+            "iron", Items.IRON_INGOT,
+            "gold", Items.GOLD_INGOT,
+            "diamond", Items.DIAMOND,
+            "netherite", Items.NETHERITE_INGOT);
+    hookMaterials.forEach(
+        (material, catalyst) -> {
+          var hook = registered("endurance:" + material + "_grappling_hook");
+          verifyPool(hook, 2);
+          require(
+              TieredNeoAPI.getReforgeBaseItems(hook).contains(catalyst),
+              material + " hook retains its reforge material");
+        });
+    for (String tier : List.of("basic", "woven", "reinforced")) {
+      var glider = registered("endurance:" + tier + "_glider");
+      verifyPool(glider, 2);
+      require(
+          TieredNeoAPI.getReforgeBaseItems(glider).contains(Items.LEATHER),
+          tier + " glider retains its reforge material");
+      paidReforge(player, glider.getDefaultInstance());
+    }
+
+    var hook = (HookItem) registered("endurance:iron_grappling_hook");
+    var ordinary = hook.getDefaultInstance();
+    var legendary = ranked(hook, "hook_legendary_stabilizer_with_first_catch");
+    var reachKey =
+        ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.parse("endurance:long_reach"));
+    var reach = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(reachKey);
+    var name = Component.literal("Travel fixture");
+    for (var stack : List.of(ordinary, legendary)) {
+      stack.enchant(reach, 2);
+      stack.set(DataComponents.CUSTOM_NAME, name);
+    }
+    require(
+        hook.range(ordinary, level) == 19 && hook.range(legendary, level) == 23,
+        "Long Reach II stacks with the legendary hook range");
+    require(
+        Math.abs(hook.reelSpeed(legendary, level) - hook.reelSpeed(ordinary, level) * 1.30F)
+            < 0.00001F,
+        "Legendary hook winds thirty percent faster");
+
+    var origin = BlockPos.containing(player.getEyePosition());
+    var anchor = origin.south();
+    var previousOrigin = level.getBlockState(origin);
+    var previousAnchor = level.getBlockState(anchor);
+    float previousHunger = player.getFoodData().getExhaustionLevel();
+    var previousStack = player.getOffhandItem();
+    float previousYaw = player.getYRot();
+    float previousPitch = player.getXRot();
+    try {
+      level.setBlockAndUpdate(origin, Blocks.AIR.defaultBlockState());
+      level.setBlockAndUpdate(anchor, Blocks.STONE.defaultBlockState());
+      player.setYRot(0);
+      player.setXRot(0);
+      for (var stack : List.of(ordinary, legendary)) {
+        player.getFoodData().setExhaustion(0);
+        player.setItemInHand(InteractionHand.OFF_HAND, stack);
+        hook.use(level, player, InteractionHand.OFF_HAND);
+        float expectedHunger = 1.1F / 1.5F * (stack == legendary ? 0.75F : 1.0F);
+        require(
+            Math.abs(player.getFoodData().getExhaustionLevel() - expectedHunger) < 0.0001F,
+            "Actual offhand cast spends the hook's reforged food cost");
+        player.getRandom().setSeed(2);
+        for (int tick = 0; tick < 4 && !Hooks.anchored(player); tick++) Hooks.tick(player);
+        require(Hooks.anchored(player), "Endurance hook attaches to the fixture block");
+        require(
+            stack.getDamageValue() == (stack == legendary ? 0 : 1),
+            "Legendary wear saving applies on the actual attachment");
+        Hooks.release(player);
+      }
+    } finally {
+      Hooks.release(player);
+      level.setBlockAndUpdate(origin, previousOrigin);
+      level.setBlockAndUpdate(anchor, previousAnchor);
+      player.setYRot(previousYaw);
+      player.setXRot(previousPitch);
+      player.setItemInHand(InteractionHand.OFF_HAND, previousStack);
+      player.getFoodData().setExhaustion(previousHunger);
+    }
+
+    var damagedAttempt = new ReforgeMenu(1, player.getInventory(), ContainerLevelAccess.NULL);
+    damagedAttempt.getSlot(0).set(new ItemStack(Items.IRON_INGOT, 2));
+    damagedAttempt.getSlot(1).set(ordinary);
+    damagedAttempt.getSlot(2).set(new ItemStack(Items.LAPIS_LAZULI, 2));
+    damagedAttempt.reforge();
+    require(
+        TieredNeoAPI.getTierId(ordinary) == null
+            && damagedAttempt.getSlot(0).getItem().getCount() == 2
+            && damagedAttempt.getSlot(2).getItem().getCount() == 2,
+        "TieredNeo rejects damaged hooks without taking the ingredients");
+    require(
+        hook.isValidRepairItem(ordinary, new ItemStack(Items.IRON_INGOT)),
+        "The iron hook retains its repair ingredient");
+    ordinary.setDamageValue(0);
+    paidReforge(player, ordinary);
+    require(
+        ordinary.getDamageValue() == 0
+            && ordinary.getEnchantmentLevel(reach) == 2
+            && name.equals(ordinary.get(DataComponents.CUSTOM_NAME)),
+        "Paid Endurance hook reforging keeps enchantments and custom name");
   }
 
   private static void verifyEngineering(ServerPlayer player) {

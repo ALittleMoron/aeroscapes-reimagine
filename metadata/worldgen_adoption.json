@@ -1804,8 +1804,8 @@
     },
     {
       "output": "data/minecraft/tags/item/dyeable.json",
-      "sha256": "2bff1b6becaa572865607ca906c90326cf6b88b78a550a3c6e4e8495ddf8b4aa",
-      "reason": "Permit vanilla dye crafting for the three owned glider tiers."
+      "sha256": "88fd1fa6fcc524bc03b01e8fa8aea5b18a2c2051645740983e984d26937b1c86",
+      "reason": "Permit vanilla dye crafting for the three Endurance glider tiers."
     }
   ]
 }

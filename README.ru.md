@@ -46,6 +46,6 @@ Reimagine вырос в самостоятельный проект на осн�
 
 [Документация](https://alittlemore-craft.github.io/docs/ru/) · [Галерея](https://alittlemore-craft.github.io/docs/ru/gallery/) · [История изменений](https://alittlemore-craft.github.io/docs/ru/changelog/) · [Предложить идею](https://alittlemore-craft.github.io/docs/ru/suggestions/) · [Руководство разработчика](CONTRIBUTING.md)
 
-[Сообщить об ошибке или предложить улучшение](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Доска проекта](https://github.com/users/ALittleMoron/projects/3)
+[Сообщить об ошибке или предложить улучшение](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Доска проекта](https://github.com/orgs/alittlemore-craft/projects/2)
 
 Автор определяет направление проекта и принимает изменения. ИИ помогает проверять идеи, исследовать вопросы Minecraft-моддинга и проводить ревью кода и сборки. [ИИ и авторство](https://alittlemore-craft.github.io/docs/ru/ai-manifesto/)

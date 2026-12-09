@@ -10,18 +10,14 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class StaminaZiplineNetwork {
   private StaminaZiplineNetwork() {}
 
-  @SubscribeEvent
   public static void register(RegisterPayloadHandlersEvent event) {
     if (!ModList.get().isLoaded("simulated")) return;
     var registrar = event.registrar("1").optional();
@@ -31,14 +27,12 @@ public final class StaminaZiplineNetwork {
         DropHandle.TYPE, DropHandle.CODEC, (cue, context) -> Client.dropHandle(cue.position()));
   }
 
-  @SubscribeEvent
   public static void loggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) {
       SharedStamina.clear(player);
     }
   }
 
-  @SubscribeEvent
   public static void cloned(PlayerEvent.Clone event) {
     if (event.getOriginal() instanceof ServerPlayer player) {
       SharedStamina.clear(player);

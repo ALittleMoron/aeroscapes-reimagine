@@ -14763,12 +14763,13 @@
         "dependency_type": "required"
       }
     ],
-    "status": "included",
+    "status": "excluded",
     "origin": "Owner-selected travel equipment for 0.3.1",
     "artifact_audit": {
       "source_revision": "4794df07f2d5a9f2a389999300051fb2c5c33683",
       "source_comparison": "Exact distributed artifact descriptor, registered content, configuration, controls and movement logic compared with version-matching author source and Vineflower decompilation; graphical behavior remains owner acceptance."
-    }
+    },
+    "change_reason": "Endurance replaces this mod in Aeroscapes Reimagine 1.4.1. The historical pin documents the original hook behavior and credited assets."
   },
   {
     "slug": "yungs-api",
@@ -15404,5 +15405,39 @@
     },
     "sha1": "c824dcb0abb5cf6ad2b01d1b677dc18e83593d40",
     "file_size": 16014652
+  },
+  {
+    "slug": "endurance",
+    "name": "A Little More: Endurance",
+    "project_id": "curseforge:1863088",
+    "version_id": "10163889",
+    "version": "0.1.1",
+    "filename": "endurance-neoforge-1.21.1-0.1.1.jar",
+    "sha512": "9f6aee0a0a99f0fee1919c19d2d161376f8093e823d6b43d2b24c187dfa66288e063b17a651885b24e1cacf8be41c91c0749a1f80425ebc71abade7dac705b73",
+    "sha1": "cece8feaa66f01fa0d17d92e9860a9fbda370346",
+    "file_size": 308296,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "GPL-3.0-or-later",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://github.com/alittlemore-craft/endurance/blob/v0.1.1/LICENSE"
+    },
+    "source_url": "https://github.com/alittlemore-craft/endurance/tree/v0.1.1",
+    "dependencies": [],
+    "status": "included",
+    "origin": "Standalone Endurance release on GitHub",
+    "distribution": "download",
+    "source": {
+      "type": "github",
+      "url": "https://github.com/alittlemore-craft/endurance/releases/download/v0.1.1/endurance-neoforge-1.21.1-0.1.1.jar"
+    }
   }
 ]

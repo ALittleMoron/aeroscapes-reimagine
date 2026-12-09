@@ -102,11 +102,11 @@ public final class WorkshopEquipmentMaterials {
           "tide:golden_fishing_rod",
           "tide:iron_fishing_rod",
           "tide:netherite_fishing_rod",
-          "yo_hooks:copper_grappling_hook",
-          "yo_hooks:diamond_grappling_hook",
-          "yo_hooks:gold_grappling_hook",
-          "yo_hooks:iron_grappling_hook",
-          "yo_hooks:netherite_grappling_hook");
+          "endurance:copper_grappling_hook",
+          "endurance:diamond_grappling_hook",
+          "endurance:gold_grappling_hook",
+          "endurance:iron_grappling_hook",
+          "endurance:netherite_grappling_hook");
 
   private WorkshopEquipmentMaterials() {}
 
@@ -156,7 +156,7 @@ public final class WorkshopEquipmentMaterials {
           "irons_spellbooks:spellbreaker",
           "irons_spellbooks:twilight_gale" ->
           "manufacture_diamond_arms";
-      case "yo_hooks:diamond_grappling_hook" -> "manufacture_diamond_tools";
+      case "endurance:diamond_grappling_hook" -> "manufacture_diamond_tools";
       case "crittersandcompanions:gold_dragonfly_armor",
           "crittersandcompanions:iron_dragonfly_armor",
           "farmersdelight:skillet",
@@ -205,8 +205,8 @@ public final class WorkshopEquipmentMaterials {
           "theurgy:divination_rod_t2",
           "tide:golden_fishing_rod",
           "tide:iron_fishing_rod",
-          "yo_hooks:gold_grappling_hook",
-          "yo_hooks:iron_grappling_hook" ->
+          "endurance:gold_grappling_hook",
+          "endurance:iron_grappling_hook" ->
           "manufacture_iron_tools";
       case "create:netherite_backtank",
           "create:netherite_diving_boots",
@@ -228,7 +228,7 @@ public final class WorkshopEquipmentMaterials {
           "quark:flamerang",
           "theurgy:divination_rod_t4",
           "tide:netherite_fishing_rod",
-          "yo_hooks:netherite_grappling_hook" ->
+          "endurance:netherite_grappling_hook" ->
           "manufacture_netherite_tools";
       case "irons_spellbooks:cursed_doll_spell_book" -> "manufacture_steel_arms";
       case "create:extendo_grip", "createbigcannons:cannon_welder", "fluidlogistics:hand_pointer" ->

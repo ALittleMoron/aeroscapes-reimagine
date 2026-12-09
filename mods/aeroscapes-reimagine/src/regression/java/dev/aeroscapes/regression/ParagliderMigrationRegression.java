@@ -60,9 +60,9 @@ final class ParagliderMigrationRegression {
   private static final String TALENT_PLAYER_NAME = "MigratingTalents";
   private static final String ATTACHMENTS = "neoforge:attachments";
   private static final String LEGACY_RESERVE = "paraglider:botw_stamina";
-  private static final String OWNED_RESERVE = "aeroscapes_reimagine:stamina_reserve";
+  private static final String OWNED_RESERVE = "endurance:stamina_reserve";
   private static final String LEGACY_VESSELS = "paraglider:vessel_container";
-  private static final String OWNED_GLIDER = "aeroscapes_reimagine:woven_glider";
+  private static final String OWNED_GLIDER = "endurance:woven_glider";
   private static final String PROFILE = "glider_fine_with_steady_turn";
   private static final int DYE = 0x398ECB;
   private static final int CREDIT = 7;
@@ -237,8 +237,7 @@ final class ParagliderMigrationRegression {
     player.load(saved);
     verifyGlider(player.getInventory().getItem(0), OWNED_GLIDER);
     require(player.getInventory().getItem(1).isEmpty(), "Carried Spirit Orbs retired");
-    verifyStack(
-        player.getEnderChestInventory().getItem(0), "aeroscapes_reimagine:enduring_elixir_1", 1);
+    verifyStack(player.getEnderChestInventory().getItem(0), "endurance:enduring_elixir_1", 1);
     require(player.getMaxHealth() == 26 && player.getHealth() == 25, "Permanent health survived");
     require(SurvivalProgression.legacyCredit(player) == CREDIT, "Existing credit changed");
     var persisted = savePlayer(player);
@@ -250,8 +249,7 @@ final class ParagliderMigrationRegression {
     require(
         !attachments.contains(LEGACY_RESERVE) && !attachments.contains(LEGACY_VESSELS),
         "Retired native attachments must not be rewritten");
-    var capacity =
-        BuiltInRegistries.ATTRIBUTE.getHolder(id("aeroscapes_reimagine:max_stamina")).orElseThrow();
+    var capacity = BuiltInRegistries.ATTRIBUTE.getHolder(id("endurance:max_stamina")).orElseThrow();
     require(
         player.getAttributeBaseValue(capacity) == 1400
             && player.getAttributeValue(capacity) == 1420,
@@ -278,8 +276,8 @@ final class ParagliderMigrationRegression {
         "Retired nested orbs cleared their slot");
     verifyGlider(contents.getFirst(), OWNED_GLIDER);
     verifyStack(contents.get(2), "minecraft:diamond", 3);
-    verifyStack(chest.getItem(1), "aeroscapes_reimagine:energizing_elixir_2", 1);
-    verifyStack(chest.getItem(2), "aeroscapes_reimagine:enduring_elixir_3", 1);
+    verifyStack(chest.getItem(1), "endurance:energizing_elixir_2", 1);
+    verifyStack(chest.getItem(2), "endurance:enduring_elixir_3", 1);
     verifyBundleRoundTrip(level, chest.getItem(3));
     require(
         level.getBlockState(STATUE).isAir() && level.getBlockEntity(STATUE) == null,
@@ -315,26 +313,23 @@ final class ParagliderMigrationRegression {
   private static void verifyEfficiency(
       ServerLevel level, CompoundTag persisted, boolean checkExpiry) {
     var effect =
-        BuiltInRegistries.MOB_EFFECT
-            .getHolder(id("aeroscapes_reimagine:stamina_efficiency"))
-            .orElseThrow();
+        BuiltInRegistries.MOB_EFFECT.getHolder(id("endurance:stamina_efficiency")).orElseThrow();
     var efficiency =
-        BuiltInRegistries.ATTRIBUTE
-            .getHolder(id("aeroscapes_reimagine:stamina_efficiency"))
-            .orElseThrow();
+        BuiltInRegistries.ATTRIBUTE.getHolder(id("endurance:stamina_efficiency")).orElseThrow();
     Vec3 position = Vec3.atCenterOf(level.getSharedSpawnPos());
     try (var session =
         TestShipPlayerSession.create(level, PLAYER, PLAYER_NAME, position, persisted)) {
       var player = session.player;
       var active = player.getEffect(effect);
       var attribute = player.getAttribute(efficiency);
-      var oldModifier = id("paraglider:stamina_efficiency");
+      var migratedModifier = id("endurance:stamina_efficiency");
       require(
           active != null && active.getDuration() == 2 && active.getAmplifier() == 1,
           "The active legacy elixir retained its remaining time and potency");
       require(
           attribute != null
-              && attribute.getModifier(oldModifier) != null
+              && attribute.getModifier(migratedModifier) != null
+              && attribute.getModifier(id("paraglider:stamina_efficiency")) == null
               && attribute.getValue() == 2,
           "The active legacy elixir retained its one efficiency modifier");
       if (!checkExpiry) return;
@@ -357,11 +352,11 @@ final class ParagliderMigrationRegression {
       player.tickCount++;
       player.doTick();
       require(
-          !player.hasEffect(effect) && attribute.getModifier(oldModifier) == null,
+          !player.hasEffect(effect) && attribute.getModifier(migratedModifier) == null,
           "Natural expiry did not remove the migrated elixir and modifier: effect="
               + player.getEffect(effect)
               + ", modifier="
-              + attribute.getModifier(oldModifier)
+              + attribute.getModifier(migratedModifier)
               + ", efficiency="
               + attribute.getValue());
     }
@@ -377,9 +372,11 @@ final class ParagliderMigrationRegression {
             "running_stamina_efficiency",
             "swimming_stamina_efficiency")) {
       var registry = BuiltInRegistries.ATTRIBUTE;
-      var owned = registry.getHolder(id("aeroscapes_reimagine:" + path));
+      var owned = registry.getHolder(id("endurance:" + path));
       require(
-          owned.isPresent() && registry.getHolder(id("paraglider:" + path)).equals(owned),
+          owned.isPresent()
+              && registry.getHolder(id("paraglider:" + path)).equals(owned)
+              && registry.getHolder(id("aeroscapes_reimagine:" + path)).equals(owned),
           "Legacy modifiers must resolve to the registered replacement attribute: " + path);
     }
   }
@@ -392,8 +389,7 @@ final class ParagliderMigrationRegression {
 
     var player = newPlayer(level);
     player.load(saved);
-    var capacity =
-        BuiltInRegistries.ATTRIBUTE.getHolder(id("aeroscapes_reimagine:max_stamina")).orElseThrow();
+    var capacity = BuiltInRegistries.ATTRIBUTE.getHolder(id("endurance:max_stamina")).orElseThrow();
     require(player.getMaxHealth() == 20, "Already credited health was counted twice");
     require(
         player.getAttributeBaseValue(capacity) == 1000

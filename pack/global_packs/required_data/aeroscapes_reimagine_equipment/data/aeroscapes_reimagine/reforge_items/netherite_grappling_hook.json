@@ -1,6 +1,6 @@
 {
   "items": [
-    "yo_hooks:netherite_grappling_hook"
+    "endurance:netherite_grappling_hook"
   ],
   "base": [
     "minecraft:netherite_ingot"

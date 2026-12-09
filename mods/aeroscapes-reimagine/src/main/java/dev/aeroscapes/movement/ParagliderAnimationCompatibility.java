@@ -1,6 +1,6 @@
 package dev.aeroscapes.movement;
 
-import dev.aeroscapes.movement.glider.GliderFlight;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -47,7 +47,6 @@ public final class ParagliderAnimationCompatibility {
           }
           try {
             EMFAnimationApi.registerAnimationHook(new ParaglidingPose());
-            EMFAnimationApi.registerAnimationHook(new HookPoseSnapshot.AnimationHook());
           } catch (Exception failure) {
             throw new IllegalStateException(
                 "Cannot register paraglider animation compatibility", failure);

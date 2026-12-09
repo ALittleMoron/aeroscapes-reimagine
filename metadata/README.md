@@ -685,13 +685,12 @@ hooks, the three conditional hook perks and block-only aquatic crates retain
 their provider behavior. Three missing fish records restore the complete native
 52-item aquatic fishing selection without adding a separate ordinary-rod mode.
 
-The companion mod owns the shared stamina reserve, its HUD and character
-sheet data, and three handheld gliders. Existing course and landing
-reforges apply across the three tiers. Loading supported saves converts old
-gliders and drinks to owned items and retires statue blocks and currency.
-[Yori3o’s Grappling Hooks](https://modrinth.com/mod/yori3os-grappling-hooks)
-retains its own motion and ship compatibility while drawing from the
-shared reserve.
+[Endurance](https://github.com/alittlemore-craft/endurance) supplies the shared
+stamina reserve, its HUD, three handheld gliders and the grappling hooks.
+The companion applies the pack's stamina and reforge bonuses and migrates
+supported saves. The pack downloads the immutable GitHub JAR on both sides.
+The CurseForge project and file IDs identify the same verified bytes for
+that channel.
 
 [Legendary Survival Overhaul](https://www.curseforge.com/minecraft/mc-mods/legendary-survival-overhaul)
 supplies thirst and temperature without its health or limb modules. Independently

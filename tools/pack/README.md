@@ -290,6 +290,16 @@ issue. Software rendering is suitable for UI and resource loading checks.
 Measure GPU performance and driver-specific behavior on the affected graphics
 stack.
 
+Use `--suite 1.4.1 --case branded-startup` with the interface resource pack
+selected to check the loading screen and title menu without opening a world.
+The case saves the loading and menu frames in the disposable instance and
+checks that the interface pack remains selected and that the Singleplayer
+button works. On Linux, use the same case with
+`--xvfb-run "$PWD/tools/pack/tests/fixtures/wayland-awt/xvfb-wayland"`
+and `startup.expectHeadlessAwt=true` in the disposable template's
+`fixtures.properties` to test Wayland-specific AWT behavior with an isolated
+Minecraft window.
+
 The 0.18.0 suite checks Sable plot lighting during native ship assembly and
 boarding with ScalableLux installed. Map `sable-lighting.world` to a disposable
 overworld save with the fixture chunks at x=0..2 and z=-1..1 available. The

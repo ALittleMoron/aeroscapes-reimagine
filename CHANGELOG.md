@@ -15,6 +15,14 @@ status: available
 - Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
 - The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
 
+### 1.4.1
+
+- Endurance now supplies stamina, paragliders and grappling hooks. Throw a hook in an arc and let the chain bend around corners on terrain and moving ships. The hook can catch while falling.
+- Craft a handle and combine it with a copper, iron, gold, diamond or netherite head. Existing hooks, heads and hook enchantments migrate to Endurance.
+- Opening a paraglider recalls an unanchored hook.
+- Disable stamina for a singleplayer profile in Endurance's settings, or for a dedicated server in its Endurance config. Hooks and gliders still work.
+- Keep selected resource packs when starting the game on Wayland without X11.
+
 ## 1.3.0
 
 - See fuller plants and small flowers, clover and stones on natural surfaces.

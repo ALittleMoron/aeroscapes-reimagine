@@ -22,8 +22,6 @@ import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.ICancellableEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.LivingFallEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -31,7 +29,6 @@ import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class GliderFlight {
   private static final ResourceLocation GEYSER =
       ResourceLocation.fromNamespaceAndPath("rocks", "geyser");
@@ -103,27 +100,22 @@ public final class GliderFlight {
     return true;
   }
 
-  @SubscribeEvent
   public static void land(LivingFallEvent event) {
     if (event.getEntity() instanceof Player player && isOpen(player)) event.setCanceled(true);
   }
 
-  @SubscribeEvent
   public static void offhandItem(PlayerInteractEvent.RightClickItem event) {
     blockOffhand(event, event);
   }
 
-  @SubscribeEvent
   public static void offhandBlock(PlayerInteractEvent.RightClickBlock event) {
     blockOffhand(event, event);
   }
 
-  @SubscribeEvent
   public static void offhandEntity(PlayerInteractEvent.EntityInteract event) {
     blockOffhand(event, event);
   }
 
-  @SubscribeEvent
   public static void offhandSpecificEntity(PlayerInteractEvent.EntityInteractSpecific event) {
     blockOffhand(event, event);
   }
@@ -133,7 +125,6 @@ public final class GliderFlight {
       cancellable.setCanceled(true);
   }
 
-  @SubscribeEvent
   public static void offhandStartUse(LivingEntityUseItemEvent.Start event) {
     if (event.getEntity() instanceof Player player && isOpen(player)) event.setCanceled(true);
   }
@@ -148,7 +139,6 @@ public final class GliderFlight {
         player, velocity, tier, phase, hasStamina ? updraft(player) : 0, hasStamina);
   }
 
-  @SubscribeEvent
   public static void network(RegisterPayloadHandlersEvent event) {
     event
         .registrar("1")
@@ -162,7 +152,6 @@ public final class GliderFlight {
             });
   }
 
-  @SubscribeEvent
   public static void beginTracking(PlayerEvent.StartTracking event) {
     if (event.getEntity() instanceof ServerPlayer watcher
         && event.getTarget() instanceof ServerPlayer tracked
@@ -173,7 +162,6 @@ public final class GliderFlight {
     }
   }
 
-  @SubscribeEvent
   public static void dimensionChanged(PlayerEvent.PlayerChangedDimensionEvent event) {
     if (event.getEntity() instanceof ServerPlayer server && SERVER.remove(server) != null)
       broadcast(server, Phase.FOLDED);

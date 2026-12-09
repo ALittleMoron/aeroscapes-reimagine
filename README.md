@@ -44,6 +44,6 @@ Reimagine is an independent project that builds on selected data from Isabel’s
 
 [Documentation](https://alittlemore-craft.github.io/docs/en/) · [Gallery](https://alittlemore-craft.github.io/docs/en/gallery/) · [Changelog](https://alittlemore-craft.github.io/docs/en/changelog/) · [Suggestions](https://alittlemore-craft.github.io/docs/en/suggestions/) · [Development guide](CONTRIBUTING.md)
 
-[Report a bug or suggest an improvement](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Project board](https://github.com/users/ALittleMoron/projects/3)
+[Report a bug or suggest an improvement](https://github.com/alittlemore-craft/aeroscapes-reimagine/issues/new/choose) · [Project board](https://github.com/orgs/alittlemore-craft/projects/2)
 
 The owner directs the project and accepts changes. AI tools support exploring ideas, researching Minecraft modding, and reviewing code and pack integration. [AI and authorship](https://alittlemore-craft.github.io/docs/en/ai-manifesto/)

@@ -10,10 +10,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.ToggleKeyMapping;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -21,19 +18,16 @@ import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.client.loading.ClientModLoader;
 import net.neoforged.neoforge.client.settings.KeyModifier;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class HookInputCompatibility {
   private static boolean bindingsChecked;
 
   private HookInputCompatibility() {}
 
-  @SubscribeEvent
   public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
     HookHangingPose.reset();
     HookLineAttachment.reset();
   }
 
-  @SubscribeEvent
   public static void setup(FMLClientSetupEvent event) {
     if (!ModList.get().isLoaded("yo_hooks")) return;
     event.enqueueWork(
@@ -53,7 +47,6 @@ public final class HookInputCompatibility {
         });
   }
 
-  @SubscribeEvent
   public static void migrateControls(ClientTickEvent.Post event) {
     if (bindingsChecked || ClientModLoader.isLoading() || !ModList.get().isLoaded("yo_hooks"))
       return;
@@ -81,7 +74,6 @@ public final class HookInputCompatibility {
     options.save();
   }
 
-  @SubscribeEvent
   public static void updateInput(MovementInputUpdateEvent event) {
     Player player = event.getEntity();
     var options = Minecraft.getInstance().options;

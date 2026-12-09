@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -42,6 +43,7 @@ public final class NutritionDeficits {
 
   public static void register(IEventBus bus) {
     EFFECTS.register(bus);
+    NeoForge.EVENT_BUS.addListener(NutritionStamina::restore);
   }
 
   public static Holder<MobEffect> attackEffect() {

@@ -2,7 +2,7 @@ package dev.aeroscapes.equipment.combat;
 
 import dev.aeroscapes.equipment.ReforgeProfiles;
 import dev.aeroscapes.equipment.armor.ArmorProficiency;
-import dev.aeroscapes.movement.HookReforgeSpeed;
+import dev.aeroscapes.movement.EnduranceHookReforge;
 import java.util.Map;
 import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingBreatheEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -124,7 +123,7 @@ public final class ArmorSpecialties {
     if (surfacing) impulse = Math.max(impulse, 0.075);
     int cooldown = surfacing ? 400 : impulse >= 0.10 ? 120 : 20;
     if (impulse == 0.0
-        || (ModList.get().isLoaded("yo_hooks") && HookReforgeSpeed.taut(player))
+        || EnduranceHookReforge.taut(player)
         || !spend(player, WATER_LAUNCH, cooldown)) return;
     player.setDeltaMovement(velocity.x, Math.min(0.20, velocity.y + impulse), velocity.z);
   }

@@ -19,13 +19,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.jetbrains.annotations.Nullable;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class SharedStamina {
   static final int GRACE_TICKS = 18;
   private static final ResourceLocation LEGACY_EXHAUSTION =
@@ -40,7 +37,6 @@ public final class SharedStamina {
 
   private SharedStamina() {}
 
-  @SubscribeEvent
   public static void playerTick(PlayerTickEvent.Post event) {
     Player player = event.getEntity();
     if (player instanceof ServerPlayer server) {

@@ -1,6 +1,6 @@
 {
   "type": "neoorigins:attribute_modifier",
-  "attribute": "aeroscapes_reimagine:max_stamina",
+  "attribute": "endurance:max_stamina",
   "amount": -150,
   "operation": "add_value",
   "hidden": true

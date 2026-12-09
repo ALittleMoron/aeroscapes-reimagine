@@ -2,39 +2,10 @@
   "required": true,
   "minVersion": "0.8",
   "package": "dev.aeroscapes.mixin.movement",
-  "plugin": "dev.aeroscapes.movement.MovementMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
-    "StaminaClimbMixin",
-    "StaminaServerSprintMixin",
-    "StaminaHookReelMixin",
-    "StaminaHandleMixin",
-    "StaminaRopeRideMixin",
-    "HookMiningMixin",
-    "HookReforgeClimbMixin",
-    "HookReforgeTravelMixin",
-    "HookReforgeItemMixin",
-    "HookReforgeWearMixin"
-  ],
+  "mixins": [],
   "client": [
-    "HookConfigurationLanguageMixin",
-    "HookSprintMixin",
-    "HookToggleKeyAccess",
-    "HookOptionsMixin",
-    "StaminaSprintMixin",
-    "StaminaHookClientReelMixin",
-    "HookKeyDefaultsMixin",
-    "HookItemCaptureMixin",
-    "HookItemOwnerMixin",
-    "HookRenderOrderMixin",
-    "HookWorldRenderMixin",
-    "HookLineMixin",
-    "HookHeadRenderingMixin",
-    "HandleNativePoseMixin",
-    "HandleNativeSwingMixin",
-    "HookFirstPersonPoseMixin",
-    "HookPlayerPoseMixin",
-    "GliderHeldItemLayerMixin"
+    "EnduranceKeyMigrationMixin"
   ],
   "injectors": {
     "defaultRequire": 1

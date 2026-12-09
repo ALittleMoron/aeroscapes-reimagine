@@ -2,8 +2,6 @@ package dev.aeroscapes.regression;
 
 import com.cyberday1.neoorigins.event.PlayerLifecycleEvents;
 import dev.aeroscapes.guide.FieldGuide;
-import dev.aeroscapes.movement.SharedStamina;
-import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.TalentRefunds;
@@ -13,11 +11,14 @@ import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
 import dev.aeroscapes.survival.SurvivalTalents;
 import harmonised.pmmo.api.APIUtils;
+import io.github.alittlemorecraft.endurance.movement.SharedStamina;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
 import java.util.List;
 import java.util.UUID;
 import net.bettercombat.BetterCombatMod;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -31,10 +32,17 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.puffish.skillsmod.SkillsMod;
 import net.puffish.skillsmod.api.Skill;
 
 final class SurvivalTalentRegression {
+  private static final String ATTACHMENTS = "neoforge:attachments";
+  private static final String ENDURANCE_RESERVE = "endurance:stamina_reserve";
+  private static final String PREVIOUS_RESERVE = "aeroscapes_reimagine:stamina_reserve";
+  private static final double SAVED_REGULAR = 1842.5;
+  private static final double SAVED_TEMPORARY = 50.25;
+
   private SurvivalTalentRegression() {}
 
   static void verify(ServerLevel level) {
@@ -66,12 +74,17 @@ final class SurvivalTalentRegression {
         for (int tick = 0; tick < 60; tick++) player.tick();
         verifyMovementPractice(player);
         verifyPractice(player);
-        SharedStamina.tick(player);
+        tickStamina(player);
         baseCapacity = StaminaReserve.get(player).maxStamina();
         verifyPurchases(level, player);
         player.setHealth(player.getMaxHealth());
         expectedHealth = player.getHealth();
+        var stamina = StaminaReserve.get(player);
+        stamina.setStamina(SAVED_REGULAR);
+        stamina.setExtraStamina(SAVED_TEMPORARY);
+        stamina.setDepleted(false);
         saved = player.saveWithoutId(new CompoundTag());
+        usePreviousStaminaIds(saved);
       } finally {
         ProgressionRegression.listPlayer(level, player, false);
       }
@@ -96,11 +109,56 @@ final class SurvivalTalentRegression {
         require(
             FieldGuide.completed(player, "survival_talent"),
             "A completed purchase from a previous session counts on login");
+        verifyMigratedReserve(player);
         verifyRefund(player, baseCapacity);
       } finally {
         ProgressionRegression.listPlayer(level, player, false);
       }
     }
+  }
+
+  private static void usePreviousStaminaIds(CompoundTag saved) {
+    var attachments = saved.getCompound(ATTACHMENTS);
+    attachments.put(PREVIOUS_RESERVE, attachments.getCompound(ENDURANCE_RESERVE));
+    attachments.remove(ENDURANCE_RESERVE);
+    var attributes = saved.getList("attributes", Tag.TAG_COMPOUND);
+    for (int index = attributes.size() - 1; index >= 0; index--) {
+      var attribute = attributes.getCompound(index);
+      String id = attribute.getString("id");
+      if (id.equals("endurance:stamina_cost_multiplier")) {
+        attributes.remove(index);
+      } else if (id.startsWith("endurance:")) {
+        attribute.putString("id", "aeroscapes_reimagine:" + id.substring("endurance:".length()));
+      }
+    }
+  }
+
+  private static void verifyMigratedReserve(ServerPlayer player) {
+    var stamina = StaminaReserve.get(player);
+    close(stamina.stamina(), SAVED_REGULAR, "1.4.0 regular reserve survives avatar decoding");
+    close(
+        stamina.extraStamina(),
+        SAVED_TEMPORARY,
+        "1.4.0 temporary reserve survives avatar decoding");
+    player.setNoGravity(true);
+    player.setDeltaMovement(Vec3.ZERO);
+    player.setOnGround(false);
+    player.doTick();
+    close(
+        stamina.maxStamina(), 2000, "The first tick restores racial capacity and purchased ranks");
+    close(stamina.stamina(), SAVED_REGULAR, "The first tick retains stamina above base capacity");
+    close(stamina.extraStamina(), SAVED_TEMPORARY, "The first tick retains the temporary reserve");
+    close(sprintCost(player), 4.25, "The restored efficiency rank changes actual sprint cost");
+    var attachments = player.saveWithoutId(new CompoundTag()).getCompound(ATTACHMENTS);
+    require(
+        attachments.contains(ENDURANCE_RESERVE, Tag.TAG_COMPOUND)
+            && !attachments.contains(PREVIOUS_RESERVE),
+        "Saving an upgraded player writes only the Endurance pool");
+  }
+
+  private static void tickStamina(ServerPlayer player) {
+    SurvivalTalents.refreshStamina(player);
+    SharedStamina.playerTick(new PlayerTickEvent.Post(player));
   }
 
   private static void verifyCapacityRanks(ServerLevel level, Vec3 position) {
@@ -133,12 +191,12 @@ final class SurvivalTalentRegression {
           APIUtils.setLevel(SurvivalProgression.SKILL, player, 19);
           ProgressionBridge.refresh(player);
           var stamina = StaminaReserve.get(player);
-          SharedStamina.tick(player);
+          tickStamina(player);
           close(stamina.maxStamina(), reserves[0], race + " starts with its racial reserve");
           for (int index = 0; index < nodes.size(); index++) {
             String node = nodes.get(index);
             buy(player, node);
-            SharedStamina.tick(player);
+            tickStamina(player);
             close(stamina.maxStamina(), reserves[index + 1], race + " gains reserve from " + node);
           }
           require(
@@ -219,7 +277,7 @@ final class SurvivalTalentRegression {
     require(
         skills.getSkillState(player, tree, "poison_1").orElseThrow() == Skill.State.LOCKED,
         "Ordinary tree prerequisites still govern purchase");
-    SharedStamina.tick(player);
+    tickStamina(player);
     var stamina = StaminaReserve.get(player);
     double initialCapacity = stamina.maxStamina();
     require(!FieldGuide.completed(player, "survival_talent"), "Guide starts incomplete");
@@ -231,7 +289,7 @@ final class SurvivalTalentRegression {
     require(
         FieldGuide.completed(player, "survival_talent"),
         "Purchasing Trailwise completes the guide checkpoint");
-    SharedStamina.tick(player);
+    tickStamina(player);
     require(skills.getPointsLeft(player, tree).orElseThrow() == 0, "Trailwise spends the point");
     close(stamina.maxStamina(), initialCapacity + 50, "Trailwise raises the native reserve");
 
@@ -316,7 +374,7 @@ final class SurvivalTalentRegression {
     stamina.setStamina(100);
     player.setOnGround(true);
     player.setSprinting(true);
-    SharedStamina.tick(player);
+    tickStamina(player);
     player.setSprinting(false);
     return 100 - stamina.stamina();
   }
@@ -325,9 +383,9 @@ final class SurvivalTalentRegression {
     StaminaReserve stamina = StaminaReserve.get(player);
     player.setOnGround(true);
     player.setSprinting(false);
-    for (int tick = 0; tick < 10; tick++) SharedStamina.tick(player);
+    for (int tick = 0; tick < 10; tick++) tickStamina(player);
     stamina.setStamina(100);
-    SharedStamina.tick(player);
+    tickStamina(player);
     return stamina.stamina() - 100;
   }
 
@@ -386,7 +444,7 @@ final class SurvivalTalentRegression {
   }
 
   private static void verifyRefund(ServerPlayer player, double baseCapacity) {
-    SharedStamina.tick(player);
+    tickStamina(player);
     var stamina = StaminaReserve.get(player);
     stamina.setStamina(stamina.maxStamina());
     stamina.setExtraStamina(50);
@@ -409,7 +467,7 @@ final class SurvivalTalentRegression {
     require(
         skills.getPointsLeft(player, tree).orElseThrow() == SurvivalProgression.POINT_CAP - 5,
         "Redistribution temporarily deducts only the loss");
-    SharedStamina.tick(player);
+    tickStamina(player);
     close(
         stamina.maxStamina(), baseCapacity, "Refund returns stamina to its pre-purchase capacity");
     close(stamina.stamina(), stamina.maxStamina(), "Refund clamps the current reserve");

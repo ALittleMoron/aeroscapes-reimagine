@@ -25,6 +25,16 @@ neoForge {
 repositories {
   mavenCentral()
   exclusiveContent {
+    forRepository {
+      ivy {
+        url = uri("https://github.com/alittlemore-craft/endurance/releases/download")
+        patternLayout { artifact("v[revision]/[artifact]-[revision].[ext]") }
+        metadataSources { artifact() }
+      }
+    }
+    filter { includeModule("io.github.alittlemorecraft", "endurance-neoforge-1.21.1") }
+  }
+  exclusiveContent {
     forRepository { maven("https://cursemaven.com") }
     filter { includeGroup("curse.maven") }
   }
@@ -310,6 +320,7 @@ dependencies {
   explorationApi("curse.maven:legendary-survival-overhaul-840254:8597620")
   explorationApi("curse.maven:nutritional-balance-448222:7980604")
   compileOnly(files(explorationApi))
+  compileOnly("io.github.alittlemorecraft:endurance-neoforge-1.21.1:0.1.1@jar")
   compileOnly("org.jetbrains.kotlin:kotlin-stdlib:2.3.0") { isTransitive = false }
   // Compile-only API: classes match the pinned Modrinth runtime; only MANIFEST.MF differs.
   compileOnly("com.github.glitchfiend:TerraBlender-neoforge:1.21.1-4.1.0.8") {

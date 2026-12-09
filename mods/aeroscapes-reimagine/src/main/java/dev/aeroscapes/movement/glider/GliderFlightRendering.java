@@ -21,16 +21,12 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class GliderFlightRendering
     extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
   private static final Map<GliderTiers.Tier, ModelResourceLocation> OPEN =
@@ -45,12 +41,10 @@ public final class GliderFlightRendering
     super(renderer);
   }
 
-  @SubscribeEvent
   public static void registerModels(ModelEvent.RegisterAdditional event) {
     OPEN.values().forEach(event::register);
   }
 
-  @SubscribeEvent
   public static void registerLayers(EntityRenderersEvent.AddLayers event) {
     for (var skin : event.getSkins()) {
       if (event.getSkin(skin) instanceof PlayerRenderer renderer) {
@@ -98,7 +92,6 @@ public final class GliderFlightRendering
     return transform.last().pose().transformPosition(new Vector3f(lateral / 16, 8.8F / 16, 0));
   }
 
-  @SubscribeEvent
   public static void firstPerson(RenderHandEvent event) {
     var game = Minecraft.getInstance();
     var player = game.player;

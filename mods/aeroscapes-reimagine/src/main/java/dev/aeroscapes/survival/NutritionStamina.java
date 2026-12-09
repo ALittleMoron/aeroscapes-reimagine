@@ -1,10 +1,11 @@
 package dev.aeroscapes.survival;
 
-import dev.aeroscapes.movement.StaminaReserve;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 final class NutritionStamina {
   static final int CAPACITY_PERCENT = 20;
@@ -23,16 +24,27 @@ final class NutritionStamina {
   private NutritionStamina() {}
 
   static void update(ServerPlayer player, int deficient) {
-    var capacity = player.getAttribute(StaminaReserve.MAX_STAMINA);
-    setModifier(capacity, CAPACITY, deficient >= NutritionDeficits.MOVEMENT_TIER);
-    setModifier(
-        player.getAttribute(StaminaReserve.EFFICIENCY),
-        EXPENDITURE,
+    setModifiers(
+        player,
+        deficient >= NutritionDeficits.MOVEMENT_TIER,
         deficient >= NutritionDeficits.MINING_TIER);
-    if (capacity != null) {
-      var stamina = StaminaReserve.get(player);
-      if (stamina.stamina() > stamina.maxStamina()) stamina.setStamina(stamina.maxStamina());
-    }
+    var stamina = StaminaReserve.get(player);
+    if (stamina.stamina() > stamina.maxStamina()) stamina.setStamina(stamina.maxStamina());
+  }
+
+  static void restore(PlayerEvent.PlayerLoggedInEvent event) {
+    if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    // The tier effects persist, but their stamina modifiers are transient.
+    setModifiers(
+        player,
+        player.hasEffect(NutritionDeficits.MOVEMENT),
+        player.hasEffect(NutritionDeficits.MINING));
+  }
+
+  private static void setModifiers(
+      ServerPlayer player, boolean capacityPenalty, boolean expenditurePenalty) {
+    setModifier(player.getAttribute(StaminaReserve.MAX_STAMINA), CAPACITY, capacityPenalty);
+    setModifier(player.getAttribute(StaminaReserve.EFFICIENCY), EXPENDITURE, expenditurePenalty);
   }
 
   private static void setModifier(

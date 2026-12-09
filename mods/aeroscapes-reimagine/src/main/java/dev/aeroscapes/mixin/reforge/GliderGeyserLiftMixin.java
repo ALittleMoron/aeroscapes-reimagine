@@ -2,7 +2,7 @@ package dev.aeroscapes.mixin.reforge;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import dev.aeroscapes.movement.glider.GliderFlight;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;

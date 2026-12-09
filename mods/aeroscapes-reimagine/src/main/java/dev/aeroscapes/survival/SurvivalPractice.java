@@ -1,8 +1,9 @@
 package dev.aeroscapes.survival;
 
-import dev.aeroscapes.movement.SharedStamina;
 import dev.aeroscapes.progression.PracticeActions;
 import dev.aeroscapes.progression.SurvivalProgression;
+import io.github.alittlemorecraft.endurance.compat.ShipTravel;
+import io.github.alittlemorecraft.endurance.hook.Hooks;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
@@ -25,6 +26,7 @@ public final class SurvivalPractice {
   private SurvivalPractice() {}
 
   public static void register() {
+    NeoForge.EVENT_BUS.addListener(SurvivalPractice::beforeTick);
     NeoForge.EVENT_BUS.addListener(SurvivalPractice::tick);
     NeoForge.EVENT_BUS.addListener(SurvivalPractice::clonePlayer);
   }
@@ -52,10 +54,20 @@ public final class SurvivalPractice {
     if (units > 0) credit(player, units);
   }
 
+  private static void beforeTick(PlayerTickEvent.Pre event) {
+    if (event.getEntity() instanceof ServerPlayer player && player.isAlive()) {
+      SurvivalTalents.refreshStamina(player);
+    }
+  }
+
   private static void tick(PlayerTickEvent.Post event) {
     if (!(event.getEntity() instanceof ServerPlayer player)) return;
     SurvivalTalents.refreshHealth(player);
-    if (player.isAlive() && SharedStamina.isUnsupportedHook(player)) {
+    if (player.isAlive()
+        && Hooks.loadBearing(player)
+        && !ShipTravel.onZipline(player)
+        && !ShipTravel.onHandle(player)
+        && !ShipTravel.onConveyor(player)) {
       credit(player, HOOK_TICK_UNITS);
     }
   }

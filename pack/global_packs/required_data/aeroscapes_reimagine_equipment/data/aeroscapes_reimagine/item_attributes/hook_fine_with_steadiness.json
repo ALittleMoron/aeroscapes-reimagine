@@ -2,7 +2,7 @@
   "id": "aeroscapes_reimagine:hook_fine_with_steadiness",
   "verifiers": [
     {
-      "tag": "yo_hooks:hooks"
+      "tag": "endurance:hooks"
     }
   ],
   "weight": 20,

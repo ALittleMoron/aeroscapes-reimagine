@@ -41,7 +41,6 @@
     "reforge.ReforgeGradeMixin",
     "reforge.CuttingBoardReforgeMixin",
     "reforge.CuttingBoardBatchReforgeMixin",
-    "reforge.GliderSteeringReforgeMixin",
     "reforge.GliderGeyserLiftMixin",
     "reforge.TideRodReforgeMixin",
     "reforge.combat.ArmorMobilityReforgeMixin",
@@ -99,7 +98,13 @@
     "reforge.tools.QuarkReaperMixin",
     "reforge.tools.ShearsReforgeMixin",
     "reforge.tools.VanillaRodCastReforgeMixin",
-    "reforge.tools.VanillaRodReforgeMixin"
+    "reforge.tools.VanillaRodReforgeMixin",
+    "reforge.endurance.EnduranceHookItemMixin",
+    "reforge.endurance.EnduranceHookDeploymentMixin",
+    "reforge.endurance.EnduranceHookGeometryAccess",
+    "reforge.endurance.EnduranceHookServerMixin",
+    "reforge.endurance.EnduranceGliderReforgeMixin",
+    "reforge.GliderSteeringReforgeMixin"
   ],
   "client": [
     "technique.SmokeJadeOverlayMixin",
@@ -127,7 +132,8 @@
     "reforge.field.BuilderRepeatReforgeMixin",
     "reforge.field.BuilderShaperReforgeMixin",
     "reforge.field.OpticsReforgeMixin",
-    "reforge.emi.ReforgeEmiRefreshMixin"
+    "reforge.emi.ReforgeEmiRefreshMixin",
+    "reforge.endurance.EnduranceHookClientMixin"
   ],
   "injectors": {
     "defaultRequire": 1

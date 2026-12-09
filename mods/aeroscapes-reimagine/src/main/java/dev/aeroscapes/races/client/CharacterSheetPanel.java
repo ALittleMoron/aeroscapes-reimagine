@@ -2,7 +2,6 @@ package dev.aeroscapes.races.client;
 
 import static dev.aeroscapes.races.client.RaceVisuals.text;
 
-import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.ProgressionBridge;
 import dev.aeroscapes.progression.client.InventorySkillsPanel;
 import dev.aeroscapes.progression.client.ScrollViewport;
@@ -12,6 +11,7 @@ import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceTraits;
 import harmonised.pmmo.setup.datagen.LangProvider;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
 import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.player.ClientMagicData;
 import io.redspace.ironsspellbooks.registries.ItemRegistry;

@@ -2,7 +2,7 @@
   "id": "aeroscapes_reimagine:hook_exceptional_with_short_rope",
   "verifiers": [
     {
-      "tag": "yo_hooks:hooks"
+      "tag": "endurance:hooks"
     }
   ],
   "weight": 5,

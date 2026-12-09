@@ -5,17 +5,13 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class StaminaNetwork {
   private StaminaNetwork() {}
 
-  @SubscribeEvent
   public static void register(RegisterPayloadHandlersEvent event) {
     event
         .registrar("1")
@@ -25,7 +21,6 @@ public final class StaminaNetwork {
             (update, context) -> StaminaReserve.get(context.player()).receive(update));
   }
 
-  @SubscribeEvent
   public static void changedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
     if (event.getEntity() instanceof ServerPlayer player) StaminaReserve.get(player).sent = null;
   }

@@ -9,8 +9,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.common.util.INBTSerializable;
 import net.neoforged.neoforge.event.entity.EntityAttributeModificationEvent;
@@ -18,7 +16,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class StaminaReserve implements INBTSerializable<CompoundTag> {
   private static final double HUMAN_RESERVE = 1000;
   private static final ResourceLocation RESERVE_ID = id("stamina_reserve");
@@ -124,7 +121,6 @@ public final class StaminaReserve implements INBTSerializable<CompoundTag> {
     pool.depleted = tag.getBoolean("depleted");
   }
 
-  @SubscribeEvent
   public static void registerContent(RegisterEvent event) {
     event.register(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, RESERVE_ID, () -> RESERVE);
     event.register(
@@ -142,7 +138,6 @@ public final class StaminaReserve implements INBTSerializable<CompoundTag> {
         });
   }
 
-  @SubscribeEvent
   public static void addPlayerAttributes(EntityAttributeModificationEvent event) {
     for (var attribute : ATTRIBUTES) event.add(EntityType.PLAYER, attribute);
   }

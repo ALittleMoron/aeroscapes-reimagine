@@ -538,6 +538,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("simulated", "1.3.2", "sable", "2.0.6");
     } else if (mixinClassName.endsWith("TestShipContainerMixin")) {
       versions = Map.of("sable", "2.0.6");
+    } else if (mixinClassName.endsWith("MidnightLibLookAndFeelMixin")) {
+      versions = Map.of("midnightlib", "1.9.2");
     } else if (mixinClassName.endsWith("PuzzleLoadingOverlayMixin")) {
       versions = Map.of("puzzle", "2.3.0", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("InitialRaceInputMixin")

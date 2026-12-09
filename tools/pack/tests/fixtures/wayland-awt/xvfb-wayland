@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -lt 8 || $1 != -a || $2 != -n || $4 != -e || $6 != -s ]]; then
+  printf 'Use this wrapper as the client test runner’s --xvfb-run argument.\n' >&2
+  exit 2
+fi
+xvfb_options=("${@:1:7}")
+shift 7
+exec xvfb-run "${xvfb_options[@]}" env XDG_SESSION_TYPE=wayland "$@"

@@ -15,15 +15,11 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.joml.Matrix4f;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class StaminaHud {
   private static final ResourceLocation ID = StaminaReserve.id("stamina");
   private static final RingColors STAMINA = new RingColors(0xff80d444, 0xffc5ed75, 0xff517542);
@@ -42,7 +38,6 @@ public final class StaminaHud {
 
   private StaminaHud() {}
 
-  @SubscribeEvent
   public static void register(RegisterGuiLayersEvent event) {
     position = readPosition();
     event.registerAbove(VanillaGuiLayers.CROSSHAIR, ID, StaminaHud::render);

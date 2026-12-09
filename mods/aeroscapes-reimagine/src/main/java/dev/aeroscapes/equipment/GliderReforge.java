@@ -1,11 +1,10 @@
 package dev.aeroscapes.equipment;
 
-import dev.aeroscapes.movement.HookReforgeSpeed;
-import dev.aeroscapes.movement.glider.GliderFlight;
+import dev.aeroscapes.movement.EnduranceHookReforge;
+import io.github.alittlemorecraft.endurance.movement.glider.GliderFlight;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.fml.ModList;
 
 public final class GliderReforge {
   private GliderReforge() {}
@@ -63,7 +62,7 @@ public final class GliderReforge {
   }
 
   private static boolean ropeTaut(Player player) {
-    return ModList.get().isLoaded("yo_hooks") && HookReforgeSpeed.taut(player);
+    return EnduranceHookReforge.taut(player);
   }
 
   public static Vec3 limitLanding(Player player, Vec3 movement, boolean hasStamina) {

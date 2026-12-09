@@ -2,7 +2,7 @@
   "id": "aeroscapes_reimagine:hook_exceptional",
   "verifiers": [
     {
-      "tag": "yo_hooks:hooks"
+      "tag": "endurance:hooks"
     }
   ],
   "weight": 5,

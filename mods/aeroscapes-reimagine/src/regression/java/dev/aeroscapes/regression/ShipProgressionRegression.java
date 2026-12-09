@@ -13,7 +13,6 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ClientInformation;
@@ -425,14 +424,20 @@ public final class ShipProgressionRegression {
   private static void verifyCopperHook(ServerLevel level) {
     ItemStack ironChain = craftChain(level, "minecraft:iron");
     ItemStack zincChain = craftChain(level, "create:zinc");
-    String head = "yo_hooks:copper_hook_head";
-    String hook = "yo_hooks:copper_grappling_hook";
+    String head = "endurance:copper_hook_head";
+    String hook = "endurance:copper_grappling_hook";
     String blank = "aeroscapes_reimagine:forged_copper";
     String ingot = "minecraft:copper_ingot";
     String copperNugget = "overgeared:copper_nugget";
     rejectCraft(level, head, craftingInput(2, ingot, ingot, copperNugget, ingot));
+    rejectCraft(level, head, craftingInput(3, "", ingot, "", ingot, "minecraft:flint", ingot));
     rejectCraft(level, head, craftingInput(2, blank, blank, "minecraft:iron_nugget", blank));
-    rejectCraft(level, hook, hookInput(stack(head), stack("farmersdelight:rope")));
+    rejectCraft(
+        level, "endurance:grappling_hook_handle", handleInput(stack("farmersdelight:rope")));
+    rejectCraft(
+        level,
+        hook,
+        craftingInput(3, "", "", head, "", "minecraft:chain", "", "minecraft:stick", "", ""));
     if (!WorkshopManufacture.allowed(null, stack(hook), false)
         || !WorkshopManufacture.finishedEquipment(stack(hook)))
       throw new IllegalStateException("Copper hook must be ungated finished equipment");
@@ -458,8 +463,10 @@ public final class ShipProgressionRegression {
         player.containerMenu = menu;
         for (var chain : List.of(ironChain, zincChain)) {
           ItemStack nugget = stack(chain == ironChain ? copperNugget : "create:copper_nugget");
+          ItemStack handle =
+              takeEnduranceCraft(player, menu, "grappling_hook_handle", handleInput(chain));
           ItemStack headStack =
-              takeCopperCraft(
+              takeEnduranceCraft(
                   player,
                   menu,
                   "copper_hook_head",
@@ -467,7 +474,11 @@ public final class ShipProgressionRegression {
                       2, 2, List.of(blanks.split(1), blanks.split(1), nugget, blanks.split(1))));
           long practice = APIUtils.getXp("smithing", player);
           var finished =
-              takeCopperCraft(player, menu, "copper_grappling_hook", hookInput(headStack, chain));
+              takeEnduranceCraft(
+                  player,
+                  menu,
+                  "copper_grappling_hook",
+                  CraftingInput.of(2, 1, List.of(headStack, handle)));
           if (!finished.isDamageableItem() || finished.getDamageValue() != 0)
             throw new IllegalStateException(
                 "Crafted copper hook durability should start undamaged, got "
@@ -491,7 +502,7 @@ public final class ShipProgressionRegression {
     LogUtils.getLogger()
         .info(
             "Copper hook regression passed: stone recipe selection, both nugget providers, iron and"
-                + " zinc chains, crafting quality and practice");
+                + " zinc chain handles, crafting quality and practice");
   }
 
   private static ItemStack craftChain(ServerLevel level, String metal) {
@@ -499,12 +510,11 @@ public final class ShipProgressionRegression {
         level, 1, "minecraft:chain", 1, metal + "_nugget", metal + "_ingot", metal + "_nugget");
   }
 
-  private static CraftingInput hookInput(ItemStack head, ItemStack chain) {
-    var grid = NonNullList.withSize(9, ItemStack.EMPTY);
-    grid.set(2, head);
-    grid.set(4, chain);
-    grid.set(6, stack("minecraft:stick"));
-    return CraftingInput.of(3, 3, grid);
+  private static CraftingInput handleInput(ItemStack chain) {
+    return CraftingInput.of(
+        2,
+        2,
+        List.of(stack("minecraft:oak_planks"), chain, ItemStack.EMPTY, stack("minecraft:string")));
   }
 
   private static ItemStack selectCopperBlanks(
@@ -542,12 +552,12 @@ public final class ShipProgressionRegression {
     }
   }
 
-  private static ItemStack takeCopperCraft(
+  private static ItemStack takeEnduranceCraft(
       ServerPlayer player, CraftingMenu menu, String path, CraftingInput input) {
     ServerLevel level = player.serverLevel();
     var matches = level.getRecipeManager().getRecipesFor(RecipeType.CRAFTING, input, level);
-    var recipeId = ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", path);
-    Item output = item("yo_hooks:" + path);
+    var recipeId = ResourceLocation.fromNamespaceAndPath("endurance", path);
+    Item output = item(recipeId.toString());
     if (matches.size() != 1
         || !matches.getFirst().id().equals(recipeId)
         || matches.getFirst().value().getRemainingItems(input).stream()
@@ -576,21 +586,16 @@ public final class ShipProgressionRegression {
   private static void verifyHigherHooks(ServerLevel level) {
     for (String material : List.of("iron", "gold")) {
       String blank = "aeroscapes_reimagine:forged_" + material;
-      craft(
-          level,
-          2,
-          "yo_hooks:" + material + "_hook_head",
-          1,
-          blank,
-          blank,
-          "minecraft:" + material + "_nugget",
-          blank);
+      String ingot = "minecraft:" + material + "_ingot";
+      String head = "endurance:" + material + "_hook_head";
+      rejectCraft(level, head, craftingInput(3, "", ingot, "", ingot, "minecraft:flint", ingot));
+      craft(level, 2, head, 1, blank, blank, "minecraft:" + material + "_nugget", blank);
     }
     processingData(
         level,
-        "yo_hooks:diamond_hook_head",
+        "endurance:diamond_hook_head",
         "overgeared:forging",
-        "yo_hooks:diamond_hook_head",
+        "endurance:diamond_hook_head",
         1,
         "minecraft:diamond",
         "",
@@ -598,19 +603,41 @@ public final class ShipProgressionRegression {
         "",
         "minecraft:diamond",
         "");
+    String diamond = "minecraft:diamond";
+    rejectCraft(
+        level,
+        "endurance:diamond_hook_head",
+        craftingInput(3, "", diamond, "", diamond, "minecraft:flint", diamond));
+    rejectCraft(
+        level,
+        "endurance:netherite_hook_head",
+        craftingInput(3, "minecraft:flint", "minecraft:netherite_ingot", "minecraft:flint"));
     for (String material : List.of("iron", "gold", "diamond", "netherite"))
       craft(
           level,
-          "yo_hooks:" + material + "_grappling_hook",
+          2,
+          "endurance:" + material + "_grappling_hook",
           1,
-          hookInput(stack("yo_hooks:" + material + "_hook_head"), stack("minecraft:chain")));
+          "endurance:" + material + "_hook_head",
+          "endurance:grappling_hook_handle");
+    if (level
+        .getRecipeManager()
+        .getRecipeFor(
+            RecipeType.SMITHING,
+            new SmithingRecipeInput(
+                stack("minecraft:netherite_upgrade_smithing_template"),
+                stack("endurance:grappling_hook_handle"),
+                stack("endurance:netherite_hook_head")),
+            level)
+        .isPresent())
+      throw new IllegalStateException("Netherite assembly must not consume a second template");
     for (String part : List.of("hook_head", "grappling_hook")) {
       var input =
           new SmithingRecipeInput(
               stack("minecraft:netherite_upgrade_smithing_template"),
-              stack("yo_hooks:diamond_" + part),
+              stack("endurance:diamond_" + part),
               stack("aeroscapes_reimagine:forged_netherite"));
-      var netherite = "yo_hooks:netherite_" + part;
+      var netherite = "endurance:netherite_" + part;
       var recipe =
           level.getRecipeManager().getRecipeFor(RecipeType.SMITHING, input, level).orElseThrow();
       var output = recipe.value().assemble(input, level.registryAccess());

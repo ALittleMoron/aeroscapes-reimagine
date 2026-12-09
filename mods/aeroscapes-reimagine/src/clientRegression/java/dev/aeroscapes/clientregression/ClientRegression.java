@@ -31,6 +31,7 @@ public final class ClientRegression {
   private static final String PREFIX = "aeroscapes.clientRegression.";
   private static final List<Scenario> SCENARIOS =
       List.of(
+          new Scenario("1.4.1", BrandedStartupCase.NAME, BrandedStartupCase::add, Scope.EXPLICIT),
           new Scenario("1.4.0", "glider-stamina", GliderStaminaClientCase::add, Scope.RELEASE),
           new Scenario(
               "1.3.1", "visual-compatibility", VisualCompatibilityCase::add, Scope.EXPLICIT),
@@ -39,7 +40,7 @@ public final class ClientRegression {
           new Scenario(
               "1.1.0",
               "hook-and-livestock-rendering",
-              HookAndLivestockRenderingCase::add,
+              test -> HookAndLivestockRenderingCase.add(test),
               Scope.RELEASE),
           new Scenario(
               "1.0.0", "smoke-pursuit-network", SmokeNetworkClientCase::add, Scope.EXPLICIT),
@@ -102,6 +103,9 @@ public final class ClientRegression {
     if (selected.isEmpty() || !requested.isEmpty() && selected.size() != requested.size()) {
       throw new IllegalArgumentException(
           "Unknown client integration selection: " + suite + " " + cases);
+    }
+    if (selected.stream().anyMatch(scenario -> scenario.name().equals(BrandedStartupCase.NAME))) {
+      BrandedStartupCase.watchLoadingFrame(report.getParent());
     }
     NeoForge.EVENT_BUS.addListener(this::tick);
   }

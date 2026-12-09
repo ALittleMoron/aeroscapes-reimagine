@@ -8,9 +8,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.asm.enumextension.EnumProxy;
 import net.neoforged.neoforge.client.IArmPoseTransformer;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -19,7 +16,6 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class GliderPresentation {
   public static final EnumProxy<HumanoidModel.ArmPose> ARMS =
       new EnumProxy<>(
@@ -29,12 +25,10 @@ public final class GliderPresentation {
 
   private GliderPresentation() {}
 
-  @SubscribeEvent
   public static void releaseUse(ClientTickEvent.Post event) {
     if (!Minecraft.getInstance().options.keyUse.isDown()) useHandled = false;
   }
 
-  @SubscribeEvent
   public static void toggle(InputEvent.InteractionKeyMappingTriggered event) {
     var minecraft = Minecraft.getInstance();
     var player = minecraft.player;
@@ -51,7 +45,6 @@ public final class GliderPresentation {
     minecraft.gameMode.useItem(player, InteractionHand.MAIN_HAND);
   }
 
-  @SubscribeEvent
   public static void colors(RegisterColorHandlersEvent.Item event) {
     event.register(
         (stack, layer) -> color(stack, layer, GliderTiers.Tier.BASIC), GliderTiers.BASIC.get());
@@ -66,7 +59,6 @@ public final class GliderPresentation {
     return layer == 0 ? DyedItemColor.getOrDefault(stack, tier.undyedColor) : -1;
   }
 
-  @SubscribeEvent
   public static void extensions(RegisterClientExtensionsEvent event) {
     event.registerItem(
         new IClientItemExtensions() {

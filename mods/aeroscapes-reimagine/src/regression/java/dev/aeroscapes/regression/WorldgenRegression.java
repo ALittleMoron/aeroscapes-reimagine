@@ -419,6 +419,21 @@ public final class WorldgenRegression {
       LOGGER.info("Foundry material conservation regression passed");
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.enduranceIntegration")) {
+      SurvivalTalentRegression.verify(level);
+      LOGGER.info("Endurance integration Survival talent regression passed");
+      event
+          .getServer()
+          .tell(
+              new TickTask(
+                  event.getServer().getTickCount(),
+                  () -> {
+                    event.getServer().getPlayerList().reloadResources();
+                    ReforgeRegression.verify(level);
+                    LOGGER.info("Endurance integration reforge pool regression passed");
+                  }));
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.reforging")) {
       event
           .getServer()

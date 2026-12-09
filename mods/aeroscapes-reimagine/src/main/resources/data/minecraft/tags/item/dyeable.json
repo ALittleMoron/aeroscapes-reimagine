@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "aeroscapes_reimagine:basic_glider",
-    "aeroscapes_reimagine:woven_glider",
-    "aeroscapes_reimagine:reinforced_glider"
+    "endurance:basic_glider",
+    "endurance:woven_glider",
+    "endurance:reinforced_glider"
   ]
 }

@@ -26,15 +26,12 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
-@EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class StaminaElixirs {
   private static final String TOOLTIP = "aeroscapes_reimagine.stamina.elixir.";
   private static final DeferredHolder<Item, Item> ENERGIZING_MIXTURE = item("energizing_mixture");
@@ -44,7 +41,6 @@ public final class StaminaElixirs {
 
   private StaminaElixirs() {}
 
-  @SubscribeEvent
   public static void registerContent(RegisterEvent event) {
     event.register(
         Registries.ITEM,
@@ -58,7 +54,6 @@ public final class StaminaElixirs {
     event.register(Registries.MOB_EFFECT, EFFICIENCY_EFFECT.getId(), EfficiencyEffect::new);
   }
 
-  @SubscribeEvent
   public static void creativeContents(BuildCreativeModeTabContentsEvent event) {
     if (!event.getTabKey().equals(CreativeModeTabs.FOOD_AND_DRINKS)) return;
     event.accept(ENERGIZING_MIXTURE.get());
@@ -66,7 +61,6 @@ public final class StaminaElixirs {
     for (var formula : Formula.values()) event.accept(formula.item.get());
   }
 
-  @SubscribeEvent
   public static void registerBrewing(RegisterBrewingRecipesEvent event) {
     var water =
         DataComponentIngredient.of(

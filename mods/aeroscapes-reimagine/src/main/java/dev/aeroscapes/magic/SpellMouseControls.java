@@ -1,13 +1,13 @@
 package dev.aeroscapes.magic;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import com.yori3o.yo_hooks.common.util.interfaces.PlayerWithHookData;
 import dev.aeroscapes.equipment.combat.MartialTechnique;
 import dev.aeroscapes.magic.client.AbilityClient;
 import dev.aeroscapes.magic.client.AbilityWheel;
 import dev.ryanhcode.sable.mixinhelpers.camera.new_camera_types.SableCameraTypes;
 import dev.simulated_team.simulated.SimulatedClient;
 import dev.simulated_team.simulated.util.hold_interaction.HoldInteractionManager;
+import io.github.alittlemorecraft.endurance.hook.HookClient;
 import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -203,11 +203,7 @@ public final class SpellMouseControls {
           && (HoldInteractionManager.isActive()
               || SimulatedClient.PHYSICS_STAFF_CLIENT_HANDLER.getDragSession() != null))
         return true;
-      if (mods.isLoaded("yo_hooks") && player instanceof PlayerWithHookData hookData) {
-        var hook = hookData.yo_hooks$getHook();
-        return hook != null && !hook.isRemoved() && hook.isInBlock() && hook.isControlledBy(player);
-      }
-      return false;
+      return HookClient.deployed(player);
     }
 
     private static void cancel(Minecraft game, boolean restoreMouse) {

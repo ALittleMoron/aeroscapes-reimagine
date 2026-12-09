@@ -1,10 +1,10 @@
 {
   "key": {
     "A": {
-      "item": "aeroscapes_reimagine:forged_iron"
+      "item": "aeroscapes_reimagine:forged_gold"
     },
     "B": {
-      "tag": "c:nuggets/iron"
+      "tag": "c:nuggets/gold"
     }
   },
   "pattern": [
@@ -12,7 +12,7 @@
     "BA"
   ],
   "result": {
-    "id": "yo_hooks:iron_hook_head",
+    "id": "endurance:gold_hook_head",
     "count": 1
   },
   "category": "equipment",

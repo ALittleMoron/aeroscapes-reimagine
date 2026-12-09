@@ -1,10 +1,10 @@
 package dev.aeroscapes.survival;
 
-import dev.aeroscapes.movement.StaminaReserve;
 import dev.aeroscapes.progression.SurvivalProgression;
 import dev.aeroscapes.progression.client.TalentClient;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
+import io.github.alittlemorecraft.endurance.movement.StaminaReserve;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +24,9 @@ public final class SurvivalTalents {
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_capacity");
   private static final ResourceLocation STAMINA_RECOVERY_MODIFIER =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_recovery");
+
+  private static final ResourceLocation STAMINA_EFFICIENCY_MODIFIER =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "survival_stamina_efficiency");
 
   private record CapacityRanks(int first, int second, int third) {}
 
@@ -78,11 +81,21 @@ public final class SurvivalTalents {
   public static void refreshStamina(ServerPlayer player) {
     var capacity = player.getAttribute(StaminaReserve.MAX_STAMINA);
     boolean capacityChanged =
-        updateStaminaModifier(capacity, STAMINA_CAPACITY_MODIFIER, staminaCapacityBonus(player));
+        updateStaminaModifier(
+            capacity,
+            STAMINA_CAPACITY_MODIFIER,
+            staminaCapacityBonus(player),
+            AttributeModifier.Operation.ADD_VALUE);
     updateStaminaModifier(
         player.getAttribute(StaminaReserve.RECOVERY),
         STAMINA_RECOVERY_MODIFIER,
-        0.1 * ranks(player, "recovery_1", "recovery_2", "recovery_3"));
+        0.1 * ranks(player, "recovery_1", "recovery_2", "recovery_3"),
+        AttributeModifier.Operation.ADD_VALUE);
+    updateStaminaModifier(
+        player.getAttribute(StaminaReserve.EXERTION_COST),
+        STAMINA_EFFICIENCY_MODIFIER,
+        staminaCost(player) - 1,
+        AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
     if (capacityChanged) {
       StaminaReserve stamina = StaminaReserve.get(player);
       double maximum = stamina.maxStamina();
@@ -91,14 +104,18 @@ public final class SurvivalTalents {
   }
 
   private static boolean updateStaminaModifier(
-      AttributeInstance attribute, ResourceLocation id, double amount) {
+      AttributeInstance attribute,
+      ResourceLocation id,
+      double amount,
+      AttributeModifier.Operation operation) {
     if (attribute == null) return false;
     var current = attribute.getModifier(id);
-    if (current == null ? amount == 0 : current.amount() == amount) return false;
+    if (current == null
+        ? amount == 0
+        : current.amount() == amount && current.operation() == operation) return false;
     if (current != null) attribute.removeModifier(id);
     if (amount != 0) {
-      attribute.addTransientModifier(
-          new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_VALUE));
+      attribute.addTransientModifier(new AttributeModifier(id, amount, operation));
     }
     return true;
   }
