@@ -8,6 +8,8 @@ Python 3.14.10 is selected by [`tools/pack/.python-version`](tools/pack/.python-
 
 Set `JAVA_HOME` and `JAVA_HOME_25_X64` to Corretto 25 and `JAVA_HOME_21_X64` to Zulu 21. Use the exact archives pinned in [`toolchain.json`](toolchain.json) when rebuilding bundled JARs. CI passes `-Porg.gradle.java.installations.auto-detect=false` to use the pinned JDKs and compares every rebuilt JAR byte for byte. The companion mod keeps its Gradle wrapper, tooling versions and dependency verification in [`mods/aeroscapes-reimagine/`](mods/aeroscapes-reimagine/). Compilation uses `-Xlint:all -Werror`. Checks include Spotless, PMD and policy tests. Gradle verifies dependency hashes and caches downloads under `.cache/gradle/`.
 
+CI runs Gradle with `CI=false` to use ModDevGradle's local recompilation mode. Its CI mode uses a different Minecraft compile classpath and produces additional bridge methods in Sky Fauna's renderer classes.
+
 Player documentation and its site checks live in [ALittleMore Craft Docs](https://github.com/alittlemore-craft/docs). See its [published site](https://alittlemore-craft.github.io/docs/).
 
 Go 1.27.4 runs the pinned actionlint module in [`tools/actions/`](tools/actions/) during `make verify`; its manifest and checksum lock own those tooling dependencies. Packwiz bootstrap/refresh/export also needs Go. Packwiz's commit and download installer hashes live in [`toolchain.json`](toolchain.json). `make verify` does not invoke Minecraft. Tool execution and headless checks target the current POSIX environment; Windows and extra Python versions are not supported claims.
