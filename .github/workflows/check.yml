@@ -29,4 +29,6 @@ jobs:
           cache-dependency-glob: tools/pack/uv.lock
       - run: make sync verify
         env:
-          GRADLE: ./gradlew --no-daemon -Porg.gradle.java.installations.auto-detect=false
+          GRADLE: >-
+            ./gradlew --no-daemon
+            -Porg.gradle.java.installations.auto-detect=false
