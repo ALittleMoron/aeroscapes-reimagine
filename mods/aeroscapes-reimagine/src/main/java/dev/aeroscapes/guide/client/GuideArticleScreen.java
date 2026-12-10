@@ -3,14 +3,26 @@ package dev.aeroscapes.guide.client;
 import com.klikli_dev.modonomicon.book.entries.BookContentEntry;
 import com.klikli_dev.modonomicon.client.gui.BookGuiManager;
 import com.klikli_dev.modonomicon.client.gui.book.entry.BookEntryDoublePageScreen;
+import dev.aeroscapes.guide.FieldGuide;
+import dev.aeroscapes.guide.FieldGuide.RewardStatus;
+import dev.aeroscapes.guide.FieldGuideNetwork.ThermometerRequest;
+import dev.aeroscapes.inventory.AccessoryUse;
 import dev.aeroscapes.magic.client.AbilityClient;
 import dev.aeroscapes.progression.client.ScrollViewport;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.ItemStack;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 public final class GuideArticleScreen extends BookEntryDoublePageScreen {
   private static final int STUDY_ROW_HEIGHT = 52;
+  private static final String TEMPERATURE_TEXT =
+      "book.aeroscapes_reimagine.field_guide.island.temperature.";
   private final ScrollViewport studyScroll = new ScrollViewport();
+  private ThermometerRewardButton thermometer;
 
   public GuideArticleScreen(FieldGuideScreen parent, BookContentEntry entry) {
     super(parent, entry);
@@ -20,6 +32,79 @@ public final class GuideArticleScreen extends BookEntryDoublePageScreen {
   protected void init() {
     super.init();
     if (firstStudy()) AbilityClient.request();
+    if (FieldGuide.TEMPERATURE_ENTRY.equals(getEntry().getId())) {
+      thermometer =
+          addRenderableWidget(
+              new ThermometerRewardButton(
+                  bookLeft + RIGHT_PAGE_X, bookTop + TOP_PADDING + PAGE_HEIGHT - 33));
+      requestThermometer(false);
+    }
+  }
+
+  private void requestThermometer(boolean claim) {
+    var connection = minecraft == null ? null : minecraft.getConnection();
+    if (connection != null && connection.hasChannel(ThermometerRequest.TYPE))
+      PacketDistributor.sendToServer(new ThermometerRequest(claim));
+  }
+
+  void thermometerReward(RewardStatus status) {
+    if (thermometer != null) thermometer.update(status);
+  }
+
+  private final class ThermometerRewardButton extends Button {
+    private final ItemStack icon =
+        new ItemStack(BuiltInRegistries.ITEM.get(AccessoryUse.THERMOMETER));
+
+    ThermometerRewardButton(int x, int y) {
+      super(
+          x,
+          y,
+          PAGE_WIDTH,
+          30,
+          Component.empty(),
+          ignored -> requestThermometer(true),
+          DEFAULT_NARRATION);
+      update(RewardStatus.UNAVAILABLE);
+    }
+
+    void update(RewardStatus status) {
+      active = status == RewardStatus.AVAILABLE || status == RewardStatus.INVENTORY_FULL;
+      String label =
+          switch (status) {
+            case AVAILABLE -> "claim";
+            case CLAIMED -> "claimed";
+            case INVENTORY_FULL -> "full";
+            case UNAVAILABLE -> "unavailable";
+          };
+      setMessage(Component.translatable(TEMPERATURE_TEXT + label));
+      setTooltip(
+          Tooltip.create(
+              status == RewardStatus.INVENTORY_FULL
+                  ? Component.translatable(TEMPERATURE_TEXT + "retry")
+                  : getMessage()));
+    }
+
+    @Override
+    protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+      int left = getX();
+      int top = getY();
+      int border = active ? 0xff9d8b6b : 0xffa3aaa7;
+      int background = active ? 0xffeedeb8 : 0xffe5e9e5;
+      if (active && isHoveredOrFocused()) {
+        border = 0xff83522f;
+        background = 0xfff9e6bc;
+      }
+      graphics.fill(left, top, left + width, top + height, border);
+      graphics.fill(left + 1, top + 1, left + width - 1, top + height - 1, background);
+      graphics.renderFakeItem(icon, left + 5, top + 7);
+      graphics.drawWordWrap(
+          getFont(),
+          getMessage(),
+          left + 26,
+          top + 7,
+          width - 30,
+          active ? 0xff253345 : 0xff4f5b60);
+    }
   }
 
   private boolean firstStudy() {

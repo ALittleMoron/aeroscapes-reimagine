@@ -8,6 +8,7 @@
     "inventory.CoalFurnaceQuickMoveMixin",
     "inventory.AccessoryItemUseMixin",
     "inventory.CuriosQuickEquipMixin",
+    "recovery.CorpseOverflowMixin",
     "inventory.SpecialistArmorQuickMoveMixin",
     "inventory.CarryOnRopePickupMixin",
     "inventory.CarryOnRopeDataMixin",
@@ -28,10 +29,6 @@
     "technique.LivingDamageRecoveryAccess",
     "technique.MartialArrowLaunchMixin",
     "technique.TripleShotBowMixin",
-    "technique.SmokeArrowBowMixin",
-    "technique.SmokeSensingMixin",
-    "technique.SmokeMeleePursuitMixin",
-    "technique.SmokeBowPursuitMixin",
     "technique.MartialMeleeMixin",
     "technique.MartialShieldMixin",
     "technique.BetterCombatTempoServerMixin",
@@ -107,7 +104,6 @@
     "reforge.GliderSteeringReforgeMixin"
   ],
   "client": [
-    "technique.SmokeJadeOverlayMixin",
     "technique.AbilityBowInputMixin",
     "technique.BetterCombatTempoClientMixin",
     "guide.FieldGuideBookmarksMixin",

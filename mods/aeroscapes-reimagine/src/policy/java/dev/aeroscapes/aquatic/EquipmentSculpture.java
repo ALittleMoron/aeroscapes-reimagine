@@ -1,12 +1,12 @@
 package dev.aeroscapes.aquatic;
 
-import static dev.aeroscapes.atmosphere.EquipmentArtwork.PROFILE_GRID;
-import static dev.aeroscapes.atmosphere.EquipmentArtwork.PROFILE_MAX;
-import static dev.aeroscapes.atmosphere.EquipmentArtwork.PROFILE_MIN;
+import static io.github.alittlemorecraft.held_models.EquipmentArtwork.PROFILE_GRID;
+import static io.github.alittlemorecraft.held_models.EquipmentArtwork.PROFILE_MAX;
+import static io.github.alittlemorecraft.held_models.EquipmentArtwork.PROFILE_MIN;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.aeroscapes.atmosphere.EquipmentStyle;
+import io.github.alittlemorecraft.held_models.EquipmentStyle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.List;
@@ -14,7 +14,7 @@ import java.util.List;
 /** Physical components and painted material faces, separate from the native inventory artwork. */
 final class EquipmentSculpture {
   private static final List<String> MATERIALS =
-      dev.aeroscapes.atmosphere.EquipmentArtwork.MATERIALS;
+      io.github.alittlemorecraft.held_models.EquipmentArtwork.MATERIALS;
   private final String id;
   private final EquipmentStyle profile;
   private final JsonObject nativeDisplay;
@@ -70,7 +70,7 @@ final class EquipmentSculpture {
 
   static byte[] texture(String id, EquipmentStyle profile) throws IOException {
     return EquipmentModels.png(
-        dev.aeroscapes.atmosphere.EquipmentArtwork.paint(
+        io.github.alittlemorecraft.held_models.EquipmentArtwork.paint(
             NativeEquipmentModels.image(sourceTexture(id)), profile));
   }
 
@@ -1166,8 +1166,8 @@ final class EquipmentSculpture {
     part.add("to", vector(x2, y2, z2));
     if (rotation != null) part.add("rotation", rotation);
     JsonObject faces = new JsonObject();
-    double u = tile % dev.aeroscapes.atmosphere.EquipmentArtwork.MATERIAL_COLUMNS * 2,
-        v = tile / dev.aeroscapes.atmosphere.EquipmentArtwork.MATERIAL_COLUMNS * 2;
+    double u = tile % io.github.alittlemorecraft.held_models.EquipmentArtwork.MATERIAL_COLUMNS * 2,
+        v = tile / io.github.alittlemorecraft.held_models.EquipmentArtwork.MATERIAL_COLUMNS * 2;
     for (String side : List.of("north", "south", "east", "west", "up", "down")) {
       double width = (side.equals("east") || side.equals("west")) ? z2 - z1 : x2 - x1;
       double height = (side.equals("up") || side.equals("down")) ? z2 - z1 : y2 - y1;

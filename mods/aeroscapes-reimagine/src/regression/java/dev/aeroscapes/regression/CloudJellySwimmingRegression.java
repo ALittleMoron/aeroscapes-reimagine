@@ -1,8 +1,8 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
-import dev.aeroscapes.sky.fauna.AeroFauna;
-import dev.aeroscapes.sky.fauna.CloudJellyAnatomy;
+import io.github.alittlemorecraft.sky_fauna.AeroFauna;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy;
 import java.util.Objects;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;

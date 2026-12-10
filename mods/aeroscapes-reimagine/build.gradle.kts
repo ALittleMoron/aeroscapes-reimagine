@@ -241,6 +241,9 @@ val extractSableApi =
   }
 
 dependencies {
+  compileOnly(files("../../pack/mods/smoke_screens-neoforge-1.21.1-0.1.0.jar"))
+  compileOnly(files("../../pack/mods/sky_fauna-neoforge-1.21.1-0.1.0.jar"))
+  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.1.0.jar"))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
   compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }
@@ -332,7 +335,7 @@ dependencies {
   compileOnly(files(fileTree(shipNestedApiDirectory) { include("*.jar") }).builtBy(extractShipApi))
   sableApi("maven.modrinth:sable:fg9dTRz9")
   compileOnly(files(sableApi))
-  atmosphereApi("maven.modrinth:particle-rain:RxfaR4ud")
+  atmosphereApi("maven.modrinth:particle-rain:DW2m22Qi")
   atmosphereApi("maven.modrinth:Gj6Yce3v:uGTq42kW")
   atmosphereApi("maven.modrinth:punchy-fpa:83nCNSX4")
   atmosphereApi("maven.modrinth:playeranimator:HJZB6bmA")
@@ -678,7 +681,7 @@ val itemModelResourcesTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.atmosphere.ItemModelResourcesTest"
+    mainClass = "io.github.alittlemorecraft.held_models.ItemModelResourcesTest"
   }
 
 val celestialLayoutTest =
@@ -826,7 +829,7 @@ val equipmentArtworkTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.atmosphere.EquipmentArtworkTest"
+    mainClass = "io.github.alittlemorecraft.held_models.EquipmentArtworkTest"
     systemProperty("java.awt.headless", "true")
   }
 
@@ -1000,7 +1003,7 @@ val heldEquipmentRenderingTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.atmosphere.HeldEquipmentRenderingTest"
+    mainClass = "io.github.alittlemorecraft.held_models.HeldEquipmentRenderingTest"
   }
 
 val utilityEquipmentModelTest =
@@ -1036,7 +1039,7 @@ val copperBucketHeldRenderingTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = vanillaEquipmentModelTest.get().classpath
-    mainClass = "dev.aeroscapes.atmosphere.CopperBucketHeldRenderingTest"
+    mainClass = "io.github.alittlemorecraft.held_models.CopperBucketHeldRenderingTest"
   }
 
 val allBucketHeldRenderingTest =
@@ -1044,7 +1047,7 @@ val allBucketHeldRenderingTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = vanillaEquipmentModelTest.get().classpath
-    mainClass = "dev.aeroscapes.atmosphere.AllBucketHeldRenderingTest"
+    mainClass = "io.github.alittlemorecraft.held_models.AllBucketHeldRenderingTest"
   }
 
 val bucketContentRenderingTest =
@@ -1052,7 +1055,7 @@ val bucketContentRenderingTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = vanillaEquipmentModelTest.get().classpath
-    mainClass = "dev.aeroscapes.atmosphere.BucketContentRenderingTest"
+    mainClass = "io.github.alittlemorecraft.held_models.BucketContentRenderingTest"
   }
 
 val bucketCreaturePresentationTest =
@@ -1060,7 +1063,7 @@ val bucketCreaturePresentationTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = vanillaEquipmentModelTest.get().classpath
-    mainClass = "dev.aeroscapes.atmosphere.BucketCreaturePresentationTest"
+    mainClass = "io.github.alittlemorecraft.held_models.BucketCreaturePresentationTest"
   }
 
 val ironHeldModelTest =

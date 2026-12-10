@@ -4,7 +4,7 @@ import static dev.aeroscapes.aquatic.HexHeldMesh.point;
 
 import com.google.gson.JsonObject;
 import dev.aeroscapes.aquatic.EquipmentObjMesh.P;
-import dev.aeroscapes.atmosphere.EquipmentStyle;
+import io.github.alittlemorecraft.held_models.EquipmentStyle;
 import java.io.IOException;
 import java.util.List;
 import org.joml.Vector3f;

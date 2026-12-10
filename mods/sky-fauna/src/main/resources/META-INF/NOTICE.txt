@@ -1,0 +1,3 @@
+Sky ray and cloud jelly code and artwork come from Aeroscapes Reimagine.
+Sable is an optional provider. Neither Sable nor Sky Whales is bundled.
+See META-INF/LICENSE for the GPL-3.0-or-later license text.

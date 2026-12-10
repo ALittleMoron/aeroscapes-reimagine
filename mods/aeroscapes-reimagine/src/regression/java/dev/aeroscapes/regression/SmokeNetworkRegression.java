@@ -1,11 +1,11 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
-import dev.aeroscapes.equipment.combat.SmokeArrows;
 import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
+import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;

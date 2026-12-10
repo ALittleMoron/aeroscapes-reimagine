@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.alittlemorecraft.smoke_screens.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "SmokeArrowBowMixin",
+    "SmokeArrowLaunchMixin",
+    "SmokeSensingMixin",
+    "SmokeMeleePursuitMixin",
+    "SmokeBowPursuitMixin"
+  ],
+  "client": ["SmokeJadeOverlayMixin"],
+  "injectors": {"defaultRequire": 1}
+}

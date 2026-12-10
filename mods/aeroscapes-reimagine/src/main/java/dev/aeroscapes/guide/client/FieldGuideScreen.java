@@ -6,6 +6,8 @@ import com.klikli_dev.modonomicon.client.gui.BookGuiManager;
 import com.klikli_dev.modonomicon.client.gui.book.button.CategoryButton;
 import com.klikli_dev.modonomicon.client.gui.book.entry.BookEntryScreen;
 import com.klikli_dev.modonomicon.client.gui.book.node.BookParentNodeScreen;
+import dev.aeroscapes.guide.FieldGuide.RewardStatus;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import org.lwjgl.glfw.GLFW;
 
@@ -22,6 +24,11 @@ public final class FieldGuideScreen extends BookParentNodeScreen {
 
   public boolean isReading() {
     return article != null;
+  }
+
+  public static void thermometerReward(RewardStatus status) {
+    if (Minecraft.getInstance().screen instanceof FieldGuideScreen guide && guide.article != null)
+      guide.article.thermometerReward(status);
   }
 
   public void showArticle(GuideArticleScreen next) {

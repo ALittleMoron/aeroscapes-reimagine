@@ -1192,6 +1192,42 @@
     "file_size": 283566
   },
   {
+    "slug": "baguettelib",
+    "name": "BaguetteLib",
+    "project_id": "OfKzpbRU",
+    "version_id": "5RiJQA1Z",
+    "version": "2.0.7",
+    "filename": "baguettelib-1.21.1-NeoForge-2.0.7.jar",
+    "sha512": "1597bd4c6b610a3d9c2d01bacc94a34133b25ec0e3897771155a988cb0c6908289953f8f9ab86156ce8ad9b1dcf71751f1c10fabdc400b0cac0c4ea6b5c9e274",
+    "sha1": "3f4d8f7548a71a93ac60feefad0722d92a42d4bd",
+    "file_size": 85738,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://modrinth.com/mod/baguettelib",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "1eAoo2KR",
+        "file_name": null,
+        "dependency_type": "optional"
+      }
+    ],
+    "status": "included",
+    "origin": "1.4.2 accessory slot recovery through Corpse and Curios."
+  },
+  {
     "slug": "balm",
     "name": "Balm",
     "project_id": "MBAkmtvl",
@@ -3341,6 +3377,54 @@
     ],
     "sha1": "0d73e082e4d5c0f185aa8030bcefb68c259d1107",
     "file_size": 256780
+  },
+  {
+    "slug": "corpse-curios-compat",
+    "name": "Corpse x Curios API Compat",
+    "project_id": "pJGcKPh1",
+    "version_id": "hTWoiitP",
+    "version": "4.2.1",
+    "filename": "corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar",
+    "sha512": "4f6d25bc63d3881ef77ee2adc0d5e776c85707be301b41e7a41c324389e4c9f2ccde144f5904617d2bb072016d63cc2633e0781a1b0607d6f2a6062fb7e3e848",
+    "sha1": "2461e8df65eb46810ed15ca0771e8fcdaa28edef",
+    "file_size": 24162,
+    "release_type": "release",
+    "side": "both",
+    "kind": "mod",
+    "loaders": [
+      "neoforge"
+    ],
+    "game_versions": [
+      "1.21.1"
+    ],
+    "license": {
+      "id": "MIT",
+      "name": "MIT License",
+      "url": null
+    },
+    "source_url": "https://github.com/Leclowndu93150/Corpse-Gravestone-Curios-Compat",
+    "dependencies": [
+      {
+        "version_id": null,
+        "project_id": "WrpuIfhw",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "vvuO3ImH",
+        "file_name": null,
+        "dependency_type": "required"
+      },
+      {
+        "version_id": null,
+        "project_id": "OfKzpbRU",
+        "file_name": null,
+        "dependency_type": "required"
+      }
+    ],
+    "status": "included",
+    "origin": "1.4.2 accessory slot recovery through Corpse and Curios."
   },
   {
     "slug": "crafting-tweaks",
@@ -10893,12 +10977,12 @@
     "slug": "particle-rain",
     "name": "Particle Rain",
     "project_id": "nrikgvxm",
-    "version_id": "RxfaR4ud",
-    "version": "v4.0.2+1.21.1-neoforge",
-    "filename": "particlerain-4.0.2+1.21.1-neoforge.jar",
-    "sha512": "dc5fd6224dbd58079d9c82ef318ba2b945e5aa58f3476daea371ca86bb9ce976db5f4893a7093a990c0c1a8ddb7716089b24cced176f30cb253c2696b0cfd5b2",
-    "sha1": "444c6f221e57cca8e433702b18c4643faa82545a",
-    "file_size": 623257,
+    "version_id": "DW2m22Qi",
+    "version": "v4.0.4+1.21.1-neoforge",
+    "filename": "particlerain-4.0.4+1.21.1-neoforge.jar",
+    "sha512": "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b88117dc1023000ade11e9ad23d84390e3840b08519bb20638c131b08151",
+    "sha1": "0a8c52eea34e3bf9edcc7b2b03d1f8a100cb71be",
+    "file_size": 626707,
     "release_type": "release",
     "side": "client",
     "kind": "mod",
@@ -10918,7 +11002,7 @@
     "status": "included",
     "origin": "Owner-selected Priority 1 audiovisual additions for 0.1.4; unchanged official Modrinth file",
     "provider_environment": "client_and_server",
-    "native_route_note": "Client-only weather renderer and audio here; native descriptor dependencies and entry point are client scoped. No libraries or bridge. Owned exact-version client mixins isolate four sky precipitation effects from Sable movement, use actual dimension scan bounds, and repair the disabled altitude multiplier. Cool Rain owns material rain sound; Subtle Effects owns rain impacts.",
+    "native_route_note": "Client weather renderer. Native 4.0.4 fixes precipitation sprite extraction and Sable velocity handling. Pack adapters use actual dimension scan bounds and keep wind active with the altitude adjustment off.",
     "distribution_review": {
       "unchanged_file": "Unchanged official Modrinth download reference; no provider archive is modified, bundled or rehosted.",
       "policy_url": "https://support.modrinth.com/en/articles/8797527-obtaining-modpack-permissions",

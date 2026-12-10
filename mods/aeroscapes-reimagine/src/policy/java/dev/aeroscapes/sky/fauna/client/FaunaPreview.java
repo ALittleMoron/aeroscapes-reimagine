@@ -1,4 +1,4 @@
-package dev.aeroscapes.sky.fauna.client;
+package io.github.alittlemorecraft.sky_fauna.client;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
@@ -8,9 +8,9 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormatElement;
 import dev.aeroscapes.aquatic.PreviewRaster.Quad;
 import dev.aeroscapes.aquatic.PreviewRaster.Vertex;
-import dev.aeroscapes.sky.fauna.CloudJellyAnatomy.Form;
-import dev.aeroscapes.sky.fauna.CloudJellyMotion;
-import dev.aeroscapes.sky.fauna.SkyRayWings;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy.Form;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyMotion;
+import io.github.alittlemorecraft.sky_fauna.SkyRayWings;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.ArrayList;

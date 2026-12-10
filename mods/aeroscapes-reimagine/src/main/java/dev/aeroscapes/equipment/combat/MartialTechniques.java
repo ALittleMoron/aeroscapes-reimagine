@@ -92,7 +92,6 @@ public final class MartialTechniques {
 
   public static void register() {
     MartialArchery.register();
-    SmokeArrows.register();
     BerserkerTechniques.register();
     NeoForge.EVENT_BUS.addListener(MartialTechniques::protectDisengage);
   }

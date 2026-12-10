@@ -35,6 +35,7 @@ import net.minecraft.util.Unit;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -89,7 +90,9 @@ final class PlayerRecoveryRegression {
     ++ticks;
     if (ticks == 20) {
       var spawn = Vec3.atBottomCenterOf(level.getSharedSpawnPos());
-      recover(checkDeath("RecoveryVoid", spawn, null), null);
+      recover(checkDeath("RecoveryVoid", spawn, null), null, false);
+      recover(checkDeath("RecoveryOccupied", spawn, null), null, true);
+      recoverWithFullInventory(checkDeath("RecoveryOverflow", spawn, null));
       require(
           ship.logicalPose().transformPosition(localDeck).distanceToSqr(launchPosition) > .25,
           "Ship must be moving before the shipboard death");
@@ -97,7 +100,7 @@ final class PlayerRecoveryRegression {
           checkDeath("RecoveryShip", ship.logicalPose().transformPosition(localDeck), ship);
     } else if (ticks == 40) {
       try {
-        recover(shipRecovery, ship);
+        recover(shipRecovery, ship, false);
         LogUtils.getLogger()
             .info("Player recovery {} completed", baseline ? "baseline" : "regression");
       } finally {
@@ -110,7 +113,8 @@ final class PlayerRecoveryRegression {
     require(!level.getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY), "Death drops enabled");
     var uuid = UUID.randomUUID();
     Item curio = ExceptionalAccessory.FROSTWAVE.item();
-    require(curio != Items.AIR, "Missing fixture curio");
+    Item cosmetic = ExceptionalAccessory.INVISIBILITY.item();
+    require(curio != Items.AIR && cosmetic != Items.AIR, "Missing fixture curios");
     CompoundTag respawned;
     CorpseEntity corpse;
     try (var session = TestShipPlayerSession.create(level, uuid, name, start, null)) {
@@ -135,6 +139,11 @@ final class PlayerRecoveryRegression {
         player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.TORCH, 5));
         var handler = CuriosApi.getCuriosInventory(player).orElseThrow();
         handler.setEquippedCurio("ring", 0, new ItemStack(curio));
+        handler
+            .getStacksHandler("ring")
+            .orElseThrow()
+            .getCosmeticStacks()
+            .setStackInSlot(0, new ItemStack(cosmetic));
         require(handler.findFirstCurio(curio).isPresent(), "The extra-slot item is equipped");
         APIUtils.setLevel("combat", player, PRACTICE_LEVEL);
         ProgressionBridge.sync(player);
@@ -179,6 +188,13 @@ final class PlayerRecoveryRegression {
                     .sum()
                 == 1,
             "Corpse stores the Curio once");
+        require(
+            corpse.getDeath().getAdditionalItems().stream()
+                    .filter(stack -> stack.is(cosmetic))
+                    .mapToInt(ItemStack::getCount)
+                    .sum()
+                == 1,
+            "Corpse stores the cosmetic Curio once");
         LogUtils.getLogger()
             .info(
                 "Corpse fixture {} captured at {} with curio and main inventory",
@@ -207,7 +223,7 @@ final class PlayerRecoveryRegression {
     return new PendingRecovery(uuid, name, respawned, corpse);
   }
 
-  private void recover(PendingRecovery pending, ServerSubLevel boarded) {
+  private void recover(PendingRecovery pending, ServerSubLevel boarded, boolean occupied) {
     var corpse = pending.body();
     require(corpse.isAlive(), "Body remains in the world until recovery");
     Item curio = ExceptionalAccessory.FROSTWAVE.item();
@@ -246,13 +262,25 @@ final class PlayerRecoveryRegression {
       require(
           countItems(player, curio).equals(List.of(0, 0, 0, 0)),
           "Respawn and reconnect do not duplicate corpse inventory");
+      var handler = CuriosApi.getCuriosInventory(player).orElseThrow();
+      var ring = handler.getStacksHandler("ring").orElseThrow();
+      Item cosmetic = ExceptionalAccessory.INVISIBILITY.item();
+      require(
+          ring.getCosmeticStacks().getStackInSlot(0).isEmpty(),
+          "Cosmetic slot is empty after respawn");
+      if (occupied) handler.setEquippedCurio("ring", 0, new ItemStack(cosmetic));
+      transfer(corpse, player);
+      var expected = List.of(17, 1, 5, occupied ? 1 : 0);
+      require(
+          ring.getStacks().getStackInSlot(0).is(occupied ? cosmetic : curio)
+              && ring.getCosmeticStacks().getStackInSlot(0).is(cosmetic)
+              && countItems(player, curio).equals(expected)
+              && player.getInventory().countItem(cosmetic) == 0,
+          "Transfer restores ordinary and cosmetic slots with inventory fallback for an occupied"
+              + " slot");
       transfer(corpse, player);
       require(
-          countItems(player, curio).equals(List.of(17, 1, 5, 1)),
-          "Both classes of recoverable items transfer");
-      transfer(corpse, player);
-      require(
-          corpse.isEmpty() && countItems(player, curio).equals(List.of(17, 1, 5, 1)),
+          corpse.isEmpty() && countItems(player, curio).equals(expected),
           "Reopening an emptied body cannot duplicate items");
       corpse.discard();
     }
@@ -262,6 +290,65 @@ final class PlayerRecoveryRegression {
     require(
         CuriosApi.getCuriosInventory(player).orElseThrow().findFirstCurio(curio).isEmpty(),
         "The recoverable ring is not also equipped after returning");
+  }
+
+  private void recoverWithFullInventory(PendingRecovery pending) {
+    var saved = pending.body().saveWithoutId(new CompoundTag());
+    pending.body().discard();
+    var corpse = new CorpseEntity(level);
+    corpse.load(saved);
+    require(level.addFreshEntity(corpse), "The saved recovery body can be loaded");
+    try (var returning =
+        TestShipPlayerSession.create(
+            level, pending.owner(), pending.name(), corpse.position(), pending.playerData())) {
+      var player = returning.player;
+      player.setGameMode(GameType.SURVIVAL);
+      var inventory = player.getInventory();
+      Item recovered = ExceptionalAccessory.FROSTWAVE.item();
+      Item occupant = ExceptionalAccessory.INVISIBILITY.item();
+      var curios = CuriosApi.getCuriosInventory(player).orElseThrow();
+      curios.setEquippedCurio("ring", 0, new ItemStack(occupant));
+      for (int slot = 0; slot < inventory.items.size(); slot++)
+        inventory.setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+      require(inventory.getFreeSlot() < 0, "Recovery fixture main inventory is full");
+      var nearby = player.getBoundingBox().inflate(8);
+      int dropsBefore =
+          level
+              .getEntitiesOfClass(ItemEntity.class, nearby, item -> item.getItem().is(recovered))
+              .size();
+      transfer(corpse, player);
+      var onBody = corpse.getDeath().getAdditionalItems();
+      var ring = curios.getStacksHandler("ring").orElseThrow().getStacks().getStackInSlot(0);
+      int dropsAfter =
+          level
+              .getEntitiesOfClass(ItemEntity.class, nearby, item -> item.getItem().is(recovered))
+              .size();
+      int inInventory = inventory.countItem(recovered);
+      LogUtils.getLogger()
+          .info(
+              "Full recovery inventory: body={}, occupant={}, carried={}, new drops={}, free={}",
+              onBody,
+              ring,
+              inInventory,
+              dropsAfter - dropsBefore,
+              inventory.getFreeSlot());
+      require(
+          onBody.stream().filter(stack -> stack.is(recovered)).mapToInt(ItemStack::getCount).sum()
+                  == 1
+              && ring.is(occupant)
+              && inInventory == 0
+              && dropsAfter == dropsBefore,
+          "An occupied Curio from a saved body remains on the body while inventory is full");
+      inventory.setItem(0, ItemStack.EMPTY);
+      transfer(corpse, player);
+      require(
+          inventory.countItem(recovered) == 1
+              && curios.findFirstCurio(occupant).isPresent()
+              && onBody.stream().noneMatch(stack -> stack.is(recovered)),
+          "The occupied Curio is recovered exactly once when inventory has room");
+    } finally {
+      corpse.discard();
+    }
   }
 
   private static List<Integer> countItems(ServerPlayer player, Item curio) {

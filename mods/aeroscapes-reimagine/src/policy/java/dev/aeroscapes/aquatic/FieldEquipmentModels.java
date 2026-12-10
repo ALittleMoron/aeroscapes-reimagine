@@ -150,6 +150,9 @@ final class FieldEquipmentModels {
   private record Pose(float x, float y, float z, float tilt, float yaw, float scale) {}
 
   private static JsonObject display(Pose pose, String root) {
+    if (root.equals("minecraft:bucket")
+        || root.equals("minecraft:water_bucket")
+        || root.equals("minecraft:lava_bucket")) return EngineeringBucketModels.display();
     JsonObject transforms = new JsonObject();
     JsonObject journalRight = new JsonObject();
     boolean journal = root.equals("tide:fishing_journal");

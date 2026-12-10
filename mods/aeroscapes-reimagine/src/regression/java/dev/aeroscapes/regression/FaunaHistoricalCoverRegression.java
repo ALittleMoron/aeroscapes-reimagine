@@ -1,9 +1,9 @@
 package dev.aeroscapes.regression;
 
-import dev.aeroscapes.sky.fauna.AeroFauna;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.mixinterface.entity.entity_sublevel_collision.EntityMovementExtension;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import io.github.alittlemorecraft.sky_fauna.AeroFauna;
 import java.util.Objects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;

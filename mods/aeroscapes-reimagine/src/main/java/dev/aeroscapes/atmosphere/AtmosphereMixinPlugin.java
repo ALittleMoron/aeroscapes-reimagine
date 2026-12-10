@@ -86,6 +86,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
       versions = Map.of("betterend", "21.0.39", "bclib", "21.0.26", "neoforge", "21.1.248");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.workshop.")) {
       versions = Map.of("overgeared", "1.21.1-1.7.1", "neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("CorpseOverflowMixin")) {
+      versions = Map.of("corpsecurioscompat", "4.2.1", "corpse", "1.21.1-1.1.22");
     } else if (mixinClassName.startsWith("dev.aeroscapes.mixin.inventory.CarryOnRope")) {
       versions =
           Map.of(
@@ -304,32 +306,6 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "15.0.140",
               "neoforge",
               "21.1.248");
-    } else if (mixinClassName.endsWith("LunchboxHeldModelMixin")) {
-      versions = Map.of("nutritionalbalance", "1.21.1-7.0.3", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("AltimeterHeldModelMixin")) {
-      versions = Map.of("supplementaries", "1.21.1-3.6.8", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("SandpaperHeldModelMixin")) {
-      versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("DieselHeldModelMixin")) {
-      versions =
-          Map.of(
-              "createdieselgenerators",
-              "1.21.1-1.3.15",
-              "create",
-              "6.0.10",
-              "neoforge",
-              "21.1.248");
-    } else if (mixinClassName.endsWith("CopperBucketHeldModelMixin")) {
-      versions = Map.of("fluidlogistics", "1.3.2", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("BucketContentLightMixin")) {
-      versions =
-          Map.of(
-              "lambdynlights_runtime",
-              "4.8.11+1.21.1",
-              "fluidlogistics",
-              "1.3.2",
-              "neoforge",
-              "21.1.248");
     } else if (mixinClassName.endsWith("ScrollFallbackModelMixin")
         || mixinClassName.endsWith("IronCurioTradeMixin")) {
       versions = Map.of("irons_spellbooks", "1.21.1-3.16.3", "neoforge", "21.1.248");
@@ -376,12 +352,19 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "21.1.248");
     } else if (mixinClassName.endsWith("SoundCaptionMixin")) {
       versions = Map.of("irons_spellbooks", "1.21.1-3.16.3", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("NativeSoundSampleRepairMixin")
-        || mixinClassName.endsWith("ItemModelResourcesMixin")) {
+    } else if (mixinClassName.endsWith("NativeSoundSampleRepairMixin")) {
       versions = Map.of("neoforge", "21.1.248");
+    } else if (mixinClassName.endsWith("AuroraDistantDepthMixin")) {
+      versions =
+          Map.of(
+              "auroras", "1.6.2",
+              "distanthorizons", "3.3.3",
+              "iris", "1.8.14-beta.1+mc1.21.1",
+              "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("AuroraShaderOwnershipMixin")) {
       versions = Map.of("auroras", "1.6.2", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("MakeUpBlockLightMixin")) {
+    } else if (mixinClassName.endsWith("MakeUpBlockLightMixin")
+        || mixinClassName.endsWith("MakeUpFallbackColorMixin")) {
       versions = Map.of("iris", "1.8.14-beta.1+mc1.21.1", "neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("CelestialSkyMixin")) {
       versions = Map.of("neoforge", "21.1.248");
@@ -512,12 +495,6 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "3.3.12",
               "entity_texture_features",
               "7.2.6");
-    } else if (mixinClassName.endsWith("BucketArmGripMixin")) {
-      versions = Map.of("punchy", "3.0", "neoforge", "21.1.248");
-    } else if (mixinClassName.endsWith("BucketHeldModelMixin")
-        || mixinClassName.endsWith("MobBucketTypeAccess")
-        || mixinClassName.endsWith("BucketPreviewEntityAccess")) {
-      versions = Map.of("neoforge", "21.1.248");
     } else if (mixinClassName.endsWith("FastRodCaptureMixin")) {
       versions = Map.of("punchy", "3.0", "flerovium", "1.1.2");
     } else if (mixinClassName.endsWith("RopeLauncherFirstPersonMixin")) {
@@ -530,8 +507,7 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
     } else if (mixinClassName.endsWith("LanternGripMixin")
         || mixinClassName.endsWith("PunchyMapMixin")) {
       versions = Map.of("punchy", "3.0");
-    } else if (mixinClassName.endsWith("HeldEquipmentGripMixin")
-        || mixinClassName.endsWith("RodCaptureTraceMixin")
+    } else if (mixinClassName.endsWith("RodCaptureTraceMixin")
         || mixinClassName.endsWith("RodLineTraceMixin")) {
       versions = Map.of("punchy", "3.0");
     } else if (mixinClassName.endsWith("SteeringOwnershipMixin")) {
@@ -595,10 +571,8 @@ public final class AtmosphereMixinPlugin implements IMixinConfigPlugin {
               "2.2.1",
               "neoforge",
               "21.1.248");
-    } else if (mixinClassName.endsWith("PrecipitationParticleMixin")) {
-      versions = Map.of("particlerain", "4.0.2", "sable", "2.0.6");
     } else {
-      versions = Map.of("particlerain", "4.0.2");
+      versions = Map.of("particlerain", "4.0.4");
     }
     if (versions.keySet().stream().anyMatch(id -> versionLookup.apply(id) == null)) return false;
     for (var entry : versions.entrySet()) {

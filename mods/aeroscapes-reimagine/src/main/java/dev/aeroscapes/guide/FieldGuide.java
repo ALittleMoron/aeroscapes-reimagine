@@ -1,5 +1,7 @@
 package dev.aeroscapes.guide;
 
+import com.klikli_dev.modonomicon.data.BookDataManager;
+import dev.aeroscapes.inventory.AccessoryUse;
 import dev.aeroscapes.progression.ProfessionDiscipline;
 import dev.aeroscapes.races.ProfessionProgression;
 import dev.aeroscapes.survival.SurvivalTalents;
@@ -12,24 +14,32 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.items.IItemHandler;
+import top.theillusivec4.curios.api.CuriosApi;
 
 /** Hands out the same guide that the replacement recipe produces. */
 @EventBusSubscriber(modid = "aeroscapes_reimagine")
 public final class FieldGuide {
   public static final ResourceLocation GUIDE =
       ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "field_guide");
+  public static final ResourceLocation TEMPERATURE_ENTRY =
+      ResourceLocation.parse("aeroscapes_reimagine:island/temperature");
   private static final ResourceLocation BOOK =
       ResourceLocation.fromNamespaceAndPath("modonomicon", "modonomicon");
   private static final ResourceLocation BOOK_ID =
       ResourceLocation.fromNamespaceAndPath("modonomicon", "book_id");
   private static final String TEXT = "book.aeroscapes_reimagine.field_guide.";
   private static final String GRANTED = "aeroscapes_reimagine:field_guide_received";
+  private static final String THERMOMETER_GRANTED =
+      "aeroscapes_reimagine:guide_thermometer_received";
   private static final ResourceLocation HEATED = ResourceLocation.parse("overgeared:heated");
 
   private FieldGuide() {}
@@ -152,5 +162,63 @@ public final class FieldGuide {
     return !stack.isEmpty()
         && BOOK.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()))
         && GUIDE.equals(stack.get(bookId));
+  }
+
+  public static RewardStatus thermometerReward(ServerPlayer player) {
+    if (player instanceof FakePlayer || !player.isAlive() || player.isSpectator())
+      return RewardStatus.UNAVAILABLE;
+    if (player
+        .getPersistentData()
+        .getCompound(Player.PERSISTED_NBT_TAG)
+        .getBoolean(THERMOMETER_GRANTED)) return RewardStatus.CLAIMED;
+    var bookId = BuiltInRegistries.DATA_COMPONENT_TYPE.get(BOOK_ID);
+    var book = BookDataManager.get().getBook(GUIDE);
+    return book != null
+            && book.getEntry(TEMPERATURE_ENTRY) != null
+            && bookId != null
+            && player.getInventory().contains(stack -> isGuide(stack, bookId))
+            && BuiltInRegistries.ITEM.get(AccessoryUse.THERMOMETER) != Items.AIR
+        ? RewardStatus.AVAILABLE
+        : RewardStatus.UNAVAILABLE;
+  }
+
+  public static RewardStatus claimThermometer(ServerPlayer player) {
+    var status = thermometerReward(player);
+    if (status != RewardStatus.AVAILABLE) return status;
+    var thermometer = BuiltInRegistries.ITEM.get(AccessoryUse.THERMOMETER);
+    var inventory = player.getInventory();
+    boolean carried = inventory.contains(stack -> stack.is(thermometer));
+    if (!carried) {
+      var curios = CuriosApi.getCuriosInventory(player).orElse(null);
+      if (curios != null) {
+        carried =
+            curios.getCurios().values().stream()
+                .anyMatch(
+                    slot ->
+                        contains(slot.getStacks(), thermometer)
+                            || contains(slot.getCosmeticStacks(), thermometer));
+      }
+    }
+    if (!carried && (inventory.getFreeSlot() < 0 || !inventory.add(new ItemStack(thermometer))))
+      return RewardStatus.INVENTORY_FULL;
+    var data = player.getPersistentData();
+    var persisted = data.getCompound(Player.PERSISTED_NBT_TAG);
+    persisted.putBoolean(THERMOMETER_GRANTED, true);
+    data.put(Player.PERSISTED_NBT_TAG, persisted);
+    return RewardStatus.CLAIMED;
+  }
+
+  public enum RewardStatus {
+    AVAILABLE,
+    CLAIMED,
+    INVENTORY_FULL,
+    UNAVAILABLE
+  }
+
+  private static boolean contains(IItemHandler inventory, Item item) {
+    for (int slot = 0; slot < inventory.getSlots(); slot++) {
+      if (inventory.getStackInSlot(slot).is(item)) return true;
+    }
+    return false;
   }
 }

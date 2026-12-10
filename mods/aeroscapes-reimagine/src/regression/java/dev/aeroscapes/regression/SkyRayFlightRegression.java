@@ -1,8 +1,8 @@
 package dev.aeroscapes.regression;
 
-import dev.aeroscapes.sky.fauna.AeroFauna;
-import dev.aeroscapes.sky.fauna.FaunaEncounters;
-import dev.aeroscapes.sky.fauna.SkyRay;
+import io.github.alittlemorecraft.sky_fauna.AeroFauna;
+import io.github.alittlemorecraft.sky_fauna.FaunaEncounters;
+import io.github.alittlemorecraft.sky_fauna.SkyRay;
 import java.util.List;
 import java.util.Objects;
 import net.minecraft.nbt.CompoundTag;

@@ -1,6 +1,6 @@
 # Development tools and checks
 
-Use the root [Makefile](Makefile) from the repository root. Gameplay data belongs in `pack/`; Java source belongs in `mods/aeroscapes-reimagine/`; Python tools are the installed `tools/pack/src/aeroscapes_pack/` package. Tests import the package normally. Do not load source by path or modify `sys.path` to compensate for an obsolete layout.
+Use the root [Makefile](Makefile) from the repository root. Gameplay data belongs in `pack/`; each Java mod owns its project under `mods/`; Python tools are the installed `tools/pack/src/aeroscapes_pack/` package. Tests import the package normally. Do not load source by path or modify `sys.path` to compensate for an obsolete layout.
 
 ## Environment
 
@@ -57,6 +57,22 @@ Checks prove their own boundaries. Static compilation/style/policy tests do not 
 When an export is built in a disposable checkout, place the verified archive and its SHA-256 file in the project's `dist/` directory before handing the archive to the owner. Keep the versioned filename used by `make build` and run `sha256sum -c` on the delivered pair.
 
 ## Change dependencies and source
+
+Build and synchronize the companion and its three local dependencies with
+`make companion`, then run `make refresh`. Each dependency has its own Gradle
+wrapper and can be built from its project directory.
+
+- [Smoke Screens](mods/smoke-screens/README.md) owns the arrow and cloud. The
+  companion supplies the Marksman gate and Creative tab placement.
+- [Sky Fauna](mods/sky-fauna/README.md) owns rays, jellies and Sable-aware
+  placement and shelter. The companion supplies island habitat rules and
+  Sky Whales compatibility.
+- [Held Models](mods/held-models/README.md) owns the hand rendering adapters
+  and ships a vanilla model set. The pack keeps the current resource pack
+  stack, provider-specific assets and 3D toggle.
+
+The source ZIP lists the shipped module SHA-256 values in `SOURCE-MANIFEST.json`.
+
 
 When adding or updating a mod, compare the exact JAR’s dependency ranges against the resolved client and server inventories. Include optional dependencies wherever they are installed. A dedicated-server boot cannot exercise client-only version constraints.
 

@@ -66,7 +66,8 @@ public final class EquipmentCatalogRegression {
       if (item == null) throw new IllegalStateException("Missing registered item " + id);
       ItemStack stack = new ItemStack(item);
       String className = item.getClass().getName();
-      boolean physicalBucket = dev.aeroscapes.atmosphere.BucketPresentation.physical(item);
+      boolean physicalBucket =
+          io.github.alittlemorecraft.held_models.BucketPresentation.physical(item);
       if (id.getPath().endsWith("bucket")
           && !(item instanceof com.crispytwig.naturalist.world.item.CaughtEntityItem)
           && !physicalBucket)
@@ -116,7 +117,8 @@ public final class EquipmentCatalogRegression {
       boolean bucket =
           container == net.minecraft.world.item.Items.BUCKET
               || container == net.minecraft.world.item.Items.WATER_BUCKET;
-      if (dev.aeroscapes.atmosphere.BucketPresentation.physical(captured, level.registryAccess())
+      if (io.github.alittlemorecraft.held_models.BucketPresentation.physical(
+              captured, level.registryAccess())
           != bucket)
         throw new IllegalStateException("Captured octopus container routing: " + container);
     }

@@ -1,3 +1,6 @@
 {
-  "aeroscapes_reimagine.accessory.equip_hint": "Нажмите ПКМ в воздухе, чтобы надеть. Если у предмета есть другое действие, присядьте и нажмите ПКМ."
+  "aeroscapes_reimagine.accessory.equip_hint": "Нажмите ПКМ в воздухе, чтобы надеть. Если у предмета есть другое действие, присядьте и нажмите ПКМ.",
+  "aeroscapes_reimagine.accessory.thermometer.hint": "ПКМ в воздухе измеряет температуру вокруг. Shift + ПКМ надевает термометр на пояс.",
+  "aeroscapes_reimagine.accessory.thermometer.celsius": "Температура вокруг %s °C",
+  "aeroscapes_reimagine.accessory.thermometer.fahrenheit": "Температура вокруг %s °F"
 }

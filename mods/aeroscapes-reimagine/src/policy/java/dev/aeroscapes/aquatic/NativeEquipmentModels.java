@@ -2,7 +2,7 @@ package dev.aeroscapes.aquatic;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
-import dev.aeroscapes.atmosphere.EquipmentStyle;
+import io.github.alittlemorecraft.held_models.EquipmentStyle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.LinkedHashMap;

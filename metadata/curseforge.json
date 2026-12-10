@@ -35,6 +35,21 @@
       "verification": "The official CurseForge CDN download matches the selected Modrinth SHA-512."
     },
     {
+      "slug": "baguettelib",
+      "primary_project_id": "OfKzpbRU",
+      "primary_sha512": "1597bd4c6b610a3d9c2d01bacc94a34133b25ec0e3897771155a988cb0c6908289953f8f9ab86156ce8ad9b1dcf71751f1c10fabdc400b0cac0c4ea6b5c9e274",
+      "status": "hosted",
+      "project_id": 1264423,
+      "file_id": 8887463,
+      "filename": "baguettelib-1.21.1-NeoForge-2.0.7.jar",
+      "sha512": "1597bd4c6b610a3d9c2d01bacc94a34133b25ec0e3897771155a988cb0c6908289953f8f9ab86156ce8ad9b1dcf71751f1c10fabdc400b0cac0c4ea6b5c9e274",
+      "sha1": "3f4d8f7548a71a93ac60feefad0722d92a42d4bd",
+      "file_size": 85738,
+      "parity": "exact",
+      "review": {},
+      "verification": "Official CurseForge and Modrinth downloads matched SHA-512."
+    },
+    {
       "slug": "createaddition",
       "primary_project_id": "kU1G12Nn",
       "primary_sha512": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff",
@@ -453,6 +468,21 @@
       "parity": "exact",
       "review": {},
       "verification": "Native pinned packwiz fingerprint match and official Core API SHA-1 match the locally rehashed SHA-512-bound primary artifact; CF download was not separately repeated."
+    },
+    {
+      "slug": "corpse-curios-compat",
+      "primary_project_id": "pJGcKPh1",
+      "primary_sha512": "4f6d25bc63d3881ef77ee2adc0d5e776c85707be301b41e7a41c324389e4c9f2ccde144f5904617d2bb072016d63cc2633e0781a1b0607d6f2a6062fb7e3e848",
+      "status": "hosted",
+      "project_id": 1138130,
+      "file_id": 9541624,
+      "filename": "corpsecurioscompat-1.21.1-NeoForge-4.2.1.jar",
+      "sha512": "4f6d25bc63d3881ef77ee2adc0d5e776c85707be301b41e7a41c324389e4c9f2ccde144f5904617d2bb072016d63cc2633e0781a1b0607d6f2a6062fb7e3e848",
+      "sha1": "2461e8df65eb46810ed15ca0771e8fcdaa28edef",
+      "file_size": 24162,
+      "parity": "exact",
+      "review": {},
+      "verification": "Official CurseForge and Modrinth downloads matched SHA-512."
     },
     {
       "slug": "crate-delight",
@@ -2092,9 +2122,17 @@
     {
       "slug": "particle-rain",
       "primary_project_id": "nrikgvxm",
-      "primary_sha512": "dc5fd6224dbd58079d9c82ef318ba2b945e5aa58f3476daea371ca86bb9ce976db5f4893a7093a990c0c1a8ddb7716089b24cced176f30cb253c2696b0cfd5b2",
-      "status": "blocked",
-      "reason": "Exact selected Modrinth file has no reviewed byte-identical CurseForge mapping; channel remains disabled."
+      "primary_sha512": "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b88117dc1023000ade11e9ad23d84390e3840b08519bb20638c131b08151",
+      "status": "hosted",
+      "project_id": 421897,
+      "file_id": 9707371,
+      "filename": "particlerain-4.0.4-1.21.1-neoforge.jar",
+      "sha512": "0e3ba8f5f83904ff8979d8d69f8e5be0eef340b6d1e326762ec9ab933c088ab63ef3b88117dc1023000ade11e9ad23d84390e3840b08519bb20638c131b08151",
+      "sha1": "0a8c52eea34e3bf9edcc7b2b03d1f8a100cb71be",
+      "file_size": 626707,
+      "parity": "exact",
+      "review": {},
+      "verification": "Official CurseForge and Modrinth downloads matched SHA-512."
     },
     {
       "slug": "immersivethunder",

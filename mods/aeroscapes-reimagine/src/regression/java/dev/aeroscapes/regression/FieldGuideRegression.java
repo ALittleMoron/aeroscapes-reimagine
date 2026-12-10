@@ -7,8 +7,10 @@ import com.klikli_dev.modonomicon.book.page.BookCraftingRecipePage;
 import com.klikli_dev.modonomicon.book.page.BookTextPage;
 import com.klikli_dev.modonomicon.bookstate.BookUnlockStateManager;
 import com.klikli_dev.modonomicon.data.BookDataManager;
+import com.klikli_dev.modonomicon.networking.BookEntryReadMessage;
 import com.mojang.logging.LogUtils;
 import dev.aeroscapes.guide.FieldGuide;
+import dev.aeroscapes.guide.FieldGuide.RewardStatus;
 import dev.aeroscapes.guide.GuideMilestones;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -49,6 +51,12 @@ public final class FieldGuideRegression {
   private static final ResourceLocation BOOK = ResourceLocation.parse("modonomicon:modonomicon");
   private static final ResourceLocation BOOK_ID = ResourceLocation.parse("modonomicon:book_id");
   private static final ResourceLocation BOOK_OPEN = ResourceLocation.parse("modonomicon:book_open");
+  private static final ResourceLocation INTRODUCTION =
+      ResourceLocation.parse("aeroscapes_reimagine:welcome/overview");
+  private static final ResourceLocation THERMOMETER =
+      ResourceLocation.parse("legendarysurvivaloverhaul:thermometer");
+  private static final String THERMOMETER_RECEIPT =
+      "aeroscapes_reimagine:guide_thermometer_received";
 
   private FieldGuideRegression() {}
 
@@ -63,6 +71,7 @@ public final class FieldGuideRegression {
     buildBook(level);
     SurvivalRegression.verifyStoneCups(level);
     var pos = Vec3.atBottomCenterOf(level.getSharedSpawnPos());
+    verifyThermometer(level, pos);
     var uuid = UUID.randomUUID();
     CompoundTag saved;
     try (var session = TestShipPlayerSession.create(level, uuid, "FieldGuideTest", pos, null)) {
@@ -144,6 +153,111 @@ public final class FieldGuideRegression {
     LogUtils.getLogger()
         .info(
             "Field guide login, inventory retry, native use and fallback recipe regression passed");
+  }
+
+  private static void verifyThermometer(ServerLevel level, Vec3 pos) {
+    var thermometer = BuiltInRegistries.ITEM.get(THERMOMETER);
+    require(thermometer != Items.AIR, "The native thermometer is registered");
+    var temperature = entry("island/temperature");
+    require(
+        temperature.getParents().isEmpty()
+            && temperature.getCategory() == entry("island/rock").getCategory()
+            && entry("island/rock").getParents().stream()
+                .anyMatch(link -> link.getEntry() == temperature),
+        "Temperature is the first node of the starting island chapter");
+    var owner = UUID.randomUUID();
+    CompoundTag saved;
+    try (var session = TestShipPlayerSession.create(level, owner, "GuideReward", pos, null)) {
+      var player = session.player;
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.UNAVAILABLE,
+          "A direct claim without the guide is rejected");
+      player.setItemInHand(
+          InteractionHand.OFF_HAND, new ItemStack(BuiltInRegistries.ITEM.get(BOOK)));
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.UNAVAILABLE,
+          "An unrelated Modonomicon book does not authorize the reward");
+      player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+      login(player);
+      require(
+          isUnlocked(player, "island/temperature") && isUnlocked(player, "island/rock"),
+          "The first node and the original rock lesson add no progression prerequisite");
+      var inventory = player.getInventory();
+      require(inventory.countItem(thermometer) == 0, "First login only grants the book");
+      new BookEntryReadMessage(GUIDE, INTRODUCTION).onServerReceived(level.getServer(), player);
+      new BookEntryReadMessage(GUIDE, temperature.getId())
+          .onServerReceived(level.getServer(), player);
+      NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(player));
+      require(
+          inventory.countItem(thermometer) == 0
+              && FieldGuide.thermometerReward(player) == RewardStatus.AVAILABLE,
+          "Reading both entries and checking reward status grants nothing");
+      for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
+        if (inventory.getItem(slot).isEmpty()) {
+          inventory.setItem(slot, new ItemStack(Items.COBBLESTONE, 64));
+        }
+      }
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.INVENTORY_FULL
+              && inventory.countItem(thermometer) == 0,
+          "A full inventory leaves the reward claimable without dropping it");
+      inventory.setItem(3, ItemStack.EMPTY);
+      NeoForge.EVENT_BUS.post(new PlayerTickEvent.Post(player));
+      require(
+          inventory.countItem(thermometer) == 0, "Freeing space alone does not claim the reward");
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.CLAIMED
+              && inventory.getItem(3).is(thermometer),
+          "The claim delivers the native thermometer to the available slot");
+      inventory.setItem(3, ItemStack.EMPTY);
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.CLAIMED
+              && inventory.countItem(thermometer) == 0,
+          "A second claim cannot duplicate even after the first item is gone");
+      saved = player.saveWithoutId(new CompoundTag());
+    }
+    try (var session = TestShipPlayerSession.create(level, owner, "GuideReward", pos, saved)) {
+      login(session.player);
+      require(
+          FieldGuide.claimThermometer(session.player) == RewardStatus.CLAIMED
+              && session.player.getInventory().countItem(thermometer) == 0,
+          "A returning player does not receive a second thermometer");
+    }
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "GuideReward", pos, null)) {
+      var player = session.player;
+      BookUnlockStateManager.get().readFor(player, entry("welcome/overview"));
+      login(player);
+      require(
+          player.getInventory().countItem(thermometer) == 0,
+          "An existing reader must still click the reward");
+      var persisted = new CompoundTag();
+      persisted.putBoolean(THERMOMETER_RECEIPT, true);
+      player
+          .getPersistentData()
+          .put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG, persisted);
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.CLAIMED
+              && player.getInventory().countItem(thermometer) == 0,
+          "The prior candidate's saved reward receipt remains valid");
+    }
+    try (var session =
+        TestShipPlayerSession.create(level, UUID.randomUUID(), "GuideReward", pos, null)) {
+      var player = session.player;
+      player.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(thermometer));
+      login(player);
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.CLAIMED
+              && player.getOffhandItem().is(thermometer)
+              && player.getInventory().countItem(thermometer) <= 1,
+          "A carried thermometer satisfies the claim without duplication");
+      player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+      require(
+          FieldGuide.claimThermometer(player) == RewardStatus.CLAIMED
+              && player.getInventory().countItem(thermometer) == 0,
+          "A carried thermometer also records the persistent claim receipt");
+    }
+    LogUtils.getLogger().info("Field guide thermometer regression passed");
   }
 
   private static void buildBook(ServerLevel level) {

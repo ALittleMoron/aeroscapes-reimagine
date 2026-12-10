@@ -8,8 +8,8 @@ verification metadata. It also includes the pack's race definitions, talent grap
 the two owned resource packs, shader pack pins and defaults, and their notices,
 which the quality checks read.
 `SOURCE-MANIFEST.json` at the archive root identifies the
-associated binary by SHA-256 and hashes every included source input. The binary
-itself is not inside the source archive.
+associated binaries by SHA-256 and hashes every included source input. The binaries
+are shipped beside the source archive.
 
 The archive's `metadata/` directory contains `worldgen_adoption.json`,
 `runtime_data_patches.json` and `native_template_upgrades.json`, which record
@@ -34,14 +34,21 @@ resulting JAR.
 
 ## Build
 
-Extract the archive, then enter `mods/aeroscapes-reimagine/` within it. Set these
-variables to the absolute paths of your installed JDKs:
+Extract the archive and run from its root. Set these variables to the absolute
+paths of your installed JDKs. Build the three independent dependencies before
+building the pack companion.
 
 ```sh
 export JAVA_HOME_25_X64=/absolute/path/to/jdk-25
 export JAVA_HOME_21_X64=/absolute/path/to/jdk-21
 export JAVA_HOME="$JAVA_HOME_25_X64"
 export PATH="$JAVA_HOME/bin:$PATH"
+mkdir -p pack/mods
+for module in smoke-screens sky-fauna held-models; do
+  (cd "mods/$module" && sh ./gradlew --no-daemon check jar) || exit
+  cp "mods/$module"/build/libs/*-neoforge-1.21.1-0.1.0.jar pack/mods/
+done
+cd mods/aeroscapes-reimagine
 sh ./gradlew --no-daemon check jar
 ```
 

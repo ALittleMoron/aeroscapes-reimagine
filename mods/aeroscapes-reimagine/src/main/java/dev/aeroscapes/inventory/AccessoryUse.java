@@ -1,8 +1,12 @@
 package dev.aeroscapes.inventory;
 
+import java.util.Locale;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -11,13 +15,28 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import sfiomn.legendarysurvivaloverhaul.config.Config;
+import sfiomn.legendarysurvivaloverhaul.util.WorldUtil;
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
 
 public final class AccessoryUse {
+  public static final ResourceLocation THERMOMETER =
+      ResourceLocation.parse("legendarysurvivaloverhaul:thermometer");
+
   private AccessoryUse() {}
+
+  public static boolean isThermometer(ItemStack stack) {
+    return THERMOMETER.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+  }
+
+  public static InteractionResultHolder<ItemStack> readThermometer(Player player, ItemStack held) {
+    if (player.level().isClientSide()) Client.measure(player);
+    return InteractionResultHolder.consume(held);
+  }
 
   @Nullable
   public static InteractionResultHolder<ItemStack> equip(
@@ -67,8 +86,34 @@ public final class AccessoryUse {
   }
 
   @EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
-  public static final class Hint {
-    private Hint() {}
+  public static final class Client {
+    private static boolean measuredOnHold;
+
+    private Client() {}
+
+    private static void measure(Player player) {
+      boolean holding = Minecraft.getInstance().options.keyUse.isDown();
+      if (holding && measuredOnHold) return;
+      measuredOnHold = holding;
+      float temperature = WorldUtil.calculateClientWorldEntityTemperature(player.level(), player);
+      boolean fahrenheit = Config.Baked.renderTemperatureInFahrenheit;
+      player.displayClientMessage(
+          Component.translatable(
+              fahrenheit
+                  ? "aeroscapes_reimagine.accessory.thermometer.fahrenheit"
+                  : "aeroscapes_reimagine.accessory.thermometer.celsius",
+              String.format(
+                  Locale.ROOT,
+                  "%.1f",
+                  fahrenheit ? WorldUtil.toFahrenheit(temperature) : temperature)),
+          true);
+    }
+
+    @SubscribeEvent
+    public static void releaseThermometer(ClientTickEvent.Pre event) {
+      if (measuredOnHold && !Minecraft.getInstance().options.keyUse.isDown())
+        measuredOnHold = false;
+    }
 
     @SubscribeEvent
     public static void tooltip(ItemTooltipEvent event) {
@@ -79,7 +124,10 @@ public final class AccessoryUse {
         event
             .getToolTip()
             .add(
-                Component.translatable("aeroscapes_reimagine.accessory.equip_hint")
+                Component.translatable(
+                        isThermometer(event.getItemStack())
+                            ? "aeroscapes_reimagine.accessory.thermometer.hint"
+                            : "aeroscapes_reimagine.accessory.equip_hint")
                     .withStyle(ChatFormatting.GRAY));
       }
     }

@@ -13,6 +13,7 @@ import dev.kosmx.playerAnim.api.layered.modifier.MirrorModifier;
 import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import dev.kosmx.playerAnim.core.data.gson.AnimationJson;
 import dev.kosmx.playerAnim.core.util.Vec3f;
+import io.github.alittlemorecraft.held_models.HeldModelMixinPlugin;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import java.io.File;
 import java.io.IOException;
@@ -146,17 +147,6 @@ public final class AtmosphereContractTest {
         provider("punchy/client/render/FishingLineProjection"),
         "projectTip",
         "(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lorg/joml/Vector3f;)Lorg/joml/Vector3f;");
-    for (String id : List.of("rain", "heavy_rain", "snow", "heavy_snow")) {
-      require(PrecipitationPolicy.isAirbornePrecipitation(id, true), "sky precipitation opts out");
-      require(!PrecipitationPolicy.isAirbornePrecipitation(id, false), "surface data stays native");
-    }
-    for (String id : List.of("fog", "dust", "ripple", "splatter", "new_particle")) {
-      require(!PrecipitationPolicy.isAirbornePrecipitation(id, true), "other effects stay native");
-    }
-    require(
-        !PrecipitationPolicy.isAirbornePrecipitation(null, true),
-        "uninitialized data stays native");
-
     ClassNode rain = provider("pigcart/particlerain/ParticleRain");
     MethodNode wind = method(rain, "getWind", "(DDD)Lorg/joml/Vector3f;");
     List<AbstractInsnNode> instructions = executable(wind);
@@ -337,12 +327,15 @@ public final class AtmosphereContractTest {
         List.of(
             "dev.aeroscapes.mixin.engineering.FiniteOilMixin",
             "dev.aeroscapes.mixin.engineering.fuel.BurnerContainerMixin",
-            "dev.aeroscapes.mixin.reforge.engineering.DieselScannerReforgeMixin",
-            "dev.aeroscapes.mixin.atmosphere.DieselHeldModelMixin")) {
+            "dev.aeroscapes.mixin.reforge.engineering.DieselScannerReforgeMixin")) {
       require(
           AtmosphereMixinPlugin.shouldApplyForVersions(name, versions::get),
           "Pinned complete runtime versions enable the Diesel adapter: " + name);
     }
+    require(
+        HeldModelMixinPlugin.shouldApplyForVersions(
+            "io.github.alittlemorecraft.held_models.mixin.DieselHeldModelMixin", versions::get),
+        "Pinned complete runtime versions enable the Diesel held model adapter");
   }
 
   private static void swordCastPresentation() throws IOException {
@@ -536,8 +529,8 @@ public final class AtmosphereContractTest {
         "The sandpaper adapter targets only the native body draw, retaining the polishing overlay");
     Map<String, String> versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
     require(
-        AtmosphereMixinPlugin.shouldApplyForVersions(
-            "dev.aeroscapes.mixin.atmosphere.SandpaperHeldModelMixin", versions::get),
+        HeldModelMixinPlugin.shouldApplyForVersions(
+            "io.github.alittlemorecraft.held_models.mixin.SandpaperHeldModelMixin", versions::get),
         "The sandpaper adapter uses the verified provider versions");
   }
 
@@ -1441,7 +1434,7 @@ public final class AtmosphereContractTest {
         provider("pigcart/particlerain/mixin/render/WeatherEffectRendererMixin");
     MethodNode substitution =
         nativeMixin.methods.stream()
-            .filter(method -> method.name.equals("getBiomeValue"))
+            .filter(method -> method.name.equals("bypassGetBiomePrecipitation"))
             .findFirst()
             .orElseThrow();
     List<AbstractInsnNode> instructions = executable(substitution);
@@ -1450,9 +1443,9 @@ public final class AtmosphereContractTest {
             .anyMatch(
                 instruction ->
                     instruction instanceof FieldInsnNode field
-                        && field.owner.equals("net/minecraft/world/level/biome/Biomes")
-                        && field.name.equals("PLAINS")),
-        "pinned rain adapter replaces actual impact biome with plains");
+                        && field.owner.equals("net/minecraft/world/level/biome/Biome$Precipitation")
+                        && field.name.equals("RAIN")),
+        "pinned rain adapter forces rain for shared weather sound");
     require(
         instructions.stream()
             .noneMatch(
@@ -1461,7 +1454,7 @@ public final class AtmosphereContractTest {
                         && call.owner.equals(
                             "com/llamalad7/mixinextras/injector/wrapoperation/Operation")
                         && call.name.equals("call")),
-        "native impact-biome substitution bypasses the original lookup");
+        "native precipitation override bypasses the original lookup");
     MethodNode tick =
         method(
             classpathClass("net/minecraft/client/renderer/LevelRenderer"),

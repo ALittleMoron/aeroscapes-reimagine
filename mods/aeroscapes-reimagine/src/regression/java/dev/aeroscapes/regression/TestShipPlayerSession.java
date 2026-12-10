@@ -1,11 +1,11 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.authlib.GameProfile;
-import dev.aeroscapes.equipment.combat.SmokeArrows;
 import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.testship.TestShipNetwork;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundStartTrackingSubLevelPacket;
+import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.HashMap;
 import java.util.HashSet;

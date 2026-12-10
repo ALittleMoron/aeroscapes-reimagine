@@ -233,3 +233,24 @@ config = "aeroscapes_reimagine.residents.mixins.json"
 
 [[mixins]]
 config = "aeroscapes_reimagine.electricity.mixins.json"
+
+[[dependencies.aeroscapes_reimagine]]
+modId = "smoke_screens"
+type = "required"
+versionRange = "[0.1.0]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aeroscapes_reimagine]]
+modId = "sky_fauna"
+type = "required"
+versionRange = "[0.1.0]"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.aeroscapes_reimagine]]
+modId = "held_models"
+type = "required"
+versionRange = "[0.1.0]"
+ordering = "AFTER"
+side = "CLIENT"

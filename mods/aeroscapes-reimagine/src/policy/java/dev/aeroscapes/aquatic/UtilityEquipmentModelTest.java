@@ -93,8 +93,9 @@ public final class UtilityEquipmentModelTest {
         if (id.endsWith("copper_horn") || id.equals("waystones:warp_stone"))
           VanillaEquipmentModelTest.closedSurface(id, faces);
         if (EquipmentSculpture.readable(style)
-            || style == dev.aeroscapes.atmosphere.EquipmentStyle.WRENCH
-            || style == dev.aeroscapes.atmosphere.EquipmentStyle.GLUE) readable(id, model);
+            || style == io.github.alittlemorecraft.held_models.EquipmentStyle.WRENCH
+            || style == io.github.alittlemorecraft.held_models.EquipmentStyle.GLUE)
+          readable(id, model);
         if (UtilityEquipmentModels.supports(id) || GalosphereEquipmentModels.supports(id))
           skin(assets, id);
         if (CreateEquipmentModels.supports(id))

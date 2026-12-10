@@ -602,12 +602,12 @@
   },
   {
     "targets": {
-      "nrikgvxm": "RxfaR4ud",
+      "nrikgvxm": "DW2m22Qi",
       "T9PomCSv": "fg9dTRz9",
       "owned:aeroscapes_reimagine": "0.1.0"
     },
     "files": [],
-    "reason": "Owned client PrecipitationParticleMixin implements Sable ParticleSubLevelKickable on PR CustomParticle only for CUSTOM SKY rain/heavy_rain/snow/heavy_snow. Skip the secondary Sable movement/collision/attachment solver; preserve initial plot projection, PR world-space collision raycasts and all other particle defaults. RainHeightMixin uses actual dimension minimum/inclusive maximum instead of fixed -64/255 in PR ignored-block height scan/fallback. RainWindMixin changes only the disabled-altitude-adjustment multiplier0 to1, preserving gusts/strength and re-enabled native scaling. Exact versions/bytecode contracts checked offline; owner ship, height and shader acceptance pending."
+    "reason": "Particle Rain 4.0.4 WeatherParticle moves directly after its own world-space collision raycast. Its movement bypasses Sable's inherited movement solver. RainHeightMixin uses the actual dimension minimum and inclusive maximum for Particle Rain's ignored-block height scan. RainWindMixin treats disabled altitude adjustment as a multiplier of one so native gusts and configured strength still apply."
   },
   {
     "targets": {
@@ -673,11 +673,22 @@
   },
   {
     "targets": {
-      "nrikgvxm": "RxfaR4ud",
+      "nrikgvxm": "DW2m22Qi",
       "owned:aeroscapes_reimagine": "0.1.0"
     },
     "files": [],
-    "reason": "Particle Rain 4.0.2 WeatherEffectRendererMixin replaces every vanilla tickRain impact-biome lookup with plains, allowing native/Subtle Effects rain impacts in dry and snowy biomes. Owned RainImpactBiomeMixin guards only the native impact-particle emission using the original tickRain precipitation-sample BlockPos, captured from its verified native local; particle coordinates can differ on slabs and fluids. The original location-selection branch remains available to PR's snow/sandstorm audio, which deliberately uses that plains substitution before checking actual weather. Sky precipitation, weather audio and impact options remain with their existing owners. Exact provider bytecode contract checked offline; dry/snow/rain and ship visuals remain owner acceptance."
+    "reason": "Particle Rain 4.0.4 supplies RAIN at the native tickRain precipitation query to preserve its own weather audio selection. RainImpactBiomeMixin checks the original precipitation sample position before emitting a native or Subtle Effects rain impact. Use the sampled block rather than particle coordinates, which can differ on slabs and fluids."
+  },
+  {
+    "targets": {
+      "YL57xq9U": "KduFYu4t",
+      "izsIPI7a": "t4YRxQug",
+      "8yPMyGv5": "NEWQFZX4",
+      "Q5xngUCT": "ua1037dF",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "MakeUp 9.6 composites entity and hand color from colortex1. Iris defaults unknown core shaders to colortex0, hiding the bodies of Weavers Paradise plush toys and flags that use VortyLib effects. MakeUpFallbackColorMixin selects colortex1 through Iris's fallbackTex property after matching the archive path and the exact original shader properties. VortyLib still draws its native mask and animated effects. WeaversNegativeLightingMixin also moves environmental lighting after the color inversion in the exact VortyLib 1.2.6.2 Negative fragment. The original order made the dye white at night. The True Negative shader and explicitly emissive dye modes are unchanged."
   },
   {
     "targets": {

@@ -1,10 +1,11 @@
 {
-  "configVersion": 7,
+  "configVersion": 8,
   "wind": {
     "yLevelAdjustment": false
   },
   "compat": {
-    "renderDefaultWeather": false,
+    "renderDefaultRain": false,
+    "renderDefaultSnow": false,
     "doDefaultSplashing": true
   }
 }

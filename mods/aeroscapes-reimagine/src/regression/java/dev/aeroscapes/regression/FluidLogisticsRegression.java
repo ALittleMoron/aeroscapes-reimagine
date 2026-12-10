@@ -212,7 +212,7 @@ public final class FluidLogisticsRegression {
     var bucketFilter = new InTagAttribute(Tags.Items.BUCKETS);
     var missingBuckets =
         BuiltInRegistries.ITEM.stream()
-            .filter(dev.aeroscapes.atmosphere.BucketPresentation::physical)
+            .filter(io.github.alittlemorecraft.held_models.BucketPresentation::physical)
             .filter(item -> !bucketFilter.appliesTo(new ItemStack(item), level))
             .map(BuiltInRegistries.ITEM::getKey)
             .toList();

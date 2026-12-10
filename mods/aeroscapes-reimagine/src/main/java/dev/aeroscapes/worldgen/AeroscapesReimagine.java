@@ -66,7 +66,7 @@ public final class AeroscapesReimagine {
   public AeroscapesReimagine(IEventBus modBus, ModContainer container) {
     dev.aeroscapes.magic.RacialAbilities.register(modBus);
     dev.aeroscapes.equipment.combat.Poisoner.register(modBus);
-    dev.aeroscapes.equipment.combat.SmokeArrows.registerContent(modBus);
+    dev.aeroscapes.equipment.combat.MarksmanSmoke.register(modBus);
     dev.aeroscapes.survival.NutritionDeficits.register(modBus);
     dev.aeroscapes.survival.StoneCups.register(modBus);
     dev.aeroscapes.survival.StoneBuckets.register(modBus);
@@ -101,7 +101,7 @@ public final class AeroscapesReimagine {
       dev.aeroscapes.husbandry.TroughAutomation.register(modBus);
     dev.aeroscapes.engineering.OilFields.register(modBus);
     dev.aeroscapes.sky.SkyWhaleFalls.register(modBus);
-    dev.aeroscapes.sky.fauna.AeroFauna.register(modBus);
+    dev.aeroscapes.sky.IslandFauna.register();
     CrystalResonance.register(modBus);
     CliffHabitats.register(modBus);
     IslandStopStructure.register(modBus);
@@ -120,6 +120,8 @@ public final class AeroscapesReimagine {
     if (ModList.get().isLoaded("create") && ModList.get().isLoaded("immersive_weathering"))
       dev.aeroscapes.weathering.SnowyScoriaBlock.register(modBus);
     container.registerConfig(ModConfig.Type.CLIENT, PresentationConfig.SPEC);
+    if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+      dev.aeroscapes.atmosphere.PresentationOptions.configureModels();
     if (ModList.get().isLoaded("crittersandcompanions"))
       dev.aeroscapes.movement.RemovedCompanionHook.register(modBus);
     if (ModList.get().isLoaded("spawn")) dev.aeroscapes.ecology.EcologyNetwork.register(modBus);

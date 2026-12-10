@@ -79,6 +79,7 @@ final class AccessoryUseRegression {
                     slot.getActiveStates().set(i, saved.get(i));
                 });
       }
+      checkThermometer(player, inventory);
       checkActiveUse(player, inventory);
       checkBlockUse(player, inventory);
     }
@@ -243,6 +244,31 @@ final class AccessoryUseRegression {
             && player.getMainHandItem().isEmpty()
             && inventory.findCurios(wornStack -> wornStack.is(Items.SPYGLASS)).size() == 1,
         "Crouching wears spyglass in belt");
+  }
+
+  private static void checkThermometer(ServerPlayer player, ICuriosItemHandler inventory) {
+    var thermometer =
+        BuiltInRegistries.ITEM.get(ResourceLocation.parse("legendarysurvivaloverhaul:thermometer"));
+    require(thermometer != Items.AIR, "Native thermometer is registered");
+    for (var hand : InteractionHand.values()) {
+      var held = new ItemStack(thermometer);
+      player.setItemInHand(hand, held);
+      use(player, hand, false);
+      require(
+          player.getItemInHand(hand) == held
+              && inventory.findCurios(stack -> stack.is(thermometer)).isEmpty(),
+          "Ordinary thermometer use does not equip in " + hand);
+      use(player, hand, true);
+      var installed = inventory.findCurios(stack -> stack.is(thermometer));
+      require(
+          player.getItemInHand(hand).isEmpty()
+              && installed.size() == 1
+              && installed.getFirst().slotContext().identifier().equals("belt"),
+          "Crouching equips the thermometer in the belt from " + hand);
+      var slot = installed.getFirst().slotContext();
+      inventory.setEquippedCurio(slot.identifier(), slot.index(), ItemStack.EMPTY);
+    }
+    LogUtils.getLogger().info("Thermometer uses the belt only when crouching");
   }
 
   private static void use(ServerPlayer player, InteractionHand hand, boolean crouched) {

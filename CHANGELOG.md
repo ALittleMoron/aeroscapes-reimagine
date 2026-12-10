@@ -15,6 +15,16 @@ status: available
 - Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
 - The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
 
+### 1.4.2
+
+- The pack includes Smoke Screens, Sky Fauna, and Held Models. Smoke arrows, sky rays, and cloud jellies carry over in existing worlds.
+- Rain uses clean textures and falls in exposed air between islands.
+- The Corpse menu displays worn accessory models and shows item details when you hover over their icons. Transfer Items returns each accessory to its original Curios slot if it is free. If the slot is occupied, the accessory moves to your inventory or stays on the body when your inventory is full.
+- Open Temperature in the Field Guide’s Your starting island chapter and click the reward icon to claim a thermometer once. Right-click in the air to read the local temperature. Sneak and right-click to wear it on your belt and see your body temperature.
+- Distant islands hide auroras when you use MakeUp with Distant Horizons.
+- Buckets hang by the handle in third person. Seahorses are visible in their buckets.
+- Fixed placed models for Weavers Paradise plush toys. MakeUp shows their dye effects and patterned flags. Plush toys with the Negative dye now darken at night.
+
 ### 1.4.1
 
 - Endurance now supplies stamina, paragliders and grappling hooks. Throw a hook in an arc and let the chain bend around corners on terrain and moving ships. The hook can catch while falling.

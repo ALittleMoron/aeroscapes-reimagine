@@ -1,9 +1,9 @@
-package dev.aeroscapes.sky.fauna.client;
+package io.github.alittlemorecraft.sky_fauna.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import dev.aeroscapes.sky.fauna.CloudJellyAnatomy.Form;
-import dev.aeroscapes.sky.fauna.CloudJellyMotion;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy.Form;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyMotion;
 import java.io.IOException;
 import java.util.HashSet;
 import javax.imageio.ImageIO;

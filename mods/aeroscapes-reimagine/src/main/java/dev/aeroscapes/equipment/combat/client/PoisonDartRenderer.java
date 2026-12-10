@@ -1,8 +1,8 @@
 package dev.aeroscapes.equipment.combat.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import dev.aeroscapes.atmosphere.ItemModelResources;
 import dev.aeroscapes.equipment.combat.PoisonDartEntity;
+import io.github.alittlemorecraft.held_models.ItemModelResources;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;

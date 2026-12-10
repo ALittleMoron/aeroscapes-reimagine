@@ -4,6 +4,8 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.math.Axis;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,6 +31,7 @@ import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceMetadata;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.geometry.StandaloneGeometryBakingContext;
 import net.neoforged.neoforge.client.model.obj.EquipmentObjFixture;
@@ -42,9 +45,8 @@ public final class VanillaEquipmentModelTest {
   public static void main(String[] arguments) throws IOException {
     if (arguments.length < 1 || arguments.length > 2)
       throw new IllegalArgumentException("Expected repository and optional preview output");
-    Path assets =
-        Path.of(arguments[0])
-            .resolve("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets");
+    Path root = Path.of(arguments[0]);
+    Path assets = root.resolve("pack/resourcepacks/aeroscapes-reimagine-refined-compat/assets");
     JsonObject previews = new JsonObject();
     resizeAnchors();
     brushGrip(assets, arguments.length == 2 ? previews : null);
@@ -95,10 +97,68 @@ public final class VanillaEquipmentModelTest {
       tested++;
     }
     if (arguments.length == 2) Files.writeString(Path.of(arguments[1]), previews.toString());
+    Path standalone = root.resolve("mods/held-models/src/main/resources/models/assets");
+    bucketGrip(assets);
+    bucketGrip(standalone);
+    standaloneModelGeometry(standalone);
     System.out.println(
         "Vanilla equipment: "
             + tested
-            + " native-parsed/baked states, atlas UVs, physical pointers and day/night phase passed");
+            + " native-parsed/baked states, atlas UVs, physical pointers and day/night phase"
+            + " passed");
+  }
+
+  @SuppressWarnings("deprecation") // Use the native item transform applied by NeoForge.
+  private static void bucketGrip(Path assets) throws IOException {
+    var buckets =
+        List.of(
+            "minecraft/models/item/equipment/held/bucket.json",
+            "minecraft/models/item/equipment/held/water_bucket.json",
+            "minecraft/models/item/equipment/held/lava_bucket.json",
+            "aeroscapes_reimagine/models/item/bucket_body.json",
+            "fluidlogistics/models/item/equipment/held/copper_bucket.json");
+    for (String bucket : buckets) {
+      var file = assets.resolve(bucket);
+      if (!Files.exists(file) && bucket.startsWith("fluidlogistics/")) continue;
+      var display = new JsonObject();
+      display.add(
+          "display",
+          JsonParser.parseString(Files.readString(file)).getAsJsonObject().get("display"));
+      var model = BlockModel.fromString(display.toString());
+      for (var context :
+          List.of(
+              ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
+              ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)) {
+        boolean left = context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+        var pose = new PoseStack();
+        pose.mulPose(Axis.XP.rotationDegrees(-90));
+        pose.mulPose(Axis.YP.rotationDegrees(180));
+        pose.translate((left ? -1 : 1) / 16F, .125F, -.625F);
+        model.getTransforms().getTransform(context).apply(left, pose);
+        var transform = pose.last().pose();
+        var bail = transform.transformPosition(new Vector3f(0, 6.25F / 16, 0));
+        var up = transform.transformDirection(new Vector3f(0, 1, 0));
+        require(
+            bail.distance(new Vector3f((left ? 1 : -1) / 16F, 9F / 16, 0)) < .00001F
+                && up.normalize().dot(0, -1, 0) > .999F,
+            "The bucket hangs from the palm with the mouth up: " + bucket + " " + context);
+      }
+    }
+  }
+
+  private static void standaloneModelGeometry(Path assets) throws IOException {
+    int tested = 0;
+    try (var models = Files.list(assets.resolve("minecraft/models/item/equipment/held"))) {
+      for (var path : models.filter(file -> file.toString().endsWith(".json")).toList()) {
+        var model = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+        var faces = model.has("loader") ? bakeObj(model, assets) : bakeCuboids(model);
+        require(!faces.isEmpty(), "The standalone pack can bake " + path.getFileName());
+        tested++;
+      }
+    }
+    require(tested > 0, "The standalone pack supplies hand models");
+    System.out.println(
+        "Standalone held models: " + tested + " states baked with bundled materials");
   }
 
   static JsonObject preview(JsonObject model, List<Face> faces) {
@@ -219,13 +279,16 @@ public final class VanillaEquipmentModelTest {
               skin.last()
                   .pose()
                   .transformPosition(new Vector3f(side * (slim ? .5f : 1f) / 16, .5f, 0));
-          var held = dev.aeroscapes.atmosphere.HeldEquipmentGrip.palm(root, frame, left, slim);
+          var held =
+              io.github.alittlemorecraft.held_models.HeldEquipmentGrip.palm(
+                  root, frame, left, slim);
           model.getTransforms().getTransform(context).apply(left, held);
           Vector3f handle =
               held.last().pose().transformPosition(new Vector3f(grip).sub(8, 8, 8).div(16));
           require(
               handle.distance(palm) < .00001,
-              "The rigid tool grip follows the native palm through recorded arm poses, including slim arms: "
+              "The rigid tool grip follows the native palm through recorded arm poses, including"
+                  + " slim arms: "
                   + handle
                   + " vs "
                   + palm);
@@ -237,7 +300,8 @@ public final class VanillaEquipmentModelTest {
                     inHand.transformPosition(new Vector3f(x, y, z).sub(8, 8, 8).div(16));
                 require(
                     ferrule.z * 16 < -2.05,
-                    "The entire brush ferrule stays beyond the fist, leaving the wooden handle visible: "
+                    "The entire brush ferrule stays beyond the fist, leaving the wooden handle"
+                        + " visible: "
                         + ferrule);
               }
         }

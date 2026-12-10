@@ -3,6 +3,7 @@ package dev.aeroscapes.sky;
 import dev.dacite.skywhales.config.SWConfig;
 import dev.dacite.skywhales.entity.SkyWhale;
 import dev.dacite.skywhales.registry.SWEntities;
+import io.github.alittlemorecraft.sky_fauna.FaunaEncounters;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -27,7 +28,7 @@ public final class WhaleEncounters {
   private WhaleEncounters() {}
 
   public static double angle(double randomAngle, float playerYaw) {
-    return Math.toRadians(playerYaw + 90.0) + (randomAngle - Math.PI) / 3.0;
+    return FaunaEncounters.forwardAngle(randomAngle, playerYaw);
   }
 
   public static boolean trySpawnNear(ServerLevel level, ServerPlayer player, RandomSource random) {

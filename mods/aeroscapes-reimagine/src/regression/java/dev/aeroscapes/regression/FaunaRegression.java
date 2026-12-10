@@ -5,16 +5,16 @@ import dev.aeroscapes.races.CharacterClass;
 import dev.aeroscapes.races.Profession;
 import dev.aeroscapes.races.Race;
 import dev.aeroscapes.races.RaceIdentity;
-import dev.aeroscapes.sky.fauna.AeroFauna;
-import dev.aeroscapes.sky.fauna.CloudJelly;
-import dev.aeroscapes.sky.fauna.CloudJellyAnatomy;
-import dev.aeroscapes.sky.fauna.SkyRay;
 import dev.ryanhcode.sable.api.SubLevelAssemblyHelper;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.ticket.SubLevelLoadingTicketType;
 import dev.ryanhcode.sable.companion.math.BoundingBox3i;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason;
+import io.github.alittlemorecraft.sky_fauna.AeroFauna;
+import io.github.alittlemorecraft.sky_fauna.CloudJelly;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy;
+import io.github.alittlemorecraft.sky_fauna.SkyRay;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.UUID;
@@ -215,7 +215,7 @@ final class FaunaRegression {
     require(victim != null, "Missing living target");
     victim.moveTo(center.x, center.y - victim.getBbHeight() / 2, center.z);
     require(
-        !dev.aeroscapes.sky.fauna.FaunaEncounters.clear(
+        !io.github.alittlemorecraft.sky_fauna.FaunaEncounters.clear(
             level, new net.minecraft.world.phys.AABB(center, center).inflate(.25)),
         "Ship interior admitted a spawn");
     CloudJelly inside = jelly(1);

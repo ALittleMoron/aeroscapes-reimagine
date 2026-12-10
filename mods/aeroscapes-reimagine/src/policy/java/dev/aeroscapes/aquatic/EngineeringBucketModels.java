@@ -299,17 +299,23 @@ final class EngineeringBucketModels {
     }
   }
 
-  private static JsonObject display() {
-    JsonObject display = new JsonObject();
-    for (String perspective : List.of("firstperson", "thirdperson"))
-      for (String hand : List.of("righthand", "lefthand")) {
-        boolean right = hand.equals("righthand");
-        JsonObject transform = new JsonObject();
-        transform.add("rotation", vector(18, -16, right ? 5 : -5));
-        transform.add("scale", vector(.77F, .77F, .77F));
-        display.add(perspective + "_" + hand, transform);
-      }
+  static JsonObject display() {
+    var display = new JsonObject();
+    for (String hand : List.of("righthand", "lefthand")) {
+      var transform = new JsonObject();
+      transform.add("rotation", vector(18, -16, hand.equals("righthand") ? 5 : -5));
+      transform.add("scale", vector(.77F, .77F, .77F));
+      display.add("firstperson_" + hand, transform);
+    }
     HeldItemModels.anchorHeld(display, new Vector3f(8, 14.25F, 8), new Vector3f(0, -1.2F, 1.2F));
+    for (String hand : List.of("righthand", "lefthand")) {
+      var transform = new JsonObject();
+      // ItemInHandLayer rotates the frame by -90 degrees and offsets it from the wrist.
+      transform.add("rotation", vector(90, 0, 0));
+      transform.add("scale", vector(.77F, .77F, .77F));
+      transform.add("translation", vector(0, -2, 1 - 6.25F * .77F));
+      display.add("thirdperson_" + hand, transform);
+    }
     return display;
   }
 

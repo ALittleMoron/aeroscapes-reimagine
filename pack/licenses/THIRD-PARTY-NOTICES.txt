@@ -423,11 +423,16 @@ Puzzle 2.3.0: PuzzleMC, Motschen and contributors; MIT.
 Bundled MidnightLib 1.9.2: TeamMidnightDust, Motschen and contributors; MIT.
 https://modrinth.com/mod/puzzle/version/bZNDTLHq
 https://github.com/PuzzleMC/Puzzle
-Particle Rain 4.0.2: PigCart and contributors; MIT.
-https://modrinth.com/mod/particle-rain/version/RxfaR4ud
+Particle Rain 4.0.4: PigCart and contributors; MIT.
+https://modrinth.com/mod/particle-rain/version/DW2m22Qi
 https://github.com/PigCart/particle-rain
 Owned client integrations use compile-only provider APIs and independent field-level
 compatibility; no provider classes, animation clips, models or textures are copied.
+
+Corpse x Curios API Compat 4.2.1 and BaguetteLib 2.0.7: Leclowndu93150.
+The unchanged NeoForge releases declare MIT in their Modrinth listings and JAR descriptors.
+https://modrinth.com/mod/corpse-x-curios-api-compat/version/hTWoiitP
+https://modrinth.com/mod/baguettelib/version/5RiJQA1Z
 
 Owner-local test-airship schematic (unchanged author download):
 Basic Aeronautics Airship by Tommobean.

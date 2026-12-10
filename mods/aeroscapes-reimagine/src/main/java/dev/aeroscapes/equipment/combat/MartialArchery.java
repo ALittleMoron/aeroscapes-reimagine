@@ -2,6 +2,7 @@ package dev.aeroscapes.equipment.combat;
 
 import dev.aeroscapes.magic.PreparedAbilities;
 import dev.aeroscapes.magic.SpellKnowledge;
+import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -253,7 +254,7 @@ public final class MartialArchery {
         || event.getCharge() <= 0) return;
     ItemStack ammo = player.getProjectile(event.getBow());
     if (SmokeArrows.isCraftedSmoke(ammo)) {
-      if (!SmokeArrows.mayShoot(player)) event.setCanceled(true);
+      if (!MarksmanSmoke.mayShoot(player)) event.setCanceled(true);
       return;
     }
     if (!ordinaryArrow(ammo)) return;
@@ -278,11 +279,7 @@ public final class MartialArchery {
         || arrow.getType() != EntityType.ARROW
         || !(arrow.getOwner() instanceof ServerPlayer player)
         || !weapon.is(Items.BOW)) return;
-    if (SmokeArrows.isSmoke(ammo)) {
-      SmokeArrows.launched(player, arrow, ammo);
-      return;
-    }
-    if (!ammo.is(Items.ARROW)) return;
+    if (!ordinaryArrow(ammo)) return;
     Archer archer = ARCHERS.get(player);
     if (archer == null) return;
     MartialTechnique technique = releasing(archer, weapon);

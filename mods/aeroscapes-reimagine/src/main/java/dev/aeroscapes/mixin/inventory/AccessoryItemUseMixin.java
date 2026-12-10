@@ -35,6 +35,11 @@ public abstract class AccessoryItemUseMixin {
       var equipped = AccessoryUse.equip(player, hand, held);
       if (equipped != null) return equipped;
     }
+    if (AccessoryUse.isThermometer(held)) {
+      return deliberate
+          ? InteractionResultHolder.consume(held)
+          : AccessoryUse.readThermometer(player, held);
+    }
     var used = original.call(item, level, player, hand);
     if (!deliberate && used.getResult() == InteractionResult.PASS && used.getObject() == held) {
       var equipped = AccessoryUse.equip(player, hand, held);

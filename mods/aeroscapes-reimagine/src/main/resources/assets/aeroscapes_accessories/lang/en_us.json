@@ -1,3 +1,6 @@
 {
-  "aeroscapes_reimagine.accessory.equip_hint": "Right-click in the air to equip. If this item has another use, crouch and right-click to equip it."
+  "aeroscapes_reimagine.accessory.equip_hint": "Right-click in the air to equip. If this item has another use, crouch and right-click to equip it.",
+  "aeroscapes_reimagine.accessory.thermometer.hint": "Right-click in the air to read the local temperature. Shift-right-click to wear the thermometer on your belt.",
+  "aeroscapes_reimagine.accessory.thermometer.celsius": "Local temperature %s °C",
+  "aeroscapes_reimagine.accessory.thermometer.fahrenheit": "Local temperature %s °F"
 }

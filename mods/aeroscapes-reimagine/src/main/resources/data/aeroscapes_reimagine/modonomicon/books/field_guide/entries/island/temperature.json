@@ -1,0 +1,22 @@
+{
+  "category": "island",
+  "name": "book.aeroscapes_reimagine.field_guide.island.temperature.name",
+  "description": "book.aeroscapes_reimagine.field_guide.island.temperature.summary",
+  "icon": {
+    "item": "legendarysurvivaloverhaul:thermometer"
+  },
+  "x": -4,
+  "y": 0,
+  "pages": [
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.temperature.name",
+      "text": "book.aeroscapes_reimagine.field_guide.island.temperature.text"
+    },
+    {
+      "type": "modonomicon:text",
+      "title": "book.aeroscapes_reimagine.field_guide.island.temperature.reward",
+      "text": "book.aeroscapes_reimagine.field_guide.island.temperature.controls"
+    }
+  ]
+}

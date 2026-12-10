@@ -12,7 +12,10 @@
   "client": [
     "ClothcraftingScreenMixin",
     "ClothcraftingEmiMixin",
-    "WeaversManualRecipesMixin"
+    "WeaversManualRecipesMixin",
+    "WeaversRendererModelsAccess",
+    "WeaversPlushRendererMixin",
+    "WeaversNegativeLightingMixin"
   ],
   "injectors": {
     "defaultRequire": 1

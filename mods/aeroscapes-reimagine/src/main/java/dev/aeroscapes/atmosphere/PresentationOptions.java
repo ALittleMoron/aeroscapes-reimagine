@@ -1,5 +1,6 @@
 package dev.aeroscapes.atmosphere;
 
+import io.github.alittlemorecraft.held_models.ItemModelResources;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,6 +14,30 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @EventBusSubscriber(modid = "aeroscapes_reimagine", value = Dist.CLIENT)
 public final class PresentationOptions {
   private PresentationOptions() {}
+
+  private static final String ATMOSPHERE = "file/aeroscapes-reimagine-atmosphere";
+
+  public static void configureModels() {
+    ItemModelResources.useExternalPacks(
+        () -> !PresentationConfig.SPEC.isLoaded() || PresentationConfig.ITEM_MODELS_3D.get(),
+        new ItemModelResources.Packs(
+            "file/Refined Tools 3.0.zip",
+            "file/aeroscapes-reimagine-refined-compat",
+            ATMOSPHERE,
+            packs -> {
+              if (packs.stream()
+                  .anyMatch(pack -> NetherLeafSprites.BETTER_LEAVES.equals(pack.packId())))
+                return packs;
+              return packs.stream()
+                  .map(
+                      pack ->
+                          ATMOSPHERE.equals(pack.packId())
+                              ? ItemModelResources.hideResources(
+                                  pack, NetherLeafSprites::isSupportedBlockstate)
+                              : pack)
+                  .toList();
+            }));
+  }
 
   @SubscribeEvent
   public static void setup(FMLClientSetupEvent event) {

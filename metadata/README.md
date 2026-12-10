@@ -1290,12 +1290,12 @@ onto terrain.
 Particle Rain keeps its native gusts and strength; the owned adapter corrects
 the disabled altitude-adjustment multiplier from zero to one. The initial profile
 disables altitude scaling so lower islands retain wind. Its height scan uses each
-dimension's actual bounds. Only CUSTOM/SKY rain, heavy rain, snow and heavy snow
-opt out of Sable's extra movement solver; initial projection and PR's own clip
-remain. Default precipitation does not use ship-local hit coordinates or normals
-for placement. Other particles retain Sable behavior. Cool Rain keeps material
-rain audio; PR's rain volume must remain nonzero to reach that path. Default splash
-spawning stays enabled for Subtle Effects, while PR ripple/splatter are disabled.
+dimension's actual bounds. Particle Rain 4.0.4 moves precipitation directly after
+its world-space collision raycast. Ecliptic Seasons uses its droughty climate
+category for the air biome between islands, where a downfall of zero would
+otherwise classify it as rainless. Cool Rain supplies material rain audio and
+relies on a nonzero rain volume in Particle Rain. Default splash spawning feeds
+Subtle Effects when the sampled biome permits rain.
 
 Exact native versions gate these client mixins; offline bytecode checks validate
 the provider boundary, not rendering or ship behavior. Shader, hand and moving-ship

@@ -1,11 +1,11 @@
 package dev.aeroscapes.regression;
 
-import dev.aeroscapes.sky.fauna.AeroFauna;
-import dev.aeroscapes.sky.fauna.CloudJelly;
-import dev.aeroscapes.sky.fauna.CloudJellyAnatomy;
-import dev.aeroscapes.sky.fauna.CloudJellyMotion;
-import dev.aeroscapes.sky.fauna.FaunaEncounters;
-import dev.aeroscapes.sky.fauna.SkyRay;
+import io.github.alittlemorecraft.sky_fauna.AeroFauna;
+import io.github.alittlemorecraft.sky_fauna.CloudJelly;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy;
+import io.github.alittlemorecraft.sky_fauna.CloudJellyMotion;
+import io.github.alittlemorecraft.sky_fauna.FaunaEncounters;
+import io.github.alittlemorecraft.sky_fauna.SkyRay;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
