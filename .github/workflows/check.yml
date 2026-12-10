@@ -32,3 +32,10 @@ jobs:
           GRADLE: >-
             ./gradlew --no-daemon
             -Porg.gradle.java.installations.auto-detect=false
+      # upload-artifact v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure() && github.ref == 'refs/heads/main'
+        with:
+          name: sky-fauna-ci-diagnostics-${{ github.run_attempt }}
+          path: mods/sky-fauna/build/libs/sky_fauna-neoforge-1.21.1-0.1.0.jar
+          retention-days: 1
