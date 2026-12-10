@@ -10,6 +10,11 @@
       "url": "https://corretto.aws/downloads/resources/25.0.5.0.10/amazon-corretto-25.0.5.0.10-linux-x64.tar.gz",
       "sha256": "1d89b4194f20ee513f4dd9fc2aadd038de3c713c37fd444d77566b3da7b0ee65",
       "filename": "amazon-corretto-25.0.5.0.10-linux-x64.tar.gz"
+    },
+    "linux_x64_jdk_21": {
+      "url": "https://cdn.azul.com/zulu/bin/zulu21.54.107-ca-jdk21.0.13-linux_x64.tar.gz",
+      "sha256": "dd8cf0628cfb8c369b7d4fe96783e2b516482b37d2b3e140b208c91deabf1169",
+      "filename": "zulu21.54.107-ca-jdk21.0.13-linux_x64.tar.gz"
     }
   },
   "bootstrap": {
