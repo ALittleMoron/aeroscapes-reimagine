@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import io.github.alittlemorecraft.held_models.HeldEquipmentGrip;
+import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -68,7 +68,7 @@ public final class ConstructionPlacementTest {
             "spawn:casting_net",
             "nutritionalbalance:lunchbox"))
       require(
-          HeldEquipmentGrip.usesPalm(ResourceLocation.parse(id)),
+          HeldEquipmentGrip.hasPalmGrip(ResourceLocation.parse(id)),
           "Selected palm attachment: " + id);
     for (String id :
         List.of(
@@ -80,7 +80,7 @@ public final class ConstructionPlacementTest {
             "hapi:creature_net",
             "createdieselgenerators:track_layers_bag"))
       require(
-          !HeldEquipmentGrip.usesPalm(ResourceLocation.parse(id)),
+          !HeldEquipmentGrip.hasPalmGrip(ResourceLocation.parse(id)),
           "Unselected attachment retained: " + id);
     JsonObject previews = new JsonObject();
     for (String item :

@@ -2,7 +2,7 @@
   "parent": "aeroscapes_reimagine:sky_journal/root",
   "display": {
     "icon": {
-      "id": "skywhales:whale_bone_block"
+      "id": "sky_fauna:whale_bone_block"
     },
     "title": {
       "translate": "advancements.aeroscapes_reimagine.sky_journal.sky_whale.title"
@@ -25,7 +25,7 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale"
+                "type": "sky_fauna:sky_whale"
               }
             },
             {

@@ -6,7 +6,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import dev.aeroscapes.aquatic.PreviewRaster.Quad;
 import dev.aeroscapes.aquatic.PreviewRaster.Vertex;
-import io.github.alittlemorecraft.held_models.HeldEquipmentGrip;
+import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
 import io.github.alittlemorecraft.sky_fauna.client.FaunaPreview;
 import java.awt.Color;
 import java.awt.Font;
@@ -154,7 +154,7 @@ public final class ModelPreview {
     views.add(new View("Edge | fitted", objectView(faces, 90, 0, camera)));
     views.add(new View("Oblique | fitted", objectView(faces, 32, 15, camera)));
     var frames =
-        HeldViewport.attachments(model, id, kind, refined, HeldEquipmentGrip.usesPalm(id), slim);
+        HeldViewport.attachments(model, id, kind, refined, HeldEquipmentGrip.hasPalmGrip(id), slim);
     for (var frame : frames) {
       var f = frame.getAsJsonObject();
       boolean left = f.get("left").getAsBoolean();

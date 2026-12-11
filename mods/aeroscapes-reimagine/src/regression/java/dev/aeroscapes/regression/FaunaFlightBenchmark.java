@@ -1,8 +1,8 @@
 package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.spawn.WhaleSpawner;
+import dev.aeroscapes.sky.WhaleEncounters;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -86,7 +86,7 @@ final class FaunaFlightBenchmark {
         clock.setGameTime(0);
         level.getRandom().setSeed(4147L * ticks);
         for (int i = 0; i < 8; i++) {
-          WhaleSpawner.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+          WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
           var whales =
               level.getEntitiesOfClass(SkyWhale.class, new AABB(START, START).inflate(128));
           if (!whales.isEmpty()) whalePlacements++;

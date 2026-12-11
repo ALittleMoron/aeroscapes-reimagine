@@ -2,9 +2,8 @@ package dev.aeroscapes.regression;
 
 import dev.aeroscapes.sky.WhaleEncounters;
 import dev.aeroscapes.sky.WhalePods;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
-import dev.dacite.skywhales.registry.SWSounds;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -36,8 +35,7 @@ final class WhalePodCallsRegression {
       var played = new ArrayList<PlayLevelSoundEvent.AtPosition>();
       Consumer<PlayLevelSoundEvent.AtPosition> capture =
           sound -> {
-            if (sound.getSound() != null
-                && sound.getSound().value() == SWSounds.WHALE_AMBIENT.get()) {
+            if (sound.getSound() != null && sound.getSound().value() == Whales.AMBIENT.get()) {
               played.add(sound);
             }
           };
@@ -88,7 +86,7 @@ final class WhalePodCallsRegression {
   }
 
   private static SkyWhale spawn(ServerLevel level, Vec3 position) {
-    var whale = Objects.requireNonNull(SWEntities.SKY_WHALE.get().create(level));
+    var whale = Objects.requireNonNull(Whales.SKY_WHALE.get().create(level));
     whale.moveTo(position.x, position.y, position.z);
     whale.ambientSoundTime = -1000;
     level.getChunkAt(whale.blockPosition());

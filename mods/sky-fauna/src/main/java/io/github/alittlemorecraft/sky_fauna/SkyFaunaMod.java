@@ -2,6 +2,7 @@ package io.github.alittlemorecraft.sky_fauna;
 
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(SkyFaunaMod.ID)
 public final class SkyFaunaMod {
@@ -9,5 +10,9 @@ public final class SkyFaunaMod {
 
   public SkyFaunaMod(IEventBus modBus) {
     AeroFauna.register(modBus);
+    FaunaMaterials.register(modBus);
+    Whales.register(modBus);
+    NeoForge.EVENT_BUS.addListener(WhaleRemainsStorage::tick);
+    if (SableFauna.available()) SableWhaleRemains.register();
   }
 }

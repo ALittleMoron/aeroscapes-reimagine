@@ -12343,54 +12343,6 @@
     ]
   },
   {
-    "slug": "sky-whales",
-    "name": "Sky Whales",
-    "project_id": "IielEDnJ",
-    "version_id": "bDTUgqZ5",
-    "version": "0.1.9",
-    "filename": "skywhales-0.1.9.jar",
-    "sha512": "ebecabc1ddb97acce6742ea62730e59dcd878fb68997086c766df7b50cba790216b22fac4b675ae7e1251af4092fde9f1bccb302b302489c3ec51584c09e9342",
-    "sha1": "e257a373d8659b625dffe817b1967aee907c7919",
-    "file_size": 671684,
-    "release_type": "release",
-    "side": "both",
-    "kind": "mod",
-    "loaders": [
-      "neoforge"
-    ],
-    "game_versions": [
-      "1.21.1"
-    ],
-    "license": {
-      "id": "BSD-3-Clause",
-      "name": "BSD 3-Clause \"New\" or \"Revised\" License",
-      "url": null
-    },
-    "source_url": null,
-    "dependencies": [
-      {
-        "version_id": null,
-        "project_id": "8BmcQJ2H",
-        "file_name": null,
-        "dependency_type": "required"
-      },
-      {
-        "version_id": null,
-        "project_id": "LNytGWDc",
-        "file_name": null,
-        "dependency_type": "required"
-      },
-      {
-        "version_id": null,
-        "project_id": "T9PomCSv",
-        "file_name": null,
-        "dependency_type": "required"
-      }
-    ],
-    "status": "included",
-    "origin": "Owner-selected sky fauna and painting; unchanged official Modrinth file"
-  },
-  {
     "slug": "smart-tooltip-scroll",
     "name": "Smart Tooltip Scroll",
     "project_id": "ZdbrmhGV",

@@ -1,12 +1,13 @@
 package dev.aeroscapes.sky;
 
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.UUID;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -29,7 +30,7 @@ public final class WhalePods {
 
   public static int addCompanions(
       ServerLevel level, SkyWhale leader, RandomSource random, int companions) {
-    var variety = ((WhaleVariantAccess) leader).aeroscapes$variety();
+    var variety = leader.getVariant();
     Vec3 forward = Vec3.directionFromRotation(0.0F, leader.yBodyRot);
     double firstSide = random.nextBoolean() ? 1.0 : -1.0;
     int placed = 0;
@@ -42,18 +43,21 @@ public final class WhalePods {
         double x = leader.getX() - forward.x * back - forward.z * side;
         double y = leader.getY() + random.nextInt(9) - 4;
         double z = leader.getZ() - forward.z * back + forward.x * side;
-        var companion = SWEntities.SKY_WHALE.get().create(level);
+        var companion = Whales.SKY_WHALE.get().create(level);
         if (companion == null) return placed;
         companion.moveTo(x, y, z, leader.yBodyRot, 0.0F);
         companion.yBodyRot = leader.yBodyRot;
         companion.yBodyRotO = leader.yBodyRot;
         if (!WhaleSpawnClearance.clear(level, companion, variety)) continue;
-        companion.finalizeSpawn(
+        if (!EventHooks.checkSpawnPosition(companion, level, MobSpawnType.NATURAL)) continue;
+        EventHooks.finalizeMobSpawn(
+            companion,
             level,
             level.getCurrentDifficultyAt(companion.blockPosition()),
             MobSpawnType.NATURAL,
             null);
-        ((WhaleVariantAccess) companion).aeroscapes$variety(variety);
+        if (WhaleEncounterConfig.forcePersistent()) companion.setPersistenceRequired();
+        companion.setVariant(variety);
         companion.getPersistentData().putUUID(LEADER, leader.getUUID());
         if (level.addFreshEntity(companion)) placed++;
         break;

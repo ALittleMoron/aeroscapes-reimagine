@@ -9,15 +9,9 @@
     "ItemModelResourcesMixin",
     "BucketHeldModelMixin",
     "MobBucketTypeAccess",
-    "BucketPreviewEntityAccess",
-    "BucketContentLightMixin",
-    "BucketArmGripMixin",
-    "HeldEquipmentGripMixin",
-    "LunchboxHeldModelMixin",
-    "AltimeterHeldModelMixin",
-    "SandpaperHeldModelMixin",
-    "DieselHeldModelMixin",
-    "CopperBucketHeldModelMixin"
+    "BucketPreviewEntityAccess"
   ],
-  "injectors": {"defaultRequire": 1}
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

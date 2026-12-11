@@ -3,6 +3,8 @@ package io.github.alittlemorecraft.held_models;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexMultiConsumer;
+import dev.aeroscapes.equipment.held.PackBucketAdapters;
+import dev.aeroscapes.equipment.held.PunchyBucketGrip;
 import java.io.IOException;
 import java.lang.reflect.Proxy;
 import java.util.List;
@@ -77,9 +79,10 @@ public final class AllBucketHeldRenderingTest {
       var selected = BucketHeldRendering.select(nativeState, true, false, context, () -> volume);
       var drawn = ClientHooks.handleCameraTransforms(new PoseStack(), selected, context, false);
       require(
-          drawn == (HeldEquipmentRendering.held(context) ? volume : nativeState),
+          drawn == (BucketHeldRendering.contextHeld(context) ? volume : nativeState),
           "Actual camera consumer retains native state only outside hands: " + context);
-      require(drawn.isGui3d() == HeldEquipmentRendering.held(context), "Hand volume: " + context);
+      require(
+          drawn.isGui3d() == BucketHeldRendering.contextHeld(context), "Hand volume: " + context);
       require(
           BucketHeldRendering.select(nativeState, true, true, context, () -> volume) == nativeState,
           "Existing authored state graph retained: " + context);
@@ -146,30 +149,30 @@ public final class AllBucketHeldRenderingTest {
                 new int[IQuadTransformer.STRIDE * 4], -1, Direction.UP, sprite, true, false);
         var nativeState = fixture(List.of(quad), new AtomicInteger(), false);
         require(
-            BucketHeldRendering.milkAmount(nativeState) == expected[stage],
+            PackBucketAdapters.milkFillAmount(nativeState) == expected[stage],
             "Resolved drinking state retains diminishing milk volume: " + stage);
       }
     }
     require(
-        BucketHeldRendering.milkAmount(fixture(List.of(), new AtomicInteger(), false)) == 5000,
+        PackBucketAdapters.milkFillAmount(fixture(List.of(), new AtomicInteger(), false)) == 5000,
         "Unstarted milk bucket remains full");
   }
 
   private static void anglerLight() {
     var data = new CompoundTag();
     require(
-        BucketHeldRendering.anglerLight(data) == 4,
+        PackBucketAdapters.anglerLight(data) == 4,
         "An ordinary inflated captured angler emits bulb light");
     data.putShort("Air", (short) 295);
     require(
-        BucketHeldRendering.anglerLight(data) == 4,
+        PackBucketAdapters.anglerLight(data) == 4,
         "Raw air data ignored by the native bucket loader cannot invent a deflated state");
     data.putShort("Air", (short) 296);
     require(
-        BucketHeldRendering.anglerLight(data) == 4, "Ordinary captured anglers retain bulb light");
+        PackBucketAdapters.anglerLight(data) == 4, "Ordinary captured anglers retain bulb light");
     data.putFloat("Health", 0);
     require(
-        BucketHeldRendering.anglerLight(data) == 0, "A dead captured angler does not emit light");
+        PackBucketAdapters.anglerLight(data) == 0, "A dead captured angler does not emit light");
   }
 
   private static void nativeBoundary() throws IOException {

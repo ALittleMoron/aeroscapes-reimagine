@@ -14,6 +14,29 @@ listing reserves rights and its built descriptor declares CC BY-NC-SA 4.0.
 The companion uses SWAY's public block registration to extend the existing
 plant behavior to BetterNether, Luminous: Nether and BetterEnd.
 
+## Sky Fauna and Held Models in 1.4.3
+
+Sky Fauna supplies passive whales, calls and suspended fresh skeletons. Its
+renderer uses the fifteen established ecological shapes and material layouts
+with installed block sprites. Sable remains optional for the standalone mod.
+Aeroscapes retains regional encounters, pods, ship escorts and the photo
+journal through its companion. The adapted visual assets and established
+bone layout retain attribution to Sky Whales 0.1.9. Their provenance is recorded in
+[`sky_art_integration.json`](sky_art_integration.json) and
+[the shipped attribution](../pack/licenses/Sky-Whales-NOTICE.txt).
+
+The companion maps the old whale entity, block and item registry names to Sky
+Fauna, which reads legacy living-whale data. Exposure frame entries carry raw
+identifiers, so their old whale ID is converted at decode. The journal keeps
+its advancement IDs and switches its predicates to the new entity and variant
+key. Existing saves should be backed up with their matching pack before opening
+the upgraded world.
+
+Held Models extends Refined Tools 3.0. The pack activates the original ZIP
+before its compatibility overlays. Modefite and Puzzle supply its model loaders.
+The companion keeps the pack's provider-specific equipment models and Punchy
+adapters. The artifact inventories pin all three dependencies.
+
 ## Island and workshop visuals in 1.3.0
 
 The GitHub `.mrpack` lists all eight resource packs as client-only downloads
@@ -720,17 +743,10 @@ and the [Nutritional Balance](https://www.curseforge.com/minecraft/mc-mods/nutri
 lunch box. Active grappling handles remain separate model states. This does not
 replace the complete catalog of fish, ingredients, bottles, armor icons or eggs.
 
-The rod children reference the eight existing hand/cast parents from the pinned
-[Refined Tools](https://modrinth.com/resourcepack/refined-tools/version/ndAFoNmO)
-resource pack through [Modefite](https://modrinth.com/mod/qjlkcVfy), retaining
-their display transforms while supplying independent geometry. Each rod follows
-the palette and identifying motifs of its native inventory icon and has a solid
-drum, flanges and mirrored crank. `RodModelContractTest` checks all 104 variants,
-local atlas UVs and the actual Punchy tip detector. Cast meshes omit the stowed
-tackle. The vanilla rod's four pinned cast parents receive a guarded runtime
-removal of those five elements before baking; a full parsed-geometry fingerprint
-leaves changed replacement models alone. No provider cuboids or textures are
-copied. The original meshes and materials are composed by `EquipmentModels.java`
+The rod variants have independent geometry for hand and cast states. Each rod
+follows the palette and identifying motifs of its native inventory icon, with a
+solid drum, flanges and a mirrored crank. Cast meshes omit the stowed tackle.
+The original meshes and materials are composed by `EquipmentModels.java`
 and `RodModels.java`, with no generative image model. Additional functional tools,
 blades, ranged weapons, nets and brushes are composed by `ToolModels.java`; they
 reference native icon textures and retain native use-state predicates. Workshop
@@ -1229,23 +1245,12 @@ and [custom color](https://github.com/MehVahdJukaar/polytone/wiki/Custom-Colors)
 
 ### Hands, tools and precipitation
 
-Punchy 3.0, Refined Tools 3.0, Modefite 1.0.1, Puzzle 2.3.0 and Particle Rain
-4.0.2 use unchanged official Modrinth downloads, client-only. Puzzle bundles
-MidnightLib 1.9.2; no separate library or cross-loader bridge is added. Punchy and
-Refined retain ARR terms; Modefite retains GPL-3.0, Puzzle/MidnightLib and Particle
-Rain retain MIT. Punchy's author permits Modrinth/CurseForge modpack inclusion
-while prohibiting independent JAR rehosting. Exact provider/embedded declarations
-and the native dependency closure remain in `artifacts.json`.
-
-Refined's format-34 overlay needs Modefite's item-definition backport and Puzzle's
-rotations. It also replaces two entity cutout fragment shaders. Four independently
-written empty model parents in the separate owned Refined compatibility resourcepack resolve absent
-Refined parent references without copying artwork or replacing the children's
-cuboids/transforms. A generated-item parent would flatten those models. Refined
-follows Illumina in the initial selection; its owned compatibility pack stays last.
-Disable the Refined and compatibility packs together. Its composite trident branch
-lets the vanilla entity renderer supply the held 3D trident instead of applying
-Refined's incompatible flat-item guard. No upstream model or artwork is copied.
+Punchy, Modefite, Puzzle and Particle Rain use unchanged official client
+downloads. Puzzle bundles MidnightLib. Punchy retains the provider's copyright
+terms. Modefite is GPL-3.0, and Puzzle, MidnightLib and Particle Rain are MIT.
+Punchy's author permits Modrinth and CurseForge modpack inclusion while
+prohibiting independent JAR rehosting. Exact versions and embedded declarations
+remain in the artifact inventory.
 
 Punchy supplies its own automatically enabled animation pack. Initial defaults
 retain tool actions while disabling camera tracks, extra walking/sprinting/falling

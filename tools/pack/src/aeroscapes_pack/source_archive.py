@@ -29,8 +29,8 @@ REQUIRED_INPUTS = (
 )
 LOCAL_MODS = {
     "smoke-screens": "smoke_screens-neoforge-1.21.1-0.1.0.jar",
-    "sky-fauna": "sky_fauna-neoforge-1.21.1-0.1.0.jar",
-    "held-models": "held_models-neoforge-1.21.1-0.1.0.jar",
+    "sky-fauna": "sky_fauna-neoforge-1.21.1-0.2.0.jar",
+    "held-models": "held_models-neoforge-1.21.1-0.2.0.jar",
 }
 LOCAL_MOD_INPUTS = tuple(name for name in REQUIRED_INPUTS if name != "config/pmd.xml")
 PACK_INPUTS = (

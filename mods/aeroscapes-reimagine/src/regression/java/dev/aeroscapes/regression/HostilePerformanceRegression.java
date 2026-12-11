@@ -3,7 +3,7 @@ package dev.aeroscapes.regression;
 import com.google.gson.GsonBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.logging.LogUtils;
-import dev.dacite.skywhales.config.SWConfig;
+import dev.aeroscapes.sky.WhaleEncounterConfig;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import java.io.IOException;
@@ -79,7 +79,7 @@ public final class HostilePerformanceRegression {
     require(
         SubLevelContainer.getContainer(level).getAllSubLevels().isEmpty(),
         "Benchmark world must not contain ships");
-    previousWhaleSpawning = SWConfig.SPAWN_ENABLED.get();
+    previousWhaleSpawning = WhaleEncounterConfig.SPAWN_ENABLED.get();
     previousMobSpawning = level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING);
     if (installed) {
       Class<?> config = Class.forName("dev.thebluetaco.hostileskies.raid.RaidConfig");
@@ -107,7 +107,7 @@ public final class HostilePerformanceRegression {
   }
 
   private void initialize() {
-    SWConfig.SPAWN_ENABLED.set(false);
+    WhaleEncounterConfig.SPAWN_ENABLED.set(false);
     level.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false, level.getServer());
     if (automaticRaids != null) automaticRaids.set(false);
     BlockPos spawn = level.getSharedSpawnPos();
@@ -133,7 +133,8 @@ public final class HostilePerformanceRegression {
     NeoForge.EVENT_BUS.addListener(stopListener);
     LogUtils.getLogger()
         .info(
-            "Hostile benchmark started mode={} ship={} simulation={} serverView={} playerView=12 warmup={} samples={}",
+            "Hostile benchmark started mode={} ship={} simulation={} serverView={} playerView=12"
+                + " warmup={} samples={}",
             mode,
             shipId,
             level.getServer().getPlayerList().getSimulationDistance(),
@@ -353,7 +354,7 @@ public final class HostilePerformanceRegression {
     NeoForge.EVENT_BUS.unregister(postListener);
     NeoForge.EVENT_BUS.unregister(stopListener);
     if (session != null) session.close();
-    SWConfig.SPAWN_ENABLED.set(previousWhaleSpawning);
+    WhaleEncounterConfig.SPAWN_ENABLED.set(previousWhaleSpawning);
     level
         .getGameRules()
         .getRule(GameRules.RULE_DOMOBSPAWNING)

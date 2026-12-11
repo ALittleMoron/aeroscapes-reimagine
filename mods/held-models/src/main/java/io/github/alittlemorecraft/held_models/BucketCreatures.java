@@ -3,17 +3,16 @@ package io.github.alittlemorecraft.held_models;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.ninni.teallib.api.common.entity.catchable.Catchable;
-import com.ninni.teallib.api.common.entity.catchable.CustomInventoryRendering;
-import com.ninni.teallib.api.common.item.CatchableMobBucketItem;
 import io.github.alittlemorecraft.held_models.mixin.BucketPreviewEntityAccess;
 import io.github.alittlemorecraft.held_models.mixin.MobBucketTypeAccess;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 import java.util.WeakHashMap;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.LightTexture;
@@ -25,7 +24,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.animal.Bucketable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
@@ -41,25 +39,15 @@ import org.joml.Vector3f;
 /** Displays isolated provider entities inside the held vessel without spawning or ticking them. */
 @EventBusSubscriber(modid = HeldModelsMod.ID, value = Dist.CLIENT)
 public final class BucketCreatures {
-  static final int SWORDFISH_REFERENCE_TICK = 1;
-  private static final ResourceLocation SEAHORSE = ResourceLocation.parse("spawn:seahorse");
-  private static final ResourceLocation SLIME_BUCKET = id("slime_in_a_bucket");
+  private static Adapter adapter = new Adapter() {};
   private static final Map<ItemStack, Preview> PREVIEWS = new WeakHashMap<>();
   private static final Map<Entity, Placement> PLACEMENTS = new WeakHashMap<>();
   private static WeakReference<ClientLevel> cachedLevel = new WeakReference<>(null);
 
   private BucketCreatures() {}
 
-  public static boolean containsCreature(ItemStack stack) {
-    return !stack.isEmpty()
-        && (stack.getItem() instanceof MobBucketItem
-            || (HeldModelsMod.loaded("teallib")
-                && stack.getItem() instanceof CatchableMobBucketItem)
-            || slimeBucket(stack)
-            || BuiltInRegistries.ITEM
-                .getKey(stack.getItem())
-                .toString()
-                .equals("spawn:captured_octopus"));
+  public static void register(Adapter provider) {
+    adapter = Objects.requireNonNull(provider);
   }
 
   public static void render(
@@ -75,7 +63,7 @@ public final class BucketCreatures {
       PLACEMENTS.clear();
       cachedLevel = new WeakReference<>(level);
     }
-    if (level == null || !containsCreature(stack)) return;
+    if (level == null || stack.isEmpty()) return;
     var entity = preview(stack, level);
     if (entity == null) return;
     float partialTick = minecraft.getTimer().getGameTimeDeltaPartialTick(false);
@@ -95,7 +83,7 @@ public final class BucketCreatures {
                     BucketHeldRendering.surface(stack),
                     !BucketHeldRendering.fluid(stack).isEmpty()));
     float age = entity.tickCount + partialTick;
-    float hop = hop(slimeBucket(stack) && Boolean.TRUE.equals(component(stack, "excited")), age);
+    float hop = hop(adapter.excited(stack), age);
     pose.pushPose();
     try {
       var entityType = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
@@ -124,10 +112,7 @@ public final class BucketCreatures {
     var entity = type.create(level);
     if (entity == null) return null;
     restore(entity, stack);
-    if (HeldModelsMod.loaded("teallib")
-        && entity instanceof Catchable
-        && entity instanceof CustomInventoryRendering inventory)
-      inventory.setRenderedInTooltip(true);
+    adapter.prepare(entity);
     var fluid = BucketHeldRendering.fluid(stack);
     boolean water = fluid.is(Fluids.WATER);
     ((BucketPreviewEntityAccess) entity).aeroscapes$bucketWaterPose(water);
@@ -154,67 +139,76 @@ public final class BucketCreatures {
   }
 
   private static EntityType<?> entityType(ItemStack stack) {
-    if (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString().equals("spawn:captured_octopus"))
-      return BuiltInRegistries.ENTITY_TYPE.get(
-          ResourceLocation.fromNamespaceAndPath("spawn", "octopus"));
-    if (stack.getItem() instanceof MobBucketItem bucket)
-      return ((MobBucketTypeAccess) bucket).aeroscapes$bucketEntityType();
-    if (HeldModelsMod.loaded("teallib")
-        && stack.getItem() instanceof CatchableMobBucketItem bucket) {
-      var saved = data(stack);
-      if (saved.contains("id")) {
-        var stored = EntityType.byString(saved.getString("id"));
-        if (stored.isPresent()) return stored.get();
-      }
-      return bucket.entityTypeSupplier.get();
-    }
-    return slimeBucket(stack) ? EntityType.SLIME : null;
+    var custom = adapter.type(stack);
+    if (custom != null) return custom;
+    return stack.getItem() instanceof MobBucketItem bucket
+        ? ((MobBucketTypeAccess) bucket).aeroscapes$bucketEntityType()
+        : null;
   }
 
   static void restore(Entity entity, ItemStack stack) {
     var name = stack.get(DataComponents.CUSTOM_NAME);
     if (name != null) entity.setCustomName(name);
-    CompoundTag data = data(stack);
-    if (slimeBucket(stack)) entity.load(data);
-    else if (entity instanceof Bucketable bucketable) {
+    var vanillaData =
+        stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
+    var data = adapter.data(stack, vanillaData);
+    if (!adapter.restore(entity, stack, data) && entity instanceof Bucketable bucketable) {
       bucketable.loadFromBucketTag(data);
       bucketable.setFromBucket(true);
-    } else if (HeldModelsMod.loaded("teallib")
-        && entity instanceof Mob mob
-        && entity instanceof Catchable catchable) {
-      catchable.loadDataFromTag(mob, data);
-      catchable.setHasBeenCaught(true);
     }
     if (data.hasUUID("UUID")) entity.setUUID(data.getUUID("UUID"));
     else entity.setUUID(new UUID(1, 1));
   }
 
-  private static CompoundTag data(ItemStack stack) {
-    if (slimeBucket(stack)) {
-      var value = component(stack, "slime_nbt");
-      return value instanceof CustomData data ? data.copyTag() : new CompoundTag();
+  public interface Adapter {
+    @Nullable
+    default EntityType<?> type(ItemStack stack) {
+      return null;
     }
-    return stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag();
+
+    default CompoundTag data(ItemStack stack, CompoundTag vanilla) {
+      return vanilla;
+    }
+
+    default boolean restore(Entity entity, ItemStack stack, CompoundTag data) {
+      return false;
+    }
+
+    default void prepare(Entity entity) {}
+
+    default boolean keepsPose(Entity entity) {
+      return false;
+    }
+
+    default boolean excited(ItemStack stack) {
+      return false;
+    }
+
+    default CreaturePose pose(ResourceLocation type) {
+      return CreaturePose.DEFAULT;
+    }
   }
 
-  private static Object component(ItemStack stack, String name) {
-    var type = BuiltInRegistries.DATA_COMPONENT_TYPE.get(id(name));
-    return type == null ? null : stack.get(type);
-  }
-
-  private static boolean slimeBucket(ItemStack stack) {
-    return SLIME_BUCKET.equals(BuiltInRegistries.ITEM.getKey(stack.getItem()));
+  public record CreaturePose(
+      float leftFacing,
+      float rightFacing,
+      float lean,
+      float roll,
+      float depth,
+      boolean perched,
+      float outward,
+      int referenceTick,
+      float rendererYaw) {
+    public static final CreaturePose DEFAULT = new CreaturePose(0, 0, 0, 0, 0, false, 0, -1, 0);
   }
 
   private static Placement measure(
       Entity entity, float partialTick, int packedLight, float surface, boolean wet) {
     var entityType = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
-    boolean swordfish = entityType.toString().equals("tide:blazing_swordfish");
-    boolean seahorse = SEAHORSE.equals(entityType);
+    var preset = adapter.pose(entityType);
     int originalAge = entity.tickCount;
-    if (swordfish) {
-      // Tide treats age zero as a bind-pose sentinel; fit the same active swim frame every time.
-      entity.tickCount = SWORDFISH_REFERENCE_TICK;
+    if (preset.referenceTick() >= 0) {
+      entity.tickCount = preset.referenceTick();
       partialTick = 0;
     }
     try {
@@ -224,14 +218,11 @@ public final class BucketCreatures {
         bounds.addVertex(-entity.getBbWidth() / 2, 0, -entity.getBbWidth() / 2);
         bounds.addVertex(entity.getBbWidth() / 2, entity.getBbHeight(), entity.getBbWidth() / 2);
       }
-      var type = entityType.toString();
-      float tilt = lean(entityType);
+      float tilt = preset.lean();
       if (tilt == 0 && !wet && surface >= 9F / 16) tilt = -75;
       else if (tilt == 0
-          && !seahorse
-          && !(HeldModelsMod.loaded("teallib")
-              && entity instanceof CustomInventoryRendering inventory
-              && inventory.renderedInTooltip())
+          && !preset.perched()
+          && !adapter.keepsPose(entity)
           && surface >= 9F / 16
           && bounds.maximum.y - bounds.minimum.y
               < Math.hypot(bounds.maximum.x - bounds.minimum.x, bounds.maximum.z - bounds.minimum.z)
@@ -249,54 +240,32 @@ public final class BucketCreatures {
         }
       }
       var placement =
-          type.equals("tide:blazing_swordfish")
-              ? perchedPlacement(bounds, surface, -.22F)
-              : seahorse
-                  ? seahorsePlacement(bounds, surface)
-                  : surface < 9F / 16
-                      ? floatingPlacement(
-                          bounds,
-                          surface,
-                          type.equals("naturalist:duck")
-                              ? -.05F
-                              : type.equals("spawn:octopus") ? -.075F : 0)
-                      : placement(bounds.minimum, bounds.maximum, surface, wet);
+          preset.perched()
+              ? perchedPlacement(bounds, surface, preset.outward(), preset.depth())
+              : surface < 9F / 16
+                  ? floatingPlacement(bounds, surface, preset.outward())
+                  : placement(bounds.minimum, bounds.maximum, surface, wet);
       return new Placement(placement.scale(), placement.x(), placement.y(), placement.z(), tilt);
     } finally {
-      if (swordfish) entity.tickCount = originalAge;
+      if (preset.referenceTick() >= 0) entity.tickCount = originalAge;
     }
   }
 
   static float facing(ResourceLocation type, boolean leftHand) {
-    return switch (type.toString()) {
-      case "naturalist:duck", "minecraft:slime", "tide:blazing_swordfish" -> leftHand ? 180 : 0;
-      case "spawn:coastal_crab" -> 90;
-      case "spawn:seal" -> leftHand ? 135 : 0;
-      case "spawn:octopus", "spawn:seahorse" -> leftHand ? 180 : 0;
-      default -> 0;
-    };
+    var preset = adapter.pose(type);
+    return leftHand ? preset.leftFacing() : preset.rightFacing();
   }
 
   static float lean(ResourceLocation type) {
-    return switch (type.toString()) {
-      case "naturalist:duck" -> -20;
-      case "spawn:seal" -> -30;
-      case "tide:blazing_swordfish" -> -55;
-      case "minecraft:slime" -> -45;
-      default -> 0;
-    };
+    return adapter.pose(type).lean();
   }
 
   static float roll(ResourceLocation type) {
-    return type.toString().equals("tide:blazing_swordfish") ? 80 : 0;
+    return adapter.pose(type).roll();
   }
 
   static float depth(ResourceLocation type) {
-    return switch (type.toString()) {
-      case "tide:blazing_swordfish" -> .10F;
-      case "spawn:seahorse" -> .18F;
-      default -> 0;
-    };
+    return adapter.pose(type).depth();
   }
 
   static Placement floatingPlacement(Bounds bounds, float surface, float outward) {
@@ -312,26 +281,17 @@ public final class BucketCreatures {
     return floatingPlacement(bounds, surface, outward, low);
   }
 
-  static Placement perchedPlacement(Bounds bounds, float surface, float outward) {
-    return fitPerch(bounds, surface, outward, .10F);
-  }
-
-  static Placement seahorsePlacement(Bounds bounds, float surface) {
-    // Keep the narrow upright body in front of the fist while its tail remains in the water.
-    return fitPerch(bounds, surface, 0, depth(SEAHORSE));
-  }
-
-  private static Placement fitPerch(Bounds bounds, float surface, float outward, float depth) {
+  static Placement perchedPlacement(Bounds bounds, float surface, float outward, float depth) {
     float vertical = Math.max(1F / 16, bounds.maximum.y - bounds.minimum.y);
     float low = 0;
     float high = Math.min(1.25F, .4F / vertical);
-    var largest = perchedPlacement(bounds, surface, outward, high);
+    var largest = perchedAtScale(bounds, surface, outward, high);
     if (insidePerch(bounds.vertices, largest, depth)) return largest;
     // Above-rim head clearance is not monotonic in scale; locate the largest valid interval.
     float step = high / 64;
     for (int index = 1; index <= 64; index++) {
       float scale = high - step * index;
-      if (insidePerch(bounds.vertices, perchedPlacement(bounds, surface, outward, scale), depth)) {
+      if (insidePerch(bounds.vertices, perchedAtScale(bounds, surface, outward, scale), depth)) {
         low = scale;
         high = scale + step;
         break;
@@ -339,14 +299,14 @@ public final class BucketCreatures {
     }
     for (int iteration = 0; iteration < 24; iteration++) {
       float scale = (low + high) / 2;
-      var placement = perchedPlacement(bounds, surface, outward, scale);
+      var placement = perchedAtScale(bounds, surface, outward, scale);
       if (insidePerch(bounds.vertices, placement, depth)) low = scale;
       else high = scale;
     }
-    return perchedPlacement(bounds, surface, outward, low);
+    return perchedAtScale(bounds, surface, outward, low);
   }
 
-  private static Placement perchedPlacement(
+  private static Placement perchedAtScale(
       Bounds bounds, float surface, float outward, float scale) {
     var placement = floatingPlacement(bounds, surface, outward, scale);
     return new Placement(scale, placement.x(), placement.y() - 1.3F / 16, placement.z(), 0);
@@ -448,8 +408,8 @@ public final class BucketCreatures {
   private static <E extends Entity> void draw(
       E entity, PoseStack pose, MultiBufferSource buffers, int packedLight, float partialTick) {
     var renderer = Minecraft.getInstance().getEntityRenderDispatcher().getRenderer(entity);
-    if (BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals("spawn:seal"))
-      pose.mulPose(Axis.YP.rotationDegrees(90));
+    float yaw = adapter.pose(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType())).rendererYaw();
+    if (yaw != 0) pose.mulPose(Axis.YP.rotationDegrees(yaw));
     renderer.render(
         entity,
         90,
@@ -472,10 +432,6 @@ public final class BucketCreatures {
       PLACEMENTS.clear();
       cachedLevel.clear();
     }
-  }
-
-  private static ResourceLocation id(String name) {
-    return ResourceLocation.fromNamespaceAndPath("quark", name);
   }
 
   record Placement(float scale, float x, float y, float z, float tilt) {}

@@ -1,0 +1,41 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sky_fauna"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "supplementaries"
+    },
+    {
+      "type": "supplementaries:flag",
+      "flag": "soap"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:water_bucket"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "tag": "c:ash"
+    },
+    {
+      "item": "sky_fauna:whale_blubber"
+    }
+  ],
+  "result": {
+    "id": "supplementaries:soap",
+    "count": 6
+  }
+}

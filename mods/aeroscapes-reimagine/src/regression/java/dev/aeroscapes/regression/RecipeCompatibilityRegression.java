@@ -72,6 +72,77 @@ public final class RecipeCompatibilityRegression {
             + " conservation, processing and selectors");
   }
 
+  static void verifyWhaleMaterials(ServerLevel level) {
+    String group = "aeroscapes_reimagine:sky_fauna/";
+    var pita = stack("createfood:pita_bread");
+    var blubber = stack("sky_fauna:whale_blubber");
+    var alternate = group + "fried_pita_from_whale_blubber";
+    result(
+        cookingResult(level, alternate, List.of(blubber, pita)), "createfood:fried_pita_bread", 1);
+    var nativePita = "createfood:farmersdelight/cooking/fried_pita_bread_from_cooking";
+    var oil = recipe(level, nativePita).getIngredients().getFirst().getItems()[0];
+    result(cookingResult(level, nativePita, List.of(oil, pita)), "createfood:fried_pita_bread", 1);
+    require(
+        oil.getCraftingRemainingItem().is(Items.BUCKET), "Original pita returns the oil bucket");
+    require(blubber.getCraftingRemainingItem().isEmpty(), "Blubber leaves no container");
+
+    for (boolean nativeSoap : List.of(false, true)) {
+      var soap =
+          crafting(level, nativeSoap ? "supplementaries:soap" : group + "soap_from_whale_blubber");
+      var ash = stack("supplementaries:ash");
+      var input =
+          CraftingInput.of(
+              3,
+              2,
+              List.of(
+                  new ItemStack(Items.WATER_BUCKET),
+                  ash,
+                  ash.copy(),
+                  ash.copy(),
+                  ash.copy(),
+                  nativeSoap ? new ItemStack(Items.PORKCHOP) : blubber));
+      require(
+          soap.matches(input, level), "One water bucket, four ash and the expected fat make soap");
+      result(soap.assemble(input, level.registryAccess()), "supplementaries:soap", 6);
+      require(
+          soap.getRemainingItems(input).getFirst().is(Items.BUCKET),
+          "Soap returns one empty bucket");
+    }
+
+    var bone = new SingleRecipeInput(stack("sky_fauna:cracked_whale_bone_block"));
+    var milling = (MillingRecipe) recipe(level, group + "whale_bone_dust_from_milling");
+    var crushing = (CrushingRecipe) recipe(level, group + "whale_bone_dust_from_crushing");
+    require(
+        milling.matches(bone, level) && crushing.matches(bone, level),
+        "Both machines accept cracked whale bones");
+    require(
+        milling
+                .assemble(bone, level.registryAccess())
+                .is(stack("sky_fauna:whale_bone_dust").getItem())
+            && crushing
+                .assemble(bone, level.registryAccess())
+                .is(stack("sky_fauna:whale_bone_dust").getItem()),
+        "Both machines yield Sky Fauna bone dust");
+    var dust = stack("sky_fauna:whale_bone_dust");
+    var powder = crafting(level, group + "end_stone_powder_from_whale_bone_dust");
+    var powderInput = CraftingInput.of(1, 1, List.of(dust));
+    require(powder.matches(powderInput, level), "Bone dust remains a source of end stone powder");
+    result(powder.assemble(powderInput, level.registryAccess()), "aeronautics:end_stone_powder", 1);
+    try (var basin = new BasinFixture(level, true)) {
+      var zinc = stack("create:zinc_nugget");
+      basin.load(
+          List.of(dust, dust.copy(), dust.copy(), dust.copy(), zinc, zinc.copy()),
+          List.of(fluid("minecraft:water", 500)));
+      var levitite = (BasinRecipe) recipe(level, group + "levitite_blend_from_whale_bone_dust");
+      require(
+          BasinRecipe.match(basin.basin, levitite) && BasinRecipe.apply(basin.basin, levitite),
+          "Four bone dust, two zinc and 500 mB water make levitite blend");
+      require(
+          basin.fluidQuantity("aeronautics:levitite_blend") == 500,
+          "The whale-bone route yields 500 mB levitite blend");
+    }
+  }
+
   static ItemStack mixWarmingBroth(ServerLevel level) {
     return mixWarmingBroth(level, "farmersdelight:onion");
   }

@@ -1,11 +1,11 @@
 package dev.aeroscapes.sky;
 
-import dev.dacite.skywhales.entity.SkyWhale;
 import dev.ryanhcode.sable.Sable;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.companion.math.BoundingBox3d;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import io.github.alittlemorecraft.sky_fauna.FaunaEncounters;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import java.util.EnumSet;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,7 +17,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Pod companions return to their leader, and an idle whale may briefly swim beside a moving ship.
- * Both yield at once to native combat and leave ordinary wandering to the native drift goal.
+ * Both yield to the whale’s brief retreat and leave ordinary wandering to the whale.
  */
 public final class WhaleCompanionGoal extends Goal {
   public static final double FOLLOW_START = 40.0;
@@ -35,7 +35,6 @@ public final class WhaleCompanionGoal extends Goal {
   public static final int ESCORT_MAXIMUM_TICKS = 1200;
   public static final int ESCORT_COOLDOWN_TICKS = 3600;
   public static final double CATCH_UP_RESERVE = 3.5;
-  private static final double FOLLOW_SPEED_MODIFIER = 1.2;
   private static final int REPATH_TICKS = 10;
 
   private final SkyWhale whale;
@@ -57,7 +56,7 @@ public final class WhaleCompanionGoal extends Goal {
 
   @Override
   public boolean canUse() {
-    if (whale.getTarget() != null || !(whale.level() instanceof ServerLevel level)) return false;
+    if (whale.isRetreating() || !(whale.level() instanceof ServerLevel level)) return false;
     leader = WhalePods.leader(level, whale);
     if (leader != null) {
       double distance = whale.distanceToSqr(leader);
@@ -112,7 +111,7 @@ public final class WhaleCompanionGoal extends Goal {
 
   @Override
   public boolean canContinueToUse() {
-    if (whale.getTarget() != null || !(whale.level() instanceof ServerLevel level)) return false;
+    if (whale.isRetreating() || !(whale.level() instanceof ServerLevel level)) return false;
     return switch (mode) {
       case FOLLOW -> {
         leader = WhalePods.leader(level, whale);
@@ -149,6 +148,8 @@ public final class WhaleCompanionGoal extends Goal {
   @Override
   public void stop() {
     if (mode == Mode.ESCORT) nextEscortTick = whale.tickCount + ESCORT_COOLDOWN_TICKS;
+    whale.setEscortTarget(null);
+    whale.setEscortVelocity(null);
     mode = Mode.NONE;
     escortedShip = null;
     waypoint = null;
@@ -171,11 +172,7 @@ public final class WhaleCompanionGoal extends Goal {
         if (!pathClear(waypoint)) waypoint = null;
       }
     }
-    // FlyingMoveControl consumes MOVE_TO after one tick, even between route checks.
-    if (waypoint != null)
-      whale
-          .getMoveControl()
-          .setWantedPosition(waypoint.x, waypoint.y, waypoint.z, FOLLOW_SPEED_MODIFIER);
+    whale.setEscortTarget(waypoint);
   }
 
   private void escort() {
@@ -192,12 +189,10 @@ public final class WhaleCompanionGoal extends Goal {
     float yaw = (float) (Mth.atan2(next.z, next.x) * Mth.RAD_TO_DEG) - 90;
     yaw = Mth.approachDegrees(whale.getYRot(), yaw, 3.0F);
     if (!stepClear(next, yaw)) {
-      whale.setDeltaMovement(Vec3.ZERO);
+      whale.setEscortVelocity(Vec3.ZERO);
       return;
     }
-    whale.setDeltaMovement(next);
-    Vec3 look = whale.position().add(Vec3.directionFromRotation(0, yaw)).add(0, next.y, 0);
-    whale.getMoveControl().setWantedPosition(look.x, look.y, look.z, 0);
+    whale.setEscortVelocity(next);
   }
 
   private Vec3 escortLane(ServerSubLevel ship, Vec3 shipVelocity) {
@@ -257,11 +252,7 @@ public final class WhaleCompanionGoal extends Goal {
   }
 
   private AABB bodyFacing(float yaw) {
-    var variety = ((WhaleVariantAccess) whale).aeroscapes$variety();
-    return whale
-        .getBoundingBox()
-        .minmax(WhaleDecorationClearance.enclosing(variety, whale.position(), yaw))
-        .minmax(WhaleDecorationClearance.enclosing(variety, whale.position(), whale.yBodyRot));
+    return whale.clearanceBounds(whale.position(), yaw).minmax(whale.clearanceBounds());
   }
 
   private static Vec3 horizontal(Vec3 vector) {

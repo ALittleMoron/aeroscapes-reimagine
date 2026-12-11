@@ -2,11 +2,11 @@ package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
 import dev.aeroscapes.sky.WhaleCompanionGoal;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.mixinterface.entity.entity_sublevel_collision.EntityMovementExtension;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.UUID;
@@ -39,7 +39,7 @@ final class WhaleEscortRegression {
         moveShip(level, ship, new Vec3(0, 0, speed / 20));
         Vec3 rider = ship.boundingBox().toMojang().getCenter().add(0, 3, 0);
         session.player.setPos(rider);
-        SkyWhale whale = Objects.requireNonNull(SWEntities.SKY_WHALE.get().create(level));
+        SkyWhale whale = Objects.requireNonNull(Whales.SKY_WHALE.get().create(level));
         whale.moveTo(rider.x + 36, rider.y - 1, rider.z - 24);
         var goal = new WhaleCompanionGoal(whale);
         whale.tickCount =
@@ -62,8 +62,7 @@ final class WhaleEscortRegression {
           require(goal.canContinueToUse(), "Escort quit an eligible moving ship at " + speed);
           Vec3 before = whale.position();
           goal.tick();
-          whale.getMoveControl().tick();
-          whale.travel(Vec3.ZERO);
+          whale.aiStep();
           whale.tickCount++;
           Vec3 measured = whale.position().subtract(before).scale(20);
           finalSpeed = measured.length();
@@ -94,6 +93,7 @@ final class WhaleEscortRegression {
         moveShip(level, ship, whale.position().subtract(ship.boundingBox().toMojang().getCenter()));
         moveShip(level, ship, new Vec3(0, 0, speed / 20));
         goal.tick();
+        whale.aiStep();
         require(
             whale.getDeltaMovement().equals(Vec3.ZERO),
             "Whale advanced into a hull on a cached route");
@@ -123,7 +123,7 @@ final class WhaleEscortRegression {
   }
 
   private static double cruise(ServerLevel level, Vec3 start) {
-    SkyWhale whale = Objects.requireNonNull(SWEntities.SKY_WHALE.get().create(level));
+    SkyWhale whale = Objects.requireNonNull(Whales.SKY_WHALE.get().create(level));
     whale.moveTo(start.x, start.y, start.z);
     whale.setPersistenceRequired();
     whale.getRandom().setSeed(19);

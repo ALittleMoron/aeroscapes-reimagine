@@ -2,7 +2,7 @@ package dev.aeroscapes.equipment.combat.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.aeroscapes.equipment.combat.PoisonDartEntity;
-import io.github.alittlemorecraft.held_models.ItemModelResources;
+import io.github.alittlemorecraft.held_models.HeldModelsMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -34,7 +34,7 @@ public final class PoisonDartRenderer extends EntityRenderer<PoisonDartEntity> {
       PoseStack pose,
       MultiBufferSource buffers,
       int light) {
-    if (!ItemModelResources.enabled()
+    if (!HeldModelsMod.isEnabled(ResourceLocation.parse("aeroscapes_reimagine:poison_dart"))
         || Minecraft.getInstance().getResourceManager().getResource(FLIGHT_MODEL).isEmpty()) {
       flatRenderer.render(dart, yaw, partialTick, pose, buffers, light);
       return;

@@ -7,7 +7,8 @@ MOD_PROJECT := mods/aeroscapes-reimagine
 LOCAL_MODS := smoke-screens sky-fauna held-models
 GRADLE ?= ./gradlew --no-daemon
 
-local_mod_jar = $(subst -,_,$(1))-neoforge-1.21.1-0.1.0.jar
+local_mod_version = $(shell sed -n 's/^mod_version=//p' mods/$(1)/gradle.properties)
+local_mod_jar = $(subst -,_,$(1))-neoforge-1.21.1-$(call local_mod_version,$(1)).jar
 
 .PHONY: local-mods local-mods-install local-mods-check
 local-mods:

@@ -414,6 +414,8 @@ public final class SurvivalRegression {
     requireGroups(level, "createfood:beef_bun_cheese", Set.of("carbs", "proteins"));
     requireGroups(level, "hybrid_aquatic:raw_shrimp", Set.of("proteins"));
     requireGroups(level, "hybrid_aquatic:blobfish", Set.of("proteins"));
+    requireGroups(level, "sky_fauna:raw_ray_fillet", Set.of("proteins"));
+    requireGroups(level, "sky_fauna:cooked_ray_fillet", Set.of("proteins"));
     requireGroups(level, "natures_spirit:half_pizza", Set.of("carbs", "proteins", "vegetables"));
     requireGroups(level, "natures_delight:manakish_slice", Set.of("carbs", "proteins"));
     requireGroups(level, "brewinandchewin:fiery_fondue", Set.of("carbs", "proteins", "vegetables"));

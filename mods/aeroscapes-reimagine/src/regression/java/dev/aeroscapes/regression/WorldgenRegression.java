@@ -286,6 +286,11 @@ public final class WorldgenRegression {
       LOGGER.info("Whale anatomy clearance and preview commands regression passed");
       return;
     }
+    if (Boolean.getBoolean("aeroscapes.regression.whaleRecipes")) {
+      RecipeCompatibilityRegression.verifyWhaleMaterials(level);
+      LOGGER.info("Sky Fauna pack recipe regression passed");
+      return;
+    }
     if (Boolean.getBoolean("aeroscapes.regression.recipeCompatibility")) {
       RecipeCompatibilityRegression.verify(level);
       SkyArtRegression.verifySpawnClearance(level);

@@ -2,17 +2,15 @@ package dev.aeroscapes.regression;
 
 import com.mojang.logging.LogUtils;
 import dev.aeroscapes.sky.WhaleCompanionGoal;
+import dev.aeroscapes.sky.WhaleEncounterConfig;
 import dev.aeroscapes.sky.WhaleEncounters;
 import dev.aeroscapes.sky.WhaleHabitats;
-import dev.aeroscapes.sky.WhaleLifecycle;
 import dev.aeroscapes.sky.WhalePods;
 import dev.aeroscapes.sky.WhaleSpawnClearance;
-import dev.aeroscapes.sky.WhaleVariantAccess;
-import dev.aeroscapes.sky.WhaleVariety;
-import dev.dacite.skywhales.config.SWConfig;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
-import dev.dacite.skywhales.spawn.WhaleSpawner;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.WhaleAnatomy;
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
@@ -74,22 +72,23 @@ public final class WhaleEncounterRegression {
           whale.distanceTo(session.player) >= 56,
           "Large whales no longer materialize within the former close ring");
       verifyLifecycle(level, session.player, whale);
+      verifyRetreat(level, session.player, whale);
       whale.discard();
 
       level.getServer().getWorldData().overworldData().setGameTime(1);
-      WhaleSpawner.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+      WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
       require(whales(level, center).isEmpty(), "Native interval gate remains active");
       level.getServer().getWorldData().overworldData().setGameTime(0);
       level.getRandom().setSeed(917);
       for (int opportunity = 0; opportunity < 40; opportunity++) {
-        WhaleSpawner.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+        WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
       }
       var natural = whales(level, center);
       require(
           natural.stream()
                   .filter(entity -> !entity.getPersistentData().hasUUID(WhalePods.LEADER))
                   .count()
-              == SWConfig.maxNearbyWhales(),
+              == WhaleEncounterConfig.maxNearbyWhales(),
           "Regional chance produces an encounter while the nearby cap stays bounded");
       require(natural.size() <= 3, "A pod adds at most two companions");
       for (var entity : whales(level, center)) entity.discard();
@@ -97,7 +96,7 @@ public final class WhaleEncounterRegression {
       verifyHabitats(level, center);
       session.player.setGameMode(GameType.SPECTATOR);
       for (int opportunity = 0; opportunity < 40; opportunity++) {
-        WhaleSpawner.onLevelTick(new LevelTickEvent.Post(() -> true, level));
+        WhaleEncounters.onLevelTick(new LevelTickEvent.Post(() -> true, level));
       }
       require(whales(level, center).isEmpty(), "Spectators do not receive natural whale spawns");
       session.player.setGameMode(GameType.SURVIVAL);
@@ -129,12 +128,12 @@ public final class WhaleEncounterRegression {
 
   public static void verifyEnd(ServerLevel level) {
     require(level != null && level.dimension() == Level.END, "Expected the native End");
-    verifyEndHabitat(level, "betterend:crystal_mountains", WhaleVariety.END_CRYSTAL);
-    verifyEndHabitat(level, "betterend:foggy_mushroomland", WhaleVariety.END_FUNGAL);
+    verifyEndHabitat(level, "betterend:crystal_mountains", WhaleVariant.END_CRYSTAL);
+    verifyEndHabitat(level, "betterend:foggy_mushroomland", WhaleVariant.END_FUNGAL);
     LOGGER.info("End whale regression passed: seed={}", level.getSeed());
   }
 
-  private static void verifyEndHabitat(ServerLevel level, String id, WhaleVariety expected) {
+  private static void verifyEndHabitat(ServerLevel level, String id, WhaleVariant expected) {
     var habitat = ResourceKey.create(Registries.BIOME, ResourceLocation.parse(id));
     var origin = findEndObserver(level, habitat, expected);
     loadAround(level, origin, 6);
@@ -151,7 +150,7 @@ public final class WhaleEncounterRegression {
       player.setGameMode(GameType.SURVIVAL);
       var event = new LevelTickEvent.Post(() -> true, level);
       data.setGameTime(1);
-      WhaleSpawner.onLevelTick(event);
+      WhaleEncounters.onLevelTick(event);
       require(whales(level, origin).isEmpty(), "End uses the native spawn interval");
 
       data.setGameTime(0);
@@ -159,9 +158,9 @@ public final class WhaleEncounterRegression {
       SkyWhale target = null;
       for (int opportunity = 0; opportunity < 180 && target == null; opportunity++) {
         player.setYRot(opportunity * 137 % 360);
-        WhaleSpawner.onLevelTick(event);
+        WhaleEncounters.onLevelTick(event);
         for (var whale : whales(level, origin)) {
-          var form = ((WhaleVariantAccess) whale).aeroscapes$variety();
+          var form = whale.getVariant();
           require(
               form == WhaleHabitats.endAt(level, whale.blockPosition(), player.blockPosition()),
               "A natural End whale matches the loaded island habitat");
@@ -174,16 +173,16 @@ public final class WhaleEncounterRegression {
         }
       }
       require(target != null, "Native scheduler did not place " + expected + " near " + origin);
-      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleSpawner.onLevelTick(event);
+      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleEncounters.onLevelTick(event);
       require(
-          whales(level, origin).size() == SWConfig.maxNearbyWhales(),
+          whales(level, origin).size() == WhaleEncounterConfig.maxNearbyWhales(),
           "End encounters respect the native nearby population cap");
 
-      var restored = SWEntities.SKY_WHALE.get().create(level);
+      var restored = Whales.SKY_WHALE.get().create(level);
       require(restored != null, "Native End whale can be restored");
       restored.load(target.saveWithoutId(new CompoundTag()));
       require(
-          ((WhaleVariantAccess) restored).aeroscapes$variety() == expected
+          restored.getVariant() == expected
               && restored.getUUID().equals(target.getUUID())
               && restored.position().equals(target.position()),
           "End encounter keeps form, identity and position through native NBT");
@@ -201,7 +200,7 @@ public final class WhaleEncounterRegression {
   }
 
   private static BlockPos findEndObserver(
-      ServerLevel level, ResourceKey<Biome> habitat, WhaleVariety expected) {
+      ServerLevel level, ResourceKey<Biome> habitat, WhaleVariant expected) {
     var located =
         level.findClosestBiome3d(
             holder -> holder.is(habitat), new BlockPos(1536, 64, 0), 4800, 64, 16);
@@ -250,16 +249,16 @@ public final class WhaleEncounterRegression {
       player.setYRot(site.yaw());
       data.setGameTime(1);
       var event = new LevelTickEvent.Post(() -> true, level);
-      WhaleSpawner.onLevelTick(event);
+      WhaleEncounters.onLevelTick(event);
       require(whales(level, site.shore()).isEmpty(), "Nether uses the native spawn interval");
 
       data.setGameTime(0);
       level.getRandom().setSeed(917);
       SkyWhale lava = null;
       for (int opportunity = 0; opportunity < 180 && lava == null; opportunity++) {
-        WhaleSpawner.onLevelTick(event);
+        WhaleEncounters.onLevelTick(event);
         for (var whale : whales(level, site.shore())) {
-          var form = ((WhaleVariantAccess) whale).aeroscapes$variety();
+          var form = whale.getVariant();
           require(
               form == WhaleHabitats.netherAt(level, whale.blockPosition()),
               "A natural Nether whale matches its generated habitat");
@@ -279,7 +278,7 @@ public final class WhaleEncounterRegression {
           require(
               !whale.getPersistentData().hasUUID(WhalePods.LEADER),
               "A Nether encounter places a single whale");
-          if (form == WhaleVariety.LAVA) lava = whale;
+          if (form == WhaleVariant.LAVA) lava = whale;
           else whale.discard();
         }
       }
@@ -287,16 +286,16 @@ public final class WhaleEncounterRegression {
         LOGGER.info("No scheduled lava whale from shore {}", site.shore());
         return false;
       }
-      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleSpawner.onLevelTick(event);
+      for (int opportunity = 0; opportunity < 40; opportunity++) WhaleEncounters.onLevelTick(event);
       require(
-          whales(level, site.shore()).size() == SWConfig.maxNearbyWhales(),
+          whales(level, site.shore()).size() == WhaleEncounterConfig.maxNearbyWhales(),
           "Nether encounters respect the nearby population cap");
 
-      var restored = SWEntities.SKY_WHALE.get().create(level);
+      var restored = Whales.SKY_WHALE.get().create(level);
       require(restored != null, "Native Nether whale can be restored");
       restored.load(lava.saveWithoutId(new CompoundTag()));
       require(
-          ((WhaleVariantAccess) restored).aeroscapes$variety() == WhaleVariety.LAVA
+          restored.getVariant() == WhaleVariant.LAVA
               && restored.getUUID().equals(lava.getUUID())
               && restored.position().equals(lava.position()),
           "The scheduled encounter keeps its identity, position and form through native NBT");
@@ -315,7 +314,7 @@ public final class WhaleEncounterRegression {
 
   private static LavaSite findLavaSite(ServerLevel level, Set<BlockPos> inspected) {
     int surface = level.getChunkSource().getGenerator().getSeaLevel() - 1;
-    var probe = SWEntities.SKY_WHALE.get().create(level);
+    var probe = Whales.SKY_WHALE.get().create(level);
     require(probe != null, "Native whale geometry is available");
     int fullLakes = 0;
     // Read the actual finished lava surface, including provider changes.
@@ -359,10 +358,10 @@ public final class WhaleEncounterRegression {
       float yaw = direction.getOpposite().toYRot();
       for (int height : new int[] {12, 16, 20, 24}) {
         var anchor = lake.above(height);
-        if (WhaleHabitats.netherAt(level, anchor) != WhaleVariety.LAVA) continue;
+        if (WhaleHabitats.netherAt(level, anchor) != WhaleVariant.LAVA) continue;
         probe.moveTo(lake.getX() + 0.5, anchor.getY(), lake.getZ() + 0.5, yaw, 0);
         probe.yBodyRot = yaw;
-        if (!WhaleSpawnClearance.clear(level, probe, WhaleVariety.LAVA)) continue;
+        if (!WhaleSpawnClearance.clear(level, probe, WhaleVariant.LAVA)) continue;
         var found = findLavaBank(level, lake, direction, probe, inspected);
         if (found != null) return found;
       }
@@ -376,8 +375,8 @@ public final class WhaleEncounterRegression {
       Direction direction,
       SkyWhale probe,
       Set<BlockPos> inspected) {
-    var yMin = Math.max(lake.getY() + 1, probe.getBlockY() - SWConfig.spawnHeightMax());
-    var yMax = probe.getBlockY() + SWConfig.spawnHeightMin();
+    var yMin = Math.max(lake.getY() + 1, probe.getBlockY() - WhaleEncounterConfig.spawnHeightMax());
+    var yMax = probe.getBlockY() + WhaleEncounterConfig.spawnHeightMin();
     for (int distance : new int[] {36, 48, 60, 68}) {
       var bank = lake.relative(direction, distance);
       for (int offset : new int[] {0, -8, 8, -16, 16}) {
@@ -428,50 +427,58 @@ public final class WhaleEncounterRegression {
     require(!whale.isRemoved(), "Crossing the old 80-block boundary retains a whale");
     whale.moveTo(player.getX() + 160, player.getY(), player.getZ());
     for (int tick = 0; tick < 100; tick++) whale.checkDespawn();
-    var variant = (WhaleVariantAccess) whale;
-    variant.aeroscapes$variety(WhaleVariety.BASALT);
+    whale.setVariant(WhaleVariant.BASALT);
     var saved = whale.saveWithoutId(new net.minecraft.nbt.CompoundTag());
-    var restored = dev.dacite.skywhales.registry.SWEntities.SKY_WHALE.get().create(level);
+    var restored = Whales.SKY_WHALE.get().create(level);
     require(restored != null, "Native restored whale exists");
     restored.load(saved);
     require(
-        ((WhaleVariantAccess) restored).aeroscapes$variety() == WhaleVariety.BASALT,
-        "Ecological form survives native save/load");
-    for (var form : WhaleVariety.values()) {
-      variant.aeroscapes$variety(form);
+        restored.getVariant() == WhaleVariant.BASALT, "Ecological form survives native save/load");
+    for (var form : WhaleVariant.values()) {
+      whale.setVariant(form);
       restored.load(whale.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+      require(restored.getVariant() == form, "Every ecological form survives native save/load");
       require(
-          ((WhaleVariantAccess) restored).aeroscapes$variety() == form,
-          "Every ecological form survives native save/load");
-      require(
-          WhaleVariety.class.getResource("/assets/aeroscapes_reimagine/whales/material_layout.json")
-              != null,
-          "Ecological textures have a shipped block-material layout");
-      require(
-          WhaleVariety.class.getResource(
-                  "/assets/" + form.model().getNamespace() + "/" + form.model().getPath())
-              != null,
-          "Every saved form has a shipped native-rig model");
+          !WhaleAnatomy.clearance(form, Vec3.ZERO, 0, 1).isEmpty(),
+          "Every saved form has ecological appearance bounds");
     }
     require(
         restored.getEntityData().getNonDefaultValues() != null,
         "Variant data enters native entity synchronization");
     require(
-        restored.getPersistentData().getInt("aeroscapesWhaleDistantTicks") == 100,
+        restored.saveWithoutId(new CompoundTag()).getInt("WhaleDistantTicks") == 100,
         "Only active distant ticks accrue through save/load");
     restored.moveTo(player.getX(), player.getY(), player.getZ());
     restored.checkDespawn();
     require(
-        restored.getPersistentData().getInt("aeroscapesWhaleDistantTicks") == 0,
+        restored.saveWithoutId(new CompoundTag()).getInt("WhaleDistantTicks") == 0,
         "Returning near a whale resets distant grace");
     restored.moveTo(player.getX() + 160, player.getY(), player.getZ());
-    for (int tick = 0; tick < WhaleLifecycle.DISTANT_GRACE_TICKS - 1; tick++)
-      restored.checkDespawn();
+    for (int tick = 0; tick < SkyWhale.DISTANT_GRACE_TICKS - 1; tick++) restored.checkDespawn();
     require(!restored.isRemoved(), "Distant whale remains throughout its two-minute grace");
     restored.checkDespawn();
     require(restored.isRemoved(), "Continuously distant ticking whale eventually leaves");
     whale.moveTo(origin.x, origin.y, origin.z);
     whale.checkDespawn();
+  }
+
+  private static void verifyRetreat(
+      ServerLevel level, net.minecraft.server.level.ServerPlayer player, SkyWhale whale) {
+    double start = whale.distanceToSqr(player);
+    float playerHealth = player.getHealth();
+    require(
+        whale.hurt(level.damageSources().playerAttack(player), 1),
+        "The native whale accepts an ordinary direct hit");
+    require(whale.isRetreating(), "A struck whale starts a brief retreat");
+    for (int tick = 0; tick < 110; tick++) {
+      whale.tickCount++;
+      whale.aiStep();
+      require(whale.getTarget() == null, "A whale never acquires the attacker as a target");
+    }
+    require(
+        !whale.isRetreating() && whale.distanceToSqr(player) > start,
+        "After moving away, the whale resumes ordinary flight");
+    require(player.getHealth() == playerHealth, "Retreat did not injure the observer");
   }
 
   private static void verifyPods(
@@ -492,10 +499,7 @@ public final class WhaleEncounterRegression {
     require(pod.size() == companions, "Every placed companion is present");
     for (var companion : pod) {
       require(WhaleSpawnClearance.clear(level, companion), "Companions clear their whole body");
-      require(
-          ((WhaleVariantAccess) companion).aeroscapes$variety()
-              == ((WhaleVariantAccess) leader).aeroscapes$variety(),
-          "A pod shares one ecological form");
+      require(companion.getVariant() == leader.getVariant(), "A pod shares one ecological form");
       require(WhalePods.leader(level, companion) == leader, "Companions know their leader");
       require(
           companion.distanceTo(leader) >= WhalePods.MINIMUM_SIDE - 1.0,
@@ -508,8 +512,7 @@ public final class WhaleEncounterRegression {
     goal.start();
     goal.tick();
     require(
-        companion.getMoveControl().hasWanted()
-            && companion.getMoveControl().getWantedX() < companion.getX(),
+        companion.escortTarget() != null && companion.escortTarget().x < companion.getX(),
         "The companion steers back toward its leader");
     companion.moveTo(leader.getX() + 20, leader.getY(), leader.getZ());
     require(!goal.canContinueToUse(), "A close companion leaves wandering to native drift");
@@ -534,12 +537,12 @@ public final class WhaleEncounterRegression {
       }
       require(WhaleHabitats.lavaLake(level, position), "A real source-lava lake is recognized");
       require(
-          WhaleHabitats.at(level, position.above(20)) == WhaleVariety.LAVA,
+          WhaleHabitats.at(level, position.above(20)) == WhaleVariant.LAVA,
           "Lava ecology requires the lake below its placement");
       level.setBlockAndUpdate(position.offset(2, 0, 2), Blocks.STONE.defaultBlockState());
       require(!WhaleHabitats.lavaLake(level, position), "A partial patch is not a lava lake");
       require(
-          WhaleHabitats.at(level, center.atY(330)) == WhaleVariety.CLOUD,
+          WhaleHabitats.at(level, center.atY(330)) == WhaleVariant.CLOUD,
           "Highest sky has cloud ecology");
     } finally {
       previous.forEach(level::setBlockAndUpdate);

@@ -15,25 +15,7 @@ base { archivesName = "$modId-neoforge-$minecraftVersion" }
 
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
-repositories {
-  mavenCentral()
-  exclusiveContent {
-    forRepository { maven("https://api.modrinth.com/maven") }
-    filter {
-      includeModule("maven.modrinth", "punchy-fpa")
-      includeModule("maven.modrinth", "createfluidlogistic")
-      includeModule("maven.modrinth", "naturalist")
-      includeModule("maven.modrinth", "teallib")
-    }
-  }
-}
-
-dependencies {
-  compileOnly("maven.modrinth:punchy-fpa:83nCNSX4") { isTransitive = false }
-  compileOnly("maven.modrinth:createfluidlogistic:HiLD5edv") { isTransitive = false }
-  compileOnly("maven.modrinth:naturalist:9Yn8ig4c") { isTransitive = false }
-  compileOnly("maven.modrinth:teallib:lZTBRemW") { isTransitive = false }
-}
+repositories { mavenCentral() }
 
 neoForge {
   version = providers.gradleProperty("neo_version").get()

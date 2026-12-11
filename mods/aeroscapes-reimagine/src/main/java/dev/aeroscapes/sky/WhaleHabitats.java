@@ -1,5 +1,6 @@
 package dev.aeroscapes.sky;
 
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -27,7 +28,7 @@ public final class WhaleHabitats {
 
   private WhaleHabitats() {}
 
-  public static WhaleVariety at(ServerLevel level, BlockPos position) {
+  public static WhaleVariant at(ServerLevel level, BlockPos position) {
     return at(level, position, null);
   }
 
@@ -35,46 +36,46 @@ public final class WhaleHabitats {
    * Selects the form from the ground below the whale. Over open void, where no ground lies below,
    * the ground the encountering player stands on supplies the habitat instead of the void biome.
    */
-  public static WhaleVariety at(ServerLevel level, BlockPos position, BlockPos fallbackGround) {
+  public static WhaleVariant at(ServerLevel level, BlockPos position, BlockPos fallbackGround) {
     if (level.dimension() == Level.END) {
       var form = endAt(level, position, null);
-      return form == null ? WhaleVariety.STONE : form;
+      return form == null ? WhaleVariant.STONE : form;
     }
-    if (!level.isLoaded(position)) return WhaleVariety.STONE;
+    if (!level.isLoaded(position)) return WhaleVariant.STONE;
     var surface = surfaceBelow(level, position);
     if (surface == null && fallbackGround != null && level.isLoaded(fallbackGround)) {
       var ground = level.getBlockState(fallbackGround);
       if (ground.canOcclude() || !ground.getFluidState().isEmpty()) surface = fallbackGround;
     }
-    if (surface != null && lavaLake(level, surface)) return WhaleVariety.LAVA;
-    if (position.getY() >= 320) return WhaleVariety.CLOUD;
+    if (surface != null && lavaLake(level, surface)) return WhaleVariant.LAVA;
+    if (position.getY() >= 320) return WhaleVariant.CLOUD;
     // High open sky is cold; over ground the biome below decides, so high islands keep their forms.
-    if (position.getY() >= 256 && surface == null) return WhaleVariety.SNOW;
+    if (position.getY() >= 256 && surface == null) return WhaleVariant.SNOW;
     var habitat = surface == null ? position : surface;
     var biome = level.getBiome(habitat);
     var biomeId = biome.unwrapKey().map(key -> key.location().getPath()).orElse("");
     var state = level.getBlockState(habitat);
     var blockId = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
-    if (blockId.contains("basalt") || biomeId.contains("basalt")) return WhaleVariety.BASALT;
+    if (blockId.contains("basalt") || biomeId.contains("basalt")) return WhaleVariant.BASALT;
     if (blockId.contains("dripstone") || biomeId.contains("dripstone"))
-      return WhaleVariety.DRIPSTONE;
-    if (blockId.contains("chalk")) return WhaleVariety.CHALK;
-    if (blockId.contains("granite") || biomeId.contains("granite")) return WhaleVariety.GRANITE;
+      return WhaleVariant.DRIPSTONE;
+    if (blockId.contains("chalk")) return WhaleVariant.CHALK;
+    if (blockId.contains("granite") || biomeId.contains("granite")) return WhaleVariant.GRANITE;
     if (biomeId.contains("mushroom")
         || state.is(Blocks.MYCELIUM)
         || state.is(Blocks.RED_MUSHROOM_BLOCK)
-        || state.is(Blocks.BROWN_MUSHROOM_BLOCK)) return WhaleVariety.FUNGAL;
-    if (biome.is(BiomeTags.IS_OCEAN)) return WhaleVariety.REEF;
-    if (biome.value().coldEnoughToSnow(habitat)) return WhaleVariety.SNOW;
+        || state.is(Blocks.BROWN_MUSHROOM_BLOCK)) return WhaleVariant.FUNGAL;
+    if (biome.is(BiomeTags.IS_OCEAN)) return WhaleVariant.REEF;
+    if (biome.value().coldEnoughToSnow(habitat)) return WhaleVariant.SNOW;
     if (biome.is(BiomeTags.IS_BADLANDS) || biome.value().getBaseTemperature() >= 1.5F)
-      return WhaleVariety.SANDSTONE;
-    if (position.getY() < 32 || biomeId.contains("lush")) return WhaleVariety.MOSS;
-    if (biome.is(BiomeTags.IS_FOREST) || biome.is(BiomeTags.IS_JUNGLE)) return WhaleVariety.ROOTED;
-    return WhaleVariety.STONE;
+      return WhaleVariant.SANDSTONE;
+    if (position.getY() < 32 || biomeId.contains("lush")) return WhaleVariant.MOSS;
+    if (biome.is(BiomeTags.IS_FOREST) || biome.is(BiomeTags.IS_JUNGLE)) return WhaleVariant.ROOTED;
+    return WhaleVariant.STONE;
   }
 
   /** An outer island supplies its habitat even when a candidate is over its open edge. */
-  public static @Nullable WhaleVariety endAt(
+  public static @Nullable WhaleVariant endAt(
       ServerLevel level, BlockPos position, @Nullable BlockPos observer) {
     if (!level.isLoaded(position)) return null;
     var surface = surfaceBelow(level, position);
@@ -85,13 +86,13 @@ public final class WhaleHabitats {
     }
     if (surface == null) return null;
     var biome = level.getBiome(surface);
-    if (biome.is(CRYSTAL_MOUNTAINS)) return WhaleVariety.END_CRYSTAL;
-    if (biome.is(FOGGY_MUSHROOMLAND)) return WhaleVariety.END_FUNGAL;
+    if (biome.is(CRYSTAL_MOUNTAINS)) return WhaleVariant.END_CRYSTAL;
+    if (biome.is(FOGGY_MUSHROOMLAND)) return WhaleVariant.END_FUNGAL;
     return null;
   }
 
   /** The uninterrupted air column connects a Nether encounter to the habitat below it. */
-  public static @Nullable WhaleVariety netherAt(ServerLevel level, BlockPos position) {
+  public static @Nullable WhaleVariant netherAt(ServerLevel level, BlockPos position) {
     int bottom = Math.max(level.getMinBuildHeight(), position.getY() - NETHER_HABITAT_DEPTH);
     if (position.getY() >= netherRoof(level) || !level.isLoaded(position)) return null;
     var cursor = position.mutable();
@@ -99,11 +100,11 @@ public final class WhaleHabitats {
       var state = level.getBlockState(cursor);
       if (state.isAir()) continue;
       if (state.getFluidState().is(FluidTags.LAVA) && lavaLake(level, cursor))
-        return WhaleVariety.LAVA;
-      if (state.is(Blocks.BASALT) || state.is(Blocks.SMOOTH_BASALT)) return WhaleVariety.BASALT;
+        return WhaleVariant.LAVA;
+      if (state.is(Blocks.BASALT) || state.is(Blocks.SMOOTH_BASALT)) return WhaleVariant.BASALT;
       if (state.is(Blocks.BLACKSTONE)) {
         var biome = level.getBiome(cursor);
-        if (biome.is(Biomes.BASALT_DELTAS) || biome.is(FLOODED_DELTAS)) return WhaleVariety.BASALT;
+        if (biome.is(Biomes.BASALT_DELTAS) || biome.is(FLOODED_DELTAS)) return WhaleVariant.BASALT;
       }
       return null;
     }

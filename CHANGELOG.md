@@ -15,6 +15,15 @@ status: available
 - Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
 - The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
 
+### 1.4.3
+
+- Sky Fauna keeps the fifteen established whale forms and their swimming animations. A struck whale flees briefly. Fresh skeletons follow the whale’s heading and contain six meat blocks and three blubber blocks across the ribs. With Sable they settle slightly and remain suspended. Ancient fossils remain fixed.
+- Sky whales sing one of three phrases, cry out when struck, and give a fading call when they die. The sounds come from Frank Watlington’s Solo Whale recording.
+- One blubber block cuts into nine pieces. Use blubber in candles, torches, stew, fried pita and soap, or apply it to copper. Cloud jellies drop gel for a light, and adult rays drop fillets.
+- Raw and cooked ray fillets supply protein in Nutritional Balance.
+- Held Models extends Refined Tools 3.0. Configure held models by category or item while keeping the usual inventory icons. Milk fills the bucket with a flat white surface, and powder snow forms a mound.
+- Back up your world before updating from 1.4.2. To roll back, restore that backup with its matching pack version.
+
 ### 1.4.2
 
 - The pack includes Smoke Screens, Sky Fauna, and Held Models. Smoke arrows, sky rays, and cloud jellies carry over in existing worlds.

@@ -4,7 +4,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import dev.aeroscapes.sky.SkyWhaleFallFeature;
-import dev.aeroscapes.sky.SkyWhaleFallShape;
+import io.github.alittlemorecraft.sky_fauna.SkyWhaleFallShape;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

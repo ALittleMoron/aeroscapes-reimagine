@@ -611,15 +611,6 @@
   },
   {
     "targets": {
-      "6l1WUegn": "ndAFoNmO",
-      "qjlkcVfy": "cy8BkRZc",
-      "3IuO68q1": "bZNDTLHq"
-    },
-    "files": [],
-    "reason": "Owned switchable Refined compatibility resourcepack supplies four independent empty model parents and a one-child Modefite composite for held/using tridents. Refined3.0 lacks the four parents; native1.21.1 ItemRenderer otherwise forces the entity trident renderer after Modefite selected a block mesh. Composite rendering uses the selected cuboids directly; GUI/ground/fixed retain the flat native icon. Enable this pack with Refined Tools3.0 and disable both together. Provider archives are unchanged."
-  },
-  {
-    "targets": {
       "3IuO68q1": "bZNDTLHq",
       "owned:aeroscapes_reimagine": "0.1.0"
     },
@@ -1534,5 +1525,66 @@
       "data/createfood/recipe/farmersdelight/cutting/paprika_from_cutting.json"
     ],
     "reason": "Accept MineColonies Nether pepper in the installed milling and cutting recipes for paprika while preserving their existing inputs and conditions."
+  },
+  {
+    "targets": {
+      "hB899VmG": "iBvaR6AK",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [],
+    "reason": "Exposure 1.9.19 stores photographed entity IDs as resource locations outside Minecraft's entity registry. The companion converts the legacy skywhales:sky_whale ID when Exposure reads or creates that frame entry, retaining its original name, position, distance and extra data. The adapter activates with Sky Fauna while the legacy provider is absent."
+  },
+  {
+    "targets": {
+      "4HnO3el1": "OViKhK8K",
+      "R2OftAxM": "rOESN0jP",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/sky_fauna/fried_pita_from_whale_blubber.json"
+    ],
+    "reason": "Add blubber and pita to the Farmer’s Delight pot while retaining Create Food’s vegetable-oil recipe and enable flag."
+  },
+  {
+    "targets": {
+      "fFEIiSDQ": "Agn1kmUY",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/sky_fauna/soap_from_whale_blubber.json"
+    ],
+    "reason": "Use blubber in the existing Supplementaries soap formula with four ash, a water bucket, six soap and the returned bucket. Preserve its enable flag and pork recipe."
+  },
+  {
+    "targets": {
+      "LNytGWDc": "UjX6dr61",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_crushing.json",
+      "data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_milling.json"
+    ],
+    "reason": "Use Sky Fauna cracked whale bones in the existing Create crushing and milling routes."
+  },
+  {
+    "targets": {
+      "oWaK0Q19": "44pLdPGg",
+      "LNytGWDc": "UjX6dr61",
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/aeroscapes_reimagine/recipe/sky_fauna/end_stone_powder_from_whale_bone_dust.json",
+      "data/aeroscapes_reimagine/recipe/sky_fauna/levitite_blend_from_whale_bone_dust.json"
+    ],
+    "reason": "Preserve the existing use of whale bone dust for end stone powder and levitite blend after its registry ID changed."
+  },
+  {
+    "targets": {
+      "owned:aeroscapes_reimagine": "0.1.0"
+    },
+    "files": [
+      "data/sky_fauna/tags/worldgen/biome/has_ancient_whale_fossil.json"
+    ],
+    "reason": "Keep the pack’s surface and underside fossil placements as its only whale fossil generation route."
   }
 ]

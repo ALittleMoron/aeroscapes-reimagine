@@ -1,8 +1,8 @@
 package dev.aeroscapes.sky;
 
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWSounds;
 import dev.ryanhcode.sable.Sable;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.Deque;
@@ -54,7 +54,7 @@ public final class WhalePodCalls {
     if (level.getEntity(replies.removeFirst()) instanceof SkyWhale whale
         && canAnswer(level, leader, whale)
         && hasListener(level, whale)) {
-      whale.playSound(SWSounds.WHALE_AMBIENT.get(), WhaleEncounters.VOICE_VOLUME, 1.05F);
+      whale.playSound(Whales.AMBIENT.get(), WhaleEncounters.VOICE_VOLUME, 1.05F);
       whale.ambientSoundTime = -whale.getAmbientSoundInterval();
     }
   }
@@ -78,11 +78,6 @@ public final class WhalePodCalls {
   }
 
   private static boolean readyToCall(SkyWhale whale) {
-    return whale.isAlive()
-        && !whale.isSilent()
-        && !whale.isNoAi()
-        && whale.getTarget() == null
-        && !whale.isAngry()
-        && !whale.isChargingSonicBoom();
+    return whale.isAlive() && !whale.isSilent() && !whale.isNoAi() && !whale.isRetreating();
   }
 }

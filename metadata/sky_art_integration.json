@@ -28,201 +28,31 @@
       "dependencies": [],
       "status": "included",
       "origin": "Owner-selected sky fauna and painting; unchanged official Modrinth file"
-    },
-    {
-      "slug": "sky-whales",
-      "name": "Sky Whales",
-      "project_id": "IielEDnJ",
-      "version_id": "bDTUgqZ5",
-      "version": "0.1.9",
-      "filename": "skywhales-0.1.9.jar",
-      "sha512": "ebecabc1ddb97acce6742ea62730e59dcd878fb68997086c766df7b50cba790216b22fac4b675ae7e1251af4092fde9f1bccb302b302489c3ec51584c09e9342",
-      "sha1": "e257a373d8659b625dffe817b1967aee907c7919",
-      "file_size": 671684,
-      "release_type": "release",
-      "side": "both",
-      "kind": "mod",
-      "loaders": [
-        "neoforge"
-      ],
-      "game_versions": [
-        "1.21.1"
-      ],
-      "license": {
-        "id": "BSD-3-Clause",
-        "name": "BSD 3-Clause \"New\" or \"Revised\" License",
-        "url": null
-      },
-      "source_url": null,
-      "dependencies": [
-        {
-          "version_id": null,
-          "project_id": "8BmcQJ2H",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "LNytGWDc",
-          "file_name": null,
-          "dependency_type": "required"
-        },
-        {
-          "version_id": null,
-          "project_id": "T9PomCSv",
-          "file_name": null,
-          "dependency_type": "required"
-        }
-      ],
-      "status": "included",
-      "origin": "Owner-selected sky fauna and painting; unchanged official Modrinth file"
     }
   ],
-  "sky_whales": {
-    "artifact_source": "Exact selected artifact bytecode; publisher provides no source repository URL",
-    "native_dependencies": {
-      "minecraft": "[1.21.1]",
-      "neoforge": "[21.1.230,)",
-      "create": "[6.0,)",
-      "sable": "[1.2,)",
-      "geckolib": "[4.8,)",
-      "aeronautics_optional": "[1.2,)",
-      "spelunkery_optional": "[0,)"
-    },
-    "effective_dependencies": {
-      "minecraft": "1.21.1",
-      "neoforge": "21.1.244",
-      "create": "6.0.10",
-      "sable": "2.0.6",
-      "geckolib": "4.9.3",
-      "aeronautics": "1.3.2",
-      "spelunkery": "absent"
-    },
-    "registration_inventory": {
-      "items": [
-        "skywhales:whale_bone_block",
-        "skywhales:cracked_whale_bone_block",
-        "skywhales:whale_meat_block",
-        "skywhales:raw_whale_meat",
-        "skywhales:cooked_whale_meat",
-        "skywhales:whale_bone_dust"
-      ],
-      "entities": [
-        "skywhales:sky_whale"
-      ],
-      "equipment": []
-    },
-    "spawn_policy": {
-      "dimension": "minecraft:overworld",
-      "eligibility": "Overworld non-spectator players above islands, loaded inter-layer gaps and void. Four forward-cone placement attempts must clear every multipart bounding box and all intersecting chunks must already be loaded.",
-      "interval_ticks": 1200,
-      "chance_per_eligible_attempt": 0.35,
-      "maximum_nearby": 1,
-      "counting_radius": 192,
-      "horizontal_distance": [
-        56,
-        72
-      ],
-      "height_above_player": [
-        12,
-        24
-      ],
-      "distance_despawn": 128,
-      "persistent": false,
-      "interpretation": "At20TPS, opportunities are60seconds apart with native35%chance before placement. Encounters are probabilistic, not a measured waiting-time guarantee. Distant ticking whales leave only after120seconds; returning near resets the counter, normal chunk unload saves/pauses it without loading tickets.",
-      "multipart_clearance": "After native yaw selection, check the main AABB and every actual multipart AABB using pinned native offsets, plus all per-bone authored geometry bounds with the full hierarchical swimming/sonic envelope at that yaw. Require all intersected chunks already loaded; no chunk generation or loading tickets. Native physics parts remain unchanged.",
-      "despawn_grace_ticks": 2400
-    },
-    "carcass_safety": {
-      "native_defect": "SkyWhale.tickDeath passes ordinary entity coordinates to WhaleCorpseSpawner; spawnCorpse writes native body blocks into ServerLevel before SubLevelAssemblyHelper relocates them. Occupied death-site blocks and their block entities are overwritten and then removed.",
-      "owned_adapter": "Allocate a temporary Sable sublevel, author the original body in its reserved plot, then use the original containing-sublevel assembly and remove the empty staging plot. No ordinary-world search or terrain changes.",
-      "native_lifetime_ticks": 24000,
-      "native_expiry_protection_radius": 64,
-      "permanent_removal": "Forget tracker UUID on Sable REMOVED only; preserve it on UNLOADED",
-      "rollback": "Removing Sky Whales from an existing save discards its entity/block/item registry data; retain the previous full pack and a separate save backup. Adding this integration does not rewrite terrain definitions."
-    },
-    "native_economy": {
-      "bone_harvest": "Intact whale bone drops cracked bone plus 1-2 bones without Silk Touch; Silk Touch retains intact block. Cracked bone ordinarily drops 2-3 bones and may drop bonemeal; Silk Touch retains cracked block.",
-      "processing": "Both intact and cracked whale bones mill/crush into 2 dust plus 50% chance of a third.",
-      "lift_routes": [
-        "One whale-bone dust crafts one aeronautics:end_stone_powder",
-        "Heated mixing: four dust + two zinc nuggets + 500mB water yields 500mB aeronautics:levitite_blend"
-      ],
-      "food": "Meat blocks drop 1-2 raw whale meat (or whole block with Silk Touch). Raw meat: 6 nutrition, saturation modifier0.8. Cooked:10 nutrition, modifier1.2, native5-second Slow Falling. Both join c:nutrients/proteins and the relevant raw/cooked meat food tags.",
-      "policy": "Native costs, yields, lift values and existing Aeronautics alternatives preserved."
-    },
-    "sonic_attack": "Native reactive aggression after a survival player hurts the whale.40-tick telegraph,64-block beam,120-tick cooldown. Difficulty-scaled radius1 MOB explosion respects native mob-griefing behavior; living targets receive knockback,3-second SlownessII and Nausea. Ship interactions and comfort require owner client acceptance.",
-    "license_limits": "Project and JAR declare BSD-3-Clause; neither includes a full copyright/license notice or source URL. Publisher attribution and this limitation remain in Sky-Whales-NOTICE.txt. Owned ecological artwork/geometry adapt pinned native assets under the declared license, with provenance and deterministic generator retained; provider JAR stays byte-identical.",
-    "ecological_forms": {
-      "forms": [
-        "stone",
-        "moss",
-        "rooted",
-        "fungal",
-        "granite",
-        "chalk",
-        "dripstone",
-        "basalt",
-        "lava",
-        "sandstone",
-        "reef",
-        "snow",
-        "cloud",
-        "end_crystal",
-        "end_fungal"
-      ],
-      "selection": "Overworld forms use loaded terrain and biome information, with lava-lake priority, upper snow and cloud bands and a stone fallback. The Nether keeps basalt and lava habitats. In the End, a candidate uses the island surface below it, or the observer’s island over open void. Only BetterEnd Crystal Mountains and Foggy Mushroomland yield End forms.",
-      "persistence": "String ID saved through native entity NBT and integer field synchronized through native SynchedEntityData; movement never rerolls a form.",
-      "materials": "Recognizable installed block materials at16texels/world block; schema2 explicitly assigns every cube and optional face override a role or slot, with full-sprite sampling for plants. WhaleTextureComposer uses cube-local world phase and pinned GeckoLib4.9.3 face orientation; relative authored eye anchors use the integrated stencil without a donor patch.",
-      "runtime": "WhaleBlockTextures prepares all CPU images on reload workers and registers replacements on apply; render-time lookup performs no decode/composition. FML4.0.43 runtime and4.0.45 compile consumer both infer MOD routing from IModBusEvent; Dist.CLIENT isolates registration. Only exactSky0.1.9 enables this listener.",
-      "animation": "Three owned mineral/cloud/reef idle swimming families are selected through the existing typed model adapter. Native controllers and exact native attack clip remain; strokes, delayed flukes, bounded glides, independent fins/tips, head gestures, blink and entity-backed wrapped yaw banking are authored. Cruising and pod travel use vertical tail strokes. A speed-responsive gait and bounded steering let an escort match the measured velocity of a Sable vessel. Block materials such as lava/magma/prismarine still sample their first square frame.",
-      "distributed_assets": {
-        "layout": {
-          "path": "mods/aeroscapes-reimagine/src/main/resources/assets/aeroscapes_reimagine/whales/material_layout.json",
-          "sha256": "814bd0c22375276d995bb62546f7cc1753bd9292b6be8ba3a61433ae66034b73"
-        },
-        "geometry_sha256": {
-          "basalt.geo.json": "c9e0737474c29d0e2d3f5ae180c0c12fa90a705f1d9950ef06d2e28b3e19da1e",
-          "chalk.geo.json": "206c89484c8a11340efa9ecbb9616b489dd7b139da3ad4d9a1d3e92b822dd61b",
-          "cloud.geo.json": "7ee43fa0fab20961c822be08d70580599f58713dc1d1470b2fdeb4ca529c25f6",
-          "dripstone.geo.json": "3bb59764bd57732f059170fb5c66b95b4c6504a24c574c2c27223cbd4aa1e473",
-          "fungal.geo.json": "7b70c50175f1b34c13963f8c9f57372c523906cc00951551bc0a05de2e5aa731",
-          "granite.geo.json": "b266f698f3897999fe312cc2ee570fd8a24a019d259adae188f364d197980be1",
-          "lava.geo.json": "80cf446e165e1c58c3a1e3c42c7374a3dc93ac8a7b7f165e959630a003aa69f7",
-          "moss.geo.json": "aa0302f4e7cbd1355ad64de0d369d14b974ecb1855ceaf86cf98d255c02cb586",
-          "reef.geo.json": "e3b1e349fe2469f16c1a04ad7106138c63534ad89d2533d9338ff345216a8b36",
-          "rooted.geo.json": "3c7de08be2e033c6858d4d8d7615474d3bb22b29e53fbfad41904620f5da0623",
-          "sandstone.geo.json": "7bd63f5d474efdf3de6dc398c6220edcb4dcaea3eb63538a14b44192c319d9ba",
-          "snow.geo.json": "8ac48490d6b5928f7e1f777890082f84c7efb451b46bc3381dfa059238693b09",
-          "stone.geo.json": "a6ccacf39b93a4c8bcc28fcb0bcfbe5d921ff9fa2d1945296f95105dcefdaa86",
-          "end_crystal.geo.json": "ea92eef9a8f994cad46a5c1a2125f5066d0c7b66b2ee43f3ee75551ec7ac81e3",
-          "end_fungal.geo.json": "58820a0bbaddb1aa4b3cdb21bf2e56dad3b4c6c5d38dac1c59cf48bc9b4959a0"
-        },
-        "animation_sha256": {
-          "cloud.animation.json": "335da77fd7d30cd840e8284c957320113a83c5d10e6752f3e4f9d73e687b106a",
-          "mineral.animation.json": "feeaa72bf9eca5c63b3cec4b00721ab1bf70033629484f503a7390245b9be255",
-          "reef.animation.json": "a18f40d742e53fb528cdd14dd68a28dd1d61f52810ea5dee1963f1c6619eb72a"
-        }
-      },
-      "game_texture_distribution": "Whale atlases are composed from the player’s installed resources. The pack distributes authored geometry and layout references rather than atlas PNGs derived from Minecraft, Nature’s Spirit or BetterEnd textures.",
-      "geometry": "Each form has independent authored body proportions, pectoral/fluke shapes and biome habitat assemblies. Native combat bones/pivots remain compatible; common eyelids, fin tips and flora bones extend the rig. Full-atlas face packing replaces native UV/body immutability. Generated per-bone hierarchical rotation/scale envelopes supplement natural-spawn clearance; native collision parts remain unchanged. Entity culling unions the complete animated envelope with the native box at the current yaw, preventing larger fins and habitats from disappearing at the screen edge.",
-      "preview": "Permission2 Overworld command /aeroscapes_whales show <variety> creates one stationary protected owned preview32blocks ahead8above the player; next cycles all forms at the same position, replacing the preview without death when changing animation family to reset GeckoLib's cached clip, clear discards it without death/carcass. Loaded clearance and owner reference checks prevent forced chunks or removal of natural/other-player whales. Previews retain native ambient calls and unmute older saved previews; only marked preview entities use volume3 for a48-block native event range, while natural whales retain volume1. NoAI does not suppress the native ambient timer; Friendly Creatures controls playback.",
-      "motion_references": [
-        "https://oceantoday.noaa.gov/whaleanatomy/",
-        "https://stellwagen.noaa.gov/visit/whalewatching/whale-behaviors.html"
-      ],
-      "habitat_geometry": "Rooted trees sample actual back support, with short surface roots and an independently authored one-block hollow oak log. Granite uses disjoint anatomy/geode lining to prevent exposed coincident faces. Chalk replaces repeated nodules with asymmetric erosion, strata, calcite ledges and sparse flowers. Dripstone roots embed in same-bone anatomy, including the sonic-animated lower jaw. Lava surfaces use installed lava_still/lava_flow in the crater and back channels, sampling the first square frame through the existing compositor.",
-      "hollow_log_reference": {
-        "project": "https://modrinth.com/mod/quark/version/qcDWHGnS",
-        "version": "4.1-477",
-        "reference": "Inspected assets/quark/models/block/hollow_log.json and hollow_log_horizontal.json: outer16x16x16,2-unit walls,12-unit aperture. Independently authored geometry uses these block dimensions and installed Minecraft oak_log/oak_log_top/stripped_oak_log textures; no Quark model or artwork copied."
-      },
-      "end_habitat_art": {
-        "provider": "BetterEnd: New Dawn 21.0.39",
-        "version": "https://modrinth.com/mod/betterend-neoforge/version/j1z79Nh7",
-        "model_design": "New authored arrangements on the retained native combat rig. The narrow crystal form carries an asymmetric mineral ridge. The wider fungal form carries layered shelves with exposed gills and small caps.",
-        "textures": "Installed BetterEnd aurora crystal, crystal moss, violecite, flavolite, mossy glowshroom and End moss textures, plus vanilla end stone. The original provider models and game textures remain in their original JARs."
+  "sky_fauna": {
+    "artifact": "mods/sky-fauna",
+    "entity": "sky_fauna:sky_whale",
+    "provenance": {
+      "creature": "Sky Fauna restores the fifteen Aeroscapes 1.4.2 ecological meshes, material layouts and three passive swim clips adapted under BSD-3-Clause. Its own renderer composes installed block sprites at resource reload. Ambient, hurt and death calls use synthesized oscillators and seeded noise.",
+      "fresh_remains": "Fresh remains reuse the established skull, ribs and tail layout, with six meat and three blubber blocks across the ribs. They follow the whale's heading. With Sable they settle within a bounded suspension, and without Sable they remain fixed at the nearest block-aligned heading.",
+      "ancient_fossils": "Standalone Sky Fauna has an independently authored fixed fossil. Aeroscapes retains the existing surface and underside layout in SkyWhaleFallShape and uses Sky Fauna bone blocks for newly generated fossils. Attribution for the retained layout is in pack/licenses/Sky-Whales-NOTICE.txt.",
+      "legacy_provider": {
+        "project": "Sky Whales",
+        "publisher": "Dacite Dev LLC",
+        "official_file": "https://modrinth.com/mod/sky-whales/version/bDTUgqZ5",
+        "version": "0.1.9",
+        "sha512": "ebecabc1ddb97acce6742ea62730e59dcd878fb68997086c766df7b50cba790216b22fac4b675ae7e1251af4092fde9f1bccb302b302489c3ec51584c09e9342",
+        "declared_license": "BSD-3-Clause"
       }
+    },
+    "pack_encounters": "The companion owns pack defaults in aeroscapes-whales.toml, regional Overworld rolls, Nether and End habitat gates, pods and eligible Sable ship escorts. Sky Fauna provides passive Overworld encounters independently. Struck whales temporarily retreat.",
+    "save_migration": {
+      "ids": "WhaleSaveMigration aliases the six legacy item IDs, three block IDs and whale entity ID.",
+      "living_whales": "Sky Fauna reads the legacy ecological form and distant-tick counter. Saved player and entity UUIDs, preview ownership and the preview exclusion tag retain their meaning.",
+      "photographs": "Existing journal advancement and criterion IDs are retained. Current predicates match Sky Fauna and the WhaleVariant NBT key. The companion translates the legacy entity ID in Exposure's saved frame entries while retaining the other frame fields.",
+      "legacy_sable": "The historical sublevel ID and saved plot remain Sable data. Registry aliases cover its legacy blocks and items. New remains have their own saved harvest data.",
+      "rollback": "Restore the untouched world backup and its matching pack version."
     }
   },
   "joy_of_painting": {
@@ -268,13 +98,13 @@
       "breakdown": "17 palette states, one easel, four sizes × ordinary/glass × blank/drawn. Additional painted-edge cases cover all eight canvas roots. No separate registered brush or paint tubes."
     }
   },
-  "focused_regression": "SkyArtRegression.verify(ServerLevel) exercises actual recipes/components/entities, physical native whale death with a protected chest, native Sable serialization and lifetime bookkeeping. Run status belongs to the final task evidence, not this static audit.",
+  "focused_regression": "SkyArtRegression verifies painting recipes and persistence, whale clearance, actual whale death near a protected chest, Sable serialization and permanent sublevel removal. Whale encounter, escort, pod call and preview regressions exercise the native integration. Run results belong with the release evidence.",
   "owner_acceptance_pending": [
-    "Observe rare natural whales during eligible Overworld travel, Nether basalt and lava encounters, and the two local forms over the End’s Crystal Mountains and Foggy Mushroomland.",
-    "Observe reactive sonic telegraph/attack near a moving ship, native mob-griefing setting, captions, shaders and comfort",
-    "Hunt, harvest and process native meat/bones through food/nutrition and both lift routes",
+    "Observe natural Overworld whales, Nether basalt and lava encounters, and the two selected End forms.",
+    "Observe retreat, swimming, a moving-ship escort and localized calls with the selected shaders.",
+    "Harvest fresh remains and find an ancient fossil. Follow the food and lift-material routes.",
     "Paint/sign/copy each chosen canvas type, place it on wall/floor/ceiling and easel, then save/rejoin",
     "Paint and display canvas/easel on moving ship; assemble, move, unload/reload/rejoin with artwork intact",
-    "Review English/Russian art tools, glass canvases, creative tabs, help/import messages and Sky Whales config labels/comments"
+    "Review English and Russian art tools, glass canvases, creative tabs and import messages."
   ]
 }

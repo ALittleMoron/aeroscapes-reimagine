@@ -101,6 +101,10 @@ public final class AeroscapesReimagine {
       dev.aeroscapes.husbandry.TroughAutomation.register(modBus);
     dev.aeroscapes.engineering.OilFields.register(modBus);
     dev.aeroscapes.sky.SkyWhaleFalls.register(modBus);
+    container.registerConfig(
+        ModConfig.Type.COMMON,
+        dev.aeroscapes.sky.WhaleEncounterConfig.SPEC,
+        dev.aeroscapes.sky.WhaleEncounterConfig.FILE_NAME);
     dev.aeroscapes.sky.IslandFauna.register();
     CrystalResonance.register(modBus);
     CliffHabitats.register(modBus);

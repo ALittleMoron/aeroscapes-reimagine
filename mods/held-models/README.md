@@ -1,29 +1,41 @@
 # A Little More: Held Models
 
-See the thickness of a compass, the curve of a goat horn, and the contents of
-a bucket when you hold them. Each item keeps its usual icon in your inventory.
+Extend Refined Tools with three-dimensional dials and buckets and choose which
+held models to use. Items keep their usual appearance in the inventory.
 
 ![A compass shown as an inventory icon, a 3D model, and in both hands.](docs/media/held-compass.png)
 
 ## Features
 
-- **Tools and valuables in hand.** Clocks, compasses, goat horns, and leads use
-  held models. Clock faces and compass needles keep moving.
+- **Refined Tools controls.** Enable held models by category or by item.
+- **Dials and accessories.** Clocks, compasses, goat horns and leads have volume
+  in hand. Clock faces and compass needles keep moving.
 - **Visible bucket contents.** See the liquid or supported creature you carry.
-- **Optional adapters.** Held models can work with renderers from Punchy, Create,
-  Supplementaries, and other supported mods at the versions required by the
-  [adapter configuration](src/main/java/io/github/alittlemorecraft/held_models/HeldModelMixinPlugin.java).
-  Install the corresponding model assets for those items.
 
 ## Play
 
-**Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21.** Install on the client and
-take a supported item in either hand. In Aeroscapes Reimagine, use the pack’s
-**3D held-item models** setting to switch between the two appearances.
+**Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21.** Install on the client with
+Modefite 1.0.1+1.21.1 and Puzzle 2.3.0. Enable the
+[Refined Tools 3.0 resource pack](https://modrinth.com/resourcepack/refined-tools/version/ndAFoNmO)
+under **Options → Resource Packs**. Keep its original filename,
+`Refined Tools 3.0.zip`. Open **Mods → Held Models → Configure**
+from the title screen to set all items in a category or override one item.
+Select **Use category** to clear an individual override. Select **Done** to save.
+In Aeroscapes Reimagine, the pack’s **3D held-item models** switch controls the
+feature for all items.
 
 [Player guide](https://alittlemore-craft.github.io/docs/en/mods/held-models/) · [Руководство](https://alittlemore-craft.github.io/docs/ru/mods/held-models/) · [Models and integration](https://alittlemore-craft.github.io/docs/en/mods/held-models/integrations/)
 
+## Publishing
+
+For the Modrinth version, set the environment to client only and use
+[`dependencies.json`](publishing/modrinth/dependencies.json) as the
+version's required dependencies. Use exact version IDs so the launcher
+can install the resource pack and both loader mods. Verify from a clean
+client profile after publishing.
+
 ## Credits
 
-The bundled models and renderers come from Aeroscapes Reimagine. Released under
+Refined Tools is by patovskiz. The add-on models and renderers come from
+Aeroscapes Reimagine. Released under
 [GPL-3.0-or-later](LICENSE). See [the notices](src/main/resources/META-INF/NOTICE.txt).

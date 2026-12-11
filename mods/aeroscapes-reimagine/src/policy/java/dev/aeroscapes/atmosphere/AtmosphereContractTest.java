@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.google.gson.reflect.TypeToken;
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.aeroscapes.equipment.held.PackHeldModelMixinPlugin;
 import dev.kosmx.playerAnim.api.TransformType;
 import dev.kosmx.playerAnim.api.firstPerson.FirstPersonMode;
 import dev.kosmx.playerAnim.api.layered.IAnimation;
@@ -13,7 +14,6 @@ import dev.kosmx.playerAnim.api.layered.modifier.MirrorModifier;
 import dev.kosmx.playerAnim.core.data.KeyframeAnimation;
 import dev.kosmx.playerAnim.core.data.gson.AnimationJson;
 import dev.kosmx.playerAnim.core.util.Vec3f;
-import io.github.alittlemorecraft.held_models.HeldModelMixinPlugin;
 import io.redspace.ironsspellbooks.api.spells.CastSource;
 import java.io.File;
 import java.io.IOException;
@@ -33,6 +33,7 @@ import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.block.model.ItemTransform;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.HumanoidArm;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
@@ -96,7 +97,49 @@ public final class AtmosphereContractTest {
         "Missing-key fallback is reload-idempotent");
   }
 
+  private static void heldModelStateOwnership() {
+    var cases =
+        Map.ofEntries(
+            Map.entry("hexcasting:models/item/staff/oak.json", "hexcasting:staff/oak"),
+            Map.entry("hexcasting:models/item/staff/dark_oak.json", "hexcasting:staff/dark_oak"),
+            Map.entry("hexcasting:models/item/staff/quenched_3.json", "hexcasting:staff/quenched"),
+            Map.entry("hexcasting:models/item/phial_largest_4.json", "hexcasting:battery"),
+            Map.entry("hexcasting:models/item/slate_written.json", "hexcasting:slate"),
+            Map.entry(
+                "hexcasting:models/item/scroll_ancient_medium.json", "hexcasting:scroll_medium"),
+            Map.entry(
+                "irons_spellbooks:models/item/compass/wayward_compass_31.json",
+                "irons_spellbooks:wayward_compass"),
+            Map.entry("horseman:models/item/tooting_copper_horn.json", "horseman:copper_horn"),
+            Map.entry("xercapaint:models/item/item_palette16.json", "xercapaint:item_palette"),
+            Map.entry(
+                "theurgy:models/item/divination_rod_t1/searching.json",
+                "theurgy:divination_rod_t1"),
+            Map.entry(
+                "tide:modefite_items_override/crystal_fishing_rod.json",
+                "tide:crystal_fishing_rod"));
+    var registered = new HashSet<>(cases.values().stream().map(ResourceLocation::parse).toList());
+    registered.add(ResourceLocation.parse("theurgy:divination_rod"));
+    cases.forEach(
+        (resource, owner) ->
+            require(
+                ResourceLocation.parse(owner)
+                    .equals(
+                        PackHeldItems.modelOwner(
+                            ResourceLocation.parse(resource), registered::contains)),
+                resource + " follows only its registered item preference " + owner));
+    var phial = ResourceLocation.parse("hexcasting:models/item/phial_largest_4.json");
+    var shared = ResourceLocation.parse("hexcasting:models/item/equipment/held/staff/oak.json");
+    require(
+        PackHeldItems.modelOwner(phial, ignored -> false) == null,
+        "Missing providers add no preferences");
+    require(
+        PackHeldItems.modelOwner(shared, ignored -> true) == null,
+        "Shared geometry is not a selectable item model");
+  }
+
   public static void main(String[] arguments) throws IOException, ReflectiveOperationException {
+    heldModelStateOwnership();
     betterCombatThirdPerson();
     dieselVersionGates();
     vintageLaserPowerGate();
@@ -333,8 +376,8 @@ public final class AtmosphereContractTest {
           "Pinned complete runtime versions enable the Diesel adapter: " + name);
     }
     require(
-        HeldModelMixinPlugin.shouldApplyForVersions(
-            "io.github.alittlemorecraft.held_models.mixin.DieselHeldModelMixin", versions::get),
+        PackHeldModelMixinPlugin.shouldApplyForVersions(
+            "dev.aeroscapes.mixin.held_models.DieselHeldModelMixin", versions::get),
         "Pinned complete runtime versions enable the Diesel held model adapter");
   }
 
@@ -529,8 +572,8 @@ public final class AtmosphereContractTest {
         "The sandpaper adapter targets only the native body draw, retaining the polishing overlay");
     Map<String, String> versions = Map.of("create", "6.0.10", "neoforge", "21.1.248");
     require(
-        HeldModelMixinPlugin.shouldApplyForVersions(
-            "io.github.alittlemorecraft.held_models.mixin.SandpaperHeldModelMixin", versions::get),
+        PackHeldModelMixinPlugin.shouldApplyForVersions(
+            "dev.aeroscapes.mixin.held_models.SandpaperHeldModelMixin", versions::get),
         "The sandpaper adapter uses the verified provider versions");
   }
 

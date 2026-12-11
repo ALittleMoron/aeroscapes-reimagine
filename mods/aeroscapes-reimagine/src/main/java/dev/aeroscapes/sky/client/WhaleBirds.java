@@ -1,6 +1,6 @@
 package dev.aeroscapes.sky.client;
 
-import dev.dacite.skywhales.entity.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import net.minecraft.client.Minecraft;
@@ -10,7 +10,6 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.jetbrains.annotations.Nullable;
@@ -57,9 +56,7 @@ public final class WhaleBirds {
       accompaniedLevel = level;
     }
     if (level == null) return;
-    if (minecraft.isPaused()
-        || level.getGameTime() % 20 != 0
-        || !ModList.get().isLoaded("skywhales")) return;
+    if (minecraft.isPaused() || level.getGameTime() % 20 != 0) return;
     // Without Atmospheric Fauna its sprites are absent and no birds are drawn.
     var frames = frames(minecraft);
     if (frames == null) return;

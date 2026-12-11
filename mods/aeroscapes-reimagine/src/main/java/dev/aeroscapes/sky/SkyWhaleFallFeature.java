@@ -2,6 +2,7 @@ package dev.aeroscapes.sky;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.alittlemorecraft.sky_fauna.SkyWhaleFallShape;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -36,9 +37,9 @@ public final class SkyWhaleFallFeature extends Feature<SkyWhaleFallFeature.Confi
   private static final int UNDERSIDE_DROP = 24;
   private static final int UNDERSIDE_THICKNESS = 4;
   private static final ResourceLocation WHALE_BONE =
-      ResourceLocation.fromNamespaceAndPath("skywhales", "whale_bone_block");
+      ResourceLocation.fromNamespaceAndPath("sky_fauna", "whale_bone_block");
   private static final ResourceLocation CRACKED_WHALE_BONE =
-      ResourceLocation.fromNamespaceAndPath("skywhales", "cracked_whale_bone_block");
+      ResourceLocation.fromNamespaceAndPath("sky_fauna", "cracked_whale_bone_block");
 
   public SkyWhaleFallFeature(Codec<Config> codec) {
     super(codec);

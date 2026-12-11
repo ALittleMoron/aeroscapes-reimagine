@@ -1,16 +1,21 @@
 # A Little More: Sky Fauna
 
-Watch sky rays and drifting colonies of cloud jellies in the open Overworld.
+Watch sky whales, sky rays and drifting colonies of cloud jellies in the open Overworld.
 Give the jellies room or take shelter when their tentacles come close.
 
 ![A sky ray and its calf rendered from several angles and in motion.](docs/media/sky-ray-pair.png)
 
 ## Features
 
+- **Sky whales.** Whales fly through open sky and flee when hit. Find ancient
+  bones in newly explored terrain or harvest bones, meat and blubber from
+  fresh remains. Craft candles, torches and stew with blubber, or coat copper
+  with it.
 - **Sky rays.** Watch an adult ray cross open air, sometimes accompanied by a calf.
 - **Cloud jellies.** Spot colonies with different forms and sizes. Solid cover
-  protects you from their stinging tentacles.
-- **Sable 2.0.6 support.** Enclosed cabins protect riders aboard moving ships.
+  protects you from their stinging tentacles. Craft a light with gel and glass.
+- **Optional Sable 2.0.6.** Fresh remains respond to physics. Enclosed cabins
+  protect riders aboard moving ships.
 
 ## Play
 

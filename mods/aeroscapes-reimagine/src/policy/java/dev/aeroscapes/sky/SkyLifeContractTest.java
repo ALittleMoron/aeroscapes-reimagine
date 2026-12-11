@@ -7,6 +7,9 @@ import dev.aeroscapes.sky.client.WhaleBirds;
 import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy;
 import io.github.alittlemorecraft.sky_fauna.CloudJellyContact;
 import io.github.alittlemorecraft.sky_fauna.CloudJellyMotion;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.SkyWhaleFallShape;
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
 import io.github.alittlemorecraft.sky_fauna.client.CloudJellyGlowTest;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -278,9 +281,9 @@ public final class SkyLifeContractTest {
     JsonObject all = read(directory.resolve("all_whales.json"));
     Set<String> forms = all.getAsJsonObject("criteria").keySet();
     Set<String> expected = new HashSet<>();
-    for (var variety : WhaleVariety.values()) if (!variety.isEndForm()) expected.add(variety.id());
+    for (var variety : WhaleVariant.values()) if (!variety.isEndForm()) expected.add(variety.id());
     require(forms.equals(expected), "The existing challenge retains its original whale forms");
-    for (var variety : WhaleVariety.values()) {
+    for (var variety : WhaleVariant.values()) {
       JsonObject advancement = read(directory.resolve("whale_" + variety.id() + ".json"));
       JsonArray conditions =
           advancement
@@ -292,7 +295,7 @@ public final class SkyLifeContractTest {
               .getAsJsonArray();
       String text = conditions.toString();
       require(
-          text.contains("AeroscapesWhaleVariety:\\\"" + variety.id() + "\\\""),
+          text.contains(SkyWhale.VARIANT_TAG + ":\\\"" + variety.id() + "\\\""),
           "Journal entry reads the saved form: " + variety.id());
       require(text.contains(WhalePreviewCommands.PREVIEW_TAG), "Previews are excluded");
       if (variety.isEndForm())

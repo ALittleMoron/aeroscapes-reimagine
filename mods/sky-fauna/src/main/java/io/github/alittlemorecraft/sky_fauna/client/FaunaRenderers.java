@@ -7,6 +7,7 @@ import io.github.alittlemorecraft.sky_fauna.CloudJelly;
 import io.github.alittlemorecraft.sky_fauna.CloudJellyAnatomy.Form;
 import io.github.alittlemorecraft.sky_fauna.SkyFaunaMod;
 import io.github.alittlemorecraft.sky_fauna.SkyRay;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.EnumMap;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
@@ -40,6 +41,7 @@ public final class FaunaRenderers {
   public static void renderers(EntityRenderersEvent.RegisterRenderers event) {
     event.registerEntityRenderer(AeroFauna.SKY_RAY.get(), RayRenderer::new);
     event.registerEntityRenderer(AeroFauna.CLOUD_JELLY.get(), JellyRenderer::new);
+    event.registerEntityRenderer(Whales.SKY_WHALE.get(), WhaleRenderer::new);
   }
 
   private static ResourceLocation texture(String name) {

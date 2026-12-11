@@ -42,12 +42,14 @@ public final class BucketContentRendering {
           "garnish",
           "mound",
           "solid",
+          "powder",
           "steam",
           "iridescent",
           "gel");
   private static final float FLOOR = 1.8F / 16;
   private static final List<Point> OCTAGON = octagon();
   private static volatile Map<ResourceLocation, Profile> profiles;
+  private static ResourceLocation supplementalProfiles;
 
   private BucketContentRendering() {}
 
@@ -100,18 +102,25 @@ public final class BucketContentRendering {
   public static Profile profile(ResourceLocation bucket) {
     var loaded = profiles;
     if (loaded == null) {
-      loaded = load();
+      loaded = new HashMap<>(load(PROFILES));
+      if (supplementalProfiles != null) loaded.putAll(load(supplementalProfiles));
+      loaded = Map.copyOf(loaded);
       profiles = loaded;
     }
     return loaded.get(bucket);
+  }
+
+  public static void registerProfiles(ResourceLocation resource) {
+    supplementalProfiles = resource;
+    clear();
   }
 
   public static void clear() {
     profiles = null;
   }
 
-  private static Map<ResourceLocation, Profile> load() {
-    var resource = Minecraft.getInstance().getResourceManager().getResource(PROFILES);
+  private static Map<ResourceLocation, Profile> load(ResourceLocation id) {
+    var resource = Minecraft.getInstance().getResourceManager().getResource(id);
     if (resource.isEmpty()) return Map.of();
     try (var reader = resource.get().openAsReader()) {
       return parse(reader);
@@ -360,17 +369,18 @@ public final class BucketContentRendering {
       return false;
     }
 
-    private boolean food() {
+    private boolean isShapedSurface() {
       return kind.equals("chunks")
           || kind.equals("garnish")
           || kind.equals("mound")
-          || kind.equals("solid");
+          || kind.equals("solid")
+          || kind.equals("powder");
     }
 
     private Pixel sample(float x, float z) {
       double horizontal = (x + 1) / 2;
       double vertical = (z + 1) / 2;
-      if (profile != null && !food()) {
+      if (profile != null && !isShapedSurface()) {
         double phase = ticks * (kind.equals("viscous") ? .018 : .035);
         if (kind.equals("smooth") || kind.equals("molten")) {
           horizontal =
@@ -408,6 +418,12 @@ public final class BucketContentRendering {
       return height
           + switch (kind) {
             case "solid" -> (float) (.095 * mound);
+            case "powder" -> {
+              double grain =
+                  Math.sin(12 * point.x() + 8 * point.z())
+                      * Math.cos(9 * point.z() - 3 * point.x());
+              yield (float) (mound * (.275 + .055 * grain));
+            }
             case "mound" -> (float) (.095 * mound + .004 * wave);
             case "chunks" -> (float) (.075 * ingredient(point) + .003 * wave);
             case "garnish" -> (float) (.06 * ingredient(point) + .003 * wave);

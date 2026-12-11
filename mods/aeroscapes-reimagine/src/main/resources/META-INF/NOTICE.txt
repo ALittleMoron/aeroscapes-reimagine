@@ -343,9 +343,9 @@ EquipmentModels.java and RodModels.java independently compose original pixel
 materials and cuboid meshes for rods, grappling equipment and the lunch box.
 The work is AI-assisted deterministic Java composition, without generative images,
 and is licensed GPL-3.0-or-later. Generated resources are distributed in the owned
-atmosphere and Refined compatibility resource packs. Rod child models reference
-the Refined Tools 3.0 parents for display transforms; no Refined cuboids or textures
-are copied. A guarded runtime adapter removes stowed tackle from known cast models.
+atmosphere and held equipment resource packs. Tide rod models use original
+held-model transforms. A guarded runtime adapter removes stowed tackle from
+known cast models.
 Upstream provider terms remain with their unchanged artifacts.
 
 Detailed construction and biome title integration
@@ -407,14 +407,6 @@ variants. Native UVs and animation remain unchanged. Its MIT license is retained
 in META-INF/licenses/Fowl-Play-MIT.txt. No AH x Fresh Animations artwork is
 incorporated into this owned mod.
 
-Sky Whales ecological artwork:
-Dacite Dev LLC's Sky Whales0.1.9 (official Modrinth bDTUgqZ5) declares BSD-3-Clause.
-The thirteen derived surfaces/models preserve its rig/body and adapt materials
-and bounded decoration. Deterministic Java composition: SkyWhaleArtwork.java;
-no generative image model is used. The provider supplies no separate copyright
-line/year; publisher credit is retained without inventing one. BSD terms are in
-META-INF/licenses/Sky-Whales-BSD-3-Clause.txt. Exact input/output hashes and
-provenance are in metadata/sky_art_integration.json beside the pack sources.
 Independent hand models for AgriCraft and Animal Husbandry retain their native
 state graphs and original provider icons, except the independently drawn
 greenhouse-monitor icon. Provider archives remain unchanged.
@@ -449,3 +441,6 @@ spell nodes display Iron's original icons from its installed archive. No
 provider pixels are included in the talent illustrations.
 The other interface sources are in META-INF/artwork/skills/*.svg. Their PNGs
 are under textures/gui/skills/ and textures/gui/sprites/skills/.
+
+The pack fossil layout in SkyWhaleFallShape retains attribution to Sky Whales.
+See META-INF/licenses/Sky-Whales-BSD-3-Clause.txt.

@@ -6,6 +6,7 @@ import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import dev.aeroscapes.equipment.held.HeldEquipmentGrip;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -279,9 +280,7 @@ public final class VanillaEquipmentModelTest {
               skin.last()
                   .pose()
                   .transformPosition(new Vector3f(side * (slim ? .5f : 1f) / 16, .5f, 0));
-          var held =
-              io.github.alittlemorecraft.held_models.HeldEquipmentGrip.palm(
-                  root, frame, left, slim);
+          var held = HeldEquipmentGrip.palm(root, frame, left, slim);
           model.getTransforms().getTransform(context).apply(left, held);
           Vector3f handle =
               held.last().pose().transformPosition(new Vector3f(grip).sub(8, 8, 8).div(16));

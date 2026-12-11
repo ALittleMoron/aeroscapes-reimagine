@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.yori3o.yo_hooks.common.client.render.LegacyHookRenderer;
-import io.github.alittlemorecraft.held_models.HeldEquipmentRendering;
+import dev.aeroscapes.equipment.held.HeldEquipmentRendering;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.world.item.ItemDisplayContext;

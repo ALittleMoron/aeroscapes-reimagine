@@ -25,6 +25,10 @@ file = "config/aeroportals-server.toml"
 hash = "f1b8cb37c97af7f0aee831fe4348d79cb3e4dbaa0b5288c2848cad26f5893946"
 
 [[files]]
+file = "config/aeroscapes-whales.toml"
+hash = "ad3adc9ae1e23a76783c2dda4e258883efe08aa40d8b1e7a902c9689ff764736"
+
+[[files]]
 file = "config/aeroscapes_reimagine/test_airship.nbt"
 hash = "2ec7d3a941cf644b4aa8abda8357db20243cbfd92b4c3994296323d7e2e67ac2"
 
@@ -301,10 +305,6 @@ file = "config/simplebackups-server.toml"
 hash = "d5cb2a2a967ba03b332d4c1799de764b5dabf7ef35cc00390f7f9dc278fdbb2e"
 
 [[files]]
-file = "config/skywhales-common.toml"
-hash = "ad3adc9ae1e23a76783c2dda4e258883efe08aa40d8b1e7a902c9689ff764736"
-
-[[files]]
 file = "config/sound_physics_remastered/soundphysics.properties"
 hash = "c2e1cb328fa82a9404e4c6a8b82c6e5646a458b5d372c7cd9782e08993cdab6a"
 
@@ -543,6 +543,30 @@ hash = "071fac8d758255d49d750584054b415b820ac126d83580b536764dc8359d28b8"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/pressing/steel_sheet.json"
 hash = "be4cf3fbf3218dbbae29151a841d373dfbf6c75d95f956f0bfb89166eb97382c"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/end_stone_powder_from_whale_bone_dust.json"
+hash = "75fc00c1ce68344b80af3ec50d30f565fc707bf3ccdcd09721b373ad5c04811b"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/fried_pita_from_whale_blubber.json"
+hash = "18b8ed962ed353d0f6cf15591317af7b71e83202801a7b671e6623e4d5e8a28d"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/levitite_blend_from_whale_bone_dust.json"
+hash = "966335808f4bd6d6ceb1c52c8c71d460e8474afddb68732a38454bf41344dc44"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/soap_from_whale_blubber.json"
+hash = "ca2d017058abc2a97f9c6f81423e72ce599785a9b3a1585997d107badf95466a"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_crushing.json"
+hash = "829de49dcbcfb15da808474eade4bca4c67eb58f74dbf8f32c865f96d6af6c11"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/sky_fauna/whale_bone_dust_from_milling.json"
+hash = "32599774b324ead7405ac2177e0b1989cbad34a199a374c7423597f750831c5a"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/aeroscapes_reimagine/recipe/wire_cutting/bronze_wire.json"
@@ -1391,6 +1415,10 @@ hash = "3ad3b89cdb26f164d2f5cfea4ef4a21298faeb23d563c4069f98227d6a617446"
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/rsgauges/tags/item/pressure_plates.json"
 hash = "251c36bdc0954fb2e62fd176fd6ed76bf055492dbd3d04084159215141dd9f43"
+
+[[files]]
+file = "global_packs/required_data/aeroscapes_reimagine_compat/data/sky_fauna/tags/worldgen/biome/has_ancient_whale_fossil.json"
+hash = "bef4d172fc1bfb34d342e79090726c4a0c272dd404783c3ea022b992e0e0415e"
 
 [[files]]
 file = "global_packs/required_data/aeroscapes_reimagine_compat/data/skyvillages/worldgen/structure_set/skyvillage.json"
@@ -8967,7 +8995,7 @@ hash = "ef50a32771b4a24ed5b253efb52873eebfc1b63c455f3af366714498a006a78f"
 
 [[files]]
 file = "licenses/Sky-Whales-NOTICE.txt"
-hash = "34a4c2a90ac26897ba012edac4ac6cb4b3eb7b0e7efb34744dfde556b1d065cd"
+hash = "71137264a218a52525b0a29d51a00bb975855e1955b6c81ee7b221b60673729e"
 
 [[files]]
 file = "licenses/Spyglass-Astronomy-upstream-LGPL-3.0.md"
@@ -8975,7 +9003,7 @@ hash = "a5681bf9b05db14d86776930017c647ad9e6e56ff6bbcfdf21e5848288dfaf1b"
 
 [[files]]
 file = "licenses/THIRD-PARTY-NOTICES.txt"
-hash = "1649a1e568d26cd8a120c5060fbf44f48d5f899e56353035b01cefd3f4f4e44b"
+hash = "7d1c6505c13883b19c391caeecf8e990308964827b8232987381bd2f09157420"
 
 [[files]]
 file = "licenses/Vintage-SSW-LGPL-2.1.txt"
@@ -8991,7 +9019,7 @@ hash = "9e057af1fa175a5977d4496ff578a2063c78fe644c982f742829383250296a50"
 
 [[files]]
 file = "licenses/aeroscapes-reimagine-source.zip"
-hash = "bd9714341cf52e5783b238675d0cc8a43516d44be1bb0a2a723000fe5e767897"
+hash = "57c5e06f017c3900ca7911b7254f43927def2f3b392f9a325b6c7a4caef1a9a6"
 
 [[files]]
 file = "licenses/fluidlogistics-1.3.2-corresponding-source.zip"
@@ -9055,7 +9083,7 @@ metafile = true
 
 [[files]]
 file = "mods/aeroscapes-reimagine-0.1.0.jar"
-hash = "af6463edd45dd62058453e8cff134acd86e10ab479588051049feb0caae9b76c"
+hash = "7f0eb8edd23536f6330626ac00adb8645ee6c71347dcec8c5da3e86e683bf908"
 
 [[files]]
 file = "mods/aeroscapes-simulated-additions-locator-0.1.0.jar"
@@ -9842,8 +9870,8 @@ hash = "2827236cdf28e1d20904bbfca49d4e276d24a2562fac81ba87fd23eb7b9ab477"
 metafile = true
 
 [[files]]
-file = "mods/held_models-neoforge-1.21.1-0.1.0.jar"
-hash = "db7f1127c71b2305f45f78a84d8e0061d2bae072c63ae413119e82ca59fee9a0"
+file = "mods/held_models-neoforge-1.21.1-0.2.0.jar"
+hash = "124c1bdfd0a1c568b410309848165f5b03f59af48579592abb342604fa45ea1d"
 
 [[files]]
 file = "mods/heros-lib.pw.toml"
@@ -10366,13 +10394,8 @@ hash = "c9f02ae0c45cb2acce8a96fc1d34d05274d71c992d2fecc8842b8c2f4245cdcc"
 metafile = true
 
 [[files]]
-file = "mods/sky-whales.pw.toml"
-hash = "78c116b83c887717103743c3951c96396983e8d41b00977f2927cac0b2ffa819"
-metafile = true
-
-[[files]]
-file = "mods/sky_fauna-neoforge-1.21.1-0.1.0.jar"
-hash = "4f633df09c0d66ca2a416d29f07b3fc832240106dbc3d72b72eeb25fbd5370c0"
+file = "mods/sky_fauna-neoforge-1.21.1-0.2.0.jar"
+hash = "bdad3cadd06d3543b401bde01c32ab96615a2cb37946bfe0494096994c7cd83c"
 
 [[files]]
 file = "mods/smart-tooltip-scroll.pw.toml"

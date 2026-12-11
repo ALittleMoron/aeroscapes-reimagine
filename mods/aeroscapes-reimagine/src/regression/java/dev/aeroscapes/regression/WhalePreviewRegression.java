@@ -4,10 +4,11 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import dev.aeroscapes.sky.WhaleEncounters;
 import dev.aeroscapes.sky.WhalePreviewCommands;
-import dev.aeroscapes.sky.WhaleVariantAccess;
-import dev.aeroscapes.sky.WhaleVariety;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
+import io.github.alittlemorecraft.sky_fauna.Whales;
+import io.github.mortuusars.exposure.util.ExtraData;
+import io.github.mortuusars.exposure.world.camera.frame.EntityInFrame;
 import java.util.ArrayList;
 import java.util.UUID;
 import java.util.function.Consumer;
@@ -15,6 +16,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -27,6 +30,7 @@ public final class WhalePreviewRegression {
   private WhalePreviewRegression() {}
 
   public static void verify(ServerLevel level) throws CommandSyntaxException {
+    verifySavedFrame();
     BlockPos origin = level.getSharedSpawnPos().atY(level.getMaxBuildHeight() - 64);
     for (int x = -3; x <= 3; x++)
       for (int z = -3; z <= 3; z++) level.getChunk(origin.offset(x * 16, 0, z * 16));
@@ -64,32 +68,23 @@ public final class WhalePreviewRegression {
       preview.setSilent(true);
       dispatcher.execute("aeroscapes_whales show stone", source);
       require(!preview.isSilent(), "Selecting an existing preview restores its native voice");
-      for (WhaleVariety variety : WhaleVariety.values()) {
+      for (WhaleVariant variety : WhaleVariant.values()) {
         SkyWhale previous = preview;
-        boolean sameFamily =
-            ((WhaleVariantAccess) previous)
-                .aeroscapes$variety()
-                .animation()
-                .equals(variety.animation());
         dispatcher.execute("aeroscapes_whales show " + variety.id(), source);
         id = player.getPersistentData().getCompound(WhalePreviewCommands.MARKER).getUUID("entity");
         preview = (SkyWhale) level.getEntity(id);
         require(
             preview != null
-                && ((WhaleVariantAccess) preview).aeroscapes$variety() == variety
+                && preview.getVariant() == variety
                 && preview.position().equals(previous.position()),
             "Every synchronized variety appears at the same preview position");
         require(
-            sameFamily
-                ? preview == previous
-                : preview != previous
-                    && previous.getRemovalReason() == Entity.RemovalReason.DISCARDED
-                    && !previous.isDeadOrDying(),
-            "Changing animation family replaces only the preview without triggering death");
+            preview == previous && !previous.isDeadOrDying(),
+            "Native variant changes preserve the live preview and its saved identity");
         CompoundTag saved = new CompoundTag();
         preview.saveWithoutId(saved);
         require(
-            saved.getString("AeroscapesWhaleVariety").equals(variety.id())
+            saved.getString(SkyWhale.VARIANT_TAG).equals(variety.id())
                 && saved
                     .getCompound("NeoForgeData")
                     .getUUID(WhalePreviewCommands.MARKER)
@@ -105,9 +100,9 @@ public final class WhalePreviewRegression {
                       .getCompound(WhalePreviewCommands.MARKER)
                       .getUUID("entity"));
       require(
-          ((WhaleVariantAccess) preview).aeroscapes$variety() == WhaleVariety.STONE,
-          "Next wraps from the thirteenth variant to the first");
-      for (int index = 1; index < WhaleVariety.values().length; index++) {
+          preview.getVariant() == WhaleVariant.STONE,
+          "Next wraps from the final variant to the first");
+      for (int index = 1; index < WhaleVariant.values().length; index++) {
         dispatcher.execute("aeroscapes_whales next", source);
         preview =
             (SkyWhale)
@@ -117,7 +112,7 @@ public final class WhalePreviewRegression {
                         .getCompound(WhalePreviewCommands.MARKER)
                         .getUUID("entity"));
         require(
-            ((WhaleVariantAccess) preview).aeroscapes$variety() == WhaleVariety.fromIndex(index),
+            preview.getVariant() == WhaleVariant.fromIndex(index),
             "Next traverses every variant in the advertised order");
       }
       var stranger =
@@ -156,7 +151,7 @@ public final class WhalePreviewRegression {
     var captured = new ArrayList<PlayLevelSoundEvent.AtPosition>();
     Consumer<PlayLevelSoundEvent.AtPosition> listener = captured::add;
     NeoForge.EVENT_BUS.addListener(PlayLevelSoundEvent.AtPosition.class, listener);
-    var natural = SWEntities.SKY_WHALE.get().create(level);
+    var natural = Whales.SKY_WHALE.get().create(level);
     require(natural != null, "Native whale is available for the sound control");
     try {
       preview.ambientSoundTime = 1000;
@@ -167,7 +162,7 @@ public final class WhalePreviewRegression {
           BuiltInRegistries.SOUND_EVENT
                   .getKey(sound.getSound().value())
                   .toString()
-                  .equals("skywhales:whale_ambient")
+                  .equals("sky_fauna:entity.sky_whale.ambient")
               && sound.getSource() == SoundSource.NEUTRAL
               && sound.getOriginalVolume() == WhaleEncounters.VOICE_VOLUME
               && sound.getSound().value().getRange(sound.getNewVolume()) >= 96,
@@ -190,6 +185,33 @@ public final class WhalePreviewRegression {
       NeoForge.EVENT_BUS.unregister(listener);
       natural.discard();
     }
+  }
+
+  private static void verifySavedFrame() {
+    var whaleId = ResourceLocation.parse("sky_fauna:sky_whale");
+    var extra = new ExtraData();
+    extra.putString("AeroscapesWhaleVariety", "chalk");
+    var original =
+        new EntityInFrame(whaleId, "Chalk Sky Whale", new BlockPos(12, 144, -8), 42, extra);
+    var saved =
+        (CompoundTag) EntityInFrame.CODEC.encodeStart(NbtOps.INSTANCE, original).getOrThrow();
+    saved.putString("id", "skywhales:sky_whale");
+    var upgraded = EntityInFrame.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
+    require(
+        upgraded.equals(original),
+        "A legacy Exposure photograph retains whale identity and metadata");
+    var rewritten = EntityInFrame.CODEC.encodeStart(NbtOps.INSTANCE, upgraded).getOrThrow();
+    require(
+        ((CompoundTag) rewritten).getString("id").equals(whaleId.toString()),
+        "Resaving the photograph writes the new whale ID");
+    saved.putString("id", "minecraft:bat");
+    require(
+        EntityInFrame.CODEC
+            .parse(NbtOps.INSTANCE, saved)
+            .getOrThrow()
+            .id()
+            .equals(ResourceLocation.withDefaultNamespace("bat")),
+        "Exposure still preserves unrelated entity identifiers");
   }
 
   private static void require(boolean condition, String message) {

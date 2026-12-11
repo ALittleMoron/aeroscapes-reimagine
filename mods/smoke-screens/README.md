@@ -11,12 +11,14 @@ opening while a hostile mob is looking for you.
   opposite a regular bow and shoot a surface to make the cloud.
 - **Break sight.** Hostile mobs can keep following their last known path through
   smoke. Move away from that path while the cloud covers you.
-- **Jade support.** Jade hides its target overlay when smoke obstructs your view.
+- **Optional Jade support.** On the supported Jade build, smoke hides the target
+  overlay when it obstructs your view.
 
 ## Play
 
 **Minecraft 1.21.1 · NeoForge 21.1.248 · Java 21.** Install the same JAR on the
-client and server for multiplayer. Find the arrow in the **Smoke Screens**
+client and server for multiplayer. Craft and use smoke arrows in standalone
+survival. Find the arrow in the **Smoke Screens**
 Creative tab. In Aeroscapes Reimagine, firing it requires the **Smoke Arrow**
 talent and the item appears in the **Combat** tab.
 

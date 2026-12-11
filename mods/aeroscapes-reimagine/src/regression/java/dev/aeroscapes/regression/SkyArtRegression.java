@@ -1,16 +1,13 @@
 package dev.aeroscapes.regression;
 
-import dev.aeroscapes.sky.WhaleDecorationClearance;
 import dev.aeroscapes.sky.WhaleSpawnClearance;
-import dev.aeroscapes.sky.WhaleVariety;
-import dev.dacite.skywhales.corpse.WhaleCorpseSpawner;
-import dev.dacite.skywhales.corpse.WhaleCorpseTracker;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.storage.SubLevelRemovalReason;
 import dev.ryanhcode.sable.sublevel.storage.serialization.SubLevelSerializer;
+import io.github.alittlemorecraft.sky_fauna.WhaleAnatomy;
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
@@ -51,17 +48,17 @@ public final class SkyArtRegression {
             level.getSharedSpawnPos().getX(),
             level.getMaxBuildHeight() - 24,
             level.getSharedSpawnPos().getZ());
-    var whale = SWEntities.SKY_WHALE.get().create(level);
+    var whale = Whales.SKY_WHALE.get().create(level);
     require(whale != null, "Spawn clearance uses the actual registered multipart entity");
     whale.setPos(Vec3.atLowerCornerOf(center));
     try {
       for (float yaw : new float[] {0, 90}) {
-        whale.yBodyRot = yaw;
+        whale.setYRot(yaw);
         require(
             WhaleSpawnClearance.clear(level, whale),
             "A fully loaded empty multipart volume permits natural placement");
         var forward = Vec3.directionFromRotation(0, yaw);
-        var cliff = BlockPos.containing(whale.position().add(forward.scale(12)));
+        var cliff = BlockPos.containing(whale.position().add(forward.scale(6)).add(0, 3, 0));
         var previous = level.getBlockState(cliff);
         try {
           level.setBlockAndUpdate(cliff, Blocks.STONE.defaultBlockState());
@@ -75,26 +72,28 @@ public final class SkyArtRegression {
           level.setBlockAndUpdate(cliff, previous);
         }
       }
-      whale.yBodyRot = 0;
+      whale.setYRot(0);
       var outsideBody = center.east(14);
       var previous = level.getBlockState(outsideBody);
       try {
         level.setBlockAndUpdate(outsideBody, Blocks.STONE.defaultBlockState());
         require(
             WhaleSpawnClearance.clear(level, whale),
-            "An unrelated block inside the broad body envelope but outside every actual part remains allowed");
+            "An unrelated block inside the broad body envelope but outside every actual part"
+                + " remains allowed");
       } finally {
         level.setBlockAndUpdate(outsideBody, previous);
       }
-      for (WhaleVariety variety : WhaleVariety.values()) {
-        ((dev.aeroscapes.sky.WhaleVariantAccess) whale).aeroscapes$variety(variety);
+      for (WhaleVariant variety : WhaleVariant.values()) {
+        whale.setVariant(variety);
         for (float yaw : new float[] {0, 37, 90, -125}) {
-          whale.yBodyRot = yaw;
+          whale.setYRot(yaw);
           require(
               WhaleSpawnClearance.clear(level, whale, variety),
               "Every decorated habitat fits loaded open sky at each tested yaw");
           var culling = whale.getBoundingBoxForCulling();
-          for (var bounds : WhaleDecorationClearance.at(variety, whale.position(), yaw)) {
+          for (var bounds :
+              WhaleAnatomy.clearance(variety, whale.position(), yaw, whale.getScale())) {
             require(
                 culling.minX <= bounds.minX
                     && culling.minY <= bounds.minY
@@ -106,25 +105,8 @@ public final class SkyArtRegression {
           }
         }
       }
-      whale.yBodyRot = 0;
-      BlockPos decoration = null;
-      for (var bounds : WhaleDecorationClearance.at(WhaleVariety.REEF, whale.position(), 0)) {
-        for (BlockPos candidate :
-            BlockPos.betweenClosed(
-                BlockPos.containing(bounds.minX, bounds.minY, bounds.minZ),
-                BlockPos.containing(
-                    Math.nextDown(bounds.maxX),
-                    Math.nextDown(bounds.maxY),
-                    Math.nextDown(bounds.maxZ)))) {
-          if (Math.abs(candidate.getX() - center.getX()) >= 4
-              && candidate.getZ() - center.getZ() >= 9) {
-            decoration = candidate.immutable();
-            break;
-          }
-        }
-        if (decoration != null) break;
-      }
-      require(decoration != null, "Reef fixture includes habitat beyond the native front parts");
+      whale.setYRot(0);
+      BlockPos decoration = center.offset(1, 6, 2);
       var previousDecoration = level.getBlockState(decoration);
       try {
         level.setBlockAndUpdate(decoration, Blocks.STONE.defaultBlockState());
@@ -132,8 +114,8 @@ public final class SkyArtRegression {
             level.noCollision(whale.getBoundingBox()),
             "Habitat obstacle lies outside the central native collision body");
         require(
-            !WhaleSpawnClearance.clear(level, whale, WhaleVariety.REEF),
-            "An island intersecting habitat outside the native front parts rejects placement");
+            !WhaleSpawnClearance.clear(level, whale, WhaleVariant.REEF),
+            "An island intersecting reef coral above the body rejects placement");
       } finally {
         level.setBlockAndUpdate(decoration, previousDecoration);
       }
@@ -258,7 +240,7 @@ public final class SkyArtRegression {
 
     for (String food : List.of("raw_whale_meat", "cooked_whale_meat")) {
       var item =
-          BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("skywhales", food));
+          BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("sky_fauna", food));
       require(
           new ItemStack(item)
               .is(TagKey.create(Registries.ITEM, ResourceLocation.parse("c:nutrients/proteins"))),
@@ -271,7 +253,7 @@ public final class SkyArtRegression {
             List.of(
                 new ItemStack(
                     BuiltInRegistries.ITEM.get(
-                        ResourceLocation.parse("skywhales:whale_bone_dust")))));
+                        ResourceLocation.parse("sky_fauna:whale_bone_dust")))));
     var dust =
         level.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, dustInput, level).orElseThrow();
     require(
@@ -346,7 +328,8 @@ public final class SkyArtRegression {
             picture != null
                 && Arrays.equals(picture.pixels(), firstPicture.pixels())
                 && Arrays.equals(picture.sidePixels(), firstPicture.sidePixels()),
-            "Placed painting restores native pixel storage from entity NBT without a warm picture cache");
+            "Placed painting restores native pixel storage from entity NBT without a warm picture"
+                + " cache");
         require(
             loaded.isGlass() == item.isGlass()
                 && loaded.getWidth() == item.getWidth()
@@ -379,18 +362,16 @@ public final class SkyArtRegression {
       level.setBlockAndUpdate(protectedPosition, Blocks.CHEST.defaultBlockState());
       var chest = (ChestBlockEntity) level.getBlockEntity(protectedPosition);
       chest.setItem(0, new ItemStack(Items.DIAMOND, 13));
-      var whale = SWEntities.SKY_WHALE.get().create(level);
-      require(whale != null, "Pinned whale entity is registered");
-      whale.setPos(Vec3.atLowerCornerOf(center).subtract(0, whale.getBbHeight() * 0.5, 0));
-      whale.deathTime = 49;
-      var deathTick = SkyWhale.class.getDeclaredMethod("tickDeath");
-      deathTick.setAccessible(true);
-      deathTick.invoke(whale);
+      var whale = Whales.SKY_WHALE.get().create(level);
+      require(whale != null, "Sky Fauna whale entity is registered");
+      whale.setPos(Vec3.atLowerCornerOf(center));
+      whale.kill();
       require(
           level.getBlockState(protectedPosition).is(Blocks.CHEST)
               && chest.getItem(0).is(Items.DIAMOND)
               && chest.getItem(0).getCount() == 13,
-          "A real native whale death preserves occupied blocks and inventory at its carcass origin");
+          "A real native whale death preserves occupied blocks and inventory at its carcass"
+              + " origin");
       var spawned =
           container.getAllSubLevels().stream()
               .filter(
@@ -400,32 +381,28 @@ public final class SkyArtRegression {
       require(spawned.size() == 1, "Native death leaves one physical body and no staging plot");
       corpse = spawned.getFirst();
       require(
-          WhaleCorpseSpawner.CORPSE_NAME.equals(corpse.getName()),
-          "Native carcass identity and decay behavior are retained");
+          "sky_fauna:fresh_whale_remains".equals(corpse.getName()),
+          "Sky Fauna created the original fresh Sable remains");
       require(
           corpse.logicalPose().position().distance(center.getX(), center.getY(), center.getZ())
               < 40,
           "Reserved storage transforms the corpse back near the real death position");
       UUID identity = corpse.getUniqueId();
-      var tracker = WhaleCorpseTracker.get(level);
-      long created = tracker.firstSeen(identity, -1);
-      require(created >= 0, "Native corpse age is tracked");
       var saved = SubLevelSerializer.toData(corpse, List.of());
       container.removeSubLevel(corpse, SubLevelRemovalReason.UNLOADED);
       container.processSubLevelRemovals();
-      require(tracker.firstSeen(identity, -2) == created, "Unloading retains native corpse age");
       corpse = SubLevelSerializer.fullyLoad(level, saved);
       require(
           corpse.getUniqueId().equals(identity)
-              && WhaleCorpseSpawner.CORPSE_NAME.equals(corpse.getName()),
+              && "sky_fauna:fresh_whale_remains".equals(corpse.getName()),
           "Native Sable serializer reloads the same physical carcass");
       container.removeSubLevel(corpse, SubLevelRemovalReason.REMOVED);
       corpse = null;
-      var ages = tracker.save(new CompoundTag(), level.registryAccess()).getList("corpses", 10);
-      for (int index = 0; index < ages.size(); index++)
-        require(
-            !ages.getCompound(index).getUUID("id").equals(identity),
-            "Permanent carcass removal also removes saved decay bookkeeping");
+      container.processSubLevelRemovals();
+      require(
+          container.getAllSubLevels().stream()
+              .noneMatch(sublevel -> identity.equals(sublevel.getUniqueId())),
+          "Sable completes permanent carcass removal");
     } finally {
       if (corpse != null && !corpse.isRemoved())
         container.removeSubLevel(corpse, SubLevelRemovalReason.REMOVED);

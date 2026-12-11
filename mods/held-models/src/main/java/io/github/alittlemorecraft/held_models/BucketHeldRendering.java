@@ -4,17 +4,17 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Supplier;
+import javax.annotation.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.inventory.InventoryMenu;
@@ -22,7 +22,6 @@ import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.api.distmarker.Dist;
@@ -45,56 +44,26 @@ public final class BucketHeldRendering {
       ModelResourceLocation.standalone(
           ResourceLocation.withDefaultNamespace("item/equipment/held/bucket"));
 
+  private static Adapter adapter = new Adapter() {};
+
   private BucketHeldRendering() {}
 
+  public static void register(Adapter provider) {
+    adapter = Objects.requireNonNull(provider);
+  }
+
   static float surface(ItemStack stack) {
-    return halfContents(stack) ? 5.4F / 16 : 9F / 16;
-  }
-
-  public static int luminance(ItemStack stack) {
-    if (BuiltInRegistries.ITEM
-        .getKey(stack.getItem())
-        .toString()
-        .equals("spawn:angler_fish_bucket"))
-      return anglerLight(
-          stack.getOrDefault(DataComponents.BUCKET_ENTITY_DATA, CustomData.EMPTY).copyTag());
-    return CopperBucketHeldRendering.luminance(stack);
-  }
-
-  static int anglerLight(CompoundTag data) {
-    // Spawn restores bucket health and variant, but not the live fish's air supply.
-    boolean alive = !data.contains("Health", Tag.TAG_ANY_NUMERIC) || data.getFloat("Health") > 0;
-    return alive ? 4 : 0;
-  }
-
-  private static boolean halfContents(ItemStack stack) {
-    return switch (BuiltInRegistries.ITEM.getKey(stack.getItem()).toString()) {
-      case "naturalist:duck_bucket",
-          "spawn:baby_seal_bucket",
-          "spawn:coastal_crab_bucket",
-          "spawn:captured_octopus",
-          "quark:slime_in_a_bucket" ->
-          true;
-      default -> false;
-    };
+    return adapter.halfContents(stack) ? 5.4F / 16 : 9F / 16;
   }
 
   public static BakedModel select(
       BakedModel nativeModel, ItemStack stack, ItemDisplayContext context) {
-    if (!HeldEquipmentRendering.held(context)) return nativeModel;
-    var level = Minecraft.getInstance().level;
-    return select(
-        nativeModel,
-        level == null
-            ? BucketPresentation.physical(stack.getItem())
-            : BucketPresentation.physical(stack, level.registryAccess()),
-        authored(stack),
-        context,
-        () -> held(stack, nativeModel));
+    if (!contextHeld(context) || !usesHeldModel(stack)) return nativeModel;
+    return select(nativeModel, true, authored(stack), context, () -> held(stack, nativeModel));
   }
 
   public static boolean usesHeldModel(ItemStack stack) {
-    if (!ItemModelResources.enabled()) return false;
+    if (!HeldModelsMod.isEnabled(BuiltInRegistries.ITEM.getKey(stack.getItem()))) return false;
     var level = Minecraft.getInstance().level;
     return level == null
         ? BucketPresentation.physical(stack.getItem())
@@ -106,11 +75,18 @@ public final class BucketHeldRendering {
   }
 
   private static boolean authored(ItemStack stack) {
-    return stack.is(Items.BUCKET)
-        || BuiltInRegistries.ITEM
-            .getKey(stack.getItem())
-            .toString()
-            .equals("fluidlogistics:copper_bucket");
+    return stack.is(Items.BUCKET) || adapter.usesOwnVessel(stack);
+  }
+
+  public static boolean contextHeld(ItemDisplayContext context) {
+    return switch (context) {
+      case FIRST_PERSON_LEFT_HAND,
+          FIRST_PERSON_RIGHT_HAND,
+          THIRD_PERSON_LEFT_HAND,
+          THIRD_PERSON_RIGHT_HAND ->
+          true;
+      default -> false;
+    };
   }
 
   static BakedModel select(
@@ -119,7 +95,7 @@ public final class BucketHeldRendering {
       boolean authored,
       ItemDisplayContext context,
       Supplier<BakedModel> held) {
-    return physical && !authored && HeldEquipmentRendering.held(context) ? held.get() : nativeModel;
+    return physical && !authored && contextHeld(context) ? held.get() : nativeModel;
   }
 
   private static BakedModel held(ItemStack stack, BakedModel nativeModel) {
@@ -131,18 +107,18 @@ public final class BucketHeldRendering {
     var template = manager.getModel(FILL);
     var fluid = FluidUtil.getFluidContained(stack).orElseGet(() -> fluid(stack));
     float fraction =
-        halfContents(stack)
+        adapter.halfContents(stack)
             ? .5F
-            : stack.is(Items.MILK_BUCKET) ? milkAmount(nativeModel) / 5000F : 1;
+            : stack.is(Items.MILK_BUCKET) ? adapter.milkAmount(nativeModel) / 5000F : 1;
     var contents =
         contents(
             template, BuiltInRegistries.ITEM.getKey(stack.getItem()), fluid, fraction, nativeModel);
     return new Vessel(
-        CopperBucketHeldRendering.combine(
+        BucketVolume.combine(
             body, contents, !fluid.isEmpty() && fluid.getFluidType().isLighterThanAir()));
   }
 
-  static BakedModel contents(
+  public static BakedModel contents(
       BakedModel template,
       ResourceLocation bucket,
       FluidStack fluid,
@@ -152,8 +128,7 @@ public final class BucketHeldRendering {
     var minecraft = Minecraft.getInstance();
     var profile = BucketContentRendering.profile(bucket);
     boolean nativeSurface =
-        bucket.toString().equals("aeronautics:levitite_blend_bucket")
-            || bucket.toString().equals("create:chocolate_bucket")
+        adapter.usesNativeSurface(bucket)
             || bucket.toString().equals("minecraft:water_bucket")
             || bucket.toString().equals("minecraft:lava_bucket");
     if (nativeSurface) profile = null;
@@ -169,23 +144,13 @@ public final class BucketHeldRendering {
       }
       emissive |= fluid.getFluidType().getLightLevel(fluid) > 0;
     }
-    if (bucket.toString().equals("quark:slime_in_a_bucket")) {
-      var nativeIcon = CopperBucketHeldRendering.nativeIcon(icon);
-      for (var quad :
-          nativeIcon.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null)) {
-        var name = quad.getSprite().contents().name();
-        if (name.getNamespace().equals("quark") && name.getPath().contains("slime_in_a_bucket")) {
-          texture = name;
-          break;
-        }
-      }
-    }
+    ResourceLocation overrideTexture = adapter.surfaceTexture(bucket, icon);
+    if (overrideTexture != null) texture = overrideTexture;
     if (texture == null) return null;
     var sprite = minecraft.getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(texture);
     if (nativeSurface)
       return tinted(
-          CopperBucketHeldRendering.fill(template, sprite, Math.round(fraction * 5000), emissive),
-          tint);
+          BucketVolume.fill(template, sprite, Math.round(fraction * 5000), emissive), tint);
     double ticks =
         minecraft.level == null
             ? 0
@@ -195,40 +160,41 @@ public final class BucketHeldRendering {
         template, sprite, profile, fraction, tint, emissive, ticks);
   }
 
-  static int milkAmount(BakedModel nativeModel) {
-    for (var quad :
-        nativeModel.getQuads(null, null, RandomSource.create(42), ModelData.EMPTY, null)) {
-      var sprite = quad.getSprite();
-      if (sprite == null) continue;
-      switch (sprite.contents().name().toString()) {
-        case "eatinganimation:item/milk_bucket_drinking_0":
-          return 2500;
-        case "eatinganimation:item/milk_bucket_drinking_1":
-          return 1250;
-        case "eatinganimation:item/milk_bucket_drinking_2":
-          return 0;
-        default:
-          break;
-      }
-    }
-    return 5000;
+  static FluidStack fluid(ItemStack stack) {
+    var level = Minecraft.getInstance().level;
+    var custom = adapter.fluid(stack, level == null ? null : level.registryAccess());
+    if (custom != null) return custom;
+    return stack.getItem() instanceof BucketItem bucket && bucket.content != Fluids.EMPTY
+        ? new FluidStack(bucket.content, 1000)
+        : FluidStack.EMPTY;
   }
 
-  static FluidStack fluid(ItemStack stack) {
-    if (halfContents(stack)
-        && !BuiltInRegistries.ITEM
-            .getKey(stack.getItem())
-            .toString()
-            .equals("quark:slime_in_a_bucket")) return new FluidStack(Fluids.WATER, 1000);
-    if (stack.getItem() instanceof BucketItem bucket)
-      return bucket.content == Fluids.EMPTY
-          ? FluidStack.EMPTY
-          : new FluidStack(bucket.content, 1000);
-    var level = Minecraft.getInstance().level;
-    if (level != null
-        && BucketPresentation.captureContainer(stack, level.registryAccess())
-            .is(Items.WATER_BUCKET)) return new FluidStack(Fluids.WATER, 1000);
-    return FluidStack.EMPTY;
+  public interface Adapter {
+    default boolean usesOwnVessel(ItemStack stack) {
+      return false;
+    }
+
+    default boolean halfContents(ItemStack stack) {
+      return false;
+    }
+
+    default int milkAmount(BakedModel nativeModel) {
+      return 5000;
+    }
+
+    default boolean usesNativeSurface(ResourceLocation item) {
+      return false;
+    }
+
+    @Nullable
+    default ResourceLocation surfaceTexture(ResourceLocation item, BakedModel icon) {
+      return null;
+    }
+
+    @Nullable
+    default FluidStack fluid(ItemStack stack, @Nullable RegistryAccess registries) {
+      return null;
+    }
   }
 
   static BakedModel tinted(BakedModel source, int color) {

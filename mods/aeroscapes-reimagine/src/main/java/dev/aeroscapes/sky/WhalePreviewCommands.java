@@ -4,8 +4,9 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
-import dev.dacite.skywhales.entity.SkyWhale;
-import dev.dacite.skywhales.registry.SWEntities;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.WhaleVariant;
+import io.github.alittlemorecraft.sky_fauna.Whales;
 import java.util.Arrays;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -18,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -29,7 +29,7 @@ public final class WhalePreviewCommands {
   public static final String MARKER = "aeroscapes_reimagine:whale_preview";
 
   /** Excludes previews from the sky photo journal, whose predicates read entity tags. */
-  public static final String PREVIEW_TAG = "aeroscapes_reimagine.whale_preview";
+  public static final String PREVIEW_TAG = SkyWhale.PREVIEW_TAG;
 
   private static final DynamicCommandExceptionType ERROR =
       new DynamicCommandExceptionType(value -> (Component) value);
@@ -38,10 +38,6 @@ public final class WhalePreviewCommands {
 
   @SubscribeEvent
   public static void register(RegisterCommandsEvent event) {
-    if (!ModList.get()
-        .getModContainerById("skywhales")
-        .map(container -> "0.1.9".equals(container.getModInfo().getVersion().toString()))
-        .orElse(false)) return;
     event
         .getDispatcher()
         .register(
@@ -54,8 +50,8 @@ public final class WhalePreviewCommands {
                                 .suggests(
                                     (context, builder) ->
                                         SharedSuggestionProvider.suggest(
-                                            Arrays.stream(WhaleVariety.values())
-                                                .map(WhaleVariety::id),
+                                            Arrays.stream(WhaleVariant.values())
+                                                .map(WhaleVariant::id),
                                             builder))
                                 .executes(context -> Operations.show(context, false))))
                 .then(Commands.literal("next").executes(context -> Operations.show(context, true)))
@@ -110,34 +106,25 @@ public final class WhalePreviewCommands {
       ServerPlayer player = context.getSource().getPlayerOrException();
       require(player.level().dimension() == Level.OVERWORLD, "overworld");
       SkyWhale existing = find(player);
-      WhaleVariety variety;
+      WhaleVariant variety;
       if (next) {
         variety =
             existing == null
-                ? WhaleVariety.STONE
-                : WhaleVariety.fromIndex(
-                    (((WhaleVariantAccess) existing).aeroscapes$variety().ordinal() + 1)
-                        % WhaleVariety.values().length);
+                ? WhaleVariant.STONE
+                : WhaleVariant.fromIndex(
+                    (existing.getVariant().ordinal() + 1) % WhaleVariant.values().length);
       } else {
         String id = StringArgumentType.getString(context, "variety");
-        variety = WhaleVariety.fromId(id);
+        variety = WhaleVariant.fromId(id);
         require(variety.id().equals(id), "variety");
       }
-      // GeckoLib caches an unchanged RawAnimation even after the model resource changes.
-      boolean replace =
-          existing != null
-              && !((WhaleVariantAccess) existing)
-                  .aeroscapes$variety()
-                  .animation()
-                  .equals(variety.animation());
-      SkyWhale whale = replace ? null : existing;
+      SkyWhale whale = existing;
       if (whale == null) {
-        whale = SWEntities.SKY_WHALE.get().create(player.serverLevel());
+        whale = Whales.SKY_WHALE.get().create(player.serverLevel());
         require(whale != null, "failed");
         Vec3 forward = Vec3.directionFromRotation(0, player.getYRot());
-        Vec3 position =
-            replace ? existing.position() : player.position().add(forward.scale(32)).add(0, 8, 0);
-        float yaw = replace ? existing.yBodyRot : player.getYRot() + 180;
+        Vec3 position = player.position().add(forward.scale(32)).add(0, 8, 0);
+        float yaw = player.getYRot() + 180;
         whale.moveTo(position.x, position.y, position.z, yaw, 0);
         whale.yBodyRot = yaw;
         whale.yBodyRotO = yaw;
@@ -152,10 +139,9 @@ public final class WhalePreviewCommands {
       }
       require(WhaleSpawnClearance.clear(player.serverLevel(), whale, variety), "blocked");
       whale.setSilent(false);
-      ((WhaleVariantAccess) whale).aeroscapes$variety(variety);
-      if (existing == null || replace) {
+      whale.setVariant(variety);
+      if (existing == null) {
         require(player.serverLevel().addFreshEntity(whale), "failed");
-        if (replace) existing.discard();
         CompoundTag reference = new CompoundTag();
         reference.putUUID("entity", whale.getUUID());
         reference.putInt("x", whale.blockPosition().getX());
@@ -163,7 +149,7 @@ public final class WhalePreviewCommands {
         reference.putInt("z", whale.blockPosition().getZ());
         player.getPersistentData().put(MARKER, reference);
       }
-      WhaleVariety selected = variety;
+      WhaleVariant selected = variety;
       context
           .getSource()
           .sendSuccess(
@@ -173,7 +159,7 @@ public final class WhalePreviewCommands {
                       Component.translatable(
                           "entity.aeroscapes_reimagine.sky_whale." + selected.id()),
                       selected.ordinal() + 1,
-                      WhaleVariety.values().length),
+                      WhaleVariant.values().length),
               false);
       return 1;
     }

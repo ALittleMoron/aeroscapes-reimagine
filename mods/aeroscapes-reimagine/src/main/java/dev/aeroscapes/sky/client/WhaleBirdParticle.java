@@ -1,6 +1,6 @@
 package dev.aeroscapes.sky.client;
 
-import dev.dacite.skywhales.entity.SkyWhale;
+import io.github.alittlemorecraft.sky_fauna.SkyWhale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;

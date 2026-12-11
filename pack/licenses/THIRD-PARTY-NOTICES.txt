@@ -95,8 +95,10 @@ Auroras 1.6.2: Verph; BSD-2-Clause (descriptor "BSD 2"). Client only.
 https://modrinth.com/mod/auroras/version/L0KPECkM
 Aeronautics Wind Sound 1.0.1: MoloX; MIT (descriptor). Client only.
 https://modrinth.com/mod/aeronautics-wind-sound/version/9p7pjRKb
-The owned whale-fall layout follows the spine, rib sweep, skull and tail arrangement
-of Sky Whales' carcass (BSD-3-Clause); its license text accompanies the owned mod.
+The pack's retained ancient whale-fall layout follows the spine, rib sweep, skull
+and tail arrangement of Sky Whales' carcass. Dacite Dev LLC, BSD-3-Clause.
+See Sky-Whales-NOTICE.txt and Sky-Whales-BSD-3-Clause.txt. Sky Fauna supplies the
+original living whale models, swimming, audio, materials and fresh remains.
 Birds around whales draw Atmospheric Fauna's installed swift sprites at runtime;
 no artwork is copied.
 
@@ -414,8 +416,6 @@ Punchy 3.0: Punchy and contributors; All Rights Reserved / LICENSE_Punchy.
 Author permits Modrinth and CurseForge modpack inclusion, not separate JAR rehosting.
 Original bundled icon credits/notices remain in the JAR.
 https://modrinth.com/mod/punchy-fpa/version/83nCNSX4
-Refined Tools 3.0: patovskiz; All Rights Reserved.
-https://modrinth.com/resourcepack/refined-tools/version/ndAFoNmO
 Modefite 1.0.1: TimmyChips and contributors; GPL-3.0.
 https://modrinth.com/mod/modefite-item-definition-backport/version/cy8BkRZc
 https://github.com/TimmyChips/Modefite-Item-Defintion-Backport
@@ -621,13 +621,10 @@ META-INF/NOTICE.txt, META-INF/localization-sources.json and corresponding source
 
 Owned equipment artwork: original deterministic Java pixel materials, cuboid
 and OBJ models, GPL-3.0-or-later; generator source accompanies the owned mod.
-Vanilla and Tide rod models supply independent geometry while referencing Refined Tools 3.0
-parent display transforms, with separate stowed and deployed tackle states.
-The independently authored celestial bow uses compatible hand
-transforms and grip/draw axes for that animation frame. Brush scale adapters inherit
-the original Refined Tools geometry and retain its four native use-cycle states.
-No Refined Tools meshes
-or textures are copied; provider licenses remain in force.
+Held Models supplies its original vanilla hand geometry, use states and display
+transforms. Pack adapters retain the modeled equipment and use installed vanilla
+and provider resources through their resource identifiers. Exact provider
+attribution remains with the corresponding unchanged downloads.
 
 Owned Sun and Moon artwork: original golden Sun and cool blue eight-phase Moon,
 GPL-3.0-or-later. AI-assisted deterministic vector composition uses no third-party

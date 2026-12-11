@@ -1,6 +1,5 @@
 package dev.aeroscapes.sky;
 
-import dev.dacite.skywhales.config.SWConfig;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
@@ -35,7 +34,7 @@ public final class WhaleWaters {
 
   /** A configured certainty stays deterministic, as the native spawner treats it. */
   public static boolean allows(long seed, double x, double z, RandomSource random) {
-    double chance = SWConfig.spawnChance();
+    double chance = WhaleEncounterConfig.spawnChance();
     if (chance >= 1.0) return true;
     return random.nextDouble() < chance(chance, hotspot(seed, x, z));
   }

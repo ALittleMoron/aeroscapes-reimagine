@@ -2,7 +2,7 @@
   "replace": false,
   "values": [
     {
-      "id": "skywhales:raw_whale_meat",
+      "id": "sky_fauna:raw_whale_meat",
       "required": false
     },
     "animalhusbandry:raw_chevon",

@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "sky_fauna"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createfood"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "farmersdelight"
+    },
+    {
+      "type": "createfood:enabled",
+      "id": "fried_pita_bread"
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "experience": 0.1,
+  "ingredients": [
+    {
+      "item": "sky_fauna:whale_blubber"
+    },
+    {
+      "tag": "c:pita_bread"
+    }
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "createfood:fried_pita_bread",
+    "count": 1
+  }
+}

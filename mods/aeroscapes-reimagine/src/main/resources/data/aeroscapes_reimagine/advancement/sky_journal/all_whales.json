@@ -25,8 +25,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"stone\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"stone\"}"
               }
             },
             {
@@ -52,8 +52,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"moss\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"moss\"}"
               }
             },
             {
@@ -79,8 +79,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"rooted\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"rooted\"}"
               }
             },
             {
@@ -106,8 +106,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"fungal\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"fungal\"}"
               }
             },
             {
@@ -133,8 +133,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"granite\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"granite\"}"
               }
             },
             {
@@ -160,8 +160,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"chalk\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"chalk\"}"
               }
             },
             {
@@ -187,8 +187,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"dripstone\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"dripstone\"}"
               }
             },
             {
@@ -214,8 +214,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"basalt\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"basalt\"}"
               }
             },
             {
@@ -241,8 +241,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"lava\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"lava\"}"
               }
             },
             {
@@ -268,8 +268,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"sandstone\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"sandstone\"}"
               }
             },
             {
@@ -295,8 +295,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"reef\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"reef\"}"
               }
             },
             {
@@ -322,8 +322,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"snow\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"snow\"}"
               }
             },
             {
@@ -349,8 +349,8 @@
               "condition": "minecraft:entity_properties",
               "entity": "this",
               "predicate": {
-                "type": "skywhales:sky_whale",
-                "nbt": "{AeroscapesWhaleVariety:\"cloud\"}"
+                "type": "sky_fauna:sky_whale",
+                "nbt": "{WhaleVariant:\"cloud\"}"
               }
             },
             {

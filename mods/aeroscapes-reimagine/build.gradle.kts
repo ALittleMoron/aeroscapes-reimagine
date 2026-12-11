@@ -140,7 +140,6 @@ repositories {
       includeModule("maven.modrinth", "sophisticated-storage")
       includeModule("maven.modrinth", "create-aeronautics-throwable-rope-connector")
       includeModule("maven.modrinth", "exposure")
-      includeModule("maven.modrinth", "sky-whales")
       includeModule("maven.modrinth", "joy-of-painting")
       includeModule("maven.modrinth", "xaeros-minimap")
       includeModule("maven.modrinth", "xaeros-world-map")
@@ -242,8 +241,8 @@ val extractSableApi =
 
 dependencies {
   compileOnly(files("../../pack/mods/smoke_screens-neoforge-1.21.1-0.1.0.jar"))
-  compileOnly(files("../../pack/mods/sky_fauna-neoforge-1.21.1-0.1.0.jar"))
-  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.1.0.jar"))
+  compileOnly(files("../../pack/mods/sky_fauna-neoforge-1.21.1-0.2.0.jar"))
+  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.2.0.jar"))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
   compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }
@@ -257,7 +256,6 @@ dependencies {
   equipmentAssets("maven.modrinth:hexcast-neoforged:3qkLQwpf") { isTransitive = false }
   compileOnly("maven.modrinth:animalhusbandry:Evazn2xm") { isTransitive = false }
   compileOnly("curse.maven:agricraft-rereloaded-1616052:9559254") { isTransitive = false }
-  compileOnly("maven.modrinth:sky-whales:bDTUgqZ5") { isTransitive = false }
   compileOnly("maven.modrinth:ecliptic-seasons:ReqQpW6c") { isTransitive = false }
   compileOnly("maven.modrinth:project-mmo:9lu4zNd1") { isTransitive = false }
   compileOnly("maven.modrinth:corpse:SElnDbg1") { isTransitive = false }
@@ -405,6 +403,9 @@ val regression =
   }
 
 dependencies {
+  add(regression.compileOnlyConfigurationName, "maven.modrinth:exposure:iBvaR6AK") {
+    isTransitive = false
+  }
   add(regression.compileOnlyConfigurationName, "maven.modrinth:createaddition:hsjVajlP") {
     isTransitive = false
   }
@@ -961,15 +962,6 @@ val paintingEquipmentModelTest =
     providers.gradleProperty("paintingEquipmentPreview").orNull?.let { args(it) }
   }
 
-val generateSkyWhaleArtwork =
-  tasks.register<JavaExec>("generateSkyWhaleArtwork") {
-    group = "generation"
-    dependsOn(tasks.named(policy.classesTaskName))
-    classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.sky.SkyWhaleArtwork"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
-  }
-
 val skyWhaleArtworkTest =
   tasks.register<JavaExec>("skyWhaleArtworkTest") {
     group = "verification"
@@ -977,16 +969,6 @@ val skyWhaleArtworkTest =
     classpath = policy.runtimeClasspath
     mainClass = "dev.aeroscapes.sky.SkyWhaleArtworkTest"
     args(layout.projectDirectory.dir("../..").asFile.absolutePath)
-  }
-
-val skyWhaleAnimationTest =
-  tasks.register<JavaExec>("skyWhaleAnimationTest") {
-    group = "verification"
-    dependsOn(tasks.named(policy.classesTaskName))
-    classpath = policy.runtimeClasspath
-    mainClass = "dev.aeroscapes.sky.SkyWhaleAnimationTest"
-    args(layout.projectDirectory.dir("../..").asFile.absolutePath)
-    providers.gradleProperty("whaleAnimationEvidence").orNull?.let { args(it) }
   }
 
 val skyLifeContractTest =
@@ -1002,8 +984,8 @@ val heldEquipmentRenderingTest =
   tasks.register<JavaExec>("heldEquipmentRenderingTest") {
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
-    classpath = policy.runtimeClasspath
-    mainClass = "io.github.alittlemorecraft.held_models.HeldEquipmentRenderingTest"
+    classpath = vanillaEquipmentModelTest.get().classpath
+    mainClass = "dev.aeroscapes.equipment.held.HeldEquipmentRenderingTest"
   }
 
 val utilityEquipmentModelTest =
@@ -1039,7 +1021,7 @@ val copperBucketHeldRenderingTest =
     group = "verification"
     dependsOn(tasks.named(policy.classesTaskName))
     classpath = vanillaEquipmentModelTest.get().classpath
-    mainClass = "io.github.alittlemorecraft.held_models.CopperBucketHeldRenderingTest"
+    mainClass = "dev.aeroscapes.equipment.held.CopperBucketHeldRenderingTest"
   }
 
 val allBucketHeldRenderingTest =
@@ -1262,7 +1244,6 @@ tasks.check {
     farmingEquipmentModelTest,
     paintingEquipmentModelTest,
     skyWhaleArtworkTest,
-    skyWhaleAnimationTest,
     skyLifeContractTest,
     utilityEquipmentModelTest,
     fieldEquipmentModelTest,

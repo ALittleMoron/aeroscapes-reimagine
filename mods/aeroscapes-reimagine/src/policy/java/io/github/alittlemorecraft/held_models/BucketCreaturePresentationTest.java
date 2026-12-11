@@ -6,6 +6,7 @@ import com.li64.tide.registries.entities.models.FishModel;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.ninni.spawn.client.model.entity.fish.SeahorseModel;
+import dev.aeroscapes.equipment.held.PackBucketAdapters;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -30,6 +31,7 @@ public final class BucketCreaturePresentationTest {
     LoadingModList.of(List.of(), List.of(), List.of(), List.of(), Map.of());
     SharedConstants.tryDetectVersion();
     Bootstrap.bootStrap();
+    PackBucketAdapters.register();
     floatingCreatures();
     nativeDuckling();
     nativeSlime();
@@ -104,8 +106,9 @@ public final class BucketCreaturePresentationTest {
     var pose = new PoseStack();
     pose.mulPose(Axis.ZP.rotationDegrees(BucketCreatures.lean(type)));
     pose.mulPose(Axis.XP.rotationDegrees(BucketCreatures.roll(type)));
-    var bounds = swordfish(BucketCreatures.SWORDFISH_REFERENCE_TICK, pose);
-    var placement = BucketCreatures.perchedPlacement(bounds, 9F / 16, -.22F);
+    var bounds = swordfish(PackBucketAdapters.creaturePose(type).referenceTick(), pose);
+    var placement =
+        BucketCreatures.perchedPlacement(bounds, 9F / 16, -.22F, BucketCreatures.depth(type));
     require(placement.scale() > .15F, "The native fish retains a readable miniature body");
     for (float age : new float[] {0, 7, 14, 21, 28})
       for (boolean left : new boolean[] {false, true}) {
@@ -178,7 +181,12 @@ public final class BucketCreaturePresentationTest {
       var reference = new BucketCreatures.Bounds();
       model.setupAnim(null, 0, 0, 0, 0, 0);
       model.renderToBuffer(nativePose, reference, LightTexture.FULL_BRIGHT, 0, -1);
-      var placement = BucketCreatures.seahorsePlacement(reference, surface);
+      var placement =
+          BucketCreatures.perchedPlacement(
+              reference,
+              surface,
+              0,
+              BucketCreatures.depth(ResourceLocation.parse("spawn:seahorse")));
       for (boolean left : new boolean[] {false, true}) {
         for (int age : new int[] {0, 12, 24, 36, 48, 60}) {
           var mesh = new BucketCreatures.Bounds();
