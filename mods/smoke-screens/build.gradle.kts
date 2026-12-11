@@ -15,7 +15,34 @@ base { archivesName = "$modId-neoforge-$minecraftVersion" }
 
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
-repositories { mavenCentral() }
+repositories {
+  mavenCentral()
+  exclusiveContent {
+    forRepository { maven("https://api.modrinth.com/maven") }
+    filter { includeModule("maven.modrinth", "sable") }
+  }
+}
+
+val sableApi =
+  configurations.create("sableApi") {
+    isCanBeConsumed = false
+    isTransitive = false
+  }
+val sableLibraries = layout.buildDirectory.dir("sable-libraries")
+val extractSableLibraries =
+  tasks.register<Sync>("extractSableLibraries") {
+    from(sableApi.map { zipTree(it) })
+    include("META-INF/jarjar/sable-companion-common-1.21.1-1.6.0.jar")
+    eachFile { path = name }
+    includeEmptyDirs = false
+    into(sableLibraries)
+  }
+
+dependencies {
+  sableApi("maven.modrinth:sable:fg9dTRz9")
+  compileOnly(files(sableApi))
+  compileOnly(files(fileTree(sableLibraries) { include("*.jar") }).builtBy(extractSableLibraries))
+}
 
 neoForge {
   version = providers.gradleProperty("neo_version").get()

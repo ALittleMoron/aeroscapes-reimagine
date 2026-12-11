@@ -1,5 +1,6 @@
 package dev.aeroscapes.clientregression;
 
+import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
 import java.io.IOException;
@@ -12,19 +13,14 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 
 /** Plays the two fixed roles against the same disposable loopback server. */
 final class SmokeNetworkClientCase {
-  private static final ResourceLocation SMOKE_SCREEN =
-      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_screen");
-
   private final ClientTest test;
   private final boolean archer;
   private final Path exchange;
-  private final AtomicInteger particles = new AtomicInteger();
+  private final AtomicInteger updates = new AtomicInteger();
   private final AtomicBoolean screenshot = new AtomicBoolean();
   private long began;
   private long frameAt;
@@ -69,7 +65,7 @@ final class SmokeNetworkClientCase {
                 && test.game.player != null
                 && test.game.getSingleplayerServer() == null
                 && test.game.screen == null);
-    test.step("Observe actual smoke particle packets", this::observeParticles);
+    test.step("Observe actual smoke cloud packets", this::observeClouds);
     test.step("Report that this client is ready", () -> write(archer ? "archer" : "retreat"));
     test.await(
         "The server observes the active pursuit", archer ? 300 : 90, () -> stageExists("pursuit"));
@@ -91,9 +87,9 @@ final class SmokeNetworkClientCase {
             return true;
           });
     }
-    test.await("See the server's smoke batch on this client", 25, () -> particles.get() > 0);
+    test.await("Receive the server's active smoke cloud", 25, () -> updates.get() > 0);
     test.step(
-        "Allow packet particles to reach the renderer",
+        "Allow the cloud update to reach the renderer",
         () -> frameAt = test.game.level.getGameTime() + 3);
     test.await(
         "Render smoke during the active screen",
@@ -139,7 +135,7 @@ final class SmokeNetworkClientCase {
         () -> screenshot.get() && stageExists("passed"));
   }
 
-  private void observeParticles() {
+  private void observeClouds() {
     test.game
         .getConnection()
         .getConnection()
@@ -151,16 +147,12 @@ final class SmokeNetworkClientCase {
             new ChannelInboundHandlerAdapter() {
               @Override
               public void channelRead(ChannelHandlerContext context, Object message) {
-                if (message instanceof ClientboundLevelParticlesPacket packet
-                    && SMOKE_SCREEN.equals(
-                        BuiltInRegistries.PARTICLE_TYPE.getKey(packet.getParticle().getType()))) {
-                  particles.incrementAndGet();
+                if (message instanceof ClientboundCustomPayloadPacket packet
+                    && packet.payload() instanceof SmokeArrows.Cloud cloud
+                    && cloud.active()) {
+                  updates.incrementAndGet();
                   ClientRegression.LOG.info(
-                      "Smoke fixture particle batch {} at {}, {}, {}",
-                      packet.getCount(),
-                      packet.getX(),
-                      packet.getY(),
-                      packet.getZ());
+                      "Smoke fixture cloud {} at {}", cloud.id(), cloud.center());
                 }
                 context.fireChannelRead(message);
               }

@@ -1447,16 +1447,13 @@ final class MartialClassRegression {
           "Smoke spends one native arrow");
       var smoke = outbound.getFirst();
       for (int tick = 0; tick < 4 && !smoke.isRemoved(); tick++) smoke.tick();
-      var archerSmoke = archer.takeSmokeParticles();
-      var coveredSmoke = retreat.takeSmokeParticles();
+      var archerSmoke = archer.takePayload(SmokeArrows.Cloud.class);
+      var coveredSmoke = retreat.takePayload(SmokeArrows.Cloud.class);
       require(
           archerSmoke != null && coveredSmoke != null,
           "Native block impact sends smoke to both the shooting and retreating players");
       require(
-          archerSmoke.getCount() == coveredSmoke.getCount()
-              && archerSmoke.getX() == coveredSmoke.getX()
-              && archerSmoke.getY() == coveredSmoke.getY()
-              && archerSmoke.getZ() == coveredSmoke.getZ(),
+          archerSmoke.equals(coveredSmoke) && archerSmoke.active(),
           "Both server sessions receive the same smoke location and intensity");
 
       covered.setPos(behindSmoke.add(0.5, 0, 0));
@@ -1473,7 +1470,7 @@ final class MartialClassRegression {
       close(skeleton.getLookControl().getWantedX(), rangedAim, "Skeleton keeps its last known aim");
       close(zombie.getLookControl().getWantedX(), meleeAim, "Zombie keeps its last known aim");
       require(zombie.getNavigation().getPath() == oldPath, "Melee keeps its last known path");
-      var cloud = new Vec3(archerSmoke.getX(), archerSmoke.getY(), archerSmoke.getZ());
+      var cloud = archerSmoke.center();
       Vec3 before = hostileArrow.position();
       for (int tick = 0;
           tick < 7 && hostileArrow.getZ() > cloud.z && !hostileArrow.isRemoved();

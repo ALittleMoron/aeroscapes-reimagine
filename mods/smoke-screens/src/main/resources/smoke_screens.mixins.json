@@ -6,10 +6,20 @@
   "mixins": [
     "SmokeArrowBowMixin",
     "SmokeArrowLaunchMixin",
+    "SmokeProjectileTraceMixin",
     "SmokeSensingMixin",
     "SmokeMeleePursuitMixin",
     "SmokeBowPursuitMixin"
   ],
-  "client": ["SmokeJadeOverlayMixin"],
+  "client": [
+    "SmokeJadeOverlayMixin",
+    "SmokeEntityOutlineMixin",
+    "SmokeAttackIndicatorMixin",
+    "SmokeArrowInHandMixin",
+    "SmokeBowUseAccessor",
+    "SmokeFlatBowMixin",
+    "SmokeModefiteBowMixin",
+    "SmokePunchyBowMixin"
+  ],
   "injectors": {"defaultRequire": 1}
 }

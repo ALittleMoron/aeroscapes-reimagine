@@ -5,7 +5,6 @@ import dev.aeroscapes.magic.AbilityNetwork;
 import dev.aeroscapes.testship.TestShipNetwork;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundFinalizeSubLevelPacket;
 import dev.ryanhcode.sable.network.packets.tcp.ClientboundStartTrackingSubLevelPacket;
-import io.github.alittlemorecraft.smoke_screens.SmokeArrows;
 import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -79,13 +78,6 @@ final class TestShipPlayerSession implements AutoCloseable {
 
   int volleyTrailPackets() {
     return connection.volleyTrailPackets;
-  }
-
-  @Nullable
-  ClientboundLevelParticlesPacket takeSmokeParticles() {
-    var packet = connection.smokeParticles;
-    connection.smokeParticles = null;
-    return packet;
   }
 
   @Nullable
@@ -322,7 +314,6 @@ final class TestShipPlayerSession implements AutoCloseable {
     private int jellyShelterHints;
     private int volleyLaunchPackets;
     private int volleyTrailPackets;
-    @Nullable private ClientboundLevelParticlesPacket smokeParticles;
     @Nullable private ClientboundLevelParticlesPacket rescueFlare;
     private final Map<Class<? extends CustomPacketPayload>, CustomPacketPayload> lastPayloadByType =
         new HashMap<>();
@@ -356,8 +347,6 @@ final class TestShipPlayerSession implements AutoCloseable {
           volleyLaunchPackets++;
         if (particles.getParticle() == ParticleTypes.CRIT && particles.getCount() == 3)
           volleyTrailPackets++;
-        if (particles.getParticle().getType() == SmokeArrows.SMOKE_SCREEN.get())
-          smokeParticles = particles;
         if (particles.getParticle() instanceof DustParticleOptions && particles.getCount() == 14)
           rescueFlare = particles;
       }

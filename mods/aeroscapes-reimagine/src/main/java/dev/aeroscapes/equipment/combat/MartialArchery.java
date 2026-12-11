@@ -254,7 +254,7 @@ public final class MartialArchery {
         || event.getCharge() <= 0) return;
     ItemStack ammo = player.getProjectile(event.getBow());
     if (SmokeArrows.isCraftedSmoke(ammo)) {
-      if (!MarksmanSmoke.mayShoot(player)) event.setCanceled(true);
+      if (!MarksmanSmoke.mayUse(player)) event.setCanceled(true);
       return;
     }
     if (!ordinaryArrow(ammo)) return;

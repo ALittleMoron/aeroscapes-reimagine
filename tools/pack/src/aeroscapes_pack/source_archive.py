@@ -28,9 +28,9 @@ REQUIRED_INPUTS = (
     "src/main/resources/META-INF/NOTICE.txt",
 )
 LOCAL_MODS = {
-    "smoke-screens": "smoke_screens-neoforge-1.21.1-0.1.0.jar",
+    "smoke-screens": "smoke_screens-neoforge-1.21.1-0.1.0.alpha.3.jar",
     "sky-fauna": "sky_fauna-neoforge-1.21.1-0.2.0.jar",
-    "held-models": "held_models-neoforge-1.21.1-0.2.0.jar",
+    "held-models": "held_models-neoforge-1.21.1-0.1.0.alpha.3.jar",
 }
 LOCAL_MOD_INPUTS = tuple(name for name in REQUIRED_INPUTS if name != "config/pmd.xml")
 PACK_INPUTS = (
@@ -61,6 +61,11 @@ def source_inputs(project: Project) -> dict[str, bytes]:
     required = (
         *(f"{MOD_PROJECT}/{name}" for name in REQUIRED_INPUTS),
         *(f"mods/{mod}/{name}" for mod in LOCAL_MODS for name in LOCAL_MOD_INPUTS),
+        *(
+            f"mods/{mod}/CHANGELOG.md"
+            for mod in LOCAL_MODS
+            if _source_path(project, f"mods/{mod}/CHANGELOG.md").is_file()
+        ),
         "metadata/worldgen_adoption.json",
         "metadata/runtime_data_patches.json",
         "metadata/native_template_upgrades.json",

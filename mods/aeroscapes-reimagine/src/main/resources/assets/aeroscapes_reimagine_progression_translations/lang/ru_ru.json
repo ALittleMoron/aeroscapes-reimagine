@@ -1,6 +1,6 @@
 {
   "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.title": "Дымовая стрела",
-  "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.description": "Выпустите изготовленную дымовую стрелу из обычного лука. При попадании в блок дым перекроет обзор преследующим вас противникам.",
+  "puffish_skills.aeroscapes_reimagine.ranger.smoke_arrow.description": "Стреляйте дымовой стрелой из обычного лука или бросайте дымовую бомбу рукой. Дым скроет вас от игроков на расстоянии и перекроет обзор враждебным мобам.",
   "puffish_skills.aeroscapes_reimagine.farming.crop_comparison.title": "Сравнение растений",
   "puffish_skills.aeroscapes_reimagine.farming.crop_comparison.description": "Присядьте и примените лупу AgriCraft к растению, чтобы отметить соседние растения того же вида с более высоким показателем роста.",
   "aeroscapes_reimagine.farming.crop_comparison": "Рост %1$s  •  Растений с более высоким ростом: %2$s",

@@ -11,6 +11,8 @@ held models to use. Items keep their usual appearance in the inventory.
 - **Dials and accessories.** Clocks, compasses, goat horns and leads have volume
   in hand. Clock faces and compass needles keep moving.
 - **Visible bucket contents.** See the liquid or supported creature you carry.
+- **Smoke Screens.** When installed, its arrow and bomb have models you can
+  toggle individually under Weapons and ammunition.
 
 ## Play
 
@@ -25,6 +27,8 @@ In Aeroscapes Reimagine, the pack’s **3D held-item models** switch controls th
 feature for all items.
 
 [Player guide](https://alittlemore-craft.github.io/docs/en/mods/held-models/) · [Руководство](https://alittlemore-craft.github.io/docs/ru/mods/held-models/) · [Models and integration](https://alittlemore-craft.github.io/docs/en/mods/held-models/integrations/)
+
+[Changelog](CHANGELOG.md)
 
 ## Publishing
 

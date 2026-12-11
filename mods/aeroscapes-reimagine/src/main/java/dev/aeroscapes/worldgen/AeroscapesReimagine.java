@@ -66,7 +66,7 @@ public final class AeroscapesReimagine {
   public AeroscapesReimagine(IEventBus modBus, ModContainer container) {
     dev.aeroscapes.magic.RacialAbilities.register(modBus);
     dev.aeroscapes.equipment.combat.Poisoner.register(modBus);
-    dev.aeroscapes.equipment.combat.MarksmanSmoke.register(modBus);
+    dev.aeroscapes.equipment.combat.MarksmanSmoke.register();
     dev.aeroscapes.survival.NutritionDeficits.register(modBus);
     dev.aeroscapes.survival.StoneCups.register(modBus);
     dev.aeroscapes.survival.StoneBuckets.register(modBus);

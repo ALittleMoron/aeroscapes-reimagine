@@ -4,16 +4,13 @@ description: Version history.
 status: available
 ---
 
-## 1.4.0
+## 1.5.0
 
-- Craft a basic glider and upgrade it twice. Better gliders travel farther and descend more slowly. Upgrades preserve name, dye and reforge.
-- Glide with the same stamina reserve used for running, swimming, climbing and hanging. Brew elixirs to refill it or carry a temporary reserve.
-- Fold and reopen a glider with Use. At zero stamina, short emergency openings alternate with longer falls. Land with an open glider to avoid fall damage.
-- Ride an updraft above fire, a lit campfire or an active geyser with a woven or reinforced glider. A basic glider slows its descent in the current.
-- Existing gliders become woven gliders, and old elixirs keep their effects. Spirit Orbs and deity statues are retired. Survival progress and earned permanent bonuses carry over. Back up the world before updating. To roll back, restore the backup with the matching previous pack.
-- Hold the control bar with both hands in flight. Look up to see the three-dimensional canopy. The inventory keeps a flat icon for each tier.
-- Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
-- The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
+### 1.4.4
+
+- Updated Smoke Screens to `0.1.0.alpha.3` with smoke bombs, different cloud sizes and durations, dispersers and its own Creative tab. Smoke arrows are visible on the drawn bow. The Smoke Arrow talent unlocks arrows and bombs.
+- Updated Held Models to `0.1.0.alpha.3` with optional hand models for smoke arrows and bombs.
+- Fixed first-person items appearing in MakeUp Ultra Fast water reflections.
 
 ### 1.4.3
 
@@ -42,13 +39,16 @@ status: available
 - Disable stamina for a singleplayer profile in Endurance's settings, or for a dedicated server in its Endurance config. Hooks and gliders still work.
 - Keep selected resource packs when starting the game on Wayland without X11.
 
-## 1.3.0
+## 1.4.0
 
-- See fuller plants and small flowers, clover and stones on natural surfaces.
-- Recognize growth stages on remodeled field crops, including onions and cabbage.
-- See new creature details and animations on containers, boats and minecarts.
-- Wear remodeled vanilla armor with visible smithing trims.
-- See the new cake model and every slice as the cake is eaten.
+- Craft a basic glider and upgrade it twice. Better gliders travel farther and descend more slowly. Upgrades preserve name, dye and reforge.
+- Glide with the same stamina reserve used for running, swimming, climbing and hanging. Brew elixirs to refill it or carry a temporary reserve.
+- Fold and reopen a glider with Use. At zero stamina, short emergency openings alternate with longer falls. Land with an open glider to avoid fall damage.
+- Ride an updraft above fire, a lit campfire or an active geyser with a woven or reinforced glider. A basic glider slows its descent in the current.
+- Existing gliders become woven gliders, and old elixirs keep their effects. Spirit Orbs and deity statues are retired. Survival progress and earned permanent bonuses carry over. Back up the world before updating. To roll back, restore the backup with the matching previous pack.
+- Hold the control bar with both hands in flight. Look up to see the three-dimensional canopy. The inventory keeps a flat icon for each tier.
+- Find all three gliders in Tools and Utilities and both canopies in Ingredients in Creative mode. Gliders, canopies, mixtures and elixirs have new inventory sprites.
+- The stamina ring fills and drains smoothly. Both forearms are visible when you look up in flight. Gliders descend at distinct rates and stay open when leaving a campfire updraft.
 
 ### 1.3.2
 
@@ -66,9 +66,27 @@ status: available
 - Armory Conglomery shoulder pieces sit over slim arms, and the left cuff follows the correct texture orientation. Equipment without Armory textures uses its own armor model.
 - The equipped character in the inventory has the same body proportions as in the world.
 
+## 1.3.0
+
+- See fuller plants and small flowers, clover and stones on natural surfaces.
+- Recognize growth stages on remodeled field crops, including onions and cabbage.
+- See new creature details and animations on containers, boats and minecarts.
+- Wear remodeled vanilla armor with visible smithing trims.
+- See the new cake model and every slice as the cake is eaten.
+
 ## 1.2.0
 
 - Practice with the ordinary bow at close range. Learn Steady Aim to draw faster, shoot farther and reduce spread.
+
+### 1.1.1
+
+- Use the stone Overgeared anvil for forging and the iron one for forging, repairs and reforging. Use icon tabs to switch modes. Existing vanilla anvils convert to the Overgeared workshop.
+- Use End tooling and BetterEnd hammers at the Overgeared anvil for End recipes. Open End forging from the anvil and trade in existing BetterEnd anvils for their tooling.
+- All four iron ore variants require a copper pickaxe or better, and Jade shows the right minimum. Jade also shows steel for obsidian. Copper and steel pickaxes respect the netherite-tier requirement for mithril.
+- Forge FluidLogistics copper buckets from five copper ingots on a stone anvil.
+- Knap a disposable stone bucket to carry a water source to your crops.
+- Gain Farming experience for picking olives and walking with livestock following food held in either hand.
+- Remove Spirit Orbs from survival loot and retire their exchange for Survival experience.
 
 ## 1.1.0
 
@@ -81,15 +99,23 @@ status: available
 - Study Selective Breeding to pair eligible livestock with a Fertility Potion. Brushing gives Farming practice, and trained players improve the result.
 - Prepare warming broth and restorative soup with Cooking mastery. A heated Create mixer can make warming broth with an extra ingredient.
 
-### 1.1.1
+### 1.0.2
 
-- Use the stone Overgeared anvil for forging and the iron one for forging, repairs and reforging. Use icon tabs to switch modes. Existing vanilla anvils convert to the Overgeared workshop.
-- Use End tooling and BetterEnd hammers at the Overgeared anvil for End recipes. Open End forging from the anvil and trade in existing BetterEnd anvils for their tooling.
-- All four iron ore variants require a copper pickaxe or better, and Jade shows the right minimum. Jade also shows steel for obsidian. Copper and steel pickaxes respect the netherite-tier requirement for mithril.
-- Forge FluidLogistics copper buckets from five copper ingots on a stone anvil.
-- Knap a disposable stone bucket to carry a water source to your crops.
-- Gain Farming experience for picking olives and walking with livestock following food held in either hand.
-- Remove Spirit Orbs from survival loot and retire their exchange for Survival experience.
+- Keep landing-site keepers safe from ordinary damage, including on existing saves where they are still present.
+- Restore normal item icon sizes after placing accessories while keeping the pickup animation.
+- Use a single first-person hand renderer during spellcasting.
+- Reduce excess grass brightness in the shadowless MakeUp Ultra Fast profile.
+- Shift-click coal into the fuel slot when it has room, while keeping the coke recipe.
+- Limit the Forgotten Ruins map search when opening mineshaft loot chests and minecarts.
+
+### 1.0.1
+
+- Long descriptions on the character creation screen scroll over the same blue background as short descriptions.
+- Axe strikes above the base of an intact rooted trunk can fell the whole tree.
+- Turn loose stone fragments from This Rocks! into Overgeared knapping stones.
+- Flint takes priority in either hand when used on stone.
+- Completed milestones show a green check on the Skyfarer’s Field Guide map.
+- Existing `1.0.0` worlds can open in `1.0.1` with their builds, inventory and progress. Back up the world before updating. To roll back, restore that copy and open it with `1.0.0`.
 
 ## 1.0.0
 
@@ -118,24 +144,6 @@ status: available
 - Craft Smoke Arrows. Learn the Ranger’s Smoke Arrow talent to fire them from an ordinary bow and create a dense screen that billows out, blocks sight, and slowly dissipates.
 - Gather Weavers Paradise plants, make and dye clothes, and wear them in separate slots for temperature protection.
 - Distinguish workshop parts by shape and see how far a blank has been heated.
-
-### 1.0.2
-
-- Keep landing-site keepers safe from ordinary damage, including on existing saves where they are still present.
-- Restore normal item icon sizes after placing accessories while keeping the pickup animation.
-- Use a single first-person hand renderer during spellcasting.
-- Reduce excess grass brightness in the shadowless MakeUp Ultra Fast profile.
-- Shift-click coal into the fuel slot when it has room, while keeping the coke recipe.
-- Limit the Forgotten Ruins map search when opening mineshaft loot chests and minecarts.
-
-### 1.0.1
-
-- Long descriptions on the character creation screen scroll over the same blue background as short descriptions.
-- Axe strikes above the base of an intact rooted trunk can fell the whole tree.
-- Turn loose stone fragments from This Rocks! into Overgeared knapping stones.
-- Flint takes priority in either hand when used on stone.
-- Completed milestones show a green check on the Skyfarer’s Field Guide map.
-- Existing `1.0.0` worlds can open in `1.0.1` with their builds, inventory and progress. Back up the world before updating. To roll back, restore that copy and open it with `1.0.0`.
 
 ## 0.19.0
 

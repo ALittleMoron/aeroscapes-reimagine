@@ -1,6 +1,7 @@
 {
   "gui.aeroscapes_reimagine.corpse_accessories": "Аксессуары",
   "item.aeroscapes_reimagine.smoke_arrow.tooltip": "Требуется талант «Дымовая стрела». Возьмите стрелу в свободную руку, а лук в другую.",
+  "item.aeroscapes_reimagine.smoke_bomb.tooltip": "Требуется талант «Дымовая стрела». Бросьте бомбу, чтобы создать дым при попадании. Для броска под ноги цельтесь вниз.",
   "aeroscapes_reimagine.smoke_arrow.talent_required": "Изучите талант «Дымовая стрела» в разделе «Рейнджер» → «Стрельба».",
   "aeroscapes_reimagine.progression.practice_notice": "%1$s  •  Ур. %2$s  •  +%3$s очк. практики",
   "aeroscapes_reimagine.forging.emi.anvil": "Требуется наковальня:",

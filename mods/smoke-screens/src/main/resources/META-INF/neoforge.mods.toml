@@ -22,5 +22,12 @@ versionRange = "[${neo_version},21.2)"
 ordering = "NONE"
 side = "BOTH"
 
+[[dependencies.${mod_id}]]
+modId = "sable"
+type = "optional"
+versionRange = "[2.0.6,3)"
+ordering = "AFTER"
+side = "BOTH"
+
 [[mixins]]
 config = "smoke_screens.mixins.json"

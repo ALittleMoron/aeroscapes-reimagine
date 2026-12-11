@@ -240,9 +240,9 @@ val extractSableApi =
   }
 
 dependencies {
-  compileOnly(files("../../pack/mods/smoke_screens-neoforge-1.21.1-0.1.0.jar"))
+  compileOnly(files("../../pack/mods/smoke_screens-neoforge-1.21.1-0.1.0.alpha.3.jar"))
   compileOnly(files("../../pack/mods/sky_fauna-neoforge-1.21.1-0.2.0.jar"))
-  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.2.0.jar"))
+  compileOnly(files("../../pack/mods/held_models-neoforge-1.21.1-0.1.0.alpha.3.jar"))
   compileOnly("maven.modrinth:modonomicon:OKyLanIn") { isTransitive = false }
   compileOnly("maven.modrinth:aeronautics-delivery-quests:GBzcF6Il") { isTransitive = false }
   compileOnly("curse.maven:mca-quests-1579993:9650433") { isTransitive = false }

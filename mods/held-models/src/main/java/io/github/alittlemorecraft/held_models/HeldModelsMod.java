@@ -8,6 +8,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
 import java.util.function.Function;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
@@ -17,15 +18,26 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import org.jetbrains.annotations.Nullable;
 
 @Mod(value = HeldModelsMod.ID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = HeldModelsMod.ID, value = Dist.CLIENT)
 public final class HeldModelsMod {
   public static final String ID = "held_models";
   static final ResourceLocation MODEL_PACK = ResourceLocation.fromNamespaceAndPath(ID, "models");
+  private static final ResourceLocation SMOKE_ARROW =
+      ResourceLocation.fromNamespaceAndPath("aeroscapes_reimagine", "smoke_arrow");
+  private static final ResourceLocation SMOKE_BOMB =
+      ResourceLocation.fromNamespaceAndPath("smoke_screens", "smoke_bomb");
+  private static final ResourceLocation SMOKE_ARROW_MODEL =
+      SMOKE_ARROW.withPath("models/item/smoke_arrow.json");
+  private static final ResourceLocation SMOKE_BOMB_MODEL =
+      SMOKE_BOMB.withPath("models/item/smoke_bomb.json");
   private static Function<List<PackResources>, Map<ResourceLocation, Category>> packItems =
       packs -> Map.of();
   private static BooleanSupplier masterEnabled = () -> true;
@@ -52,8 +64,28 @@ public final class HeldModelsMod {
 
   static void refreshCatalogue(List<PackResources> packs) {
     var supported = new LinkedHashMap<>(VanillaHeldModels.supportedItems());
+    var mods = ModList.get();
+    if (mods != null && mods.isLoaded("smoke_screens")) {
+      supported.put(SMOKE_ARROW, Category.WEAPONS_AND_AMMUNITION);
+      supported.put(SMOKE_BOMB, Category.WEAPONS_AND_AMMUNITION);
+    }
     packItems.apply(packs).forEach(supported::putIfAbsent);
     HeldModelsConfig.setSupportedItems(supported);
+  }
+
+  static @Nullable ResourceLocation builtInOwner(ResourceLocation resource) {
+    if (SMOKE_ARROW_MODEL.equals(resource)) return SMOKE_ARROW;
+    if (SMOKE_BOMB_MODEL.equals(resource)) return SMOKE_BOMB;
+    return VanillaHeldModels.builtInOwner(resource);
+  }
+
+  @SubscribeEvent
+  public static void registerNockedArrow(ModelEvent.RegisterAdditional event) {
+    if (isEnabled(SMOKE_ARROW)) {
+      event.register(
+          ModelResourceLocation.standalone(
+              ResourceLocation.fromNamespaceAndPath(ID, "item/smoke_screens/smoke_arrow")));
+    }
   }
 
   @SubscribeEvent

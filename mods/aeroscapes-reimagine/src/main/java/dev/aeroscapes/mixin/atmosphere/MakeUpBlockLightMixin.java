@@ -30,6 +30,10 @@ public abstract class MakeUpBlockLightMixin {
               "1e3a5340d9abd96a384716f5673913fffcb4b49251a6ec9a4eb62f212d9924ff";
           case "common/deferred_fragment.glsl" ->
               "6d6dbf4e7ca8a1818776a25fcc6bd0fc9597d0724e933642741f7cdd705ca5ac";
+          case "lib/water.glsl" ->
+              "c20a450723aa1a604ddfc724d7c70e138b071c1bfe6d7b3282ea2e3ab7f0740f";
+          case "lib/water_dh.glsl" ->
+              "3b31003b00bb6a55c79e42b0f36209ed27a86ef8b9b5c2f094e512c80fe2af53";
           case "common/skytextured_fragment.glsl" ->
               "66f84f433232b5f59417e5395a096fb73e43cbe7df3de678eea7ed9179c08f05";
           case "common/skybasic_vertex.glsl" ->
@@ -44,6 +48,8 @@ public abstract class MakeUpBlockLightMixin {
     return switch (include) {
       case "src/light_vertex.glsl" -> aeroscapes$grassLighting(aeroscapes$weakBlockLight(source));
       case "common/deferred_fragment.glsl" -> aeroscapes$netherFog(source);
+      case "lib/water.glsl" -> aeroscapes$excludeHandFromWater(source, false);
+      case "lib/water_dh.glsl" -> aeroscapes$excludeHandFromWater(source, true);
       case "common/skytextured_fragment.glsl" -> aeroscapes$endSkyTextures(source);
       case "common/skybasic_vertex.glsl" -> aeroscapes$endStarTint(source);
       case "common/skybasic_fragment.glsl" -> aeroscapes$endStars(source);
@@ -61,6 +67,34 @@ public abstract class MakeUpBlockLightMixin {
 
         #ifdef DYN_HAND_LIGHT\
         """);
+  }
+
+  private static String aeroscapes$excludeHandFromWater(String source, boolean distantWater) {
+    return (distantWater ? "uniform sampler2D depthtex1;\n" : "")
+        + """
+            uniform sampler2D depthtex2;
+
+            bool aeroscapesHandCovers(vec2 pos) {
+                return texture2D(depthtex1, pos).r < texture2D(depthtex2, pos).r;
+            }
+
+            """
+        + source
+            .replace(
+                "texture2D(depthtex1, screenMarchPos.xy)",
+                "texture2D(depthtex2, screenMarchPos.xy)")
+            .replace(
+                "        pos = pos + refraction.xy * (0.075 / (1.0 + length(fragpos) * 0.4));",
+                """
+                    vec2 distorted = pos + refraction.xy * (0.075 / (1.0 + length(fragpos) * 0.4));
+                    if (!aeroscapesHandCovers(distorted)) pos = distorted;\
+                """)
+            .replace(
+                "    return vec4(texture2D(gaux1, pos.xy).rgb, border);",
+                "    return vec4(texture2D(gaux1, pos.xy).rgb, aeroscapesHandCovers(pos.xy) ? 0.0 : border);")
+            .replace(
+                "    return vec4(texture2D(gaux1, pos.xy, 0.0).rgb, border);",
+                "    return vec4(texture2D(gaux1, pos.xy, 0.0).rgb, aeroscapesHandCovers(pos.xy) ? 0.0 : border);");
   }
 
   private static String aeroscapes$grassLighting(String source) {

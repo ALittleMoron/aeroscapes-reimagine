@@ -8,6 +8,8 @@ public final class SmokeScreensMod {
   public static final String ID = "smoke_screens";
 
   public SmokeScreensMod(IEventBus modBus) {
+    SmokeItems.register(modBus);
     SmokeArrows.registerContent(modBus);
+    SmokeBowAmmo.register(modBus);
   }
 }

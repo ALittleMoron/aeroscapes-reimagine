@@ -31,6 +31,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 /** Observes native combat against two connected real clients in a disposable world. */
 final class SmokeNetworkRegression {
+  private static final int BASE_CLOUD_TICKS = 160;
   private final MinecraftServer server;
   private final ServerLevel level;
   private final Path exchange;
@@ -221,7 +222,8 @@ final class SmokeNetworkRegression {
   private void observeClearRoute() {
     if (retreat.getX() < stand.x + 5) return;
     require(
-        level.getGameTime() - impact < 100, "The alternate route was tested before smoke expired");
+        level.getGameTime() - impact < BASE_CLOUD_TICKS,
+        "The alternate route was tested before smoke expired");
     require(
         skeleton.getSensing().hasLineOfSight(retreat)
             && zombie.getSensing().hasLineOfSight(retreat),
@@ -231,7 +233,7 @@ final class SmokeNetworkRegression {
   }
 
   private void observeExpiry() {
-    if (level.getGameTime() - impact < 102) return;
+    if (level.getGameTime() - impact < BASE_CLOUD_TICKS + 2) return;
     require(
         !SmokeArrows.obscures(skeleton, retreat) && !SmokeArrows.obscures(zombie, retreat),
         "The cloud expired naturally under native level ticks");

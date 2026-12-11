@@ -77,7 +77,7 @@ public final class ItemModelResources {
       return hideResources(
           pack,
           resource -> {
-            var item = VanillaHeldModels.builtInOwner(resource);
+            var item = HeldModelsMod.builtInOwner(resource);
             return item != null && !items.contains(item);
           });
     }

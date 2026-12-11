@@ -1,0 +1,20 @@
+{
+  "deploy": {
+    "subtitle": "subtitles.smoke_screens.deploy",
+    "sounds": [
+      {
+        "name": "minecraft:block.fire.extinguish",
+        "type": "event"
+      }
+    ]
+  },
+  "thin": {
+    "subtitle": "subtitles.smoke_screens.thin",
+    "sounds": [
+      {
+        "name": "minecraft:entity.breeze.deflect",
+        "type": "event"
+      }
+    ]
+  }
+}
