@@ -75,6 +75,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 tasks.jar {
+  includeEmptyDirs = false
   isPreserveFileTimestamps = false
   isReproducibleFileOrder = true
   from("LICENSE") { into("META-INF") }
